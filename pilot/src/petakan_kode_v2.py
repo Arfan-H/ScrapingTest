@@ -220,12 +220,13 @@ def bandingkan(P):
     boleh = set(T[T.dokumen_id.isin(dev)].layanan_kunci)  # contoh hanya dari kunci yang ada di dokumen pengembangan
     kasus = ["sectio caesaria", "seksio sesaria", "sectio caesarea", "vena sectio", "sectio alta", "injeksi im iv sc ic",
              "frozen section", "pemasangan spiral", "thorax | ct scan", "thorax | radiologi", "abdomen | usg", "pelvis | radiologi"]
+    esc = lambda v: str(v).replace("|", "\\|") if isinstance(v, str) else "-"  # noqa: E731
     rows = []
     for k in kasus:
         x = J[(J.layanan_kunci == k) | (J.nama_norm == k)]
         x = x[x.layanan_kunci.isin(boleh)]
         for r in x.head(3).itertuples():
-            rows.append(f"| {r.layanan_kunci} | {r.top1_v1 if isinstance(r.top1_v1, str) else '-'} | {r.usulan_top1 if isinstance(r.usulan_top1, str) else r.kode_sistem} | {r.keputusan} |")
+            rows.append(f"| {esc(r.layanan_kunci)} | {esc(r.top1_v1)} | {esc(r.usulan_top1 if isinstance(r.usulan_top1, str) else r.kode_sistem)} | {r.keputusan} |")
     cov = J.sistem_v1.notna().mean()
     coded = J[(J.kode_sistem != "Lokal") & J.sistem_v1.notna() & (J.sistem_v1 != "Lokal")]
     md = f"""# Laporan pemetaan kode v2 (kandidat -> re-ranking -> keputusan)
