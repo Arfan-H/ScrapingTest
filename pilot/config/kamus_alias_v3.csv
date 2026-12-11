@@ -1,0 +1,685 @@
+alias,padanan_en,konteks_wajib,kecuali_bila,sumber,catatan,status_validasi
+ana,nuclear antibody,lab,,v2+konteks,,belum divalidasi
+ark,keratometry,mata,,v2+konteks,,belum divalidasi
+bahu,shoulder,radiologi,,v2+konteks,,belum divalidasi
+bno,abdomen,radiologi,,v2+konteks,,belum divalidasi
+caesarean,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+cervical,cervical spine,radiologi,serviks|cervix|portio,v2+konteks,,belum divalidasi
+cervical,cervix uteri,obgyn,,v3,cervical dalam konteks kebidanan = serviks,belum divalidasi
+cervix,cervix uteri,,,v3,,belum divalidasi
+cesarean,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+cl,chloride,lab,,v2+konteks,,belum divalidasi
+dada,chest,radiologi,,v2+konteks,,belum divalidasi
+dc,insertion of indwelling urinary catheter,kateter,shock|syok,v2+konteks,,belum divalidasi
+dc shock,cardioversion defibrillation,,,v3,,belum divalidasi
+dc syok,cardioversion defibrillation,,,v3,,belum divalidasi
+dc-shock,cardioversion defibrillation,,,v3,,belum divalidasi
+foto,x-ray,radiologi,copy|kopi|klinis|dokumentasi|pas foto,v2+konteks,,belum divalidasi
+frozen section,frozen section pathology,,,v3,bukan seksio sesarea,belum divalidasi
+gram,gram stain,lab;patologi,per gram|/ ?gram,v2+konteks,,belum divalidasi
+hernia,hernia repair,,,v2 (arti diganti),,belum divalidasi
+hernia femoral,repair of femoral hernia,,,v3,,belum divalidasi
+hernia femoralis,repair of femoral hernia,,,v3,,belum divalidasi
+hernia incisional,repair of incisional ventral hernia,,,v3,,belum divalidasi
+hernia inguinal,repair of inguinal hernia,,,v3,hernia dirinci per jenis,belum divalidasi
+hernia inguinalis,repair of inguinal hernia,,,v3,hernia dirinci per jenis,belum divalidasi
+hernia insisional,repair of incisional ventral hernia,,,v3,,belum divalidasi
+hernia scrotalis,repair of inguinal hernia,,,v3,hernia dirinci per jenis,belum divalidasi
+hernia skrotalis,repair of inguinal hernia,,,v3,hernia dirinci per jenis,belum divalidasi
+hernia umbilical,repair of umbilical hernia,,,v3,,belum divalidasi
+hernia umbilicalis,repair of umbilical hernia,,,v3,,belum divalidasi
+hernia umbilikalis,repair of umbilical hernia,,,v3,,belum divalidasi
+hernia ventral,repair of incisional ventral hernia,,,v3,,belum divalidasi
+hernia ventralis,repair of incisional ventral hernia,,,v3,,belum divalidasi
+hil,repair of inguinal hernia,,,v3,hernia dirinci per jenis,belum divalidasi
+ht,hematocrit,lab,,v2+konteks,,belum divalidasi
+im injeksi,intramuscular injection,,,v3,,belum divalidasi
+injeksi ic,intradermal injection,,,v3,,belum divalidasi
+injeksi im,intramuscular injection,,,v3,,belum divalidasi
+injeksi iv,intravenous injection,,,v3,,belum divalidasi
+injeksi sc,subcutaneous injection,,,v3,,belum divalidasi
+intra kutan,intradermal injection,,,v3,,belum divalidasi
+intra muskular,intramuscular injection,,,v3,,belum divalidasi
+intra vena,intravenous injection,,,v3,,belum divalidasi
+intracutan,intradermal injection,,,v3,,belum divalidasi
+intrakutan,intradermal injection,,,v3,,belum divalidasi
+intramuscular,intramuscular injection,,,v3,,belum divalidasi
+intramuskular,intramuscular injection,,,v3,,belum divalidasi
+intravena,intravenous injection,,,v3,,belum divalidasi
+intravenous,intravenous injection,,,v3,,belum divalidasi
+iv injeksi,intravenous injection,,,v3,,belum divalidasi
+janin,gravid uterus,usg,,v2+konteks,,belum divalidasi
+k,potassium,lab,,v2+konteks,,belum divalidasi
+kaki,foot,radiologi,diabet,v2+konteks,,belum divalidasi
+kehamilan,gravid uterus,usg,,v2+konteks,,belum divalidasi
+kepala,skull,radiologi,,v2+konteks,,belum divalidasi
+latihan,therapeutic exercise,rehab,,v2+konteks,,belum divalidasi
+led,erythrocyte sedimentation rate,lab,,v2+konteks,,belum divalidasi
+lutut,knee,radiologi,,v2+konteks,,belum divalidasi
+na,sodium,lab,,v2+konteks,,belum divalidasi
+obstetri,gravid uterus,usg,,v2+konteks,,belum divalidasi
+omd,upper gastrointestinal series,radiologi,,v3,pengganti 'ogd' arti radiologi,belum divalidasi
+operasi caesar,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+operasi sc,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+operasi sesar,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+paha,femur,radiologi,,v2+konteks,,belum divalidasi
+panggul,pelvis,radiologi,,v2+konteks,,belum divalidasi
+perut,abdomen,radiologi,,v2+konteks,,belum divalidasi
+photo,x-ray,radiologi,copy|kopi|klinis|dokumentasi,v2+konteks,,belum divalidasi
+portio,cervix uteri,,,v3,,belum divalidasi
+potong beku,frozen section pathology,,,v3,bukan seksio sesarea,belum divalidasi
+pt,prothrombin time,lab,,v2+konteks,,belum divalidasi
+re sc,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+resc,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+rf,rheumatoid factor,lab,,v2+konteks,,belum divalidasi
+sc,cesarean section delivery,obgyn;operasi,injeksi|\binj\b|suntik|\bim\b|\biv\b,v3,SC = seksio sesarea hanya dalam konteks kebidanan/operasi,belum divalidasi
+sc,subcutaneous injection,injeksi,,v3,SC = subkutan dalam konteks injeksi,belum divalidasi
+sc cito,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sc elektif,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sc emergency,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio alta,suprapubic cystotomy,,,v3,bukan seksio sesarea,belum divalidasi
+sectio caesar,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio caesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio caesaria,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio cesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio secaria,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio sesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+sectio sesaria,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+seksio alta,suprapubic cystotomy,,,v3,bukan seksio sesarea,belum divalidasi
+seksio caesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+seksio cesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+seksio sesarea,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+seksio sesaria,cesarean section delivery,,,v3,frasa utuh seksio sesarea,belum divalidasi
+servikal,cervical spine,radiologi,serviks|cervix|portio,v2+konteks,,belum divalidasi
+servikal,cervix uteri,obgyn,,v3,cervical dalam konteks kebidanan = serviks,belum divalidasi
+serviks,cervix uteri,,,v3,,belum divalidasi
+servix,cervix uteri,,,v3,,belum divalidasi
+spiral,insertion of intrauterine contraceptive device,kb;obgyn,\bct\b|ct ?scan,v2+konteks,,belum divalidasi
+sub kutan,subcutaneous injection,,,v3,,belum divalidasi
+subcutan,subcutaneous injection,,,v3,,belum divalidasi
+subcutaneous,subcutaneous injection,,,v3,,belum divalidasi
+subkutan,subcutaneous injection,,,v3,,belum divalidasi
+tangan,hand wrist,radiologi,,v2+konteks,,belum divalidasi
+transvaginal,transvaginal ultrasound,,,v2 (arti diganti),,belum divalidasi
+tvs,transvaginal ultrasound,obgyn;radiologi;usg,,v2 (arti diganti),,belum divalidasi
+vc,frozen section pathology,lab;patologi,,v2+konteks,,belum divalidasi
+vena sectie,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+vena sectio,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+vena section,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+vena seksi,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+venasectio,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+venaseksi,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+venesectio,venous cutdown,,,v3,bukan seksio sesarea,belum divalidasi
+abdomen,abdomen,,,v2,,belum divalidasi
+adenoidektomi,adenoidectomy,,,v2,,belum divalidasi
+aff hecting,removal of sutures,,,v2,,belum divalidasi
+aff jahitan,removal of sutures,,,v2,,belum divalidasi
+aff k-wire,removal of implanted devices from bone,,,v2,,belum divalidasi
+aff plate,removal of implanted devices from bone,,,v2,,belum divalidasi
+aff plates,removal of implanted devices from bone,,,v2,,belum divalidasi
+afp,alpha fetoprotein,,,v2,,belum divalidasi
+agd,blood gas panel arterial,,,v2,,belum divalidasi
+akdr,insertion of intrauterine contraceptive device,,,v2,,belum divalidasi
+alkali fosfatase,alkaline phosphatase,,,v2,,belum divalidasi
+alp,alkaline phosphatase,,,v2,,belum divalidasi
+alt,alanine aminotransferase,,,v2,,belum divalidasi
+alveolektomi,alveolectomy,,,v2,,belum divalidasi
+amilase,amylase,,,v2,,belum divalidasi
+amputasi,amputation,,,v2,,belum divalidasi
+analisa gas darah,blood gas panel arterial,,,v2,,belum divalidasi
+analisis gas darah,blood gas panel arterial,,,v2,,belum divalidasi
+angkat jahitan,removal of sutures,,,v2,,belum divalidasi
+angkat k-wire,removal of implanted devices from bone,,,v2,,belum divalidasi
+angkat pen,removal of implanted devices from bone,,,v2,,belum divalidasi
+ankle,ankle,,,v2,,belum divalidasi
+antebrachii,forearm,,,v2,,belum divalidasi
+anti hbs,hepatitis b surface antibody,,,v2,,belum divalidasi
+anti hcv,hepatitis c antibody,,,v2,,belum divalidasi
+anti trombin,antithrombin,,,v2,,belum divalidasi
+antitrombin,antithrombin,,,v2,,belum divalidasi
+apendektomi,appendectomy,,,v2,,belum divalidasi
+apendiktomi,appendectomy,,,v2,,belum divalidasi
+appendektomi,appendectomy,,,v2,,belum divalidasi
+aptt,activated partial thromboplastin time,,,v2,,belum divalidasi
+asam urat,uric acid,,,v2,,belum divalidasi
+aso,antistreptolysin o,,,v2,,belum divalidasi
+aspirasi sumsum tulang,aspiration of bone marrow biopsy,,,v2,,belum divalidasi
+ast,aspartate aminotransferase,,,v2,,belum divalidasi
+asto,antistreptolysin o,,,v2,,belum divalidasi
+audiometri,audiometry,,,v2,,belum divalidasi
+audiometry,audiometry,,,v2,,belum divalidasi
+barium enema,lower gastrointestinal series barium enema,,,v2,,belum divalidasi
+bartolin,bartholin gland cyst,,,v2,,belum divalidasi
+benda asing,removal of foreign body,,,v2,,belum divalidasi
+beta hcg,choriogonadotropin beta,,,v2,,belum divalidasi
+biakan,culture,,,v2,,belum divalidasi
+bidai,application of splint,,,v2,,belum divalidasi
+bilirubin direct,bilirubin direct,,,v2,,belum divalidasi
+bilirubin direk,bilirubin direct,,,v2,,belum divalidasi
+biopsi,biopsy,,,v2,,belum divalidasi
+bleeding time,bleeding time,,,v2,,belum divalidasi
+bmp,aspiration of bone marrow biopsy,,,v2,,belum divalidasi
+botox,injection of botulinum toxin,,,v2,,belum divalidasi
+botulinum,injection of botulinum toxin,,,v2,,belum divalidasi
+bracket,orthodontic appliance,,,v2,,belum divalidasi
+bronkoskopi,bronchoscopy,,,v2,,belum divalidasi
+bta,acid fast bacilli stain,,,v2,,belum divalidasi
+bun,urea nitrogen,,,v2,,belum divalidasi
+cabut gigi,extraction of tooth,,,v2,,belum divalidasi
+calsium,calcium,,,v2,,belum divalidasi
+cangkok kulit,skin graft,,,v2,,belum divalidasi
+cea,carcinoembryonic antigen,,,v2,,belum divalidasi
+cerumen,removal of impacted cerumen,,,v2,,belum divalidasi
+chalasion,excision of chalazion lesion of eyelid,,,v2,,belum divalidasi
+chalazion,excision of chalazion lesion of eyelid,,,v2,,belum divalidasi
+chest tube,thoracostomy insertion of intercostal catheter for drainage,,,v2,,belum divalidasi
+chlorida,chloride,,,v2,,belum divalidasi
+cholesterol,cholesterol,,,v2,,belum divalidasi
+cirkumsisi,circumcision,,,v2,,belum divalidasi
+ck mb,creatine kinase mb,,,v2,,belum divalidasi
+ck-mb,creatine kinase mb,,,v2,,belum divalidasi
+ckmb,creatine kinase mb,,,v2,,belum divalidasi
+clavicula,shoulder,,,v2,,belum divalidasi
+clotting time,coagulation time,,,v2,,belum divalidasi
+cmv,cytomegalovirus,,,v2,,belum divalidasi
+colon in loop,lower gastrointestinal series barium enema,,,v2,,belum divalidasi
+colonoscopy,colonoscopy,,,v2,,belum divalidasi
+colonoskopi,colonoscopy,,,v2,,belum divalidasi
+colostomy,colostomy,,,v2,,belum divalidasi
+condiloma,condyloma excision of lesion,,,v2,,belum divalidasi
+condyloma,condyloma excision of lesion,,,v2,,belum divalidasi
+conjungtiva,conjunctiva,,,v2,,belum divalidasi
+corpus alienum,removal of foreign body,,,v2,,belum divalidasi
+corpus alineum,removal of foreign body,,,v2,,belum divalidasi
+cpr,cardiopulmonary resuscitation,,,v2,,belum divalidasi
+cranium,skull,,,v2,,belum divalidasi
+creatinin,creatinine,,,v2,,belum divalidasi
+creatinin clearance,creatinine renal clearance,,,v2,,belum divalidasi
+creatinine,creatinine,,,v2,,belum divalidasi
+creatinine clearance,creatinine renal clearance,,,v2,,belum divalidasi
+crown,dental crown,,,v2,,belum divalidasi
+crp,c reactive protein,,,v2,,belum divalidasi
+cruris,lower leg,,,v2,,belum divalidasi
+ct,computerized axial tomography,,,v2,,belum divalidasi
+ct scan,computerized axial tomography,,,v2,,belum divalidasi
+ct-scan,computerized axial tomography,,,v2,,belum divalidasi
+cuci darah,hemodialysis,,,v2,,belum divalidasi
+curettage,dilation and curettage of uterus,,,v2,,belum divalidasi
+curretage,dilation and curettage of uterus,,,v2,,belum divalidasi
+cvc,central venous catheter placement,,,v2,,belum divalidasi
+cvp,central venous catheter placement,,,v2,,belum divalidasi
+darah lengkap,complete blood count panel,,,v2,,belum divalidasi
+darah rutin,complete blood count panel,,,v2,,belum divalidasi
+darah samar,occult blood stool,,,v2,,belum divalidasi
+debridemen,excisional debridement,,,v2,,belum divalidasi
+debridement,excisional debridement,,,v2,,belum divalidasi
+defibrilasi,cardioversion defibrillation,,,v2,,belum divalidasi
+defibrilator,cardioversion defibrillation,,,v2,,belum divalidasi
+dental foto,dental x-ray,,,v2,,belum divalidasi
+denture,fitting of dental prosthesis denture,,,v2,,belum divalidasi
+diatermi,diathermy,,,v2,,belum divalidasi
+diff count,leukocyte differential count,,,v2,,belum divalidasi
+doppler,doppler flow,,,v2,,belum divalidasi
+double lumen,central venous catheter placement,,,v2,,belum divalidasi
+dower,insertion of indwelling urinary catheter,,,v2,,belum divalidasi
+dower kateter,insertion of indwelling urinary catheter,,,v2,,belum divalidasi
+drainase abses,incision and drainage of abscess,,,v2,,belum divalidasi
+ecce,cataract extraction of lens,,,v2,,belum divalidasi
+ecg,electrocardiogram,,,v2,,belum divalidasi
+echo jantung,diagnostic ultrasound of heart,,,v2,,belum divalidasi
+echocardiografi,diagnostic ultrasound of heart,,,v2,,belum divalidasi
+echocardiography,diagnostic ultrasound of heart,,,v2,,belum divalidasi
+eeg,electroencephalogram,,,v2,,belum divalidasi
+egd,esophagogastroduodenoscopy endoscopy,,,v2,,belum divalidasi
+ekek,cataract extraction of lens,,,v2,,belum divalidasi
+ekg,electrocardiogram,,,v2,,belum divalidasi
+ekokardiografi,diagnostic ultrasound of heart,,,v2,,belum divalidasi
+ekokardiografi,diagnostic ultrasound of heart,,,v2,,belum divalidasi
+eksisi,excision of lesion,,,v2,,belum divalidasi
+eksterpasi,excision of lesion,,,v2,,belum divalidasi
+ekstirpasi,excision of lesion,,,v2,,belum divalidasi
+ekstirpasi tumor,excision of lesion,,,v2,,belum divalidasi
+ekstraksi gigi,extraction of tooth,,,v2,,belum divalidasi
+ekstraksi serumen,removal of impacted cerumen,,,v2,,belum divalidasi
+ekstraksi vakum,vacuum extraction delivery,,,v2,,belum divalidasi
+electrocauter,cauterization destruction of lesion,,,v2,,belum divalidasi
+elektrokardiografi,electrocardiogram,,,v2,,belum divalidasi
+elektrokauter,cauterization destruction of lesion,,,v2,,belum divalidasi
+elektrolit,sodium potassium chloride electrolytes,,,v2,,belum divalidasi
+emg,electromyography,,,v2,,belum divalidasi
+endodontic,root canal therapy,,,v2,,belum divalidasi
+endodontik,root canal therapy,,,v2,,belum divalidasi
+endoskopi,esophagogastroduodenoscopy endoscopy,,,v2,,belum divalidasi
+enema,enema,,,v2,,belum divalidasi
+episiotomi,episiotomy,,,v2,,belum divalidasi
+epistaksis,control of epistaxis,,,v2,,belum divalidasi
+eritrosit,erythrocytes,,,v2,,belum divalidasi
+esofagogastroduodenoskopi,esophagogastroduodenoscopy endoscopy,,,v2,,belum divalidasi
+eswl,extracorporeal shockwave lithotripsy,,,v2,,belum divalidasi
+eswt,extracorporeal shockwave therapy,,,v2,,belum divalidasi
+ett,insertion of endotracheal tube,,,v2,,belum divalidasi
+exercise,therapeutic exercise,,,v2,,belum divalidasi
+fako,phacoemulsification cataract,,,v2,,belum divalidasi
+fakoemulsifikasi,phacoemulsification cataract,,,v2,,belum divalidasi
+faktor rheumatoid,rheumatoid factor,,,v2,,belum divalidasi
+femur,femur,,,v2,,belum divalidasi
+feses lengkap,stool ova and parasites examination,,,v2,,belum divalidasi
+feses rutin,stool ova and parasites examination,,,v2,,belum divalidasi
+fiksasi eksternal,application of external fixator device,,,v2,,belum divalidasi
+fisioterapi,physical therapy,,,v2,,belum divalidasi
+forceps,forceps delivery,,,v2,,belum divalidasi
+forsep,forceps delivery,,,v2,,belum divalidasi
+fosfat,phosphate,,,v2,,belum divalidasi
+fosfatase alkali,alkaline phosphatase,,,v2,,belum divalidasi
+foto gigi,dental x-ray,,,v2,,belum divalidasi
+free t3,triiodothyronine free,,,v2,,belum divalidasi
+free t4,thyroxine free,,,v2,,belum divalidasi
+frenektomi,frenectomy,,,v2,,belum divalidasi
+ft3,triiodothyronine free,,,v2,,belum divalidasi
+ft4,thyroxine free,,,v2,,belum divalidasi
+funduskopi,ophthalmoscopy,,,v2,,belum divalidasi
+g2pp,glucose 2 hour post meal,,,v2,,belum divalidasi
+gamma gt,gamma glutamyl transferase,,,v2,,belum divalidasi
+ganti balut,wound dressing,,,v2,,belum divalidasi
+ganti verban,wound dressing,,,v2,,belum divalidasi
+gastroskopi,esophagogastroduodenoscopy endoscopy,,,v2,,belum divalidasi
+gd2pp,glucose 2 hour post meal,,,v2,,belum divalidasi
+gdp,glucose fasting serum,,,v2,,belum divalidasi
+gds,glucose random serum,,,v2,,belum divalidasi
+genu,knee,,,v2,,belum divalidasi
+ggt,gamma glutamyl transferase,,,v2,,belum divalidasi
+gigi,tooth dental,,,v2,,belum divalidasi
+gigi impaksi,surgical removal of impacted tooth,,,v2,,belum divalidasi
+gigi tiruan,fitting of dental prosthesis denture,,,v2,,belum divalidasi
+gingivektomi,gingivectomy,,,v2,,belum divalidasi
+gips,application of plaster cast,,,v2,,belum divalidasi
+glukosa puasa,glucose fasting serum,,,v2,,belum divalidasi
+glukosa sewaktu,glucose random serum,,,v2,,belum divalidasi
+glukosa urin,glucose urine,,,v2,,belum divalidasi
+golongan darah,abo group,,,v2,,belum divalidasi
+gula darah 2 jam,glucose 2 hour post meal,,,v2,,belum divalidasi
+gula darah 2 jam pp,glucose 2 hour post meal,,,v2,,belum divalidasi
+gula darah puasa,glucose fasting serum,,,v2,,belum divalidasi
+gula darah sewaktu,glucose random serum,,,v2,,belum divalidasi
+haematokrit,hematocrit,,,v2,,belum divalidasi
+haemodialisa,hemodialysis,,,v2,,belum divalidasi
+haemoglobin,hemoglobin,,,v2,,belum divalidasi
+haemoroidektomi,hemorrhoidectomy,,,v2,,belum divalidasi
+haemostasis,control of hemorrhage,,,v2,,belum divalidasi
+hb,hemoglobin,,,v2,,belum divalidasi
+hb a1c,hemoglobin a1c,,,v2,,belum divalidasi
+hba 1c,hemoglobin a1c,,,v2,,belum divalidasi
+hba1c,hemoglobin a1c,,,v2,,belum divalidasi
+hbs ag,hepatitis b surface antigen,,,v2,,belum divalidasi
+hbsag,hepatitis b surface antigen,,,v2,,belum divalidasi
+hcg urin,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+hdl,cholesterol in hdl,,,v2,,belum divalidasi
+heacting,suture,,,v2,,belum divalidasi
+hechting,suture,,,v2,,belum divalidasi
+hecting,suture,,,v2,,belum divalidasi
+hekting,suture,,,v2,,belum divalidasi
+hematokrit,hematocrit,,,v2,,belum divalidasi
+hematologi lengkap,complete blood count panel,,,v2,,belum divalidasi
+hematologi rutin,complete blood count panel,,,v2,,belum divalidasi
+hemodialisa,hemodialysis,,,v2,,belum divalidasi
+hemodialisis,hemodialysis,,,v2,,belum divalidasi
+hemoglobin,hemoglobin,,,v2,,belum divalidasi
+hemoroidektomi,hemorrhoidectomy,,,v2,,belum divalidasi
+hemostasis,control of hemorrhage,,,v2,,belum divalidasi
+hemostatis,control of hemorrhage,,,v2,,belum divalidasi
+herniorafi,repair of inguinal hernia,,,v2,,belum divalidasi
+hernioraphy,repair of inguinal hernia,,,v2,,belum divalidasi
+herniotomi,repair of inguinal hernia,,,v2,,belum divalidasi
+histerektomi,hysterectomy,,,v2,,belum divalidasi
+histerosalpingografi,hysterosalpingogram,,,v2,,belum divalidasi
+histopatologi,pathology tissue examination,,,v2,,belum divalidasi
+hitung jenis,leukocyte differential count,,,v2,,belum divalidasi
+holter,ambulatory cardiac monitoring,,,v2,,belum divalidasi
+hordeolum,excision of chalazion lesion of eyelid,,,v2,,belum divalidasi
+hsg,hysterosalpingogram,,,v2,,belum divalidasi
+hsv,herpes simplex virus,,,v2,,belum divalidasi
+humerus,upper arm humerus,,,v2,,belum divalidasi
+implan kb,insertion of contraceptive implant,,,v2,,belum divalidasi
+implant kb,insertion of contraceptive implant,,,v2,,belum divalidasi
+infra merah,infrared therapy,,,v2,,belum divalidasi
+infra red,infrared therapy,,,v2,,belum divalidasi
+infrared,infrared therapy,,,v2,,belum divalidasi
+infus,venous catheterization,,,v2,,belum divalidasi
+inhalasi,inhalation nebulizer therapy,,,v2,,belum divalidasi
+injeksi,injection,,,v2,,belum divalidasi
+injeksi botox,injection of botulinum toxin,,,v2,,belum divalidasi
+injeksi intra artikular,injection into joint,,,v2,,belum divalidasi
+injeksi intraartikular,injection into joint,,,v2,,belum divalidasi
+insisi,incision,,,v2,,belum divalidasi
+insisi abses,incision and drainage of abscess,,,v2,,belum divalidasi
+insisi dan drainase,incision and drainage of abscess,,,v2,,belum divalidasi
+insisi drainase,incision and drainage of abscess,,,v2,,belum divalidasi
+intra articular,injection into joint,,,v2,,belum divalidasi
+intubasi,insertion of endotracheal tube,,,v2,,belum divalidasi
+iol,insertion of intraocular lens prosthesis,,,v2,,belum divalidasi
+irigasi telinga,irrigation of ear,,,v2,,belum divalidasi
+iud,insertion of intrauterine contraceptive device,,,v2,,belum divalidasi
+iv line,venous catheterization,,,v2,,belum divalidasi
+ivp,intravenous pyelogram,,,v2,,belum divalidasi
+jahit,suture,,,v2,,belum divalidasi
+jahitan,suture,,,v2,,belum divalidasi
+jaringan pa,pathology tissue examination,,,v2,,belum divalidasi
+kalazion,excision of chalazion lesion of eyelid,,,v2,,belum divalidasi
+kalium,potassium,,,v2,,belum divalidasi
+kalsium,calcium,,,v2,,belum divalidasi
+kardioversi,cardioversion defibrillation,,,v2,,belum divalidasi
+katarak,cataract extraction of lens,,,v2,,belum divalidasi
+kateter urin,insertion of indwelling urinary catheter,,,v2,,belum divalidasi
+kateter vena sentral,central venous catheter placement,,,v2,,belum divalidasi
+kauter,cauterization destruction of lesion,,,v2,,belum divalidasi
+kauterisasi,cauterization destruction of lesion,,,v2,,belum divalidasi
+kauterisasi listrik,cauterization destruction of lesion,,,v2,,belum divalidasi
+kawat gigi,orthodontic appliance,,,v2,,belum divalidasi
+kelopak mata,eyelid,,,v2,,belum divalidasi
+kemoterapi,chemotherapy injection of antineoplastic agent,,,v2,,belum divalidasi
+keratometer,keratometry,,,v2,,belum divalidasi
+keratometri,keratometry,,,v2,,belum divalidasi
+keton,ketones,,,v2,,belum divalidasi
+khitan,circumcision,,,v2,,belum divalidasi
+kista bartolin,bartholin gland cyst,,,v2,,belum divalidasi
+klavikula,shoulder,,,v2,,belum divalidasi
+klirens kreatinin,creatinine renal clearance,,,v2,,belum divalidasi
+klirens ureum,urea renal clearance,,,v2,,belum divalidasi
+klisma,enema,,,v2,,belum divalidasi
+klorida,chloride,,,v2,,belum divalidasi
+kolesterol,cholesterol,,,v2,,belum divalidasi
+kolonoskopi,colonoscopy,,,v2,,belum divalidasi
+kolostomi,colostomy,,,v2,,belum divalidasi
+komea,cornea,,,v2,,belum divalidasi
+kondiloma,condyloma excision of lesion,,,v2,,belum divalidasi
+kondilomata,condyloma excision of lesion,,,v2,,belum divalidasi
+konjungtiva,conjunctiva,,,v2,,belum divalidasi
+kornea,cornea,,,v2,,belum divalidasi
+korpus alienum,removal of foreign body,,,v2,,belum divalidasi
+kreatinin,creatinine,,,v2,,belum divalidasi
+kultur,culture,,,v2,,belum divalidasi
+kuret,dilation and curettage of uterus,,,v2,,belum divalidasi
+kuretase,dilation and curettage of uterus,,,v2,,belum divalidasi
+lacrimal,lacrimal,,,v2,,belum divalidasi
+laju endap darah,erythrocyte sedimentation rate,,,v2,,belum divalidasi
+lakrimal,lacrimal,,,v2,,belum divalidasi
+laparascopi,laparoscopy,,,v2,,belum divalidasi
+laparatomi,exploratory laparotomy,,,v2,,belum divalidasi
+laparoskopi,laparoscopy,,,v2,,belum divalidasi
+laparotomi,exploratory laparotomy,,,v2,,belum divalidasi
+lavement,enema,,,v2,,belum divalidasi
+ldh,lactate dehydrogenase,,,v2,,belum divalidasi
+ldl,cholesterol in ldl,,,v2,,belum divalidasi
+lengan atas,upper arm humerus,,,v2,,belum divalidasi
+lengan bawah,forearm,,,v2,,belum divalidasi
+lensa implant,insertion of intraocular lens prosthesis,,,v2,,belum divalidasi
+lensa tanam,insertion of intraocular lens prosthesis,,,v2,,belum divalidasi
+lepas jahitan,removal of sutures,,,v2,,belum divalidasi
+lepas pen,removal of implanted devices from bone,,,v2,,belum divalidasi
+leukosit,leukocytes,,,v2,,belum divalidasi
+litotripsi,extracorporeal shockwave lithotripsy,,,v2,,belum divalidasi
+lumbal,lumbosacral spine,,,v2,,belum divalidasi
+lumbal punksi,spinal tap lumbar puncture,,,v2,,belum divalidasi
+lumbosacral,lumbosacral spine,,,v2,,belum divalidasi
+lumbosakral,lumbosacral spine,,,v2,,belum divalidasi
+mahkota,dental crown,,,v2,,belum divalidasi
+malaria,plasmodium identified in blood smear,,,v2,,belum divalidasi
+mammografi,mammography,,,v2,,belum divalidasi
+mamografi,mammography,,,v2,,belum divalidasi
+manipulasi,manipulation,,,v2,,belum divalidasi
+manual plasenta,manual removal of retained placenta,,,v2,,belum divalidasi
+manus,hand wrist,,,v2,,belum divalidasi
+masa pembekuan,coagulation time,,,v2,,belum divalidasi
+masa perdarahan,bleeding time,,,v2,,belum divalidasi
+masase,massage,,,v2,,belum divalidasi
+massage,massage,,,v2,,belum divalidasi
+memasang et,insertion of endotracheal tube,,,v2,,belum divalidasi
+merawat luka,wound dressing,,,v2,,belum divalidasi
+mikroalbumin,microalbumin,,,v2,,belum divalidasi
+mimisan,control of epistaxis,,,v2,,belum divalidasi
+miomektomi,myomectomy,,,v2,,belum divalidasi
+miringotomi,myringotomy,,,v2,,belum divalidasi
+mop,vasectomy,,,v2,,belum divalidasi
+mow,bilateral tubal ligation,,,v2,,belum divalidasi
+mri,magnetic resonance imaging,,,v2,,belum divalidasi
+mwd,diathermy,,,v2,,belum divalidasi
+natrium,sodium,,,v2,,belum divalidasi
+nebu,inhalation nebulizer therapy,,,v2,,belum divalidasi
+nebulisasi,inhalation nebulizer therapy,,,v2,,belum divalidasi
+nebulizer,inhalation nebulizer therapy,,,v2,,belum divalidasi
+nekrotomi,excisional debridement,,,v2,,belum divalidasi
+ngt,insertion of nasogastric tube,,,v2,,belum divalidasi
+ns1,dengue virus ns1 antigen,,,v2,,belum divalidasi
+o2,oxygen therapy,,,v2,,belum divalidasi
+occult blood,occult blood stool,,,v2,,belum divalidasi
+occupation therapy,occupational therapy,,,v2,,belum divalidasi
+occupational,occupational therapy,,,v2,,belum divalidasi
+odontektomi,surgical removal of impacted tooth,,,v2,,belum divalidasi
+oesophagus maag duodenum,upper gastrointestinal series,,,v2,,belum divalidasi
+oftalmoskopi,ophthalmoscopy,,,v2,,belum divalidasi
+ogd,esophagogastroduodenoscopy endoscopy,,,v2,,belum divalidasi
+oksigen,oxygen therapy,,,v2,,belum divalidasi
+okupasi,occupational therapy,,,v2,,belum divalidasi
+omd,upper gastrointestinal series,,,v2,,belum divalidasi
+operasi caesar,cesarean section delivery,,,v2,,belum divalidasi
+operasi sesar,cesarean section delivery,,,v2,,belum divalidasi
+oref,application of external fixator device,,,v2,,belum divalidasi
+orif,open reduction of fracture with internal fixation,,,v2,,belum divalidasi
+orto,orthodontic appliance,,,v2,,belum divalidasi
+ortodonti,orthodontic appliance,,,v2,,belum divalidasi
+ortodontik,orthodontic appliance,,,v2,,belum divalidasi
+palpebra,eyelid,,,v2,,belum divalidasi
+panoramic,full-mouth dental x-ray,,,v2,,belum divalidasi
+panoramik,full-mouth dental x-ray,,,v2,,belum divalidasi
+pap,papanicolaou smear cytology cervix,,,v2,,belum divalidasi
+pap smear,papanicolaou smear cytology cervix,,,v2,,belum divalidasi
+papsmear,papanicolaou smear cytology cervix,,,v2,,belum divalidasi
+parasentesis,abdominal paracentesis,,,v2,,belum divalidasi
+parasintesis abdomen,abdominal paracentesis,,,v2,,belum divalidasi
+partus normal,spontaneous vaginal delivery,,,v2,,belum divalidasi
+partus spontan,spontaneous vaginal delivery,,,v2,,belum divalidasi
+pasang gips,application of plaster cast,,,v2,,belum divalidasi
+pasang infus,venous catheterization,,,v2,,belum divalidasi
+pasang kateter,insertion of indwelling urinary catheter,,,v2,,belum divalidasi
+pasang tampon,vaginal packing,,,v2,,belum divalidasi
+pedis,foot,,,v2,,belum divalidasi
+pelvis,pelvis,,,v2,,belum divalidasi
+pemasangan et,insertion of endotracheal tube,,,v2,,belum divalidasi
+pemasangan gips,application of plaster cast,,,v2,,belum divalidasi
+pemasangan infus,venous catheterization,,,v2,,belum divalidasi
+pemasangan kateter,insertion of indwelling urinary catheter,,,v2,,belum divalidasi
+pemasangan ngt,insertion of nasogastric tube,,,v2,,belum divalidasi
+pemasangan wsd,thoracostomy insertion of intercostal catheter for drainage,,,v2,,belum divalidasi
+pembersihan karang gigi,dental scaling and polishing,,,v2,,belum divalidasi
+penambalan,restoration of tooth by filling,,,v2,,belum divalidasi
+pencabutan,extraction of tooth,,,v2,,belum divalidasi
+pencabutan gigi,extraction of tooth,,,v2,,belum divalidasi
+penghisapan lendir,aspiration suction,,,v2,,belum divalidasi
+penjahitan,suture,,,v2,,belum divalidasi
+perawatan luka,wound dressing,,,v2,,belum divalidasi
+perawatan saluran akar,root canal therapy,,,v2,,belum divalidasi
+pergelangan kaki,ankle,,,v2,,belum divalidasi
+persalinan normal,spontaneous vaginal delivery,,,v2,,belum divalidasi
+persalinan spontan,spontaneous vaginal delivery,,,v2,,belum divalidasi
+phaco,phacoemulsification cataract,,,v2,,belum divalidasi
+phacoemulsifikasi,phacoemulsification cataract,,,v2,,belum divalidasi
+phosphat,phosphate,,,v2,,belum divalidasi
+physio,physical therapy,,,v2,,belum divalidasi
+physiotherapy,physical therapy,,,v2,,belum divalidasi
+plano,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+plano test,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+plasenta manual,manual removal of retained placenta,,,v2,,belum divalidasi
+polipektomi,polypectomy,,,v2,,belum divalidasi
+polos abdomen,abdomen,,,v2,,belum divalidasi
+potong beku,frozen section pathology,,,v2,,belum divalidasi
+pp test,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+pptest,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+protein total,total protein,,,v2,,belum divalidasi
+protesa gigi,fitting of dental prosthesis denture,,,v2,,belum divalidasi
+protrombin,prothrombin time,,,v2,,belum divalidasi
+psa,prostate specific antigen,,,v2,,belum divalidasi
+pterigium,excision of pterygium,,,v2,,belum divalidasi
+pterygium,excision of pterygium,,,v2,,belum divalidasi
+ptt,activated partial thromboplastin time,,,v2,,belum divalidasi
+pulpa,root canal therapy,,,v2,,belum divalidasi
+pulpektomi,root canal therapy,,,v2,,belum divalidasi
+pungsi,puncture aspiration,,,v2,,belum divalidasi
+pungsi asites,abdominal paracentesis,,,v2,,belum divalidasi
+pungsi lumbal,spinal tap lumbar puncture,,,v2,,belum divalidasi
+pungsi pleura,thoracentesis,,,v2,,belum divalidasi
+punksi,puncture aspiration,,,v2,,belum divalidasi
+punksi asites,abdominal paracentesis,,,v2,,belum divalidasi
+punksi lumbal,spinal tap lumbar puncture,,,v2,,belum divalidasi
+punksi pleura,thoracentesis,,,v2,,belum divalidasi
+punksi sumsum tulang,aspiration of bone marrow biopsy,,,v2,,belum divalidasi
+radius ulna,forearm,,,v2,,belum divalidasi
+rawat luka,wound dressing,,,v2,,belum divalidasi
+rectosigmoidoscopy,proctosigmoidoscopy,,,v2,,belum divalidasi
+reduksi tertutup,closed reduction of fracture,,,v2,,belum divalidasi
+reduksi urin,glucose urine,,,v2,,belum divalidasi
+refraksi,refraction,,,v2,,belum divalidasi
+rekam jantung,electrocardiogram,,,v2,,belum divalidasi
+rektosigmoidoskopi,proctosigmoidoscopy,,,v2,,belum divalidasi
+reposisi,closed reduction of fracture,,,v2,,belum divalidasi
+reposisi tertutup,closed reduction of fracture,,,v2,,belum divalidasi
+resistensi,antibiotic susceptibility,,,v2,,belum divalidasi
+resusitasi,cardiopulmonary resuscitation,,,v2,,belum divalidasi
+retikulosit,reticulocytes,,,v2,,belum divalidasi
+rhesus,rh type,,,v2,,belum divalidasi
+rjp,cardiopulmonary resuscitation,,,v2,,belum divalidasi
+rontgen,x-ray,,,v2,,belum divalidasi
+rpr,reagin antibody syphilis,,,v2,,belum divalidasi
+saluran air mata,lacrimal,,,v2,,belum divalidasi
+saluran akar,root canal therapy,,,v2,,belum divalidasi
+saluran cerna bagian atas,upper gastrointestinal,,,v2,,belum divalidasi
+saluran cerna bagian bawah,lower gastrointestinal,,,v2,,belum divalidasi
+scaling,dental scaling and polishing,,,v2,,belum divalidasi
+scapula,shoulder,,,v2,,belum divalidasi
+scba,upper gastrointestinal,,,v2,,belum divalidasi
+scbb,lower gastrointestinal,,,v2,,belum divalidasi
+sd malaria,plasmodium identified in blood smear,,,v2,,belum divalidasi
+sectio caesarea,cesarean section delivery,,,v2,,belum divalidasi
+sediaan darah tebal,plasmodium identified in blood smear,,,v2,,belum divalidasi
+sedimen urin,urine sediment microscopy,,,v2,,belum divalidasi
+seksio sesarea,cesarean section delivery,,,v2,,belum divalidasi
+sensitivitas,antibiotic susceptibility,,,v2,,belum divalidasi
+septoplasti,septoplasty,,,v2,,belum divalidasi
+serumen,removal of impacted cerumen,,,v2,,belum divalidasi
+sgot,aspartate aminotransferase,,,v2,,belum divalidasi
+sgpt,alanine aminotransferase,,,v2,,belum divalidasi
+shoulder,shoulder,,,v2,,belum divalidasi
+sics,cataract extraction of lens,,,v2,,belum divalidasi
+sigmoidoskopi,proctosigmoidoscopy,,,v2,,belum divalidasi
+sirkumsisi,circumcision,,,v2,,belum divalidasi
+sistoskopi,cystoscopy,,,v2,,belum divalidasi
+sitologi,cytology,,,v2,,belum divalidasi
+skapula,shoulder,,,v2,,belum divalidasi
+skeling,dental scaling and polishing,,,v2,,belum divalidasi
+skin graft,skin graft,,,v2,,belum divalidasi
+sklera,sclera,,,v2,,belum divalidasi
+skull,skull,,,v2,,belum divalidasi
+slit lamp,slit lamp examination,,,v2,,belum divalidasi
+sonde lambung,insertion of nasogastric tube,,,v2,,belum divalidasi
+spalk,application of splint,,,v2,,belum divalidasi
+speech,speech therapy,,,v2,,belum divalidasi
+spirometer,pulmonary function test spirometry,,,v2,,belum divalidasi
+spirometri,pulmonary function test spirometry,,,v2,,belum divalidasi
+splint,application of splint,,,v2,,belum divalidasi
+spooling,irrigation of ear,,,v2,,belum divalidasi
+spooling telinga,irrigation of ear,,,v2,,belum divalidasi
+sterilisasi wanita,bilateral tubal ligation,,,v2,,belum divalidasi
+stress test,cardiovascular stress test,,,v2,,belum divalidasi
+suction,aspiration suction,,,v2,,belum divalidasi
+suctioning,aspiration suction,,,v2,,belum divalidasi
+sunat,circumcision,,,v2,,belum divalidasi
+suntik,injection,,,v2,,belum divalidasi
+suntikan,injection,,,v2,,belum divalidasi
+susuk kb,insertion of contraceptive implant,,,v2,,belum divalidasi
+swd,diathermy,,,v2,,belum divalidasi
+tambal,restoration of tooth by filling,,,v2,,belum divalidasi
+tambalan,restoration of tooth by filling,,,v2,,belum divalidasi
+tampon vagina,vaginal packing,,,v2,,belum divalidasi
+tampon vaginal,vaginal packing,,,v2,,belum divalidasi
+tandur kulit,skin graft,,,v2,,belum divalidasi
+tens,transcutaneous electrical nerve stimulation,,,v2,,belum divalidasi
+terapi okupasi,occupational therapy,,,v2,,belum divalidasi
+terapi wicara,speech therapy,,,v2,,belum divalidasi
+tes kehamilan,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+test pack,choriogonadotropin pregnancy test urine,,,v2,,belum divalidasi
+thoracosintesis,thoracentesis,,,v2,,belum divalidasi
+thorakal,thoracic spine,,,v2,,belum divalidasi
+thorakosintesis,thoracentesis,,,v2,,belum divalidasi
+thoraks,chest,,,v2,,belum divalidasi
+thorax,chest,,,v2,,belum divalidasi
+timpanometri,tympanometry,,,v2,,belum divalidasi
+timpanoplasti,tympanoplasty,,,v2,,belum divalidasi
+tinja rutin,stool ova and parasites examination,,,v2,,belum divalidasi
+tonometer,tonometry,,,v2,,belum divalidasi
+tonometri,tonometry,,,v2,,belum divalidasi
+tonsilektomi,tonsillectomy,,,v2,,belum divalidasi
+torakal,thoracic spine,,,v2,,belum divalidasi
+torakosentesis,thoracentesis,,,v2,,belum divalidasi
+toraks,chest,,,v2,,belum divalidasi
+tpha,treponema pallidum antibody,,,v2,,belum divalidasi
+trabeculectomi,trabeculectomy,,,v2,,belum divalidasi
+trabekulektomi,trabeculectomy,,,v2,,belum divalidasi
+tracheostomi,tracheostomy,,,v2,,belum divalidasi
+trakeostomi,tracheostomy,,,v2,,belum divalidasi
+traksi,traction,,,v2,,belum divalidasi
+transfusi,transfusion of packed cells,,,v2,,belum divalidasi
+transfusi tukar,exchange transfusion,,,v2,,belum divalidasi
+treadmill,cardiovascular stress test,,,v2,,belum divalidasi
+trigliserid,triglyceride,,,v2,,belum divalidasi
+trigliserida,triglyceride,,,v2,,belum divalidasi
+trombosit,platelets,,,v2,,belum divalidasi
+tsh,thyrotropin,,,v2,,belum divalidasi
+tsh s,thyrotropin,,,v2,,belum divalidasi
+tshs,thyrotropin,,,v2,,belum divalidasi
+tubektomi,bilateral tubal ligation,,,v2,,belum divalidasi
+tubex,salmonella typhi igm,,,v2,,belum divalidasi
+tulang belakang,spine,,,v2,,belum divalidasi
+tumpatan,restoration of tooth by filling,,,v2,,belum divalidasi
+tungkai bawah,lower leg,,,v2,,belum divalidasi
+turp,transurethral prostatectomy,,,v2,,belum divalidasi
+tympanometri,tympanometry,,,v2,,belum divalidasi
+tympanoplasty,tympanoplasty,,,v2,,belum divalidasi
+typhidot,salmonella typhi igm,,,v2,,belum divalidasi
+uji latih jantung,cardiovascular stress test,,,v2,,belum divalidasi
+ultrasonografi,diagnostic ultrasound,,,v2,,belum divalidasi
+ultrasound,diagnostic ultrasound,,,v2,,belum divalidasi
+ultrasound terapi,therapeutic ultrasound,,,v2,,belum divalidasi
+urea clearance,urea renal clearance,,,v2,,belum divalidasi
+ureteroskopi,ureteroscopy,,,v2,,belum divalidasi
+ureum,urea nitrogen,,,v2,,belum divalidasi
+urin lengkap,urinalysis complete panel,,,v2,,belum divalidasi
+urin rutin,urinalysis complete panel,,,v2,,belum divalidasi
+urinalisa,urinalysis complete panel,,,v2,,belum divalidasi
+urinalisis,urinalysis complete panel,,,v2,,belum divalidasi
+urine rutin,urinalysis complete panel,,,v2,,belum divalidasi
+urs,ureteroscopy,,,v2,,belum divalidasi
+us terapi,therapeutic ultrasound,,,v2,,belum divalidasi
+usg,diagnostic ultrasound,,,v2,,belum divalidasi
+vacuum,vacuum extraction delivery,,,v2,,belum divalidasi
+vakum,vacuum extraction delivery,,,v2,,belum divalidasi
+vakum ekstraksi,vacuum extraction delivery,,,v2,,belum divalidasi
+vasektomi,vasectomy,,,v2,,belum divalidasi
+vdrl,reagin antibody syphilis,,,v2,,belum divalidasi
+ventilasi mekanik,continuous invasive mechanical ventilation,,,v2,,belum divalidasi
+ventilator,continuous invasive mechanical ventilation,,,v2,,belum divalidasi
+vertebra,spine,,,v2,,belum divalidasi
+vries coop,frozen section pathology,,,v2,,belum divalidasi
+vries coupe,frozen section pathology,,,v2,,belum divalidasi
+waktu pembekuan,coagulation time,,,v2,,belum divalidasi
+wasir,hemorrhoidectomy,,,v2,,belum divalidasi
+widal,salmonella typhi agglutination,,,v2,,belum divalidasi
+wrist,hand wrist,,,v2,,belum divalidasi
+wsd,thoracostomy insertion of intercostal catheter for drainage,,,v2,,belum divalidasi
+x ray,x-ray,,,v2,,belum divalidasi
+x-ray,x-ray,,,v2,,belum divalidasi
+ziehl neelsen,acid fast bacilli stain,,,v2,,belum divalidasi
+zn,acid fast bacilli stain,,,v2,,belum divalidasi
+sectio,(dihapus),,,dihapus dari v2,"kata tunggal; juga muncul di vena sectio, sectio alta, frozen section",belum divalidasi
+seksio,(dihapus),,,dihapus dari v2,kata tunggal; sama dengan 'sectio',belum divalidasi
+sc,(dihapus),,,dihapus dari v2,singkatan ambigu (seksio sesarea / subkutan); diganti entri berkonteks,belum divalidasi
+speak,(dihapus),,,dihapus dari v2,bukan istilah layanan,belum divalidasi
+ogd,(dihapus),,,dihapus dari v2,alias 'ogd' terdaftar dua kali dengan arti berbeda; dipertahankan arti endoskopi,belum divalidasi
