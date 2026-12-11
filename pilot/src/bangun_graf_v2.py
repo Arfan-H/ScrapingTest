@@ -144,6 +144,7 @@ Catatan:
   sebagai fakta. Relasi lain berasal dari dataset (dengan jejak halaman PDF di `MENETAPKAN_TARIF`).
 - `Layanan` = layanan_kunci (nama, atau nama | bagian untuk nama pendek); hasil heuristik, lihat
   `pilot/out/dataset_v2/KAMUS_DATA_v2.md`.
+- Baris tarif yang nama layanannya < 3 huruf (sisa OCR) tidak masuk graf.
 - Memuat graf: `from bangun_graf_v2 import muat_graf; G = muat_graf("pilot/out/graf_v2")` (NetworkX MultiDiGraph).
 """
     open(os.path.join(OUT, "RINGKASAN_graf_v2.md"), "w", encoding="utf-8").write(md)
@@ -158,7 +159,8 @@ def muat_graf(folder, with_props=True):
     for r in N.itertuples(index=False):
         G.add_node(r.id, label=r.label, nama=r.nama, **(json.loads(r.props) if with_props else {}))
     for r in E.itertuples(index=False):
-        G.add_edge(r.sumber, r.target, key=r.relasi, relasi=r.relasi, **(json.loads(r.props) if with_props else {}))
+        # tanpa key eksplisit: satu dokumen bisa punya banyak tarif untuk layanan yang sama (kelas/komponen berbeda)
+        G.add_edge(r.sumber, r.target, relasi=r.relasi, **(json.loads(r.props) if with_props else {}))
     return G
 
 

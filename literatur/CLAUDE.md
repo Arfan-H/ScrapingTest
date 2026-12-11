@@ -233,6 +233,20 @@ metrik, hasil_utama, keterbatasan, relevansi_untuk_kita (1-3), dipakai_di_bagian
   disimpan untuk pengukuran "sesudah" bila parser diubah. JANGAN membuka keluaran ekstraksi per dokumen, gambar PDF,
   atau baris tarif dokumen-dokumen ini, dan JANGAN memakainya untuk debugging atau contoh. Pemrosesan agregat seluruh
   dataset (menjalankan rantai, statistik ringkas) tetap boleh, asalkan tidak menampilkan baris dokumen itu.
+- **Pekerjaan yang tidak bergantung pada gold set (2026-12-11).** Semua keluaran di bawah adalah USULAN/heuristik:
+  - Baseline pemetaan v1 pada dataset final disimpan sebelum perubahan: `../pilot/out/pemetaan/baseline_v1/`.
+  - Dataset turunan v2 `../pilot/out/dataset_v2/tarif_v2.csv.gz` (parser dan tarif.csv.gz tidak diubah): identitas
+    peraturan, jejak sumber, judul bagian (dibersihkan + diteruskan), bagian kanonik, kategori bertingkat, jenis_rawat
+    (27,9% terisi), satuan (11,0%), layanan_kunci (nama <= 2 kata + bagian; 199.942 kunci). Kamus data: KAMUS_DATA_v2.md.
+  - Kamus alias v3 berbasis frasa + konteks: `../pilot/src/kamus_alias.py`, tabel tinjauan
+    `../pilot/config/kamus_alias_v3.csv`.
+  - Pemetaan v2 kandidat -> re-ranking (fitur bab ICD-9-CM dan modalitas, bobot 0,04 ditetapkan di depan) ->
+    keputusan (ambang sementara 0,82/0,72): `../pilot/out/pemetaan/v2/`. Top-1 berubah pada 14,7% kunci berkode.
+  - Kandidat padanan antar-layanan (562.341 pasangan) dengan fitur dokumen bersama, bagian, harga relatif dalam RS.
+  - Knowledge graph v2 semua peraturan: `../pilot/out/graf_v2/` (205.441 node, 1,37 juta relasi).
+  - Menunggu gold set: akurasi pemetaan v1 vs v2 (gold kode, PMIK), bobot/ambang re-ranking yang dilatih dan
+    dikalibrasi (bagian dev), uji RQ4 (gold pasangan), akurasi kolom turunan (jenis_rawat, satuan, bagian).
+    Nama-nama yang dipakai menyusun kamus v3 (sectio, sc, thorax, dll.) dicatat sebagai data pengembangan.
 - **Aturan versi setelah gold set dibuka:** setiap perubahan yang memengaruhi keluaran (parser, atau definisi grup di
   analisis seperti menggabung judul tabel ke nama) diberi versi/commit dan hanya diukur dengan bagian *test* yang belum
   dipakai. Bila parser tidak diubah setelah penilaian, dev+test boleh digabung.
