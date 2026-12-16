@@ -1,0 +1,8 @@
+acuan,baris_lingkup,baris_tertaut,id_unik,cakupan_baris,median_per_rs,tabrakan_2nama,tabrakan_3nama,tabrakan_dgn_harga,pct_beda_harga
+E0 data sendiri: nama + kategori,479733,479708,196554,36.4,36.8,0.0,0.0,0,
+E1 data sendiri + sinonim saling-terbaik,479733,479708,172856,49.6,53.1,0.0,0.0,0,
+LOINC usulan_kuat (lingkup baris lab),62664,7864,165,12.5,12.0,6.8,1.1,304,78.9
+LOINC kuat+lemah (lingkup baris lab),62664,36873,613,58.5,60.9,20.2,5.4,3631,78.9
+ICD-9-CM usulan_kuat,479733,44848,1345,9.1,7.4,27.8,12.8,4015,85.7
+ICD-9-CM relasi exact saja,479733,26364,985,5.3,3.9,23.1,8.9,2264,84.1
+ICD-9-CM kuat+lemah,479733,170772,2396,35.3,28.7,35.4,17.6,16356,87.8
