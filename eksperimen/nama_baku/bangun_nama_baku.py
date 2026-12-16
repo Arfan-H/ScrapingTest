@@ -67,7 +67,14 @@ def bersih(nama):
     return sum(w in VOCAB for w in t) / len(t) if t else 0.0
 
 
+def rapat(nama):
+    """Rapatkan kata/frasa yang berulang berurutan ('elektrokardiografi elektrokardiografi' -> 'elektrokardiografi')."""
+    s = re.sub(r"\b(\w+(?: \w+){0,3})(?: \1\b)+", r"\1", nama)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def lepas_varian(nama):
+    nama = rapat(nama)
     tags = [lab for lab, rx in VARIAN if re.search(rx, nama)]
     s = nama
     for _, rx in VARIAN:
@@ -182,7 +189,11 @@ def main(cache):
     log_tolak, log_bawah = [], []
     for i in range(len(K)):
         best, bj = -1.0, -1
-        cand = [(j, e) for j, e in zip(nb_i[i], nb_s[i]) if pusat[j] == j]   # hanya kunci yang sudah menjadi pusat
+        if " | " in kunci[i]:          # kunci generik (nama + bagian) tidak ditempel ke kunci lain
+            pusat[i] = i
+            doc_konsep[i] = dl[i]
+            continue
+        cand = [(j, e) for j, e in zip(nb_i[i], nb_s[i]) if pusat[j] == j and " | " not in kunci[j]]
         for j, e in cand:
             tfs = float(X[i].multiply(X[j]).sum())
             sc = W_E5 * float(e) + W_TF * tfs
@@ -226,6 +237,8 @@ def main(cache):
               kategori=("kategori", lambda s: s.mode().iat[0]),
               alias=("kunci", lambda s: " ;; ".join(s))).reset_index()
     C["nama_baku"] = C.konsep_id.map(nb)
+    tampil = L.groupby("nama_konsep").nama_asli.agg(lambda s: s.mode().iat[0])
+    C["nama_tampil"] = C.nama_baku.str.split(" | ", regex=False).str[0].map(tampil)
     C["generik"] = C.nama_baku.map(generik)
     T["konsep_id"] = T.kunci.map(dict(zip(K.kunci, K.konsep_id))).fillna("")
     C["n_rs"] = C.konsep_id.map(T[T.konsep_id != ""].groupby("konsep_id").rs_id.nunique())
@@ -249,7 +262,7 @@ def main(cache):
         os.path.join(OUT, "tautan_kode.csv.gz"), index=False)
 
     # ---- keluaran ----
-    C[["konsep_id", "nama_baku", "kategori", "generik", "n_rs", "n_kunci", "n_baris", "alias"]].sort_values(
+    C[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik", "n_rs", "n_kunci", "n_baris", "alias"]].sort_values(
         "n_baris", ascending=False).to_csv(os.path.join(OUT, "konsep.csv.gz"), index=False)
     K.assign(nama_pusat=K.nama.to_numpy()[K.pusat]).rename(columns={"nama": "nama_konsep"})[
         ["kunci", "nama_konsep", "kategori", "n_rs", "n_baris", "konsep_id", "nama_pusat", "skor_tempel"]].to_csv(
@@ -271,7 +284,7 @@ def main(cache):
     R = pd.DataFrame(rows)
     R.to_csv(os.path.join(OUT, "pengukuran.csv"), index=False)
     size = C.n_kunci.describe()
-    big = C.sort_values("n_kunci", ascending=False).head(10)[["nama_baku", "n_kunci", "n_rs", "n_baris"]]
+    big = C.sort_values("n_kunci", ascending=False).head(10)[["nama_baku", "nama_tampil", "n_kunci", "n_rs", "n_baris"]]
     rej = pd.Series([w.split(":")[0] for *_, w in log_tolak]).value_counts().to_dict()
     md = f"""# Hasil eksperimen nama baku (model bintang, dua lapis)
 
