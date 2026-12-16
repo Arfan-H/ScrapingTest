@@ -1,0 +1,1163 @@
+nama_konsep,n_baris,n_rs,bagian
+pelayanan,311,29,12
+dokter umum,299,50,16
+dokter,294,38,17
+sedang,283,33,15
+operasi besar,270,51,12
+operasi sedang,243,52,11
+dokter spesialis,231,48,16
+perawatan,199,21,7
+asuhan keperawatan,199,50,12
+visite dokter spesialis,195,47,13
+sederhana,189,23,14
+visite dokter umum,189,46,11
+besar,176,28,12
+khusus,171,22,10
+operasi kecil,156,44,12
+kecil,147,22,13
+tindakan sedang,142,30,21
+tindakan kecil,140,29,18
+jasa pelayanan,139,15,9
+iii a,139,3,8
+bidan,123,28,9
+konsultasi,118,46,19
+canggih,112,10,9
+tindakan besar,102,23,17
+pemeriksaan dokter umum,101,46,15
+tindakan khusus,95,17,15
+spesialis,90,12,6
+operasi khusus,89,29,6
+konsultasi dokter spesialis,84,38,12
+tindakan,80,7,3
+tindakan sederhana,77,11,12
+besar khusus,76,4,6
+pemeriksaan dokter spesialis,73,40,10
+operasi khusus ii,63,9,3
+administrasi,63,21,8
+operasi khusus i,62,8,3
+biasa,59,16,13
+i ii,59,1,4
+konsul dokter spesialis,58,22,14
+pemeriksaan,58,6,5
+dr. spesialis,56,4,6
+visite,55,19,9
+perawat,50,15,7
+pemeriksaan dokter,49,20,12
+jasa,48,4,3
+dokter spesialis dokter umum,44,3,2
+askep,42,11,10
+iii b,38,2,5
+operasi sedang iii,38,4,3
+kompleks,38,12,7
+dr. umum,36,3,4
+konsultasi spesialis,36,24,5
+keperawatan,35,7,2
+sederhana khusus,34,3,3
+operasi sedang ii,33,4,2
+tindakan kecil i,32,3,11
+konsultasi dokter,32,11,7
+ringan,32,6,4
+operasi,30,13,2
+visite dr umum,30,3,2
+visite dokter,29,7,5
+berat,29,7,5
+visite dr spesialis,29,3,3
+sedang ii,29,3,5
+kecil sedang besar khusus,28,1,1
+d iii,26,10,2
+b.sedang,26,13,8
+konsultasi dokter umum,26,14,10
+visite dr. spesialis,25,4,4
+kelompok,25,5,6
+askep ii,24,3,3
+operasi kecil i,24,3,2
+askep iii,24,3,4
+kelompok iii,24,5,4
+operasi kecil ii,23,2,2
+jasa dokter umum,23,6,3
+sederhana kecil,23,4,4
+askep i,22,2,2
+kelompok 1,21,4,10
+kelompok 3,21,4,12
+level ii,21,8,2
+operasi canggih,21,4,4
+operasi khusus iii,20,5,2
+operasi besar iii,20,4,2
+v khusus,20,2,2
+visite dr. umum,19,3,4
+kelompok 2,19,4,12
+konsul dokter umum,19,8,5
+umum,19,9,5
+berat tindakan,19,3,3
+jasa pelayanan keperawatan,18,3,4
+pelayanan besar,18,6,5
+tindakan ringan,18,7,5
+operasi besar i,18,4,3
+operasi sedang i,18,3,1
+operasi besar ii,18,4,3
+operasi besar khusus,18,5,2
+besar tindakan,18,1,2
+visite konsultasi dokter spesialis,17,3,2
+kelompok ii,17,7,4
+sedang khusus,17,2,4
+jasa perawat,17,7,4
+pelayanan sedang,17,7,6
+paket b,17,10,5
+kecil i,17,3,3
+paket,16,10,7
+d-iii,16,2,2
+dokter umum 2 5.000 20.000,16,1,2
+paket 2,15,5,3
+tindakan sedang i,15,2,10
+sedang i,15,2,4
+tindakan bidan,15,1,1
+visite konsul dokter spesialis,15,1,2
+perawat bidan,15,5,4
+kecil ii,15,1,2
+pelayanan kecil,15,5,4
+pelayanan khusus,14,4,6
+tindakan besar b,14,2,1
+paket 3,14,4,3
+tindakan keperawatan,14,7,2
+dokter iii,13,2,2
+kecil tindakan,13,1,2
+pemeriksaan sedang,13,6,4
+asuhan,13,4,4
+sedang i iii,13,1,3
+minor,13,2,2
+khusus i,12,4,4
+kelompok 4,12,2,10
+asuhan canggih,12,1,1
+asuhan keperawatan besar,12,1,1
+asuhan kecil,12,1,1
+asuhan besar,12,1,1
+pelayanan khusus b,12,1,2
+asuhan khusus,12,1,1
+asuhan keperawatan kecil,12,1,1
+operasi sederhana,12,1,2
+asuhan sedang,12,1,1
+pemeriksaan kecil,12,4,3
+sederhana 5,11,4,3
+dokter ii,11,1,2
+dokter umum dokter spesialis,11,2,2
+tindakan perawatan,11,3,1
+pemeriksaan sederhana,11,4,5
+kelompok i,11,4,4
+kelompok 5,10,2,7
+sederhana gol. b iii,10,1,1
+khusus iii b,10,1,5
+konsul dr spesialis,10,4,4
+sederhana gol. c iii,10,1,1
+pelayanan sedang a,10,1,1
+pemeriksaan khusus,10,5,5
+pelayanan khusus a,10,1,1
+pelayanan canggih a,10,1,1
+paket 1,10,6,3
+asuhan perawat,10,1,3
+sedang gol. a iii,10,1,1
+ii kecil,10,2,2
+kecil dokter,10,2,2
+karcis,10,6,3
+dokter umum dokter,10,2,1
+berat i iii,9,1,1
+pemeriksaan lain,9,2,1
+kelompok 6,9,2,6
+pelayanan sederhana,9,4,3
+pemeriksaan tindakan konsultasi dokter,9,1,1
+kelompok khusus,9,4,2
+paket a,9,8,4
+paket i,9,7,4
+sedang iii b,9,1,4
+kelompok 7,9,2,7
+konsul dr. spesialis,9,2,2
+jasa dokter spesialis,9,5,4
+tindakan canggih,8,1,3
+kategori iii,8,3,3
+kelompok 8,8,2,7
+tindakan iii,8,2,2
+tindakan dokter,8,1,1
+kategori ii,8,3,3
+tindakan berat,8,5,4
+konsultasi dokter sp,8,1,1
+tindakan bidan perawat,8,1,1
+visite dokter umum visite,8,2,3
+besar iii b,8,1,4
+kecil 5,8,3,2
+paket c,8,7,3
+paket ii,8,8,5
+pemeriksaan besar,8,4,4
+level i b,8,6,2
+sedang iii,8,2,2
+tindakan ii,8,2,2
+tindakan dokter umum,8,1,1
+sederhana iii b,8,1,4
+lainnya,8,5,4
+sedang 10,8,3,2
+minor operasi kecil,8,1,1
+minor operasi,8,1,1
+khusus 1,7,2,2
+jasa pelayanan dokter umum,7,2,2
+kategori a,7,1,2
+kategori d,7,1,2
+a. kecil tindakan,7,1,1
+spesialis ii,7,3,2
+kategori c,7,1,2
+besar 1,7,2,2
+mayor minor,7,2,2
+ringan iii,7,1,2
+perawatan dokter,7,1,1
+d iv,7,3,2
+besar ii,7,1,1
+bidan iii,7,3,3
+2 visite dokter spesialis visite,7,1,1
+tindakan sedang 2,7,5,2
+2.sedang,7,1,2
+tindakan khusus ii,6,2,3
+kecil iii b,6,1,4
+d i d iii,6,1,1
+pemeriksaan kecil i,6,1,3
+pelayanan sederhana c,6,1,1
+kecil 2,6,1,1
+kecil 3,6,1,1
+d-iv,6,1,1
+pelayanan canggih b,6,1,1
+dokter asuhan,6,1,1
+operasi canggih iii,6,1,2
+besar 2,6,1,1
+besar 3,6,1,1
+paket pemeriksaan sederhana,6,3,2
+besar c,6,3,4
+iii a 600 800,6,1,2
+golongan,6,1,1
+operasi kelompok iii,6,2,1
+paket iii,6,6,3
+operasi khusus 1,6,5,1
+operasi canggih ii,6,1,2
+operasi kelompok ii,6,2,1
+asuhan keperawatan kategori 3,6,1,3
+sedang 3,6,1,1
+sedang 2,6,1,1
+sedang 1,6,1,1
+minor kecil,6,1,1
+minor sedang,6,1,1
+minor besar,6,1,1
+operasi canggih i,6,1,2
+sedang 36.616 73.233 21.970 131.812 spesialis,6,1,1
+konsul dr.spesialis,6,2,2
+sederhana gol. a,6,1,1
+asuhan keperawatan kategori 2,6,1,3
+asuhan sederhana,6,1,1
+jasa asuhan keperawatan,6,2,2
+sedang umum konsultasi,6,1,1
+asuhan keperawatan kategori 4,6,1,3
+khusus 2,6,1,1
+visite pelayanan,6,1,1
+khusus iii,6,2,3
+administrasi asuhan,6,1,1
+sederhana iii 500,6,1,1
+kecil 1,6,1,1
+kategori b,6,1,2
+khusus 3,6,1,1
+operasi kelompok khusus,5,1,1
+besar i,5,1,1
+pelayanan asuhan keperawatan kecil iii,5,1,1
+besar b,5,2,3
+visite dr.spesialis,5,1,1
+pelayanan sedang b,5,1,1
+canggih gol. a iii,5,1,1
+besar-besar,5,1,1
+pemeriksaan kecil ii,5,1,3
+visite dokter umum konsultasi dokter,5,1,1
+kecil c,5,1,5
+2.jasa pelayanan sederhana,5,1,1
+tindakan sederhana 500,5,1,1
+tindakan sedang khusus >1-5,5,3,2
+3 besar,5,2,2
+tindakan sederhana 1,5,3,2
+tindakan sederhana 3,5,3,2
+ringan i iii,5,1,3
+sedang gol. b iii,5,1,1
+jasa konsultasi,5,1,1
+sedang iii i,5,1,1
+asuhan keperawatan tingkat iii,5,1,1
+asuhan keperawatan tingkat ii,5,1,1
+sederhana gol. a iii,5,1,1
+konsultasi khusus,5,2,1
+operasi kecil iii,5,1,1
+a.ringan,5,2,2
+sederhana gol. b iii 500,5,1,1
+4 khusus,5,2,3
+berat iii,5,1,2
+b.jasa pelayanan,5,1,1
+sedang iii 3,5,1,1
+iii a 500,5,1,2
+tindakan besar khusus >5,5,3,2
+visit,5,3,3
+tindakan berat-lain,5,1,1
+konsultasi dokter spesialis konsultasi,5,1,1
+tindakan kecil 1,5,5,1
+visit dr. umum,5,1,1
+1 kecil,5,2,2
+konsultasi perawat,5,3,2
+sedang iii 4,5,1,1
+konsul,5,3,2
+spesialis lain,5,1,1
+konsul spesialis,5,3,3
+khusus ii,5,2,1
+paket perawatan berat,4,1,2
+besar a,4,1,4
+perawat dokter,4,1,1
+operasi khusus 2,4,3,1
+pemeriksaan konsultasi umum,4,2,2
+pemeriksaan konsultasi dokter spesialis,4,1,2
+paket iv,4,4,3
+dokter umum 12. 00,4,1,1
+i administrasi,4,1,1
+paket 326.00 489.00,4,1,1
+paket perawatan sedang,4,1,2
+besar 5,4,2,2
+c.besar,4,2,2
+canggih khusus,4,1,1
+tindakan sedang 1,4,2,1
+tindakan sedang 5,4,2,1
+visite dokter spesialis visite,4,1,3
+tindakan ringan-lain,4,1,1
+pelayanan pemeriksaan,4,2,3
+canggih v,4,2,3
+d ii d iii,4,1,1
+canggih gol. b iii,4,1,1
+bidan perawat,4,1,2
+pemeriksaan bidan,4,1,1
+bidan ii,4,1,1
+pelayanan i,4,1,1
+tindakan sedang 3,4,2,1
+kecil.5,4,1,1
+kecil khusus,4,1,1
+tindakan sedang lain -lain,4,1,1
+2 sedang,4,1,2
+tindakan sedang 4,4,2,1
+tindakan sederhana 2,4,2,1
+3.besar,4,1,2
+tindakan sederhana 5,4,2,1
+13.2 sedang,4,1,1
+umum visite,4,1,1
+kelompok khusus ii,4,1,1
+tindakan sederhana 4,4,2,1
+kartu karcis,4,1,1
+kelompok khusus iii,4,1,1
+kategori i sedang ii,4,1,1
+kategori iii berat 11,4,1,1
+a.pemeriksaan dokter umum,4,1,1
+a.kecil,4,1,2
+a pemeriksaan dokter umum,4,1,1
+a.tindakan sederhana,4,1,2
+5 khusus,4,1,2
+a.sederhana,4,1,1
+administrasi pemeriksaan,4,1,1
+spesialis visite,4,1,1
+iii a 300 800 400,4,1,1
+iii a 400 600,4,1,2
+sedang iii 2,4,1,2
+2 3 besar,4,1,1
+lain-lain,4,2,3
+konsultasi umum,4,1,1
+konsultasi dr. spesialis,4,3,1
+b.besar,4,1,2
+iii sedang,4,1,1
+jasa pelayanan visit dr. umum,4,1,1
+sedang v,4,2,3
+sedang kecil,4,2,2
+konsultasi dr.spesialis,4,1,1
+sedang 5,4,2,2
+mayor,4,3,3
+sedang 2 tindakan,4,1,2
+paket perawatan ringan,4,1,2
+paket khusus,4,3,3
+besar 2 tindakan,4,1,2
+besar 3 tindakan,4,1,2
+pemeriksaan pelayanan besar,4,1,2
+pemeriksaan konsultasi dokter umum,4,1,2
+pemeriksaan canggih,4,3,2
+pemeriksaan pelayanan canggih 1,4,1,2
+pemeriksaan konsultasi khusus,4,2,2
+pemeriksaan perawat,4,1,1
+2.dokter umum,3,1,2
+2 konsul dokter spesialis konsultasi,3,1,1
+kelompok 10,3,1,3
+tindakan pemeriksaan,3,1,1
+tindakan keperawatan sedang,3,1,1
+tindakan keperawatan kecil,3,1,1
+kecil iii 100 000,3,1,1
+kelompok 11,3,1,3
+kelompok 12,3,1,3
+kelompok 13,3,1,3
+pemeriksaan umum,3,3,2
+pemeriksaan spesialis tindakan,3,1,1
+pelayanan asuhan keperawatan,3,1,1
+canggih 7,3,2,2
+pemeriksaan pelayanan khusus,3,1,1
+kecil 2 tindakan,3,1,2
+visite dr sp,3,1,2
+kecil 3 tindakan,3,1,2
+pelayanan dokter umum,3,2,3
+canggih 10,3,2,2
+canggih 5,3,2,2
+canggih 6,3,2,2
+iii i,3,1,1
+paket 4,3,2,2
+operasi ringan,3,2,1
+i c. dokter,3,1,1
+ii i,3,1,1
+paket c paket,3,1,1
+dokter perawat,3,1,1
+paket kecil,3,3,2
+dll,3,3,3
+dokter i,3,2,2
+paket b administrasi,3,1,1
+paket b paket,3,1,1
+paket c administrasi,3,1,1
+paket a paket,3,1,1
+paket a administrasi,3,1,1
+pemeriksaan pelayanan canggih 2,3,1,2
+canggih 9,3,2,2
+canggih 8,3,2,2
+paket sederhana,3,3,2
+pemeriksaan spesialis,3,3,2
+sedang d,3,1,2
+sedang b,3,1,3
+sedang 9,3,2,2
+sedang 6,3,2,2
+besar 1 tindakan,3,1,1
+b.dokter umum,3,1,1
+sedang 7,3,2,2
+sedang 8,3,2,2
+ringan <20,3,1,1
+sedang 3 tindakan,3,1,1
+iii 750,3,1,1
+lain,3,3,2
+jasa konsultasi dokter,3,1,1
+sederhana 10,3,2,2
+sederhana 6,3,2,2
+b pemeriksaan dokter spesialis,3,1,1
+konsultasi tindakan,3,2,1
+b. sedang,3,2,1
+sedang besar operasi khusus,3,1,1
+sedang c,3,1,2
+spesialis khusus,3,2,2
+konsultasi dokter pemeriksaan,3,1,2
+a.tindakan kecil i,3,1,2
+sederhana 7,3,2,2
+sederhana 8,3,2,2
+sederhana 9,3,2,2
+tindakan kecil b,3,1,1
+tindakan kecil ii,3,2,3
+a. tindakan besar a,3,1,1
+tindakan kecil khusus 0-1,3,2,1
+sederhana i 500,3,1,1
+tindakan kecil 2,3,3,2
+tindakan dr spesialis khusus,3,1,1
+kategori iv,3,2,2
+tindakan i,3,1,2
+tindakan kecil 3,3,3,2
+kategori i,3,3,3
+tindakan dr spesialis canggih,3,1,1
+kelompok 9,3,1,3
+tingkat ii,3,2,2
+tingkat i,3,2,2
+tindakan umum,3,1,1
+tingkat iii,3,2,2
+1 pemeriksaan,3,2,1
+tindakan sedang ii,2,2,2
+tindakan sedang 5 b,2,2,2
+3.visite,2,1,1
+tindakan sederhana 3 b,2,2,2
+tindakan sederhana 3 a,2,2,2
+tindakan sederhana 2 b,2,2,2
+1 besar,2,1,1
+1 besar khusus a,2,1,1
+tindakan sederhana 2 a,2,2,2
+tindakan sederhana 1 b,2,2,2
+2.visite,2,1,1
+tindakan sedang 2 b,2,2,2
+tindakan sedang 3 a,2,2,2
+tindakan sedang 3 b,2,2,2
+tindakan sedang 4 a,2,2,2
+2.asuhan keperawatan,2,1,1
+3 besar khusus c,2,1,1
+tindakan khusus 1,2,2,1
+tindakan khusus 2,2,2,1
+tindakan khusus 3,2,2,1
+tindakan khusus 4,2,2,1
+kelompok tindakan operasi besar,2,1,1
+kelompok tindakan operasi ringan,2,1,1
+kelompok tindakan operasi sedang,2,1,1
+visite dokter konsul spesialis,2,1,1
+visite dokter spesialis 25000,2,1,1
+visite dokter umum 1500,2,1,1
+19.1 sederhana,2,1,1
+tindakan khusus 5,2,2,1
+tindakan khusus b,2,1,1
+tindakan kecil 4 b,2,2,2
+tindakan kecil 5,2,2,1
+tindakan kecil 5 a,2,2,2
+tindakan kecil 5 b,2,2,2
+tindakan konsul dokter umum,2,1,1
+tindakan minor,2,2,2
+5 operasi lainnya,2,1,1
+tindakan kecil 3 a,2,2,2
+tindakan kecil 3 b,2,2,2
+tindakan kecil 4,2,2,1
+tindakan kecil 4 a,2,2,2
+a kecil,2,1,1
+a pemeriksaan,2,1,1
+a sederhana,2,1,2
+8 sedang b,2,1,1
+tindakan berat 3,2,1,1
+tindakan besar 1,2,2,1
+tindakan besar 1 a,2,2,2
+a. tindakan kecil a,2,1,1
+a. umum,2,1,1
+tindakan besar 3,2,2,1
+tindakan besar 4,2,2,1
+tindakan besar 5,2,2,1
+asuhan keperawatan asuhan,2,1,1
+sederhana v,2,2,2
+tindakan .00,2,1,1
+khusus b,2,2,2
+khusus i 000 039,2,1,1
+kartu,2,1,2
+kecil b,2,1,2
+kecil v,2,2,2
+kecil 30.000 75.000 105 000 besar,2,1,1
+tindakan canggih 1,2,2,1
+tindakan canggih 2,2,2,1
+tindakan canggih 3,2,2,1
+tindakan canggih 4,2,2,1
+tindakan besar 1 b,2,2,2
+tindakan besar 2,2,2,1
+tindakan besar 2 a,2,2,2
+tindakan besar 2 b,2,2,2
+tindakan kecil 1 a,2,2,2
+tindakan kecil 1 b,2,2,2
+tindakan kecil 2 a,2,2,2
+tindakan kecil 2 b,2,2,2
+tindakan besar c,2,1,1
+tindakan canggih 5,2,2,1
+tindakan dr spesialis besar,2,1,1
+tindakan dr spesialis ringan,2,1,1
+tindakan dr spesialis sederhana,2,1,1
+sederhana iii b 900 250 350,2,1,1
+sederhana paket,2,2,1
+jasa pelayanan -dokter umum,2,1,1
+konsultasi dr spesialis,2,2,1
+jasa bidan,2,2,2
+jasa dokter,2,1,1
+jasa keperawatan,2,1,1
+jasa pelayanan asuhan keperawatan,2,1,1
+jasa visite dokter,2,1,1
+administrasi 00,2,1,1
+administrasi lainnya,2,1,1
+sederhana iii b 900 120 200 280,2,1,1
+asuhan keperawatan askep,2,1,2
+sederhana 000 69,2,1,1
+asuhan keperawatan ii,2,1,1
+asuhan perawatan,2,1,1
+b sedang,2,1,1
+asuhan keperawatan kategori 1,2,1,1
+asuhan keperawatan kategori v,2,1,1
+b.ringan,2,1,1
+sedang 6-15,2,1,1
+b.khusus,2,1,1
+sedang i tindakan,2,1,1
+berat 834 000,2,1,1
+ringan i,2,1,1
+ringan ii i,2,1,1
+sedang 2 a,2,2,1
+sedang 4000 10000 500,2,1,1
+perawatan kecil sedang besar khusus,2,1,1
+level 2,2,1,1
+level 4,2,1,1
+level 5,2,1,1
+konsultasi sederhana,2,2,2
+level 10,2,1,1
+level 6,2,1,1
+konsul dokter,2,1,1
+besar 116-301,2,1,1
+besar iii 607 500,2,1,1
+ringan < 20,2,1,2
+c.kecil,2,1,2
+c.tindakan besar,2,1,2
+c.berat,2,2,2
+pemeriksaan konsultasi,2,2,2
+perawatan iii,2,1,2
+pemeriksaan dr,2,2,2
+pelayanan keperawatan,2,1,1
+besar v,2,2,2
+paket pemeriksaan,2,2,2
+paket sedang,2,2,1
+c konsultasi spesialis,2,1,1
+paket i pemeriksaan sederhana,2,2,1
+paket ii pemeriksaan sedang,2,2,1
+canggih iii b,2,1,1
+paket umum,2,1,1
+d.khusus,2,2,2
+canggih 000,2,1,1
+canggih berat,2,1,2
+paket 6 dokter spesialis perawat,2,1,1
+d konsultasi spesialis,2,1,1
+d operasi khusus level 2,2,1,2
+paket b 1 3,2,1,2
+paket besar,2,2,1
+paket c 2 3,2,1,2
+ii administrasi,2,1,1
+operasi sedang tindakan,2,1,1
+iii a 600 960,2,1,1
+iii a 606,2,1,1
+iii 800,2,2,1
+iii a 45,2,1,1
+iii a 500 800,2,1,1
+operasi kecil tindakan,2,1,1
+konsultasi sp,2,1,1
+konsultasi tindakan keperawatan,2,1,1
+konsultasi visite dokter umum,2,1,1
+konsultasi keperawatan,2,1,1
+konsultasi lainnya,2,1,2
+paket a 1 2,2,1,2
+dokter umum visite,2,1,1
+dr umum,2,1,1
+dr.spesialis,2,1,2
+paket d paket,2,1,1
+dokter iii 180.00,2,1,1
+dokter umum iii,2,1,1
+i dokter spesialis,2,1,1
+i dokter spesialis visite,2,1,1
+operasi khusus tindakan,2,1,1
+i kecil i tindakan,2,1,2
+i dokter umum,2,1,1
+i ii 2,2,1,1
+iii a 15.00,2,1,1
+operasi besar tindakan,2,1,1
+tingkat 1,2,2,2
+tingkat 2,2,2,2
+tingkat 3,2,2,2
+tindakan sederhana 1 a,2,2,2
+tindakan sederhana 4 a,2,2,2
+tindakan sederhana 4 b,2,2,2
+tindakan sederhana 5 a,2,2,2
+tindakan sederhana 5 b,2,2,2
+tindakan sedang 1 a,2,2,2
+tindakan sedang 1 b,2,2,2
+tindakan sedang 2 a,2,2,2
+tingkat 4,2,2,2
+tindakan sedang 4 b,2,2,2
+tindakan sedang 5 a,2,2,2
+2 besar khusus b,2,1,1
+tindakan minor sedang,2,2,2
+tindakan operasi besar,2,1,2
+umum dokter spesialis,2,1,1
+umum dokter umum,2,1,1
+kecil 2 a,2,2,1
+11.asuhan keperawatan,2,1,1
+kecil 1-10,2,1,2
+1 sederhana,2,1,1
+3.12.2.4- canggih,1,1,1
+1 operasi khusus,1,1,1
+1 paket,1,1,1
+1 ringan <10,1,1,1
+1.. jasa konsultasi spesialis,1,1,1
+1.1.kecil,1,1,1
+1.19.6 canggih,1,1,1
+1.2.sedang,1,1,1
+1.20.2 kecil,1,1,1
+1.3.besar,1,1,1
+1.7 3 kecil ii,1,1,1
+kecil 10,1,1,1
+kecil 10 25 65,1,1,1
+kecil 11 924,1,1,1
+kecil 2 b,1,1,1
+kecil 2 c,1,1,1
+kecil 2 d,1,1,1
+visite dr spesialis level i,1,1,1
+visite dr umum level i,1,1,1
+1 4 .1 3 2 23 operasi b,1,1,1
+kecil 1 a,1,1,1
+kelompok ii sedang,1,1,1
+kelompok iii besar,1,1,1
+kelompok iv,1,1,1
+kecil iii b 240 200 280,1,1,1
+kecil iii b 400,1,1,1
+kecil iii b 480 800,1,1,1
+kecil iii b 500 700,1,1,1
+a.pelayanan,1,1,1
+khusus 1 7,1,1,1
+khusus 1- iii,1,1,1
+khusus 10,1,1,1
+khusus 10 25 65,1,1,1
+khusus 100000,1,1,1
+khusus 11,1,1,1
+kelompok 18,1,1,1
+kelompok besar,1,1,1
+19.2 kecil,1,1,1
+19.7 khusus,1,1,1
+2 18 tindakan,1,1,1
+2 asuhan keperawatan tindakan,1,1,1
+umum 1. kecil,1,1,1
+14.1 sederhana,1,1,1
+keperawatan 20 000,1,1,1
+khusus .00,1,1,1
+tindakan khusus d,1,1,1
+tindakan khusus i,1,1,1
+tindakan keperawatan kategori i,1,1,1
+tindakan keperawatan kategori ii,1,1,1
+tindakan keperawatan kategori iii,1,1,1
+tindakan keperawatan khusus,1,1,1
+visite dokter spesialis tindakan,1,1,1
+18.2 kecil,1,1,1
+dokter umum 238.00,1,1,1
+dokter umum 6 000 9 000 20 000 35 000,1,1,1
+dokter umum pemeriksaan,1,1,1
+dr spesialis 144 000,1,1,1
+dokter iii 180.00 285.00,1,1,1
+dokter spesialis pemeriksaan,1,1,1
+dokter spesialis tindakan,1,1,1
+dokter spesialis visite,1,1,1
+i bidan,1,1,1
+operasi khusus besar,1,1,1
+operasi khusus iv,1,1,1
+operasi khusus sedang,1,1,1
+operasi khusus v,1,1,1
+operasi khusus v .00 .00,1,1,1
+operasi ringan kecil,1,1,1
+operasi sedang .0,1,1,1
+i kecil,1,1,1
+i operasi sedang,1,1,1
+i pemeriksaan,1,1,1
+golongan 2..500,1,1,1
+golongan iii,1,1,1
+i a c d,1,1,1
+i b. perawat,1,1,1
+i besar,1,1,1
+i spesialis,1,1,1
+i tindakan,1,1,1
+i tindakan .0 00 1,1,1,1
+i tindakan kecil,1,1,1
+i umum,1,1,1
+i v i,1,1,1
+i dokter umum tindakan,1,1,1
+i kategori iii i,1,1,1
+iii 600 800,1,1,1
+iii 9 000,1,1,1
+paket asuhan keperawatan,1,1,1
+i.dokter umum,1,1,1
+ii iii,1,1,1
+paket 1 dokter perawat,1,1,1
+paket 5,1,1,1
+paket 7 dokter spesialis dokter perawat,1,1,1
+operasi khusus .5,1,1,1
+operasi khusus 3,1,1,1
+operasi khusus 4 operasi,1,1,1
+iii a 350 450,1,1,1
+iii a 480 840,1,1,1
+iii a 520 880,1,1,1
+iii a 700,1,1,1
+iii 13. 00,1,1,1
+konsultasi pemeriksaan,1,1,1
+konsultasi pemeriksaan sederhana,1,1,1
+konsultasi perawat spesialis,1,1,1
+konsultasi perawatan 15 30,1,1,1
+iii berat >20,1,1,1
+iii canggih i ii,1,1,1
+operasi kecil 2. 000. 000,1,1,1
+operasi kelompok i,1,1,1
+dokter umum 15 000 20 000,1,1,1
+dokter umum 15. 000,1,1,1
+paket 8 .00,1,1,1
+paket 8 dokter,1,1,1
+paket 9,1,1,1
+konsultasi visite dokter spesialis,1,1,1
+konsultasi keperawatan spesialis tindakan,1,1,1
+konsultasi khusus dr,1,1,1
+c spesialis,1,1,1
+c tindakan sedang 210 000,1,1,1
+c. dokter,1,1,1
+c. khusus,1,1,1
+pelayanan pemeriksaan dokter,1,1,1
+pelayanan pemeriksaan umum,1,1,1
+pelayanan sedang i,1,1,1
+besar iii b 620,1,1,1
+pelayanan asuhan keperawatan sedang a,1,1,1
+paket i ii,1,1,1
+paket pelayanan berat,1,1,1
+paket pelayanan ringan,1,1,1
+paket pelayanan sedang,1,1,1
+c besar 32 500,1,1,1
+c dokter,1,1,1
+c operasi khusus level 1,1,1,1
+canggih iii b 860,1,1,1
+d ii,1,1,1
+pelayanan askep,1,1,1
+pelayanan asuhan keperawatan besar a,1,1,1
+pelayanan asuhan keperawatan besar b,1,1,1
+pelayanan asuhan keperawatan kecil a,1,1,1
+pelayanan asuhan keperawatan kecil b,1,1,1
+pelayanan asuhan keperawatan khusus a,1,1,1
+d iii d iv,1,1,1
+d paket i,1,1,1
+d-iii 300,1,1,1
+d-iii 800,1,1,1
+d.iii,1,1,1
+pelayanan asuhan keperawatan sedang b,1,1,1
+pelayanan asuhan keperawatan sederhana a,1,1,1
+canggih c i iii,1,1,1
+perawatan iii b,1,1,1
+pemeriksaan dokter umum tindakan,1,1,1
+pemeriksaan dr spesialis,1,1,1
+pemeriksaan dr. umum,1,1,1
+pemeriksaan iii,1,1,1
+pemeriksaan konsul dokter spesialis,1,1,1
+pemeriksaan konsultasi dr spesialis,1,1,1
+c.tindakan sedang,1,1,1
+pelayanan canggih 1,1,1,1
+pelayanan canggih 2,1,1,1
+pemeriksaan lainnya canggih iii,1,1,1
+pemeriksaan pelayanan canggih 3,1,1,1
+pemeriksaan perawatan 30 20 35 15 100,1,1,1
+pemeriksaan visite dokter,1,1,1
+pemeriksaan. spesialis,1,1,1
+perawatan 02,1,1,1
+pelayanan lain konsul dokter spesialis,1,1,1
+pelayanan lain pemeriksaan bidan,1,1,1
+d.operasi,1,1,1
+pelayanan asuhan keperawatan sederhana b,1,1,1
+pelayanan besar a,1,1,1
+pelayanan besar b,1,1,1
+pelayanan besar c,1,1,1
+pelayanan besar d,1,1,1
+besar kelompok iii,1,1,1
+biasa 60 000,1,1,1
+bidan iii 180.00,1,1,1
+pelayanan canggih 3,1,1,1
+pelayanan dokter spesialis,1,1,1
+pelayanan kecil a,1,1,1
+pelayanan kecil c,1,1,1
+pelayanan kecil d,1,1,1
+besar 63 60 21 56,1,1,1
+besar 90 80 62 68,1,1,1
+besar 117 000,1,1,1
+besar 120. 00,1,1,1
+besar 145 936 114 604 260 600 besar,1,1,1
+iii umum,1,1,1
+iii-iv,1,1,1
+iv khusus i ii,1,1,1
+ringan < 15,1,1,1
+ringan <10,1,1,1
+besar 2 000,1,1,1
+besar 20,1,1,1
+besar 27 20 41 12,1,1,1
+besar 54 40 82 24,1,1,1
+besar 61.600 92.400 154.000 canggih,1,1,1
+besar 61.600 92.400 154.000 khusus,1,1,1
+c... paket sedang,1,1,1
+c.berat 4 0240 3,1,1,1
+c.dokter,1,1,1
+c.tindakan khusus,1,1,1
+besar a 2,1,1,1
+besar d,1,1,1
+besar i 1,1,1,1
+besar i 378 .000,1,1,1
+pemeriksaan .00,1,1,1
+pemeriksaan canggih .00,1,1,1
+pemeriksaan canggih. 1,1,1,1
+pemeriksaan dokter spesialis lainnya,1,1,1
+pemeriksaan dokter spesialis tindakan,1,1,1
+pemeriksaan dokter umum dokter,1,1,1
+pemeriksaan dokter umum dokter 21.21,1,1,1
+c.. umum,1,1,1
+besar 145 936 114 604 260 600 sederhana,1,1,1
+besar 17 03 81,1,1,1
+perawatan pelayanan,1,1,1
+perawatan tindakan,1,1,1
+ringan 1 iii,1,1,1
+ringan 15,1,1,1
+ringan 150000 22 500 28 000,1,1,1
+ringan 67 33,1,1,1
+layanan,1,1,1
+level 1,1,1,1
+level 3,1,1,1
+konsultasi perawatan < 15,1,1,1
+konsultasi perawatan > 30,1,1,1
+konsultasi sedang,1,1,1
+besar 145 936 114 604 260 600 khusus,1,1,1
+besar 145 936 114 604 260 600 sedang,1,1,1
+level 7,1,1,1
+level 8,1,1,1
+level 9,1,1,1
+level iii,1,1,1
+minor 24,1,1,1
+operasi berat,1,1,1
+operasi besar .0,1,1,1
+lain-lain ringan,1,1,1
+jasa askep,1,1,1
+khusus ii i,1,1,1
+khusus tindakan,1,1,1
+kompleks a,1,1,1
+konsul dokter spesialis i,1,1,1
+konsul umum,1,1,1
+konsultasi dokter 180.00 150.00 120.00,1,1,1
+konsultasi dokter spesialis 6 250,1,1,1
+ringan sederhana,1,1,1
+ringan-berat,1,1,1
+sedang .0 .0,1,1,1
+sedang .00,1,1,1
+sedang 0,1,1,1
+berat >40,1,1,1
+berat iii 6,1,1,1
+berat. iii,1,1,1
+sedang 000 06,1,1,1
+sedang 1 223. 000,1,1,1
+sedang 1 a,1,1,1
+sedang 1 b,1,1,1
+sedang 1 c,1,1,1
+sedang 1 d,1,1,1
+sedang 10 -40,1,1,1
+ringan i iii i,1,1,1
+sedang 15,1,1,1
+sedang 15 20 01 64,1,1,1
+sedang 152.000 50.000 30.000 232.000 canggih,1,1,1
+sedang 2 b,1,1,1
+sedang 2 c,1,1,1
+sedang 2 d,1,1,1
+sedang 30 40 02 28,1,1,1
+sedang 000 029,1,1,1
+besar 11.7,1,1,1
+sedang 3500 10000 500,1,1,1
+sedang 36.616 73.233 21.970 131.812 besar,1,1,1
+sedang 36.616 73.233 21.970 131.812 khusus,1,1,1
+sedang 44 000,1,1,1
+sedang 44 60 03 93,1,1,1
+sedang 457. 705,1,1,1
+sedang 5-10,1,1,1
+b tindakan operasi besar,1,1,1
+b umum,1,1,1
+b visite,1,1,1
+b visite dokter spesialis visite,1,1,1
+b-1-13-iii lain-lain berat,1,1,1
+b-1-14-ii sedang,1,1,1
+b. tingkat 11,1,1,1
+b.berat,1,1,1
+b.tindakan sedang,1,1,1
+sedang 59 80 04 57,1,1,1
+sedang 74 05 21,1,1,1
+sedang 975,1,1,1
+sedang a,1,1,1
+sedang b .00,1,1,1
+sedang besar,1,1,1
+sedang dokter umum,1,1,1
+berat 2 b,1,1,1
+berat 2 c,1,1,1
+berat 2 d,1,1,1
+b.dokter spesialis,1,1,1
+b.jasa pelayanan 1,1,1,1
+b.operasi besar,1,1,1
+b.paket sedang,1,1,1
+b.tindakan ringan,1,1,1
+besar .00,1,1,1
+besar 000 009,1,1,1
+sedang iii b 360 560 880,1,1,1
+berat 1 a,1,1,1
+berat 1 b,1,1,1
+berat 1 c,1,1,1
+berat 1 d,1,1,1
+berat 2 a,1,1,1
+askep tindakan,1,1,1
+sederhana ringan,1,1,1
+sederhana sedang,1,1,1
+a.pemeriksaan dr. umum,1,1,1
+a.sedang,1,1,1
+administrasi besar,1,1,1
+administrasi kecil,1,1,1
+sederhana 900,1,1,1
+sederhana 000,1,1,1
+sederhana 1 a,1,1,1
+administrasi sedang,1,1,1
+askep 13 500,1,1,1
+askep 151 875 164 063,1,1,1
+askep 164 063,1,1,1
+askep 180.000 344 063,1,1,1
+askep 262 500,1,1,1
+sederhana 2 a,1,1,1
+sederhana 2 b,1,1,1
+asuhan keperawatan bidan,1,1,1
+sedang iii b 700,1,1,1
+sedang khusus 2,1,1,1
+sedang khusus 500,1,1,1
+sedang khusus 625,1,1,1
+sedang khusus 800,1,1,1
+asuhan keperawatan iii,1,1,1
+asuhan keperawatan kategori iv,1,1,1
+b asuhan keperawatan,1,1,1
+b konsultasi spesialis,1,1,1
+sederhana 1 b,1,1,1
+sederhana 1 c,1,1,1
+sederhana 1 d,1,1,1
+sederhana 12 00,1,1,1
+konsultasi dokter spesialis visite,1,1,1
+iii spesialis,1,1,1
+iii tindakan besar,1,1,1
+sederhana iii b 900 2 400,1,1,1
+sederhana khusus 17 .500,1,1,1
+b.bidan tindakan,1,1,1
+sederhana 2 c,1,1,1
+sederhana 2 d,1,1,1
+jasa spesialis,1,1,1
+jasa tindakan dokter umum,1,1,1
+konsultasi dokter umum dokter,1,1,1
+jasa i,1,1,1
+jasa konsul dr spesialis,1,1,1
+jasa konsul spesialis,1,1,1
+jasa konsultasi dokter spesialis,1,1,1
+konsultasi dokter spesialis pemeriksaan,1,1,1
+khusus 26 95 79,1,1,1
+khusus 320. 625,1,1,1
+khusus 33,1,1,1
+khusus 4 500001 1050001,1,1,1
+khusus 40,1,1,1
+jasa pelayanan dokter spesialis,1,1,1
+jasa pelayanan perawat,1,1,1
+jasa pelayanan visit dr. spesialis,1,1,1
+sederhana besar,1,1,1
+sederhana gol. a iii 500,1,1,1
+jasa visite dokter spesialis,1,1,1
+jasa. pelayanan,1,1,1
+karcis administrasi,1,1,1
+khusus 14,1,1,1
+khusus 2 tindakan,1,1,1
+khusus 221 000,1,1,1
+kategori 11,1,1,1
+kategori berat,1,1,1
+kategori i ringan,1,1,1
+kategori ii berat,1,1,1
+kategori ii i,1,1,1
+kategori ii sedang,1,1,1
+khusus 42 65 93,1,1,1
+khusus 68 60 72,1,1,1
+kecil canggih,1,1,1
+kategori kecil a,1,1,1
+kategori ringan,1,1,1
+kategori sedang,1,1,1
+kecil .00,1,1,1
+kecil 1 9 5,1,1,1
+khusus i tindakan,1,1,1
+kategori 1 ringan ii,1,1,1
+kecil. iii,1,1,1
+kelompok 14,1,1,1
+kelompok 15,1,1,1
+kecil 22 00,1,1,1
+kecil 28 60 12,1,1,1
+kecil 46 95 59,1,1,1
+kecil 64 30 06,1,1,1
+kecil 82 65 53,1,1,1
+sederhana 3500 9000 500,1,1,1
+sederhana 4 16,1,1,1
+sederhana 470 588 235,1,1,1
+sederhana 600,1,1,1
+sederhana 880 440 330 550,1,1,1
+tindakan besar 8,1,1,1
+tindakan besar i,1,1,1
+tindakan besar ii,1,1,1
+tindakan minor 0 kecil,1,1,1
+tindakan minor 0 sedang,1,1,1
+tindakan minor besar,1,1,1
+tindakan minor kecil,1,1,1
+tindakan khusus a,1,1,1
+tindakan khusus besar,1,1,1
+tindakan khusus c,1,1,1
+tindakan khusus canggih,1,1,1
+4.16.6 khusus i,1,1,1
+4.khusus,1,1,1
+4.khusus 1,1,1,1
+417.2 kecil,1,1,1
+5 visite dokter spesialis,1,1,1
+5.1 pemeriksaan dokter umum,1,1,1
+tindakan khusus kecil,1,1,1
+tindakan khusus sedang,1,1,1
+a.2. sedang,1,1,1
+a.b.v,1,1,1
+a.paket besar,1,1,1
+5.khusus 2,1,1,1
+7 operasi lainnya,1,1,1
+9.5 sedang 1 000 008,1,1,1
+>20 khusus,1,1,1
+4 besar,1,1,1
+khusus 84 30 86,1,1,1
+jasa visit dokter spesialis,1,1,1
+tindakan besar 210 000,1,1,1
+spesialis 500,1,1,1
+tindakan besar 000 06,1,1,1
+a. besar tindakan,1,1,1
+a. tindakan khusus a,1,1,1
+a.1. sederhana,1,1,1
+3.2 12.6 besar,1,1,1
+3.4 18.5 besar,1,1,1
+3.9.3- kecil ii,1,1,1
+3.besar 2 7,1,1,1
+3.konsultasi,1,1,1
+visite perawat,1,1,1
+umum 500,1,1,1
+kecil 1 b,1,1,1
+2.10.1 kecil,1,1,1
+3 1 19.4 sedang,1,1,1
+3 1.13.7 canggih,1,1,1
+3 4 16.2 kecil,1,1,1
+1 keperawatan,1,1,1
+1 canggih 3,1,1,1
+1 7.5 sedang ii,1,1,1
+1 5 a. kecil tindakan,1,1,1
+3 sedang,1,1,1
+3 visite dokter umum visite,1,1,1
+3.1 .20.6 khusus i 000 019,1,1,1
+3.1 13.1 sederhana 000 66,1,1,1
+3.12 3.5 canggih,1,1,1
+12.7 canggih,1,1,1
+2 pemeriksaan dokter pemeriksaan,1,1,1
+2 visite dokter spesialis,1,1,1
+tindakan kecil 500,1,1,1
+tindakan kecil a,1,1,1
+tindakan kecil c,1,1,1
+tindakan kecil iii,1,1,1
+tindakan kecil lain dokter spesialis,1,1,1
+tindakan kelompok khusus,1,1,1
+tindakan keperawatan 1,1,1,1
+3 paket c,1,1,1
+ii sedang,1,1,1
+ii sedang 10 -20,1,1,1
+ii sedang i ii,1,1,1
+ii spesialis,1,1,1
+ii tindakan sedang,1,1,1
+ii umum,1,1,1
+i pemeriksaan dokter umum,1,1,1
+i sederhana i ii,1,1,1
+tingkat 111,1,1,1
+tindakan sedang lain dokter spesialis,1,1,1
+tindakan sedang-lain,1,1,1
+1 level 1,1,1,1
+iii a 160 280 360,1,1,1
+iii a 200 320 480,1,1,1
+iii a 280 480 640,1,1,1
+operasi besar 1,1,1,1
+tindakan operasi sedang,1,1,1
+1 16.7 khusus i,1,1,1
+visite konsultasi dokter spesialis 3 spesialis lain,1,1,1
+visite konsultasi dokter umum,1,1,1
+visite konsultasi visite dr. spesialis,1,1,1
+visite konsultasi visite dr. umum,1,1,1
+1 13.5 besar,1,1,1
+15.7 khusus i,1,1,1
+kecil 1 c,1,1,1
+kecil 1 d,1,1,1
+kecil 1 tindakan,1,1,1
+visit dokter,1,1,1
+visit dokter spesialis,1,1,1
+2 kecil,1,1,1
+tindakan minor khusus,1,1,1
+tindakan operasi khusus,1,1,1

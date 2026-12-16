@@ -1,0 +1,5 @@
+acuan,baris_lingkup,baris_tertaut,id_unik,cakupan_baris,median_per_rs,tabrakan_2nama,tabrakan_3nama,tabrakan_dgn_harga,pct_beda_harga
+nama_norm_v2 saja,479733,479672,180343,41.6,42.2,0.0,0.0,0,
+kunci (lepas varian + generik),479733,479672,180056,41.7,43.3,0.2,0.0,579,88.8
+KONSEP model bintang,479733,479672,161016,49.9,52.7,0.2,0.0,579,88.8
+konsep + kelas + komponen + penanda varian,479733,479672,258810,37.6,43.6,0.1,0.0,460,85.2

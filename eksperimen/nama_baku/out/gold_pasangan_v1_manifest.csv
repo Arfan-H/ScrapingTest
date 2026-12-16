@@ -1,0 +1,201 @@
+no,id,kunci,pusat,skor,strata,alasan,nama_a,kategori_a,nama_b,kategori_b
+1,P9953,plasma protrombine time ppt,plasma protrombine time,0.9476,"A2 diterima 0,93-0,96",,Plasma Protrombine Time (PPT),Tindakan Lain,Plasma Protrombine Time,Laboratorium
+2,P8607,subtotal total gastrektomi,gastrektomi total,0.9117,"A1 diterima 0,90-0,93",,Subtotal/ Total_Gastrektomi,Tindakan Lain,Gastrektomi Total,Tindakan Lain
+3,P6154,tendon sheath ekstremitas atas tenosynovitis,7 tendon sheath ekstremitas atas tenosynovitis multiple,0.9038,B ditolak penjaga,angka berbeda,"Tendon sheath (ekstremitas atas), tenosynovitis",Tindakan Lain,"7, Tendon sheath ( ekstremitas atas ), tenosynovitis ( multiple)",Rehab Medik
+4,P5559,pasang temporary pace ma er tpm,pasang tpm temporary pace maker,0.8833,C di bawah ambang,,PASANG TEMPORARY PACE MA(ER (TPM),Tindakan Lain,Pasang TPM (Temporary pace maker),Akomodasi & Visite
+5,P8534,laju endap darah led kasus,laju endap darah led,0.9838,"A3 diterima >=0,96",,Laju Endap Darah (LED) Kasus,Laboratorium,Laju Endap Darah (LED),Laboratorium
+6,P9309,kontrol trauma dengan tindakan pelepasan arch bar per rahang,kontrol trauma dengan pelepasan arch bar per rahang,0.9323,"A2 diterima 0,93-0,96",,Kontrol (Trauma) Dengan Tindakan Pelepasan Arch Bar Per Rahang,Tindakan Lain,Kontrol (Trauma) Dengan Pelepasan Arch Bar Per Rahang,Gigi
+7,P7802,varicocelektomy la,varicocelectomy la,0.9021,B ditolak penjaga,muncul bersama di dokumen yang sama,Varicocelektomy (LA),Tindakan Lain,Varicocelectomy (LA,Tindakan Lain
+8,P2313,insisi dan drainase abses,insisi drainase abses,0.9833,"A3 diterima >=0,96",,Insisi Dan Drainase Abses,Tindakan Lain,Insisi drainase abses,Tindakan Lain
+9,P7659,rekonstruksi palpebra ga,operasi rekonstruksi palpebra ga,0.9329,"A2 diterima 0,93-0,96",,Rekonstruksi Palpebra GA,Tindakan Lain,"OPERASI REKONSTRUKSI : PALPEBRA, GA",Tindakan Lain
+10,P5708,pemeriksaan dokter jantung,pemeriksaan jantung,0.9415,"A2 diterima 0,93-0,96",,Pemeriksaan Dokter Jantung,Tindakan Lain,Pemeriksaan Jantung,Tindakan Lain
+11,P9984,cardiac arrest dan lain-lain berat,cardiac arrest dan lain berat,0.9554,"A2 diterima 0,93-0,96",,CARDIAC ARREST DAN LAIN-LAIN (BERAT),Tindakan Lain,CARDIAC ARREST DAN LAIN‐LAIN (BERAT),Tindakan Lain
+12,P1970,konseling tingkat das r < 20 menit,konseling tingkat dasar < 20 menit,0.9321,"A2 diterima 0,93-0,96",,Konseling Tingkat DAs�r < 20 menit,Tindakan Lain,Konseling Tingkat Dasar < 20 menit,Tindakan Lain
+13,P2047,total disc replasement multilevel sp.23,total disc replacement multilevel sp.23,0.8982,C di bawah ambang,,Total Disc Replasement (Multilevel) (SP.23),Tindakan Lain,Total Disc Replacement (Multilevel) (SP.23),Tindakan Lain
+14,P7114,konseling tingkat lanju t > 20 menit,konseling tingkat lanjut >20 menit,0.8879,C di bawah ambang,,Konseling Tingkat Lanju t > 20 menit,Tindakan Lain,Konseling Tingkat Lanjut >20 Menit,Tindakan Lain
+15,P4468,reposisi takture sederhana os natal,reposisi fakture sederhana os natal,0.9231,B ditolak penjaga,muncul bersama di dokumen yang sama,Reposisi takture sederhana Os Natal,Tindakan Lain,Reposisi fakture sederhana Os Natal,Tindakan Lain
+16,P2634,total anti hbc,anti hbc total,0.9475,"A2 diterima 0,93-0,96",,Total Anti HBC,Tindakan Lain,Anti HBc Total,Laboratorium
+17,P8185,protesa 14 gigi,protesa 10 gigi,0.9234,B ditolak penjaga,angka berbeda,Protesa 14 Gigi,Gigi,Protesa 10 Gigi,Gigi
+18,P7527,tes minat kasus,tes minat,0.9001,"A1 diterima 0,90-0,93",,Tes minat Kasus,Tindakan Lain,Tes Minat,Tindakan Lain
+19,P5188,pelvic floor muscle exercise,pelvic floor exercise,0.9421,"A2 diterima 0,93-0,96",,Pelvic Floor Muscle Exercise,Rehab Medik,PELVIC FLOOR EXERCISE,Rehab Medik
+20,P7919,dl darah lengkap 5 diff,darah lengkap 5 diff,0.9727,"A3 diterima >=0,96",,DL (DARAH LENGKAP) 5 DIFF,Laboratorium,Darah Lengkap (5 Diff),Laboratorium
+21,P6065,darah rutin dr,pemeriksaan darah rutin,0.865,C di bawah ambang,,Darah Rutin (DR),Laboratorium,Pemeriksaan Darah Rutin,Laboratorium
+22,P3435,benzodiazephin,benzodiazephine,0.9573,"A2 diterima 0,93-0,96",,Benzodiazephin,Laboratorium,Benzodiazephine,Laboratorium
+23,P4958,laser iridotomy,laser iridotomi,0.9302,"A2 diterima 0,93-0,96",,Laser Iridotomy,Mata/THT/Kulit,Laser Iridotomi,Mata/THT/Kulit
+24,P1766,papi kostick,papi kostick tindakan,0.9353,"A2 diterima 0,93-0,96",,Papi Kostick,Tindakan Lain,Papi Kostick Tindakan,Tindakan Lain
+25,P8167,ct. scan ekstremitas atas bawah,ct scan d. ekstremitas atas bawah,0.8884,C di bawah ambang,,Ct. Scan Ekstremitas Atas /Bawah,Tindakan Lain,d. Ekstremitas atas/bawah,Radiologi
+26,P4151,sterilisasi roll tampon,roll tampon steril,0.8669,C di bawah ambang,,STERILISASI ROLL TAMPON,Tindakan Lain,ROLL TAMPON STERIL,Tindakan Lain
+27,P6584,incisi ok,incisi,0.9194,"A1 diterima 0,90-0,93",,Incisi OK,Tindakan Lain,Incisi,Tindakan Lain
+28,P3302,ct. scan vertebra,ct scan vertebra,0.9364,"A2 diterima 0,93-0,96",,CT. Scan Vertebra,Radiologi,CT Scan Vertebra,Radiologi
+29,P2491,aff dower kateter igd,aff dower kateter,0.9611,"A3 diterima >=0,96",,Aff Dower Kateter / IGD,Tindakan Lain,Aff DC,Tindakan Lain
+30,P5416,attachment of pedicle or flap graft pada bibir mulut,attachment of pedicle or flap graft pada bibir,0.9791,"A3 diterima >=0,96",,Attachment of Pedicle or Flap Graft pada Bibir & Mulut,Tindakan Lain,Attachment of pedicle or flap graft pada bibir,Tindakan Lain
+31,P5165,biakan tb,biakan,0.896,C di bawah ambang,,Biakan TB,Tindakan Lain,Biakan,Tindakan Lain
+32,P9158,pasang tampon bz cav.nasi anterior 1 hidung,cabut tampon bz cav.nasi anterior 1 hidung,0.9533,B ditolak penjaga,kata satu sisi: pasang,PASANG TAMPON BZ CAV.NASI ANTERIOR 1 HIDUNG,Rawat Jalan & Darurat,CABUT TAMPON BZ CAV.NASI ANTERIOR 1 HIDUNG,Rawat Jalan & Darurat
+33,P3095,i 4 .1 6 3 86 prosedur sistem pencernaan lain-lain bedah umum i tin-d akan .0 00,1 4 .1 4 3 67 prosedur sistem pencernaan lain-lain bedah umum i tindakan,0.9033,B ditolak penjaga,angka berbeda,I . 4 .1 - 6 3 86 Prosedur sistem pencernaan lain-lain - bedah umum - I tin-d akan .0 - 00,Tindakan Lain,1 . 4 .1 4 3 67 Prosedur sistem pencernaan lain-lain - bedah umum I tindakan,Tindakan Lain
+34,P4363,masa protrombin,protrombin time,0.8673,C di bawah ambang,,Masa protrombin,Tindakan Lain,Protrombin Time,Laboratorium
+35,P9576,hacting laserasi laring,hacting laserasi faring,0.9349,B ditolak penjaga,muncul bersama di dokumen yang sama,Hacting laserasi laring,Mata/THT/Kulit,Hacting laserasi faring,Mata/THT/Kulit
+36,P6782,1 4 .2 5 4 67 prosedur pada skrotum dan prostat non komplek urologi,1 4 .2 3 2 22 prosedur pada skrotum dan prostat non komplek urologi,0.9685,B ditolak penjaga,angka berbeda,1 . 4 - .2 - - 5 4 - 67 - Prosedur pada skrotum dan prostat non komplek · urologi,Tindakan Lain,1 . 4 .2 3 2 22 Prosedur pada skrotum dan prostat non komplek - urologi,Tindakan Lain
+37,P5107,g-4-23-ii migren dan sakit kepala lain sedang,g-4-23-1 migren dan sakit kepala lain ringan,0.91,B ditolak penjaga,angka berbeda,G-4-23-II MIGREN DAN SAKIT KEPALA LAIN (SEDANG),Tindakan Lain,G-4-23-1 MIGREN DAN SAKIT KEPALA LAIN (RINGAN),Tindakan Lain
+38,P9637,ekstraksi milium resep,ekstraksi milium kelamin resep,0.9201,B ditolak penjaga,muncul bersama di dokumen yang sama,Ekstraksi Milium - - RESEP,Akomodasi & Visite,Ekstraksi Milium Kelamin - - RESEP,Akomodasi & Visite
+39,P1037,infeksinon bakteri sistem persarafan,infeksi bakteri sistem persarafan sedang,0.9209,B ditolak penjaga,kata kontras: sedang,INFEKSINON BAKTERI SISTEM PERSARAFAN,Tindakan Lain,INFEKSI BAKTERI SISTEM PERSARAFAN (SEDANG),Tindakan Lain
+40,P3638,tambalan sinar besar ftp,tambal sinar besar,0.869,C di bawah ambang,,Tambalan sinar besar ftp,Gigi,Tambal Sinar Besar,Gigi
+41,P3877,an luar,luar,0.9011,"A1 diterima 0,90-0,93",,an Luar cito,Tindakan Lain,luar,Tindakan Lain
+42,P9089,dilatasi anus evakuasi skibala,evakuasi skibala,0.8721,C di bawah ambang,,Dilatasi anus Evakuasi Skibala,Tindakan Lain,Evakuasi Skibala,Tindakan Lain
+43,P4189,tonsilektomi dan atau adenoidektomi,tonsilektomi dan adenoidektomi,0.9732,"A3 diterima >=0,96",,Tonsilektomi dan Atau Adenoidektomi,Tindakan Lain,Tonsilektomi dan adenoidektomi,Tindakan Lain
+44,P8285,alkaliposphatase alp,alkali phosphatase alp,0.9165,"A1 diterima 0,90-0,93",,Alkaliposphatase (ALP),Laboratorium,Alkali Phosphatase (ALP),Laboratorium
+45,P5388,malaria ict ok,ict malaria,0.9474,"A2 diterima 0,93-0,96",,Malaria ICT OK,Laboratorium,ICT Malaria,Laboratorium
+46,P8851,bilirubia total,total bilirubin,0.8885,C di bawah ambang,,Bilirubia Total,Laboratorium,Total Bilirubin,Laboratorium
+47,P3967,splint dengan komposit per,splinting dengan komposit,0.9076,"A1 diterima 0,90-0,93",,"Splint dengan Komposit, per",Tindakan Lain,Splinting dengan Komposit,Tindakan Lain
+48,P4048,prep. malaria,malaria,0.8618,C di bawah ambang,,Prep. Malaria,Tindakan Lain,Malaria,Tindakan Lain
+49,P5872,pencatatan nama alat yang diterima,a. pencatatan nama alat bahan yang diterima,0.9493,"A2 diterima 0,93-0,96",,pencatatan nama alat / yang diterima,Tindakan Lain,a. Pencatatan nama alat/bahan yang diterima,Tindakan Lain
+50,P7555,monitoring pasien rr 2 jam,monitoring pasien rr per 2 jam,0.9863,"A3 diterima >=0,96",,Monitoring pasien RR/2 jam,Tindakan Lain,Monitoring Pasien RR PER 2 JAM,Tindakan Lain
+51,P7374,hefricouter nevus sedang,hefricouter nevus berat,0.942,B ditolak penjaga,kata kontras: sedang,HEFRICOUTER NEVUS SEDANG,Tindakan Lain,HEFRICOUTER NEVUS BERAT,Tindakan Lain
+52,P8681,kultur alat,kultur usap alat,0.8708,C di bawah ambang,,KULTUR ALAT,Laboratorium,Kultur Usap Alat,Laboratorium
+53,P3254,sibc serum binding capacity,serum iron binding capacity sibc,0.9912,"A3 diterima >=0,96",,SIBC (Serum Binding Capacity),Laboratorium,Serum Iron Binding Capacity (SIBC),Laboratorium
+54,P5854,icu picu,picu nicu,0.8963,C di bawah ambang,,ICU/PICU,Akomodasi & Visite,PICU/NICU,Akomodasi & Visite
+55,P9303,vip - p,i vip - 1,0.9068,B ditolak penjaga,analit/spesimen satu sisi: p,VIP - p%,Akomodasi & Visite,I VIP - 1,Akomodasi & Visite
+56,P8635,konsultasi laktasi kasus,konsultasi laktasi,0.9533,"A2 diterima 0,93-0,96",,Konsultasi laktasi Kasus,Rawat Jalan & Darurat,Konsultasi Laktasi,Rawat Jalan & Darurat
+57,P6575,kistektoml kistektomi bilateral,kistektomi bilateral,0.9177,"A1 diterima 0,90-0,93",,Kistektoml : Kistektomi bilateral,Radiologi,Kistektomi Bilateral,Radiologi
+58,P9167,injeksi saraf ferifer n.occipital suprascapular lateral femoral,injeksi saraf perifer n.occipital suprascapular. lateral femoral,0.9636,"A3 diterima >=0,96",,"Injeksi saraf ferifer (N.Occipital suprascapular, lateral femoral)",Radiologi,Injeksi saraf perifer (N.Occipital suprascapular. lateral femoral),Radiologi
+59,P2591,ultrasonografi echocardiography tee,ultrasonografi transesophageal echocardiography tee,0.8975,C di bawah ambang,,Echocardiography TEE,Tindakan Lain,Transesophageal Echocardiography (TEE),Tindakan Lain
+60,P3070,konservasi mayat formalin mayat,konservasi mayat,0.9071,"A1 diterima 0,90-0,93",,Konservasi Mayat/Formalin Mayat,Tindakan Lain,Konservasi Mayat,Tindakan Lain
+61,P2302,operasi sedang tubektomi,operasi tubektomi,0.9019,B ditolak penjaga,kata kontras: sedang,Operasi Sedang/Tubektomi,Tindakan Lain,Operasi Tubektomi,Akomodasi & Visite
+62,P9465,femur ap lat d,femur ap lat,0.9764,"A3 diterima >=0,96",,Femur AP/ Lat D,Tindakan Lain,Femur AP/Lat,Tindakan Lain
+63,P2384,operasi reseksis adenimiosis,operasi reseksi adenimiosis,0.9042,"A1 diterima 0,90-0,93",,Operasi Reseksis adenimiosis,Tindakan Lain,Operasi reseksi adenimiosis,Akomodasi & Visite
+64,P3902,jacket crown gigi acrylic,mahkota jacket acrylic gigi,0.8821,C di bawah ambang,,JACKET CROWN/GIGI ACRYLIC,Gigi,Mahkota Jacket Acrylic Gigi,Gigi
+65,P8050,ttna trans torakal needle aspirasi,ttna trans toracal needle aspirasi,0.9291,"A1 diterima 0,90-0,93",,Ttna (Trans Torakal Needle Aspirasi),Tindakan Lain,TTNA (TRANS TORACAL NEEDLE ASPIRASI),Tindakan Lain
+66,P3194,1 2 5 2 66 lnsisi intra oral,1 2 5 2 3 66 insisi intra oral,0.9054,B ditolak penjaga,angka berbeda,1 . 2 -- 5 2 2 - 66 lnsisi intra oral,Tindakan Lain,1 . 2 5 2 3 66 Insisi intra oral,Tindakan Lain
+67,P7306,inj. carpal tunnel syndrome manual,carpal tunnel syndrome manual,0.9531,"A2 diterima 0,93-0,96",,Inj. Carpal Tunnel Syndrome Manual,Tindakan Lain,Carpal Tunnel Syndrome Manual,Tindakan Lain
+68,P1344,imunisasi hemoglobin,imunisasi dpt hemoglobin,0.8621,C di bawah ambang,,Imunisasi HB,Akomodasi & Visite,Imunisasi DPT – Hb,Tindakan Lain
+69,P2538,biopsi syaraf kutaneus otot pertindakan,biopsi saraf kutaneus otot,0.8914,C di bawah ambang,,Biopsi syaraf kutaneus/otot Pertindakan,Tindakan Lain,Biopsi saraf kutaneus / otot,Tindakan Lain
+70,P3935,pf 16 personality factor per orang kegiatan,pf 16 personality factor,0.9076,"A1 diterima 0,90-0,93",,PF 16 (PersonalityFactor) per orang/kegiatan,Tindakan Lain,PF 16 (Personality Factor),Tindakan Lain
+71,P1869,ps ransel verban,ransel verban,0.9553,"A2 diterima 0,93-0,96",,Ps Ransel Verban,Tindakan Lain,Ransel Verban,Tindakan Lain
+72,P1291,biopsi iarum halus,biopsi jarum halus,0.8821,C di bawah ambang,,Biopsi iarum halus,Tindakan Lain,Biopsi Jarum Halus,Tindakan Lain
+73,P6591,biopsi hati ginjal,biopsi ginjal,0.9005,"A1 diterima 0,90-0,93",,Biopsi Hati / Ginjal,Tindakan Lain,Biopsi ginjal,Tindakan Lain
+74,P8676,jain endokarditis akutdan subakut sedang,endokarditis akut dan subakut sedang,0.9109,"A1 diterima 0,90-0,93",,Jain Endokarditis Akutdan Subakut (Sedang),Tindakan Lain,ENDOKARDITIS AKUT DAN SUBAKUT (SEDANG),Tindakan Lain
+75,P3939,intubasi endo trakheal,intubasi endotrakheal,0.9241,"A1 diterima 0,90-0,93",,Intubasi Endo Trakheal,Tindakan Lain,Intubasi Endotrakheal,Tindakan Lain
+76,P5029,jan foreign body superficial removal with mobilization of neurovascular bundle,jari foreign body superficial removal with mobilization of neurovascular bundle,0.9726,"A3 diterima >=0,96",,"Jan, foreign body (superficial), removal with mobilization of neurovascular bundle",Tindakan Lain,"Jari, foreign body (superficial), removal with mobilization of neurovascular bundle",Tindakan Lain
+77,P8958,sewa monitor pasien tindakan,monitor pasien,0.8927,C di bawah ambang,,Sewa monitor pasien tindakan,Tindakan Lain,Monitor pasien,Tindakan Lain
+78,P9931,haemosiderin,hemosiderin,0.8632,C di bawah ambang,,Haemosiderin,Tindakan Lain,Hemosiderin,Tindakan Lain
+79,P8479,prolhesa gigi 5,prolhesa gigi 3,0.9442,B ditolak penjaga,angka berbeda,Prolhesa Gigi 5,Gigi,Prolhesa Gigi 3,Gigi
+80,P7560,prolhesa gigi ra,prolhesa gigi 10,0.9577,B ditolak penjaga,angka berbeda,Prolhesa Gigi RA,Gigi,Prolhesa Gigi 10,Gigi
+81,P6122,a. dewasa,dewasa,0.9214,"A1 diterima 0,90-0,93",,a. Dewasa,Rawat Jalan & Darurat,DEWASA,Tindakan Lain
+82,P2357,bt bleeding time,bleeding time bt,0.9789,"A3 diterima >=0,96",,BT (BLEEDING TIME),Tindakan Lain,Bleeding time (BT),Laboratorium
+83,P9651,gambaran darah tepi tindakan,gambaran darah tepi,0.9557,"A2 diterima 0,93-0,96",,Gambaran darah tepi Tindakan,Laboratorium,Gambaran Darah Tepi,Laboratorium
+84,P9793,pemeriksaan tkp,pemeriksaan di tkp,0.9796,"A3 diterima >=0,96",,Pemeriksaan TKP,Tindakan Lain,· Pemeriksaan di TKP,Tindakan Lain
+85,P6127,cbt cognitive behavior therapi,cognitive behavior therapy cbt,0.9543,"A2 diterima 0,93-0,96",,CBT (Cognitive Behavior Therapi),Tindakan Lain,Cognitive Behavior Therapy (CBT),Tindakan Lain
+86,P7262,xr cervical oblique,cervical oblique,0.9612,"A3 diterima >=0,96",,XR cervical oblique,Radiologi,Cervical Oblique,Radiologi
+87,P8834,appendiktomi dengan penyulit,appendiktomy dengan penyulit,0.9714,"A3 diterima >=0,96",,Appendiktomi dengan penyulit,Tindakan Lain,Appendiktomy dengan penyulit,Tindakan Lain
+88,P4851,tumpatan gigi,tumpatan,0.9386,"A2 diterima 0,93-0,96",,Tumpatan Gigi,Gigi,Tumpatan,Gigi
+89,P4461,pielolitotomi ga,pielolitotomi,0.9723,B ditolak penjaga,kata satu sisi: ga,Pielolitotomi GA,Tindakan Lain,Pielolitotomi,Tindakan Lain
+90,P9159,psikoedukasi dasar individu,psikoedukasi,0.854,C di bawah ambang,,Psikoedukasi Dasar Individu,Tindakan Lain,Psikoedukasi,Tindakan Lain
+91,P1942,sondase canaliculi lacrimalis,sondage canaliculi lacrimalis,0.9308,"A2 diterima 0,93-0,96",,Sondase Canaliculi Lacrimalis,Akomodasi & Visite,Sondage Canaliculi Lacrimalis,Akomodasi & Visite
+92,P7151,kendaraan jenazah km,kendaraan jenazah,0.9643,"A3 diterima >=0,96",,Kendaraan Jenazah/KM,Tindakan Lain,Kendaraan Jenazah,Tindakan Lain
+93,P3215,repair ruptur korneosklera mata,repair ruptur korneosklera ga,0.9152,B ditolak penjaga,kata satu sisi: ga,Repair ruptur korneosklera - mata,Mata/THT/Kulit,"Repair Ruptur Korneosklera, GA",Tindakan Lain
+94,P2825,foto thorax ap lateral,foto thorax ap lat,0.9161,B ditolak penjaga,kata kontras: lateral,Foto Thorax AP/Lateral,Radiologi,Foto Thorak AP/ Lat,Radiologi
+95,P6250,total tiroidektomi,tiroidektomi total,0.9973,"A3 diterima >=0,96",,Total tiroidektomi,Tindakan Lain,Tiroidektomi total,Tindakan Lain
+96,P2056,injeksi intra timpani unilateral,injeksi intra timpani bilateral,0.9399,B ditolak penjaga,kata satu sisi: bilateral,Injeksi Intra Timpani Unilateral,Radiologi,Injeksi Intra Timpani Bilateral,Radiologi
+97,P8675,3 eksisi tumor adneksa kecil mata,1 4 .2- 3 4 eksisi tumor adneksa kecil mata,0.9263,B ditolak penjaga,angka berbeda,3 Eksisi tumor adneksa kecil - mata,Mata/THT/Kulit,1 . 4 .2 2- - 3 4 - Eksisi tumor adneksa kecil - mata,Mata/THT/Kulit
+98,P7727,prothesa acrylik 9 gigi,prothesa acrylik 7 gigi,0.9783,B ditolak penjaga,angka berbeda,Prothesa Acrylik 9 Gigi,Rehab Medik,Prothesa Acrylik 7 Gigi,Rehab Medik
+99,P8344,prosedur pengangkatan payudara,prosedur besar pada payudara tanpa pengangkatan payudara,0.9206,B ditolak penjaga,kata kontras: besar,PROSEDUR PENGANGKATAN PAYUDARA,Tindakan Lain,PROSEDUR BESAR PADA PAYUDARA TANPA PENGANGKATAN PAYUDARA,Tindakan Lain
+100,P3431,ro. panoramic,panoramic,0.9052,"A1 diterima 0,90-0,93",,RO. Panoramic,Radiologi,Panoramic,Radiologi
+101,P9441,h-4-12-ii gangguan mata lain-lain sedang,h-4-12-ii gangguan mata lain-lain berat,0.9679,B ditolak penjaga,kata kontras: sedang,H-4-12-II GANGGUAN MATA LAIN-LAIN (SEDANG),Mata/THT/Kulit,H-4-12-II GANGGUAN MATA LAIN-LAIN (BERAT),Mata/THT/Kulit
+102,P1368,memasang velpen verband,memasang vellpen verband,0.8633,C di bawah ambang,,Memasang Velpen Verband,Tindakan Lain,Memasang Vellpen Verband,Tindakan Lain
+103,P6674,anti streptolisin o asto,pemeriksaan asto anti streptolisin-o,0.8815,C di bawah ambang,,Anti Streptolisin O (ASTO),Tindakan Lain,Pemeriksaan ASTO (Anti Streptolisin-O),Tindakan Lain
+104,P8519,glukosa stick,glukosa stik,0.8575,C di bawah ambang,,Glukosa (Stick),Laboratorium,GLUKOSA STIK,Laboratorium
+105,P6988,konsultasi pasien rawat inap asuhan,konsultasi asuhan gizi rawat inap,0.9134,"A1 diterima 0,90-0,93",,Konsultasi Pasien Rawat Inap/ Asuhan,Akomodasi & Visite,Konsultasi/Asuhan Gizi Rawat Inap,Akomodasi & Visite
+106,P6522,colonoscopic endomucosal resection of tumour,colonoscopy endomucosal resection of tumour,0.9681,"A3 diterima >=0,96",,Colonoscopic endomucosal resection of tumour,Kebidanan,Colonoscopy endomucosal resection of tumour,Kebidanan
+107,P5304,ultrasonic diathermy,ultrasound diathermy,0.8535,C di bawah ambang,,Ultrasonic Diathermy,Tindakan Lain,Ultrasound Diathermy,Akomodasi & Visite
+108,P8020,suprapubik,aspirasi suprapubik,0.8621,C di bawah ambang,,Suprapubik,Tindakan Lain,Aspirasi Suprapubik,Akomodasi & Visite
+109,P2894,full care hari,full care,0.8898,C di bawah ambang,,FULL CARE / HARI,Tindakan Lain,Full care,Tindakan Lain
+110,P7585,pendaftaran pasien lama igd,pendaftaran pasien lama,0.96,"A3 diterima >=0,96",,Pendaftaran Pasien Lama IGD,Rawat Jalan & Darurat,Pendaftaran Pasien Lama,Rawat Jalan & Darurat
+111,P5324,femur bilateral ap,femur ap lat bilateral orang kali,0.9051,"A1 diterima 0,90-0,93",,Femur Bilateral AP,Radiologi,Femur AP/Lat Bilateral /Orang/Kali,Radiologi
+112,P2275,1 2 5 1 l 98 pemberian obat suppositoria,1 2 5 1 4 98 pemberian obat suppositoria,0.9925,B ditolak penjaga,angka berbeda,1 . 2 5 1 l 98 Pemberian obat suppositoria,Tindakan Lain,1 . 2 5 1 4 98 Pemberian obat suppositoria,Tindakan Lain
+113,P8521,sterilisasi suhu rendah paket d ukuran 15 x 25 cm,sterilisasi suhu rendah paket b ukuran 25 x 30 cm,0.9667,B ditolak penjaga,angka berbeda,Sterilisasi Suhu Rendah - PAKET D (ukuran 15 x 25 cm),Tindakan Lain,Sterilisasi Suhu Rendah - PAKET B (ukuran 25 x 30 cm),Tindakan Lain
+114,P3135,mahasiswa div s1,mahasiswa s1,0.91,"A1 diterima 0,90-0,93",,"Mahasiswa DIV, S1",Tindakan Lain,Mahasiswa S1,Tindakan Lain
+115,P2433,injeksi acne >10,injeksi acne > 10,0.9356,"A2 diterima 0,93-0,96",,Injeksi Acne >10,Mata/THT/Kulit,Injeksi Acne > 10,Mata/THT/Kulit
+116,P1747,manajemen nyeri akut via epidural blokperifer,manajemen nyeri akut via epidural blok perifer,0.9145,"A1 diterima 0,90-0,93",,Manajemen nyeri akut via epidural/blokperifer,Tindakan Lain,Manajemen nyeri akut via epidural/blok perifer,Tindakan Lain
+117,P9154,internal fiksasifraktur patella complicated,internal fiksasi fraktur patella complicated,0.9534,"A2 diterima 0,93-0,96",,Internal fiksasifraktur patella complicated,Tindakan Lain,Internal fiksasi fraktur Patella complicated,Tindakan Lain
+118,P7424,kreatinine urine,creatinine urine,0.9123,"A1 diterima 0,90-0,93",,Kreatinine Urine,Laboratorium,CREATININE URINE,Laboratorium
+119,P1021,pungsi cairan otak,pungsi cairan otak per,0.986,"A3 diterima >=0,96",,Pungsi cairan otak,Tindakan Lain,Pungsi Cairan Otak per,Tindakan Lain
+120,P6459,thorax ap atau pa,thorax ap pa,0.902,"A1 diterima 0,90-0,93",,Thorax AP atau PA,Radiologi,Thorax AP/PA,Radiologi
+121,P4284,kegagalan pernafasan ringan,kegagalan pernafasan berat,0.9414,B ditolak penjaga,muncul bersama di dokumen yang sama,KEGAGALAN PERNAFASAN (RINGAN),Laboratorium,KEGAGALAN PERNAFASAN (BERAT),Laboratorium
+122,P2094,protein urin,protein urine,0.9648,"A3 diterima >=0,96",,Protein Urin,Laboratorium,Protein Urine,Laboratorium
+123,P6147,assisting exercise ok,assisting exercise,0.9741,"A3 diterima >=0,96",,Assisting Exercise OK,Rehab Medik,Assisting Exercise,Rehab Medik
+124,P7893,tes iq dan kepribadian,tes proyeksi kepribadian,0.8501,C di bawah ambang,,Tes IQ dan Kepribadian,Tindakan Lain,Tes Proyeksi Kepribadian,Tindakan Lain
+125,P1972,vena sectie ok,vena sectie,0.9629,"A3 diterima >=0,96",,Vena Sectie OK,Tindakan Lain,Vena Sectie,Tindakan Lain
+126,P9415,set kuretage,kuretage,0.9412,"A2 diterima 0,93-0,96",,Set Kuretage,Kebidanan,Kuretage,Kebidanan
+127,P7627,visum mati visum luar,visum luar mati,0.9389,"A2 diterima 0,93-0,96",,Visum Mati - • Visum Luar,Tindakan Lain,Visum Luar Mati,Tindakan Lain
+128,P8404,ekstraksi korpus alienum,ekstraksi corpus alienum,0.9395,"A2 diterima 0,93-0,96",,Ekstraksi korpus alienum,Tindakan Lain,Ekstraksi Corpus Alienum,Tindakan Lain
+129,P2260,visite dokter subspesialis per orang kunjungan,visite dokter subspesialis per kegiatan per pasien,0.8633,C di bawah ambang,,Visite dokter subspesialis per orang/kunjungan,Akomodasi & Visite,Visite dokter subspesialis (per kegiatan per pasien),Akomodasi & Visite
+130,P5053,trabeculektomi a,trabeculektomi,0.9757,"A3 diterima >=0,96",,Trabeculektomi (A),Tindakan Lain,Trabeculektomi,Tindakan Lain
+131,P6442,injeksi intra artikuler tmj,injeksi intra artikuler,0.9543,"A2 diterima 0,93-0,96",,Injeksi intra artikuler TMJ,Tindakan Lain,Injeksi Intra Artikuler,Akomodasi & Visite
+132,P4301,immuno elektroferesis whole antiserum,immuno elektroforesis whole antiseru,0.8791,C di bawah ambang,,Immuno Elektroferesis Whole Antiserum,Laboratorium,Immuno Elektroforesis Whole Antiseru,Laboratorium
+133,P2489,tumor spinal daerah kraniospinal,operasi tumor spinal daerah kraniospinal,0.973,"A3 diterima >=0,96",,Tumor Spinal Daerah Kraniospinal,Tindakan Lain,Operasi Tumor Spinal Daerah Kraniospinal,Tindakan Lain
+134,P9398,rujukan ke makassar ambulance,rujukan ke makassar,0.9087,"A1 diterima 0,90-0,93",,Rujukan Ke Makassar Ambulance,Tindakan Lain,Rujukan Ke Makassar,Tindakan Lain
+135,P5798,eksplorasi ekspulsi alat kontrasepsi dalam rahim translokasi,eksplorasi ektraksi alat kontrasepsi dalam rahim translokasi,0.9239,"A1 diterima 0,90-0,93",,Eksplorasi - ekspulsi IUD translokasi,Tindakan Lain,Eksplorasi – ektraksi IUD translokasi,Tindakan Lain
+136,P8816,palatoplasti complete ga,palatoplasty complete ga,0.9278,"A1 diterima 0,90-0,93",,palatoplasti complete GA,Tindakan Lain,"PALATOPLASTY COMPLETE, GA **",Tindakan Lain
+137,P9653,1 4 .2 4 2 16 prosedur lutut dan tungkai bawah selain kaki orthopaedi,1 4 .1 4 16 prosedur lutut dan tungkai bawah selain kaki orthopaedi i tindakan,0.9718,B ditolak penjaga,angka berbeda,1 . 4 .2 4 2 16 Prosedur lutut dan tungkai bawah selain kaki - orthopaedi,Rehab Medik,1 . 4 .1 4 4 16 Prosedur lutut dan tungkai bawah selain kaki - orthopaedi I tindakan,Rehab Medik
+138,P1272,rekam jantung elektrokardiografi,elektrokardiografi rekam,0.892,C di bawah ambang,,Rekam Jantung (ECG),Rawat Jalan & Darurat,EKG rekam,Akomodasi & Visite
+139,P5702,4.tindakn medik operatif obgyn sedang c,4.tindakn medik operatif obgyn khusus a,0.941,B ditolak penjaga,kata kontras: khusus/sedang,4.Tindakn Medik Operatif Obgyn - SEDANG C,Tindakan Lain,4.Tindakn Medik Operatif Obgyn - KHUSUS A,Tindakan Lain
+140,P6376,urobilin urin,urobilin,0.9087,B ditolak penjaga,analit/spesimen satu sisi: urine,Urobilin urin,Laboratorium,Urobilin,Laboratorium
+141,P2804,kultur resistensi,kultur dan resistensi,0.977,"A3 diterima >=0,96",,Kultur Resistensi,Laboratorium,Kultur dan Resistensi,Laboratorium
+142,P8235,ultrasonografi echo kardiografi,ultrasonografi echocardiografi,0.9149,"A1 diterima 0,90-0,93",,(Echo Kardiografi,Tindakan Lain,Echocardiografi,Tindakan Lain
+143,P6912,tumpatan kompomer gigi,tumpatan kompomer,0.9679,"A3 diterima >=0,96",,Tumpatan Kompomer Gigi,Gigi,Tumpatan Kompomer,Gigi
+144,P9612,phylografi intravena bno intravenous pyelografi,intravenous pyelografi intravenous pyelography,0.9016,"A1 diterima 0,90-0,93",,Phylografi Intravena (BNO+IVP),Radiologi,IVP (Intravenous Pyelography),Radiologi
+145,P2114,halaman 3 dari 79 gigi pertama basis frame-flexy dengan bite rim,halaman 3 dari 79 gigi pertama basis flexy dengan bite rim,0.9307,B ditolak penjaga,muncul bersama di dokumen yang sama,Halaman 3 dari 79 - Gigi Pertama + Basis Frame-Flexy Dengan Bite Rim,Gigi,Halaman 3 dari 79 - Gigi Pertama + Basis Flexy Dengan Bite Rim,Gigi
+146,P9073,ct scan spine vertebra cervical,ct scan vertebrae cervical,0.9116,"A1 diterima 0,90-0,93",,CT Scan Spine/Vertebra Cervical,Radiologi,CT Scan Vertebrae Cervical,Radiologi
+147,P2409,test menelan,menelan,0.9184,"A1 diterima 0,90-0,93",,Test Menelan,Tindakan Lain,Menelan,Tindakan Lain
+148,P8606,jasa asuhan keperawatan kelas d jiwa,jasa asuhan keperawatan kelas 3 non jiwa,0.9579,B ditolak penjaga,angka berbeda,Jasa Asuhan Keperawatan kelas VIP D (jiwa),Akomodasi & Visite,Jasa Asuhan Keperawatan kelas 3 (non jiwa),Akomodasi & Visite
+149,P8477,hystero salfingografi,hystero salfingografi hsg,0.9643,"A3 diterima >=0,96",,Hystero Salfingografi,Tindakan Lain,Hystero Salfingografi (HSG),Tindakan Lain
+150,P6191,uji keseimbangan statis dinamis,uji keseimbangan statik,0.8681,C di bawah ambang,,Uji Keseimbangan Statis & Dinamis,Tindakan Lain,Uji keseimbangan statik &,Tindakan Lain
+151,P2090,in tubasi endotracheal,endotracheal,0.8506,C di bawah ambang,,In tubasi endotracheal,Tindakan Lain,endotracheal,Rawat Jalan & Darurat
+152,P5477,laparoskopik achalasia heller,laparaskopik achalasia heller,0.9283,"A1 diterima 0,90-0,93",,Laparoskopik Achalasia (heller],Tindakan Lain,Laparaskopik achalasia (heller)),Tindakan Lain
+153,P2657,tumpatan rm gic besar,tumpatan gic besar,0.9659,"A3 diterima >=0,96",,Tumpatan RM GIC Besar,Tindakan Lain,Tumpatan GIC Besar,Tindakan Lain
+154,P5647,eksplorasi kista ductus tirogglosus,eksplorasi kista ductus tiroglosus,0.9196,"A1 diterima 0,90-0,93",,Eksplorasi Kista Ductus Tirogglosus,Tindakan Lain,Eksplorasi Kista Ductus Tiroglosus,Tindakan Lain
+155,P2945,s nerve various lesions primary secondary suture,nerve various lesions primary secondary suture,0.9928,"A3 diterima >=0,96",,"S, Nerve various lesions, primary/ secondary suture",Tindakan Lain,"Nerve various lesions, primary/ secondary suture",Tindakan Lain
+156,P4752,vip 10 000,vip 000,0.9226,B ditolak penjaga,angka berbeda,VIP 10:000,Akomodasi & Visite,VIP :000,Akomodasi & Visite
+157,P5320,l 2 5 l 143 tindakan pembuatan visum et repertum korban hidu p,2 .5 143 tindakan pembuatan visum et repertum korban hidup tindakan,0.9372,B ditolak penjaga,analit/spesimen satu sisi: p,l . 2 5 l l 143 Tindakan pembuatan visum et repertum korban hidu p,Tindakan Lain,2 .5 143 Tindakan pembuatan visum et repertum korban hidup tindakan,Tindakan Lain
+158,P9290,assesment dokter spesialis kedokteran jiwa,asesmen dokter spesialis kedokteran jiwa untuk bebas narkoba,0.8591,C di bawah ambang,,Assesment Dokter Spesialis Kedokteran Jiwa,Tindakan Lain,Asesmen Dokter Spesialis Kedokteran Jiwa Untuk Bebas Narkoba,Tindakan Lain
+159,P5468,heating,heating up,0.9393,"A2 diterima 0,93-0,96",,Heating,Tindakan Lain,Heating Up,Tindakan Lain
+160,P3429,autopsi khusus pengawetan jenazah,pengawetan jenazah khusus,0.9216,"A1 diterima 0,90-0,93",,Autopsi - Khusus Pengawetan Jenazah,Tindakan Lain,Pengawetan Jenazah - Khusus,Tindakan Lain
+161,P7447,drainase pus pada tuboovarial abses dengan punksi douglasi,drainase pus pada tuboovarial abses dengan punksi doglasi,0.9416,"A2 diterima 0,93-0,96",,Drainase Pus Pada Tuboovarial Abses Dengan Punksi Douglasi,Tindakan Lain,Drainase Pus pada Tuboovarial Abses dengan Punksi Doglasi,Tindakan Lain
+162,P7503,kultur sensi anaerob,kultur anaerob,0.9412,"A2 diterima 0,93-0,96",,Kultur Sensi Anaerob,Laboratorium,Kultur Anaerob,Laboratorium
+163,P8738,miringotomi aspirasi,miringotomi,0.902,"A1 diterima 0,90-0,93",,Miringotomi / Aspirasi,Tindakan Lain,Miringotomi,Tindakan Lain
+164,P1189,anti dengue ig g ig m neo,anti dengue ig g ig m,0.9425,"A2 diterima 0,93-0,96",,"Anti Dengue IgG, IgM neo",Laboratorium,Anti Dengue IgG /IgM,Laboratorium
+165,P9472,lavement hari,lavement,0.9332,"A2 diterima 0,93-0,96",,Lavement/hari,Tindakan Lain,Lavement,Tindakan Lain
+166,P3466,sampah medis per kg,sampah medis kg,0.9797,"A3 diterima >=0,96",,Sampah Medis Per Kg,Tindakan Lain,Sampah Medis(kg),Tindakan Lain
+167,P7920,odontektomi melintang sulit kasus,odontectomy melintang sulit,0.8699,C di bawah ambang,,Odontektomi/ melintang sulit Kasus,Tindakan Lain,Odontectomy/Melintang Sulit,Tindakan Lain
+168,P1559,penjahitan luka kompleks lebih 5 jahitan,penjahitan luka kompleks lebih dari 5 jahitan,0.9783,"A3 diterima >=0,96",,Penjahitan Luka Kompleks lebih 5 Jahitan,Mata/THT/Kulit,Penjahitan Luka Kompleks lebih dari 5 Jahitan,Mata/THT/Kulit
+169,P4171,perawatan dan pemasangan ortodonti dengan peranti cekat ra rb kelas ii,orthodonti dengan peranti cekat ra rb kelas i dengan penyulit perawatan dan pemasangan,0.9097,B ditolak penjaga,kata satu sisi: penyulit,Perawatan dan pemasangan Ortodonti dengan Peranti Cekat RA+RB kelas II,Rehab Medik,orthodonti dengan peranti cekat RA+RB kelas I dengan penyulit Perawatan dan pemasangan,Rehab Medik
+170,P1152,biopsy nerve various lesions,nerve various lesions biopsy,0.9976,"A3 diterima >=0,96",,"Biopsy nerve, various lesions",Tindakan Lain,"Nerve, Various Lesions, biopsy",Tindakan Lain
+171,P8955,uplay inlay onlay metal,inlay uplay,0.913,"A1 diterima 0,90-0,93",,Uplay/Inlay/Onlay Metal,Tindakan Lain,Inlay/Uplay,Tindakan Lain
+172,P8745,penambahan absorbable suture buah tindakan,penambahan absorbable,0.8935,C di bawah ambang,,Penambahan Absorbable Suture /Buah Tindakan,Tindakan Lain,Penambahan Absorbable,Tindakan Lain
+173,P5715,masa perdarahan tindakan,masa perdarahan,0.9765,"A3 diterima >=0,96",,Masa perdarahan tindakan,Laboratorium,Masa Perdarahan,Laboratorium
+174,P5093,rapid antigen covid- 19,rapid antigen covid-19,0.9063,"A1 diterima 0,90-0,93",,Rapid Antigen Covid- 19,Laboratorium,Rapid Antigen Covid-19,Laboratorium
+175,P6067,biopsi eksisional dalam narkose pertindakan,biopsi eksisional dalam narkose,0.95,"A2 diterima 0,93-0,96",,Biopsi Eksisional dalam narkose Pertindakan,Tindakan Lain,Biopsi Eksisional Dalam Narkose,Tindakan Lain
+176,P5549,tapping dan strapping berat,tapping dan strapping,0.9624,"A3 diterima >=0,96",,Tapping dan Strapping Berat,Rehab Medik,Tapping dan strapping,Rehab Medik
+177,P4795,hematologi lengkap per,hematologi lengkap,0.9561,"A2 diterima 0,93-0,96",,Hematologi lengkap Per,Laboratorium,Hematologi Lengkap,Laboratorium
+178,P3120,bakteri tahan asam untuk kusta,bakteri tahan asam kusta,0.9268,"A1 diterima 0,90-0,93",,BTA Untuk Kusta,Tindakan Lain,BTA Kusta,Tindakan Lain
+179,P8699,gram ganda,ganda,0.8704,C di bawah ambang,,Gram ganda,Tindakan Lain,GANDA,Tindakan Lain
+180,P5649,operasi sedang menyambung satu syaraf,operasi khusus 1 menyambung syaraf,0.9102,B ditolak penjaga,angka berbeda,Operasi Sedang/Menyambung satu syaraf,Tindakan Lain,Operasi Khusus 1/Menyambung syaraf,Tindakan Lain
+181,P1143,elbow mri,mri elbow,0.999,"A3 diterima >=0,96",,Elbow MRI,Radiologi,MRI Elbow,Radiologi
+182,P5848,ekstraksi lrigasi serumen dengan bilateral,ekstraksi irigasi serumen dengan bilateral,0.9406,"A2 diterima 0,93-0,96",,Ekstraksi/lrigasi Serumen Dengan Bilateral,Radiologi,Ekstraksi / Irigasi Serumen dengan bilateral,Radiologi
+183,P6447,hs troponin,troponin t,0.8726,C di bawah ambang,,HS TROPONIN,Tindakan Lain,Troponin T,Tindakan Lain
+184,P2401,torsio testis urologi,torsio testis,0.9103,"A1 diterima 0,90-0,93",,Torsio Testis (Urologi),Tindakan Lain,Torsio testis **,Tindakan Lain
+185,P2000,skin graft tanpa luka bakar berat iii,skin graft tanpa luka bakar ringan,0.9076,B ditolak penjaga,kata kontras: iii,SKIN GRAFT TANPA LUKA BAKAR - BERAT III,Tindakan Lain,SKIN GRAFT TANPA LUKA BAKAR - RINGAN,Tindakan Lain
+186,P3848,reposisi fraktur mandibula,reposisi fixasi fraktur mandibula,0.9336,"A2 diterima 0,93-0,96",,Reposisi Fraktur Mandibula,Tindakan Lain,Reposisi & Fixasi Fraktur Mandibula,Tindakan Lain
+187,P7504,perawatan pulpectomy gigi sulung posterior,perawatan pulpectomi gigi sulung posterior,0.9801,"A3 diterima >=0,96",,Perawatan Pulpectomy Gigi Sulung Posterior,Gigi,Perawatan Pulpectomi Gigi Sulung Posterior,Gigi
+188,P4012,longitudinal nefrolithotomi,longitudinal nefrolithotomi kadet,0.9343,"A2 diterima 0,93-0,96",,Longitudinal Nefrolithotomi,Tindakan Lain,Longitudinal Nefrolithotomi (Kadet),Tindakan Lain
+189,P4116,rhematoid faktor rf,faktor rhematoid,0.9669,"A3 diterima >=0,96",,Rhematoid Faktor (RF),Laboratorium,Faktor Rhematoid,Laboratorium
+190,P2801,chepalometry,chepalometri,0.9175,"A1 diterima 0,90-0,93",,Chepalometry,Tindakan Lain,Chepalometri,Tindakan Lain
+191,P1219,eksisi hemangioma ukuran 2 4 cm,eksisi hemangioma > 4 cm,0.9191,B ditolak penjaga,angka berbeda,Eksisi Hemangioma ukuran 2 - 4 cm,Tindakan Lain,Eksisi Hemangioma > 4 cm,Tindakan Lain
+192,P1739,rjp resusitasi,resusitasi rjp,0.948,"A2 diterima 0,93-0,96",,RJP (Resusitasi,Rehab Medik,Resusitasi (RJP),Tindakan Lain
+193,P1451,ischial bursitis,ischial bursitis pain,0.9086,"A1 diterima 0,90-0,93",,Ischial Bursitis,Tindakan Lain,ISCHIAL BURSITIS PAIN,Rawat Jalan & Darurat
+194,P7333,trigger finger manual tendon,trigger finger manual,0.9406,"A2 diterima 0,93-0,96",,Trigger Finger manual @tendon,Laboratorium,Trigger Finger manual,Laboratorium
+195,P4433,pembersihan karang gigi tindakan,pembersihan karang gigi,0.9625,"A3 diterima >=0,96",,Pembersihan karang gigi Tindakan,Gigi,Pembersihan Karang Gigi,Gigi
+196,P3452,wppsi wecshler preschool and primary scale inventory,wppsi wecshler preschool and primary scale inventory per orang kegiatan,0.9593,"A2 diterima 0,93-0,96",,WPPSI (Wecshler Preschool and Primary Scale Inventory),Tindakan Lain,WPPSI (WecshlerPreschool and PrimaryScale Inventory) per orang/kegiatan,Tindakan Lain
+197,P1671,kistektomi kromotubasi klstektomi motktomi,kistektomi miomektomi kromotubasi,0.8814,C di bawah ambang,,"Kistektomi+kromotubasi, Klstektomi motktomi",Kebidanan,Kistektomi + Miomektomi + Kromotubasi,Kebidanan
+198,P9278,pt prothrombin time,prothrombin time pt,1.028,"A3 diterima >=0,96",,PT (Prothrombin time),Laboratorium,Prothrombin Time (PT),Laboratorium
+199,P4323,persalinan normal oleh dokter spesialis kandungan,persalinan normal oleh dokter spesialis,0.9202,"A1 diterima 0,90-0,93",,Persalinan normal oleh dokter spesialis kandungan,Kebidanan,Persalinan Normal oleh Dokter Spesialis,Kebidanan
+200,P6269,1 4 .2 4 3 60 prosedur kelenjar judah bedah umum,4 .2 60 prosedur kelenjar ludah bedah umum,0.9133,B ditolak penjaga,angka berbeda,1 . 4 .2 4 3 60 Prosedur kelenjar Judah • bedah umum,Tindakan Lain,4 .2 60 Prosedur kelenjar ludah - bedah umum,Tindakan Lain

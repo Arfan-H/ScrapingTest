@@ -1,0 +1,65 @@
+# Eksperimen: nama baku per layanan + tautan antar-RS (model bintang, dua lapis)
+
+Rencana yang disetujui Arfan (2026-12-16): satu nama baku per layanan yang menyambung nama-nama layanan di semua RS.
+**Terpisah dari proyek utama**: hanya membaca `pilot/out/dataset_v2/` dan `pilot/out/pemetaan/v2/`; parser beku,
+`tarif.csv.gz`, dan gold set ekstraksi v3 tidak diubah.
+
+## Cara kerja
+1. **Normalisasi berkonteks** (`normalisasi.py`). Parser lama (`pilot/src/normalize.py`, tabel `ABBR`) mengekspansi
+   singkatan tanpa konteks. Di sini: SC di baris injeksi -> subkutan (173 baris; dulu "sectio caesarea"), "DC shock"
+   tidak lagi jadi "dower kateter shock" (355 baris). Total 748 baris / 162 RS berubah, 215 berganti kategori.
+2. **Lapis konsep vs lapis varian.** Penanda cito/elektif/luar jam/WNA/eksekutif dilepas dari nama konsep dan disimpan
+   sebagai atribut; kata berulang dirapatkan; nama radiologi tanpa modalitas di bagian CT/MRI/USG diberi modalitasnya;
+   1.162 nama generik (kecil/sedang/besar, dokter umum, visite, ...) digabung bagiannya dan tidak ditempel lintas bagian.
+3. **Kandidat**: 10 tetangga embedding e5 (nama + kamus v3), semua kategori (blok lunak).
+4. **Skor** = 0,6 x e5 + 0,4 x TF-IDF huruf; penalti kategori beda / harga relatif sangat beda; bonus LOINC kuat sama.
+   **Penjaga** (tolak): angka beda, kata kontras (HDL/LDL, GTT/Gamma GT, Sedang/Sederhana, ...), kata satu sisi
+   (aff/pasang, kesulitan, kanan/kiri, ...), analit/spesimen satu sisi (IgG/IgM, Na/K/Cl/Ca/Mg, urine/serum), dan
+   muncul bersama di dokumen yang sama dengan pusat atau anggota konsep.
+5. **Model bintang**: kunci diproses dari yang dipakai paling banyak RS; menempel ke pusat terbaik bila skor >= 0,90;
+   tidak pernah ke anggota (tanpa rantai); selain itu menjadi konsep sendiri ("tidak ada padanan").
+6. **Nama baku** = anggota dengan RS terbanyak dan kata paling bersih; `nama_tampil` = bentuk asli tersering.
+7. **Tautan kode** bertipe per konsep: LOINC exact/related, ICD-9-CM broader/exact/related + modifier. Tidak dipakai
+   untuk menggabungkan nama.
+
+Bobot dan ambang **sementara**; dikalibrasi dengan `out/gold_pasangan_v1.xlsx`.
+
+## Hasil (semua 479.733 baris)
+| acuan | cakupan baris (id di >= 2 RS) | median per RS | tabrakan >= 2 nama dalam dokumen |
+|---|---|---|---|
+| nama_norm_v2 saja | 41,6% | 42,2% | 0 |
+| **konsep model bintang** | **49,9%** | **52,7%** | 0,2% (dari penanda varian yang dilepas; 89% beda harga) |
+| konsep + kelas + komponen + penanda varian | 37,6% | 43,6% | 0,1% |
+
+161.016 konsep dari 180.056 kunci; 25.149 konsep dipakai >= 2 RS; konsep terbesar 13 kunci (bandingkan: rantai
+sinonim menelan 92.856 entri). Angka cakupan adalah batas atas sampai ketepatan diukur dengan gold set pasangan.
+
+## File
+| file | isi |
+|---|---|
+| `normalisasi.py`, `bangun_nama_baku.py` | langkah 1-7 dan ukuran |
+| `uji_penjaga.py` | 39 uji unit penjaga, lapis varian, normalisasi |
+| `buat_gold_pasangan.py` | lembar gold pasangan v1 |
+| `out/konsep.csv.gz` | konsep: nama baku, nama tampil, kategori, generik, n_rs, alias |
+| `out/anggota.csv.gz` | kunci -> konsep, pusat, skor tempel |
+| `out/varian.csv.gz` | baris tarif -> konsep + atribut varian (kelas, komponen, penanda, jenis rawat, satuan, BHP, harga) |
+| `out/tautan_kode.csv.gz` | konsep -> LOINC/ICD-9-CM, relasi, skor, modifier |
+| `out/ditolak_penjaga.csv.gz`, `out/di_bawah_ambang.csv.gz` | kandidat yang ditolak / di bawah ambang |
+| `out/daftar_generik_untuk_ditinjau.csv` | 1.162 nama generik (perlu ditinjau Arfan) |
+| `out/gold_pasangan_v1.xlsx` | 200 pasangan untuk dinilai (buta); manifest terpisah jangan dibuka penilai |
+| `out/LAPORAN.md`, `out/pengukuran.csv` | laporan dan angka |
+
+## Menjalankan
+```
+E5_DIR=<folder model e5-small> python -I eksperimen/nama_baku/bangun_nama_baku.py <folder cache embedding>
+python -I eksperimen/nama_baku/buat_gold_pasangan.py
+python -I eksperimen/nama_baku/uji_penjaga.py
+```
+
+## Menunggu
+- Penilaian `gold_pasangan_v1.xlsx` (presisi per pita skor, recall dari strata di bawah ambang, ketepatan penjaga).
+  Pasangan diambil dari dokumen pengembangan, jadi set ini untuk kalibrasi (dev); set uji terpisah perlu sumber lain.
+- Tinjauan daftar nama generik.
+- KPTL lengkap dan lampiran terminologi SATUSEHAT (sumber nama Indonesia dan bukti pendukung).
+- Langkah 9 rencana: parser menyimpan konteks tabel (RS dalam peraturan multi-RS, kelas RS, periode, jam) dan butir
+  induk - setelah gold set ekstraksi dinilai.
