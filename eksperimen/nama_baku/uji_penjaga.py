@@ -10,9 +10,13 @@ HARUS_TOLAK = [("kolesterol hdl", "kolesterol ldl"), ("gtt", "gamma gt"), ("ggt"
                ("jahit luka < 5 cm", "jahit luka 5 - 10 cm"), ("operasi sedang", "operasi sederhana"),
                ("aff dower kateter", "pasang dower kateter"), ("aff niv", "niv"), ("ekstraksi forceps", "ekstraksi vakum"),
                ("ct scan kepala dengan kontras", "ct scan kepala tanpa kontras"), ("bilirubin direk", "bilirubin indirek"),
-               ("igm anti dengue", "igg anti dengue")]
+               ("igm anti dengue", "igg anti dengue"), ("dengue ig g", "dengue ig g ig m"), ("ig m dengue", "dengue ig g ig m"),
+               ("elektrolit k", "elektrolit na k cl"), ("elektrolit na k cl ca mg", "elektrolit na k cl"),
+               ("elektrolit na k cl", "elektrolit na k cl urine")]
 HARUS_TERIMA = [("cholesterol hdl", "hdl cholesterol"), ("sinuskopi", "sinuscopy"), ("supositoria", "suppositoria"),
-                ("aptt masa thromboplastin parsial", "aptt masa tromboplastin parsial"), ("chlorida urine", "chlorida urin")]
+                ("aptt masa thromboplastin parsial", "aptt masa tromboplastin parsial"), ("chlorida urine", "chlorida urin"),
+                ("elektrolit na k cl", "na k cl elektrolit"), ("elektrolit na k ci", "elektrolit na k cl"),
+                ("dengue ig g ig m", "ig m ig g dengue"), ("glukosa toleransi test", "tes toleransi glukosa")]
 VARIAN = [("sectio caesarea cito", ("sectio caesarea", "cito")), ("sectio caesarea elektif", ("sectio caesarea", "elektif")),
           ("konsultasi dokter spesialis luar jam", ("konsultasi dokter spesialis", "luar_jam")),
           ("cito", ("cito", "cito"))]

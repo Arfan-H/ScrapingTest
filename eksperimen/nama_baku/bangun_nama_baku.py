@@ -90,7 +90,23 @@ def generik(nama):
     return bool(toks) and all(t in GENERIK_KATA or t.isdigit() for t in toks)
 
 
+ANALIT = set("""na k cl ca mg fe p zn cu igg igm iga ige urine serum plasma feses darah sputum csf hbsag hbeag ns1 t3 t4
+ft3 ft4 tsh ldl hdl vldl sgot sgpt""".split())
+
+
+def seragam(s):
+    """Seragamkan token sebelum dibandingkan: 'ig g'/'lg m' -> igg/igm, urin -> urine, 'ci' (OCR) -> cl."""
+    s = re.sub(r"\b[il]g ?([gmade])\b", r"ig\1", s)
+    s = re.sub(r"\burin\b", "urine", s)
+    return re.sub(r"\bci\b", "cl", s)
+
+
 def tolak(a, b):
+    a, b = seragam(a), seragam(b)
+    ta, tb = BA.toks(a), BA.toks(b)
+    one = ((ta - tb) | (tb - ta)) & ANALIT
+    if one:
+        return "analit/spesimen satu sisi: " + "/".join(sorted(one))
     r = BA.bertentangan(a, b)
     if r:
         return r
