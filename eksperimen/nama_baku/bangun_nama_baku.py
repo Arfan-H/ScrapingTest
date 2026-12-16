@@ -79,7 +79,7 @@ def lepas_varian(nama):
     s = nama
     for _, rx in VARIAN:
         s = re.sub(rx, " ", s)
-    s = re.sub(r"\s+", " ", re.sub(r"(?:^|\s)[/\-.]+(?=\s|$)", " ", s)).strip(" /-.")
+    s = rapat(re.sub(r"\s+", " ", re.sub(r"(?:^|\s)[/\-.]+(?=\s|$)", " ", s)).strip(" /-."))
     if len(re.sub(r"[^a-z]", "", s)) < 3:
         return nama, ";".join(tags)
     return s, ";".join(tags)
