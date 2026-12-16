@@ -157,12 +157,13 @@ def main(cache):
     K["query"] = [re.sub(r"\s+", " ", f"{n} {translate_v3(n, j, k)[0]}").strip() for n, j, k in zip(K.nama, K.judul, K.kategori)]
     E = embed_store(list(K["query"]), cache).astype(np.float32)
     nb_i, nb_s = [], []
-    for s in range(0, len(K), 1000):
-        S = E[s:s + 1000] @ E.T
+    for s in range(0, len(K), 250):  # potongan kecil: matriks 250 x n float32 + indeks, tanpa salinan
+        S = E[s:s + 250] @ E.T
         S[np.arange(S.shape[0]), np.arange(s, s + S.shape[0])] = -1
-        p = np.argpartition(-S, KNN, axis=1)[:, :KNN]
-        nb_i.append(p)
+        p = np.argpartition(S, -KNN, axis=1)[:, -KNN:]
+        nb_i.append(p.astype(np.int32))
         nb_s.append(np.take_along_axis(S, p, 1))
+        del S, p
     nb_i, nb_s = np.vstack(nb_i), np.vstack(nb_s)
     print("3) kandidat kNN selesai", flush=True)
     tf = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit(K.nama)
