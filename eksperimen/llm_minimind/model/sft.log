@@ -4,3 +4,4 @@
 parameter: 6.66 M
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
   1.50 s/langkah -> total 4000 langkah (~2.48 epoch)
+  langkah 200/4000 ep 0 loss 0.579 lr 4.97e-04 293s

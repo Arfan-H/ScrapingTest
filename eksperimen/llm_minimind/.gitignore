@@ -4,3 +4,4 @@ data/pasangan_sft.csv.gz
 __pycache__/
 # checkpoint sementara selama pelatihan; bobot final di-commit eksplisit
 model/*.pt
+model/*.salin
