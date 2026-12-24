@@ -1,0 +1,21 @@
+nama,bagian,harapan_singkatan,aturan_singkatan,llm_keluaran,llm_singkatan,tfidf_tetangga,tfidf_baku,tfidf_singkatan,llm_benar,tfidf_benar,aturan_benar
+Injeksi SC,TINDAKAN KEPERAWATAN,sc=subkutan,sc=subkutan,injeksi subkutan | Tindakan Lain | singkatan: sc=subkutan,sc=subkutan,Injeksi,injeksi,-,True,False,True
+Injeksi IM/IV/SC,,sc=subkutan,sc=subkutan,injeksi im iv subkutan | Tindakan Lain | singkatan: sc=subkutan,sc=subkutan,Injeksi IM/IV/SC,injeksi im iv subkutan,sc=subkutan,True,True,True
+Suntik SC insulin,,sc=subkutan,sc=subkutan,suntik subsulin | Tindakan Lain | singkatan: -,-,Suntik Insulin,suntik insulin,-,False,False,True
+Pemberian obat SC,IGD,sc=subkutan,-,pemberian obat subkutan | Tindakan Lain | singkatan: sc=subkutan,sc=subkutan,Pemberian Obat,pemberian obat,-,True,False,False
+SC Elektif,KEBIDANAN,sc=sectio caesarea,sc=sectio caesarea,sectio caesarea | Kebidanan | singkatan: sc=sectio caesarea,sc=sectio caesarea,SC Elektif,sectio caesarea,sc=sectio caesarea,True,True,True
+Operasi SC cito,OK,sc=sectio caesarea,sc=sectio caesarea,operasi sectio caesarea | Kebidanan | singkatan: sc=sectio caesarea,sc=sectio caesarea,SC Cito,sectio caesarea,sc=sectio caesarea,True,True,True
+DC Shock,IGD,dc=defibrilasi,dc=defibrilasi,dc shock | Tindakan Lain | singkatan: dc=defibrilasi,dc=defibrilasi,DC Shock,dc shock,dc=defibrilasi,True,True,True
+Tindakan DC Shock,,dc=defibrilasi,dc=defibrilasi,tindakan dc shock | Tindakan Lain | singkatan: dc=defibrilasi,dc=defibrilasi,Tindakan DC Shock,tindakan dc shock,dc=defibrilasi,True,True,True
+DC Syok / Kardioversi,ICU,dc=defibrilasi,dc=defibrilasi,dc syok kardioversi | Akomodasi & Visite | singkatan: dc=defibrilasi,dc=defibrilasi,DC Syok / Kardioversi/ hari,kardioversi hari,dc=defibrilasi,True,True,True
+Pasang DC,TINDAKAN KEPERAWATAN,dc=dower kateter,dc=dower kateter,pasang dower kateter | Tindakan Lain | singkatan: dc=dower kateter,dc=dower kateter,Pasang DC,pasang dower kateter,dc=dower kateter,True,True,True
+Aff DC,,dc=dower kateter,dc=dower kateter,aff dower kateter | Tindakan Lain | singkatan: dc=dower kateter,dc=dower kateter,AFF DC 10%,aff dower kateter 10,dc=dower kateter,True,True,True
+Ganti DC,RAWAT INAP,dc=dower kateter,dc=dower kateter,ganti dc | Akomodasi & Visite | singkatan: -,-,Ganti,ganti,-,False,False,True
+USG Abdomen,RADIOLOGI,usg=ultrasonografi,usg=ultrasonografi,ultrasonografi abdomen | Radiologi | singkatan: usg=ultrasonografi,usg=ultrasonografi,USG Abdomen,ultrasonografi abdomen,usg=ultrasonografi,True,True,True
+EKG 12 lead,,ekg=elektrokardiografi,ekg=elektrokardiografi,elektrokardiografi 12 lead | Tindakan Lain | singkatan: ekg=elektrokardiografi,ekg=elektrokardiografi,EKG 12 Lead,elektrokardiografi 12 lead,ekg=elektrokardiografi,True,True,True
+Pemasangan IUD,KB,iud=alat kontrasepsi dalam rahim,iud=alat kontrasepsi dalam rahim,pemasangan alat kontrasepsi dalam rahim | Tindakan Lain | singkatan: iud=alat kontrasepsi dalam rahim,iud=alat kontrasepsi dalam rahim,Pemasangan IUD,pemasangan alat kontrasepsi dalam rahim,iud=alat kontrasepsi dalam rahim,True,True,True
+Pasang NGT,,ngt=nasogastric tube,ngt=nasogastric tube,pasang nasogastric tube | Tindakan Lain | singkatan: ngt=nasogastric tube,ngt=nasogastric tube,Pasang NGT,pasang nasogastric tube,ngt=nasogastric tube,True,True,True
+Pemeriksaan GDS,LABORATORIUM,gds=gula darah sewaktu,gds=gula darah sewaktu,gula darah sewaktu | Laboratorium | singkatan: gds=gula darah sewaktu,gds=gula darah sewaktu,Pemeriksaan GDS strip,gula darah sewaktu strip,gds=gula darah sewaktu,True,True,True
+BTA sputum,LAB,bta=bakteri tahan asam,bta=bakteri tahan asam,sputum bakteri tahan asam | Tindakan Lain | singkatan: bta=bakteri tahan asam,bta=bakteri tahan asam,Sputum BTA,sputum bakteri tahan asam,bta=bakteri tahan asam,True,True,True
+EEG,SARAF,eeg=elektroensefalografi,eeg=elektroensefalografi,elektroensefalografi | Tindakan Lain | singkatan: eeg=elektroensefalografi,eeg=elektroensefalografi,EEG,elektroensefalografi,eeg=elektroensefalografi,True,True,True
+Hb,HEMATOLOGI,hb=hemoglobin,hb=hemoglobin,hemoglobin | Laboratorium | singkatan: hb=hemoglobin,hb=hemoglobin,Hb F,hemoglobin f,hb=hemoglobin,True,True,True

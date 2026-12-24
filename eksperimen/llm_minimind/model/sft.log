@@ -5,3 +5,27 @@ parameter: 6.66 M
 [transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
   1.50 s/langkah -> total 4000 langkah (~2.48 epoch)
   langkah 200/4000 ep 0 loss 0.579 lr 4.97e-04 293s
+  langkah 400/4000 ep 0 loss 0.285 lr 4.89e-04 591s
+  langkah 600/4000 ep 0 loss 0.123 lr 4.76e-04 921s
+  langkah 800/4000 ep 0 loss 0.184 lr 4.57e-04 1233s
+  langkah 1000/4000 ep 0 loss 0.152 lr 4.34e-04 1490s
+  ** val loss 0.2038
+  langkah 1200/4000 ep 0 loss 0.136 lr 4.07e-04 1735s
+  langkah 1400/4000 ep 0 loss 0.104 lr 3.77e-04 1981s
+  langkah 1600/4000 ep 0 loss 0.137 lr 3.45e-04 2214s
+  langkah 1800/4000 ep 1 loss 0.099 lr 3.10e-04 2486s
+  langkah 2000/4000 ep 1 loss 0.106 lr 2.75e-04 2780s
+  ** val loss 0.1497
+  langkah 2200/4000 ep 1 loss 0.103 lr 2.40e-04 3107s
+  langkah 2400/4000 ep 1 loss 0.084 lr 2.06e-04 3403s
+  langkah 2600/4000 ep 1 loss 0.110 lr 1.73e-04 3708s
+  langkah 2800/4000 ep 1 loss 0.113 lr 1.43e-04 4005s
+  langkah 3000/4000 ep 1 loss 0.051 lr 1.16e-04 4317s
+  ** val loss 0.1244
+  langkah 3200/4000 ep 1 loss 0.083 lr 9.31e-05 4651s
+  langkah 3400/4000 ep 2 loss 0.052 lr 7.46e-05 4963s
+  langkah 3600/4000 ep 2 loss 0.054 lr 6.11e-05 5251s
+  langkah 3800/4000 ep 2 loss 0.047 lr 5.28e-05 5502s
+  langkah 4000/4000 ep 2 loss 0.044 lr 5.00e-05 5770s
+  ** val loss 0.1193
+selesai -> /home/user/ScrapingTest/eksperimen/llm_minimind/model/sft.pt

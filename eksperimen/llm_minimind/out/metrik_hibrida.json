@@ -1,0 +1,43 @@
+{
+ "n_val": 6000,
+ "H-aturan": {
+  "ambang_dari_val": 0.91,
+  "akurasi_val": 78.2,
+  "uji_semua": 77.0,
+  "uji_konsep_dilihat": 84.1,
+  "uji_konsep_baru": 72.0,
+  "porsi_uji_pakai_tfidf": 36.9
+ },
+ "H-llm": {
+  "ambang_dari_val": 0.91,
+  "akurasi_val": 85.0,
+  "uji_semua": 83.7,
+  "uji_konsep_dilihat": 87.2,
+  "uji_konsep_baru": 81.2,
+  "porsi_uji_pakai_tfidf": 36.9
+ },
+ "val_tunggal": {
+  "llm": 84.2,
+  "tfidf": 45.2,
+  "aturan": 73.6
+ },
+ "bootstrap_RS_selisih_pp (l=LLM, a=H-aturan, h=H-LLM)": {
+  "l-a": [
+   4.3,
+   7.3,
+   12.4
+  ],
+  "h-a": [
+   3.7,
+   6.5,
+   11.3
+  ],
+  "l-h": [
+   -0.4,
+   0.7,
+   1.8
+  ],
+  "rs_llm_lebih_baik_dari_H-aturan": 31,
+  "rs_H-aturan_lebih_baik": 3
+ }
+}
