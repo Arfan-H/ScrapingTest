@@ -1,0 +1,8 @@
+{
+ "seed": 20261224,
+ "n_rs": 342,
+ "n_rs_uji": 34,
+ "n_rs_val": 17,
+ "n_nama_gold_teks": 400,
+ "n_nama_gold_norm": 400
+}
