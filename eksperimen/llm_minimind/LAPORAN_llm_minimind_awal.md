@@ -22,6 +22,10 @@ acuan itu pada RS yang tidak pernah dilihat, **bukan** ketepatan sebenarnya. Ket
   - Pada subset SC/DC (n=40), benar 92,5% (TF-IDF 80,0%).
   - Probe buatan: LLM 18/20 benar, TF-IDF 16/20, aturan regex 19/20.
   - LLM benar untuk `Pemberian obat SC` → subkutan, kasus yang dilewatkan regex `normalisasi.py`.
+- **Terhadap nama baku v1.1** (gabung varian ejaan; label berubah pada 3,0% baris uji), tanpa melatih ulang:
+  - LLM (dipetakan v1→v1.1) 83,1%, gabungan tanpa LLM 75,8%, TF-IDF NN 38,5%.
+  - Keunggulan atas gabungan tanpa LLM tetap **+7,2 poin** (IK95% 4,3–11,7).
+  - Pada konsep yang sudah dikenal, TF-IDF makin unggul: 87,7% vs 81,1%.
 - **Label awal** untuk 200 pasangan gold: 89 Ya, 18 Tidak, 93 Tidak yakin. File-nya terpisah, dan lembar gold asli
   tidak diubah.
 
@@ -103,6 +107,48 @@ acuan itu pada RS yang tidak pernah dilihat, **bukan** ketepatan sebenarnya. Ket
 - Per RS: LLM > TF-IDF di 34/34 RS (median 86,7 vs 42,7); LLM > H-aturan di 31/34 RS.
 - Hibrida H-LLM sedikit lebih baik di validasi (85,0 vs 84,2), tetapi tidak di uji. Ambang belum stabil.
 
+### Evaluasi ulang terhadap nama baku v1.1 (`eksperimen/nama_baku/out_v2/`, `evaluasi_v11.py`)
+v1.1 menggabungkan konsep v1 yang terpecah karena varian ejaan. Setiap konsep v1 dipetakan ke tepat satu konsep
+v1.1, jadi baris uji yang sama (34 RS, 23.523 nama) cukup diberi label ulang.
+- Nama baku acuan berubah pada **704 baris uji (3,0%)**.
+- Porsi konsep uji yang sudah dikenal naik dari 41,3% ke 43,3%.
+
+Varian metode:
+- **LLM tidak dilatih ulang**; target latihnya tetap v1.
+- **LLM dipetakan**: nama baku v1 hasil LLM diganti nama baku v1.1-nya, memakai kamus yang dibangun dari baris
+  latih saja.
+- **TF-IDF NN** mengambil label v1.1 dari tetangga latihnya.
+- **Ambang hibrida** dipilih ulang di RS validasi; hasilnya tetap 0,91.
+
+| metode | v1 semua | **v1.1 semua** | v1.1 konsep dikenal | v1.1 konsep baru | baris berubah (704): v1 → v1.1 |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF NN | 37,5 | 38,5 | **87,7** | 0,9 | 39,2 → **65,8** |
+| aturan `normalisasi.py` | 74,1 | 71,7 | 68,1 | 74,5 | 80,3 → 0,0 |
+| H-aturan (tanpa LLM) | 77,0 | 75,8 | 81,0 | 71,8 | 79,4 → 36,2 |
+| LLM (keluaran mentah) | 84,4 | 82,0 | 78,7 | 84,5 | 83,7 → 2,4 |
+| **LLM dipetakan v1→v1.1** | – | **83,1** | 81,1 | 84,5 | – → 37,2 |
+| H-LLM (TF-IDF ≥ 0,91, selain itu LLM dipetakan) | 83,7 | 82,5 | 84,3 | 81,1 | 83,5 → 41,1 |
+
+- **Kesimpulan tidak berubah.**
+  - LLM (dipetakan) − H-aturan = **+7,2 poin** (IK95% bootstrap per RS 4,3–11,7); LLM unggul di 31/34 RS.
+  - LLM − TF-IDF NN = +44,5 poin (35,3–53,8).
+  - LLM − H-LLM = +0,6 poin (−0,5–1,7): tidak berbeda nyata.
+- **Pada konsep yang sudah dikenal, TF-IDF makin unggul** (87,7 vs 81,1).
+  - TF-IDF tinggal mengambil label baru tetangganya, sehingga baris yang labelnya berubah justru naik (39 → 66%).
+  - LLM menghasilkan bentuk ejaan yang dipelajarinya dari v1. Pemetaan dari kamus latih hanya memulihkan 37% baris
+    yang berubah.
+  - Aturan murni turun ke 0% di baris itu, karena v1.1 memang memilih ejaan lain sebagai nama baku.
+- **Kategori v1.1:** LLM 85,6 vs TF-IDF 75,1. Pada konsep dikenal: 86,4 vs 94,3.
+- **Metrik longgar "kunci konsep acuan"**: keluaran dianggap benar bila sama dengan nama baku atau salah satu kunci
+  anggota konsep acuan.
+  - Hasil v1.1: LLM 90,1 (konsep dikenal 96,1), aturan 80,5, H-aturan 80,3, TF-IDF 38,5 (87,7); hampir sama dengan
+    v1.
+  - Hati-hati: metrik ini ikut membenarkan keluaran yang sama dengan kunci baris itu sendiri (kunci dibangun dari
+    semua RS). Jadi ia mengukur apakah normalisasinya rapi, **bukan** kemampuan menautkan ke konsep lain.
+  - Untuk menautkan, angka TF-IDF dan LLM pada "konsep dikenal" di tabel atas lebih tepat dipakai.
+- **Penyebab utama turunnya skor LLM di v1.1 adalah target latih v1.** SFT ulang dengan target v1.1 (~1,5 jam CPU)
+  kemungkinan menutup sebagian selisih di baris yang berubah. Ini belum dijalankan.
+
 ### Singkatan
 | subset | n | medan singkatan LLM | TF-IDF | nama baku LLM | TF-IDF |
 |---|---:|---:|---:|---:|---:|
@@ -158,10 +204,9 @@ sama pada 92 pasangan; korelasi kemiripan LLM vs cos TF-IDF 0,42. Catatan:
   berlabel Laboratorium).
 - **Konsep acuan dibangun dari semua RS**, termasuk RS uji. Ini bukan kebocoran ke model (model tidak melihat baris
   RS uji), tetapi pembagian "konsep dikenal/baru" bergantung pada pengelompokan itu.
-- **Acuan memakai nama baku v1** (`eksperimen/nama_baku/out/`). Sesi lain kemudian menambah **v1.1**
-  (`out_v2/`), yang menggabungkan konsep terpecah karena ejaan (161.016 → 154.943 konsep). Sebagian "galat" LLM dan
-  TF-IDF di sini adalah beda ejaan yang di v1.1 menjadi satu konsep, jadi skor terhadap v1.1 kemungkinan naik untuk
-  keduanya. Ini belum diukur.
+- **Pelatihan memakai nama baku v1** (`eksperimen/nama_baku/out/`). Evaluasi terhadap v1.1 (`out_v2/`) sudah
+  dilakukan (bagian di atas) tanpa melatih ulang. Hasilnya, skor LLM turun 1–2 poin, TF-IDF naik 1 poin, dan
+  kesimpulan tidak berubah.
 - **Lingkup terbatas.** Satu seed, satu ukuran model, anggaran CPU ~2,5 jam. Belum ada uji variasi seed, ukuran,
   atau pretrain vs tanpa pretrain. Kontribusi pretrain belum diukur terpisah.
 - **Gold pasangan dari dokumen pengembangan.** Pasangan gold diambil dari dokumen pengembangan, jadi set itu untuk
@@ -188,7 +233,9 @@ sama pada 92 pasangan; korelasi kemiripan LLM vs cos TF-IDF 0,42. Catatan:
 | `latih_tokenizer.py`, `latih.py` | tokenizer MiniMind; pretrain/SFT CPU |
 | `evaluasi.py`, `hibrida.py` | uji per RS, baseline, probe singkatan, label awal gold; hibrida dengan ambang dari validasi |
 | `model/` | tokenizer, `pretrain.pt`, `sft.pt` (26 MB), log |
-| `out/metrik.json`, `out/metrik_hibrida.json` | angka laporan ini |
+| `evaluasi_v11.py` | evaluasi ulang terhadap nama baku v1.1 (berdampingan dengan v1) |
+| `out/metrik.json`, `out/metrik_hibrida.json`, `out/metrik_v11.json` | angka laporan ini |
+| `out/hasil_uji_v11.csv.gz`, `out/hasil_val_llm.csv.gz` | label v1.1 + prediksi per nama uji; keluaran LLM di 6.000 nama validasi |
 | `out/hasil_uji.csv.gz` | prediksi per nama uji (LLM, TF-IDF, aturan) |
 | `out/probe_singkatan.csv`, `out/label_awal_gold_pasangan_v1.xlsx` | probe singkatan; label awal gold |
 
@@ -200,4 +247,5 @@ python eksperimen/llm_minimind/latih_tokenizer.py
 python eksperimen/llm_minimind/latih.py pretrain --menit 45
 python eksperimen/llm_minimind/latih.py sft --menit 100 --dari model/pretrain.pt
 python eksperimen/llm_minimind/evaluasi.py && python eksperimen/llm_minimind/hibrida.py
+python eksperimen/llm_minimind/evaluasi_v11.py
 ```
