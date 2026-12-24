@@ -80,10 +80,65 @@ def mirip(a, b):
     return difflib.SequenceMatcher(None, str(a), str(b)).ratio()
 
 
+RX_ANGKA = re.compile(r"\d+")
+
+
+def angka(s):
+    """Angka bermakna dalam nama ternormalisasi (nomor urut di awal nama diabaikan)."""
+    return sorted(RX_ANGKA.findall(re.sub(r"^\s*\d+[.)]?\s+", "", str(s))))
+
+
+def label_gold(model, tok, vec, L, nn):
+    """Label AWAL untuk 200 pasangan gold (nama gold tidak pernah dilatih). Disimpan terpisah; lembar asli tidak diubah.
+
+    Aturan di atas nama hasil normalisasi LLM (bukan kesamaan persis saja, yang terlalu ketat):
+      sama persis -> Ya; angka berbeda -> Tidak; kemiripan ejaan >= 0,90 -> Ya; selain itu -> Tidak yakin.
+    """
+    G = pd.read_excel(os.path.join(NB, "out", "gold_pasangan_v1.xlsx"), sheet_name="nilai_pasangan")
+    na, nb_ = G.nama_a.astype(str).map(tanpa_harga), G.nama_b.astype(str).map(tanpa_harga)
+    ra = generate_greedy(model, tok, [teks_user(n, "") for n in na])
+    rb = generate_greedy(model, tok, [teks_user(n, "") for n in nb_])
+    ia, _ = nn(na); ib, _ = nn(nb_)
+    cos = np.asarray((vec.transform(na).multiply(vec.transform(nb_))).sum(1)).ravel()
+    O = G[["no", "id", "nama_a", "kategori_a", "nama_b", "kategori_b"]].copy()
+    O["llm_baku_a"] = [urai(r)[0] for r in ra]; O["llm_baku_b"] = [urai(r)[0] for r in rb]
+    O["llm_kat_a"] = [urai(r)[1] for r in ra]; O["llm_kat_b"] = [urai(r)[1] for r in rb]
+    O["llm_mirip_baku"] = [round(mirip(x, y), 3) for x, y in zip(O.llm_baku_a, O.llm_baku_b)]
+    O["llm_sama_persis"] = [sama(x, y) for x, y in zip(O.llm_baku_a, O.llm_baku_b)]
+    O["tfidf_cos_ab"] = cos.round(3)
+    O["tfidf_baku_a"] = L.nama_baku.values[ia]; O["tfidf_baku_b"] = L.nama_baku.values[ib]
+    O["tfidf_tetangga_sama"] = O.tfidf_baku_a == O.tfidf_baku_b
+    lab, why = [], []
+    for r in O.itertuples():
+        if r.llm_sama_persis:
+            lab.append("Ya"); why.append("nama hasil normalisasi LLM identik")
+        elif angka(r.llm_baku_a) != angka(r.llm_baku_b):
+            lab.append("Tidak"); why.append(f"angka berbeda {angka(r.llm_baku_a)} vs {angka(r.llm_baku_b)}")
+        elif r.llm_mirip_baku >= 0.90:
+            lab.append("Ya"); why.append("beda ejaan/kata kecil (kemiripan >= 0,90)")
+        else:
+            lab.append("Tidak yakin"); why.append("perlu ditinjau manusia")
+    O["label_awal"], O["alasan"] = lab, why
+    with pd.ExcelWriter(os.path.join(OUT, "label_awal_gold_pasangan_v1.xlsx")) as xw:
+        pd.DataFrame({"catatan": [
+            "LABEL AWAL OTOMATIS - BUKAN label gold. Jangan dipakai untuk menghitung presisi model mana pun.",
+            "Sarannya: nilai lembar asli eksperimen/nama_baku/out/gold_pasangan_v1.xlsx secara BUTA dulu, baru bandingkan.",
+            "label_awal dari nama hasil normalisasi LLM MiniMind: identik -> Ya; angka berbeda -> Tidak;",
+            "  kemiripan ejaan >= 0,90 -> Ya; selain itu -> Tidak yakin. Ambang 0,90 belum dikalibrasi.",
+            "Kolom tfidf_* hanya sinyal pembanding (tetangga TF-IDF terdekat; cos = kemiripan huruf A-B).",
+            "Diketahui lemah: LLM kadang salah salin teks OCR rusak, dan tidak mengenali paket/bagian (A bagian dari B).",
+        ]}).to_excel(xw, sheet_name="catatan", index=False)
+        O.to_excel(xw, sheet_name="label_awal", index=False)
+    return {"label_awal": O.label_awal.value_counts().to_dict(),
+            "llm_sama_persis": int(O.llm_sama_persis.sum()), "tfidf_tetangga_sama": int(O.tfidf_tetangga_sama.sum()),
+            "korelasi_mirip_llm_vs_cos_tfidf": round(float(np.corrcoef(O.llm_mirip_baku, O.tfidf_cos_ab)[0, 1]), 3)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="model/sft.pt")
     ap.add_argument("--n_uji", type=int, default=0, help="0 = semua pasangan uji")
+    ap.add_argument("--hanya_gold", action="store_true", help="hanya perbarui label awal gold di metrik.json")
     a = ap.parse_args()
     torch.set_num_threads(os.cpu_count())
     U = pd.read_csv(os.path.join(HERE, "data", "pasangan_sft.csv.gz"), keep_default_na=False)
@@ -110,6 +165,15 @@ def main():
             S = (Xq[s:s + 500] @ XL.T).toarray()
             best[s:s + 500] = S.argmax(1); sim[s:s + 500] = S.max(1)
         return best, sim
+    if a.hanya_gold:
+        tok = tok_()
+        model = MiniMindForCausalLM(MiniMindConfig(**KONFIG))
+        model.load_state_dict(torch.load(os.path.join(HERE, a.model), map_location="cpu")); model.eval()
+        M = json.load(open(os.path.join(OUT, "metrik.json")))
+        M["gold_label_awal"] = label_gold(model, tok, vec, L, nn)
+        json.dump(M, open(os.path.join(OUT, "metrik.json"), "w"), indent=1, ensure_ascii=False)
+        print(json.dumps(M["gold_label_awal"], indent=1, ensure_ascii=False))
+        return
     b, sim = nn(T.nama_asli)
     T["tfidf_baku"], T["tfidf_kat"], T["tfidf_sk"], T["tfidf_sim"] = L.nama_baku.values[b], L.kategori.values[b], L.singkatan.values[b], sim
     print(f"TF-IDF selesai {time.time()-t0:.0f}s")
@@ -190,36 +254,7 @@ def main():
     pr.to_csv(os.path.join(OUT, "probe_singkatan.csv"), index=False)
     M["probe_singkatan"] = {m: f"{int(pr[f'{m}_benar'].sum())}/{len(pr)}" for m in ["llm", "tfidf", "aturan"]}
 
-    # ---------------- label awal 200 pasangan gold (tidak pernah dilatih) ----------------
-    G = pd.read_excel(os.path.join(NB, "out", "gold_pasangan_v1.xlsx"), sheet_name="nilai_pasangan")
-    na, nb_ = G.nama_a.astype(str).map(tanpa_harga), G.nama_b.astype(str).map(tanpa_harga)
-    ra = generate_greedy(model, tok, [teks_user(n, "") for n in na])
-    rb = generate_greedy(model, tok, [teks_user(n, "") for n in nb_])
-    ia, sa = nn(na); ib, sb = nn(nb_)
-    cos = np.asarray((vec.transform(na).multiply(vec.transform(nb_))).sum(1)).ravel()
-    O = G[["no", "id", "nama_a", "kategori_a", "nama_b", "kategori_b"]].copy()
-    O["llm_baku_a"] = [urai(r)[0] for r in ra]; O["llm_baku_b"] = [urai(r)[0] for r in rb]
-    O["llm_kat_a"] = [urai(r)[1] for r in ra]; O["llm_kat_b"] = [urai(r)[1] for r in rb]
-    O["llm_mirip_baku"] = [round(mirip(x, y), 3) for x, y in zip(O.llm_baku_a, O.llm_baku_b)]
-    O["label_llm"] = np.where([sama(x, y) for x, y in zip(O.llm_baku_a, O.llm_baku_b)], "Ya", "Tidak")
-    O["tfidf_cos_ab"] = cos.round(3)
-    O["tfidf_baku_a"] = L.nama_baku.values[ia]; O["tfidf_baku_b"] = L.nama_baku.values[ib]
-    O["label_tfidf"] = np.where(O.tfidf_baku_a == O.tfidf_baku_b, "Ya", "Tidak")
-    O["sepakat"] = O.label_llm == O.label_tfidf
-    O["label_awal"] = np.where(O.sepakat, O.label_llm, "Tidak yakin")
-    O["keyakinan"] = np.where(O.sepakat, "kedua model sepakat", "model berbeda - tinjau")
-    with pd.ExcelWriter(os.path.join(OUT, "label_awal_gold_pasangan_v1.xlsx")) as xw:
-        pd.DataFrame({"catatan": [
-            "LABEL AWAL OTOMATIS - BUKAN label gold. Jangan dipakai untuk menghitung presisi model mana pun.",
-            "label_llm: Ya bila LLM MiniMind memberi nama baku identik untuk A dan B.",
-            "label_tfidf: Ya bila tetangga TF-IDF terdekat A dan B punya nama baku identik.",
-            "label_awal: label bila keduanya sepakat; 'Tidak yakin' bila berbeda (prioritas tinjau).",
-            "Penilai sebaiknya menilai lembar asli gold_pasangan_v1.xlsx secara buta dulu, baru membandingkan.",
-        ]}).to_excel(xw, sheet_name="catatan", index=False)
-        O.to_excel(xw, sheet_name="label_awal", index=False)
-    M["gold_label_awal"] = {"llm_Ya": int((O.label_llm == "Ya").sum()), "tfidf_Ya": int((O.label_tfidf == "Ya").sum()),
-                            "sepakat": int(O.sepakat.sum()), "label_awal": O.label_awal.value_counts().to_dict(),
-                            "korelasi_mirip_llm_vs_cos_tfidf": round(float(np.corrcoef(O.llm_mirip_baku, O.tfidf_cos_ab)[0, 1]), 3)}
+    M["gold_label_awal"] = label_gold(model, tok, vec, L, nn)
     json.dump(M, open(os.path.join(OUT, "metrik.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(M, indent=1, ensure_ascii=False))
 

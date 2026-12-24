@@ -1,0 +1,134 @@
+latih 246053 uji 23523 RS uji 34 dokumen uji 64
+TF-IDF selesai 226s
+/usr/local/lib/python3.13/site-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+LLM generate 23523 dalam 180s
+{
+ "semua": {
+  "n": 23523,
+  "llm_baku_tepat": 84.4,
+  "llm_baku_mirip": 97.5,
+  "tfidf_baku_tepat": 37.5,
+  "tfidf_baku_mirip": 80.4,
+  "aturan_baku_tepat": 74.1,
+  "aturan_baku_mirip": 97.2,
+  "llm_kat_tepat": 86.0,
+  "llm_singkatan_tepat": 99.6,
+  "tfidf_kat_tepat": 74.8,
+  "tfidf_singkatan_tepat": 99.0,
+  "batas_atas_tfidf (nama_baku ada di latih)": 41.9
+ },
+ "konsep pernah dilihat": {
+  "n": 9725,
+  "llm_baku_tepat": 83.9,
+  "llm_baku_mirip": 97.1,
+  "tfidf_baku_tepat": 89.5,
+  "tfidf_baku_mirip": 97.1,
+  "aturan_baku_tepat": 73.0,
+  "aturan_baku_mirip": 95.7,
+  "llm_kat_tepat": 87.7,
+  "llm_singkatan_tepat": 99.8,
+  "tfidf_kat_tepat": 95.1,
+  "tfidf_singkatan_tepat": 99.6,
+  "batas_atas_tfidf (nama_baku ada di latih)": 100.0
+ },
+ "konsep baru": {
+  "n": 13798,
+  "llm_baku_tepat": 84.8,
+  "llm_baku_mirip": 97.8,
+  "tfidf_baku_tepat": 0.9,
+  "tfidf_baku_mirip": 68.7,
+  "aturan_baku_tepat": 74.9,
+  "aturan_baku_mirip": 98.3,
+  "llm_kat_tepat": 84.8,
+  "llm_singkatan_tepat": 99.4,
+  "tfidf_kat_tepat": 60.5,
+  "tfidf_singkatan_tepat": 98.5,
+  "batas_atas_tfidf (nama_baku ada di latih)": 1.0
+ },
+ "nama asli pernah dilihat": {
+  "n": 7472,
+  "llm_baku_tepat": 95.2,
+  "llm_baku_mirip": 99.1,
+  "tfidf_baku_tepat": 96.9,
+  "tfidf_baku_mirip": 99.2,
+  "aturan_baku_tepat": 86.3,
+  "aturan_baku_mirip": 98.0,
+  "llm_kat_tepat": 87.7,
+  "llm_singkatan_tepat": 99.9,
+  "tfidf_kat_tepat": 96.3,
+  "tfidf_singkatan_tepat": 100.0,
+  "batas_atas_tfidf (nama_baku ada di latih)": 99.3
+ },
+ "nama asli baru": {
+  "n": 16051,
+  "llm_baku_tepat": 79.4,
+  "llm_baku_mirip": 96.8,
+  "tfidf_baku_tepat": 9.9,
+  "tfidf_baku_mirip": 71.7,
+  "aturan_baku_tepat": 68.5,
+  "aturan_baku_mirip": 96.8,
+  "llm_kat_tepat": 85.2,
+  "llm_singkatan_tepat": 99.4,
+  "tfidf_kat_tepat": 64.7,
+  "tfidf_singkatan_tepat": 98.5,
+  "batas_atas_tfidf (nama_baku ada di latih)": 15.2
+ },
+ "ada singkatan": {
+  "n": 717,
+  "llm_baku_tepat": 80.2,
+  "llm_baku_mirip": 96.4,
+  "tfidf_baku_tepat": 50.3,
+  "tfidf_baku_mirip": 84.1,
+  "aturan_baku_tepat": 67.6,
+  "aturan_baku_mirip": 96.3,
+  "llm_kat_tepat": 90.2,
+  "llm_singkatan_tepat": 96.8,
+  "tfidf_kat_tepat": 79.5,
+  "tfidf_singkatan_tepat": 84.0,
+  "batas_atas_tfidf (nama_baku ada di latih)": 57.3
+ },
+ "sc/dc berkonteks": {
+  "n": 40,
+  "llm_baku_tepat": 62.5,
+  "llm_baku_mirip": 93.2,
+  "tfidf_baku_tepat": 30.0,
+  "tfidf_baku_mirip": 83.5,
+  "aturan_baku_tepat": 35.0,
+  "aturan_baku_mirip": 91.9,
+  "llm_kat_tepat": 85.0,
+  "llm_singkatan_tepat": 92.5,
+  "tfidf_kat_tepat": 72.5,
+  "tfidf_singkatan_tepat": 80.0,
+  "batas_atas_tfidf (nama_baku ada di latih)": 52.5
+ },
+ "makro_per_RS": {
+  "n_rs": 34,
+  "llm_median": 86.7,
+  "tfidf_median": 42.7,
+  "rs_llm_lebih_baik": 34,
+  "rs_tfidf_lebih_baik": 0
+ },
+ "selisih_llm_tfidf_baku_pp_CI95_bootstrap_RS": [
+  37.9,
+  46.7,
+  55.8
+ ],
+ "probe_singkatan": {
+  "llm": "18/20",
+  "tfidf": "16/20",
+  "aturan": "19/20"
+ },
+ "gold_label_awal": {
+  "llm_Ya": 24,
+  "tfidf_Ya": 92,
+  "sepakat": 114,
+  "label_awal": {
+   "Tidak": 99,
+   "Tidak yakin": 86,
+   "Ya": 15
+  },
+  "korelasi_mirip_llm_vs_cos_tfidf": 0.418
+ }
+}
