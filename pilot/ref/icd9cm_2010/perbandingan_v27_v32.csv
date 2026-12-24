@@ -1,0 +1,91 @@
+kode,status,deskripsi_v27,deskripsi_v32
+00.55,deskripsi pendek berubah,Ins d-e peripheral stent,Ins d-e stent oth periph
+00.56,deskripsi pendek berubah,Ins/rep impl sensor lead,Ins/rep sens-crd/vsl mtr
+00.60,hanya v32 (kode baru FY2011-FY2015),,Ins d-e stnt sup fem art
+00.61,deskripsi pendek berubah,Perc angio precereb vess,Perc angio extracran ves
+00.64,deskripsi pendek berubah,Perc ins precereb stent,Perc ins extracran stent
+00.66,deskripsi pendek berubah,PTCA or coronary ather,PTCA
+00.95,hanya v32 (kode baru FY2011-FY2015),,Injct/infus glucarpidase
+00.96,hanya v32 (kode baru FY2011-FY2015),,Infusion 4F-PCC
+01.20,hanya v32 (kode baru FY2011-FY2015),,Imp/repl brain pulse gen
+01.29,hanya v32 (kode baru FY2011-FY2015),,Rem brain pulse generatr
+02.2,hanya v27 (dihapus/diganti setelah 2010),Ventriculostomy,
+02.21,hanya v32 (kode baru FY2011-FY2015),,Insert/replace EVD
+02.22,hanya v32 (kode baru FY2011-FY2015),,Intrcran vent shunt/anas
+02.39,deskripsi pendek berubah,Other ventricular shunt,Vent shunt extracran NEC
+12.67,hanya v32 (kode baru FY2011-FY2015),,Insert aqueous drain dev
+14.81,hanya v32 (kode baru FY2011-FY2015),,Imp epiretinal prosth
+14.82,hanya v32 (kode baru FY2011-FY2015),,Rem epiretinal prosth
+14.83,hanya v32 (kode baru FY2011-FY2015),,Rev/repl epiretinal pros
+17.53,hanya v32 (kode baru FY2011-FY2015),,Perc ather extracran vsl
+17.54,hanya v32 (kode baru FY2011-FY2015),,Perc ather intracran vsl
+17.55,hanya v32 (kode baru FY2011-FY2015),,Translum cor atherectomy
+17.56,hanya v32 (kode baru FY2011-FY2015),,Ather oth non-cor vessel
+17.71,hanya v32 (kode baru FY2011-FY2015),,Non-coronary IFVA
+17.81,hanya v32 (kode baru FY2011-FY2015),,Insert antimicrobial env
+32.27,hanya v32 (kode baru FY2011-FY2015),,"Brnc thrmplsty,ablt mscl"
+35.05,hanya v32 (kode baru FY2011-FY2015),,Endovas repl aortc valve
+35.06,hanya v32 (kode baru FY2011-FY2015),,Trnsapcl rep aortc valve
+35.07,hanya v32 (kode baru FY2011-FY2015),,Endovas repl pulm valve
+35.08,hanya v32 (kode baru FY2011-FY2015),,Trnsapcl repl pulm valve
+35.09,hanya v32 (kode baru FY2011-FY2015),,Endovas repl uns hrt vlv
+35.20,deskripsi pendek berubah,Replace heart valve NOS,Opn/oth rep hrt vlv NOS
+35.21,deskripsi pendek berubah,Replace aort valv-tissue,Opn/oth rep aort vlv-tis
+35.22,deskripsi pendek berubah,Replace aortic valve NEC,Opn/oth rep aortic valve
+35.23,deskripsi pendek berubah,Replace mitr valv-tissue,Opn/oth rep mtrl vlv-tis
+35.24,deskripsi pendek berubah,Replace mitral valve NEC,Opn/oth rep mitral valve
+35.25,deskripsi pendek berubah,Replace pulm valv-tissue,Opn/oth rep pulm vlv-tis
+35.26,deskripsi pendek berubah,Replace pulmon valve NEC,Opn/oth repl pul valve
+35.27,deskripsi pendek berubah,Replace tric valv-tissue,Opn/oth rep tcspd vlv-ts
+35.28,deskripsi pendek berubah,Replace tricusp valv NEC,Opn/oth repl tcspd valve
+35.96,deskripsi pendek berubah,Perc heart valvuloplasty,Perc balloon valvuplasty
+35.97,hanya v32 (kode baru FY2011-FY2015),,Perc mtrl vlv repr w imp
+37.34,deskripsi pendek berubah,Exc/dest hrt les other,"Exc/des hrt les,endovasc"
+37.36,deskripsi pendek berubah,Exc left atrial appendag,"Exc,destrct,exclus LAA"
+37.37,hanya v32 (kode baru FY2011-FY2015),,"Exc/dest hrt les, thrspc"
+38.26,hanya v32 (kode baru FY2011-FY2015),,Insrt prsr snsr w/o lead
+38.97,hanya v32 (kode baru FY2011-FY2015),,CV cath plcmt w guidance
+39.71,deskripsi pendek berubah,Endo impl grft abd aorta,Endo imp oth grf abd aor
+39.72,deskripsi pendek berubah,Endovasc embol head ves,Endovasc embol hd/nk ves
+39.77,hanya v32 (kode baru FY2011-FY2015),,Temp endovsc occls vessl
+39.78,hanya v32 (kode baru FY2011-FY2015),,Endovas impln grft aorta
+39.8,hanya v27 (dihapus/diganti setelah 2010),Cartd body/sinus/vasc op,
+39.81,hanya v32 (kode baru FY2011-FY2015),,"Imp crtd sinus stm,totl"
+39.82,hanya v32 (kode baru FY2011-FY2015),,Imp/rep crtd sinus lead
+39.83,hanya v32 (kode baru FY2011-FY2015),,Imp/rep crtd sinus gnrtr
+39.84,hanya v32 (kode baru FY2011-FY2015),,Rev crtd sinus stm leads
+39.85,hanya v32 (kode baru FY2011-FY2015),,Rev crtd sinus pulse gen
+39.86,hanya v32 (kode baru FY2011-FY2015),,"Rem crtd sinus stm, totl"
+39.87,hanya v32 (kode baru FY2011-FY2015),,Rem crtd sinus stm lead
+39.88,hanya v32 (kode baru FY2011-FY2015),,Rem crtd sinus pulse gen
+39.89,hanya v32 (kode baru FY2011-FY2015),,Oth cartd body/sinus op
+43.82,hanya v32 (kode baru FY2011-FY2015),,Lap vertical gastrectomy
+43.89,deskripsi pendek berubah,Partial gastrectomy NEC,Opn/oth part gastrectomy
+68.24,hanya v32 (kode baru FY2011-FY2015),,Uterine art emb w coils
+68.25,hanya v32 (kode baru FY2011-FY2015),,Uterine art emb w/o coil
+81.02,deskripsi pendek berubah,Other cervical fus ant,Oth cerv fusion ant/ant
+81.03,deskripsi pendek berubah,Other cervical fus post,Ot cerv fusion post/post
+81.04,deskripsi pendek berubah,Dorsal/dorsolum fus ant,Drsl/drslumb fus ant/ant
+81.05,deskripsi pendek berubah,Dorsal/dorsolum fus post,Drsl/dslmb fus post/post
+81.06,deskripsi pendek berubah,Lumbar/lumbosac fus ant,Lumb/lmbosac fus ant/ant
+81.07,deskripsi pendek berubah,Lumbar/lumbosac fus lat,Lmb/lmbsac fus post/post
+81.08,deskripsi pendek berubah,Lumbar/lumbosac fus post,Lumb/lmbsac fus ant/post
+81.32,deskripsi pendek berubah,Refusion of oth cerv ant,Refus oth cervcl ant/ant
+81.33,deskripsi pendek berubah,Refus of oth cerv post,Refus oth cerv post/post
+81.34,deskripsi pendek berubah,Refusion of dorsal ant,Refus drs/drslmb ant/ant
+81.35,deskripsi pendek berubah,Refusion of dorsal post,Refus drs/drslmb pst/pst
+81.36,deskripsi pendek berubah,Refusion of lumbar ant,Refus lmb/lmbsac ant/ant
+81.37,deskripsi pendek berubah,Refusion of lumbar lat,Refus lmb/lmbsac pst/pst
+81.38,deskripsi pendek berubah,Refusion of lumbar post,Refus lmb/lmbsc ant/post
+81.80,deskripsi pendek berubah,Total shoulder replace,Oth totl shouldr replace
+81.88,hanya v32 (kode baru FY2011-FY2015),,Rvrs totl shldr replacmt
+83.21,deskripsi pendek berubah,Soft tissue biopsy,Open biopsy soft tissue
+84.94,hanya v32 (kode baru FY2011-FY2015),,Ins strn fix w rgd plate
+85.55,hanya v32 (kode baru FY2011-FY2015),,Fat graft to breast
+86.11,deskripsi pendek berubah,Skin & subq biopsy,Closed bx skin/subq tiss
+86.87,hanya v32 (kode baru FY2011-FY2015),,Fat grft skin/subq tiss
+86.90,hanya v32 (kode baru FY2011-FY2015),,Ext fat for grft/banking
+86.95,deskripsi pendek berubah,Ins/repl dual pulse gen,Ins/re pls gn no rechrg
+86.98,deskripsi pendek berubah,"Ins/rep 2 pul gen,rechrg","Ins/rep mul pul gn,rechg"
+88.59,deskripsi pendek berubah,Intra-op fluor vasc angi,Intraop cor flr vas angi
+99.14,deskripsi pendek berubah,Inj/infus gamma globulin,Injct/inf immunoglobulin
