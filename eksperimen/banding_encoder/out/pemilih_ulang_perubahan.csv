@@ -2,12 +2,11 @@ arah,kueri,sebelum,sesudah,alasan_coret
 salah jadi benar,pasang tampon bellocq,tampon bellocq,pasang tampon bellocq posterior tindakan,kata satu sisi
 salah jadi benar,ambulance dengan dokter,ambulance dengan dokter umum,ambulance dengan perawat dan dokter,kata kontras
 salah jadi benar,magang psikologi umum,magang psikologi,magang psikologi umum org mgg,kata kontras
-salah jadi benar,v.lumbosacral ap lateral,v.lumbosacral ap lat,v. lumbosacral ap lateral,kata kontras
+benar jadi salah,foto ankle ap,foto ankle ap lat,(konsep baru),kata kontras
 salah jadi benar,jahit luka 5 10 cm,jahit luka > 10 cm,jahit luka 5 10,angka berbeda
 salah jadi benar,ct scan pemeriksaan extremitas bawah,ct scan extremitas pemeriksaan atas bawah,ct scan extremitas bawah,kata kontras
 salah jadi benar,miringotomi aspirasi telinga tengah,miringotomi i aspirasi telinga tengah,miringotomi aspirasi telinga,kata kontras
 salah jadi benar,lrigasi sinus unilateral,lrigasi sinus,iriga si sinus unilateral,kata kontras
-salah jadi benar,cranium lat,cranium ap lat,cranium,kata kontras
 salah jadi benar,depigmentasi gingiva,depigmentasi gingiva i regio,ablasi depigmentasi gingiva per tindakan,kata kontras
 salah jadi benar,gigi lengkap 1 rahang,gigi lengkap satu rahang,gigi tiruan lengkap 1 rahang,angka berbeda
 salah jadi benar,perawatan jenazah tindakan,perawatan jenazah anak tindakan,perawatan jenazah,kata satu sisi
@@ -26,13 +25,12 @@ salah jadi benar,vertebrae lumbalis ap lat,vertebrae lumbalis,vertebrae lumbal a
 salah jadi benar,colostomy per laparatomy,colostomy dengan laparatomy la,colostomy dangan laparatomy,kata satu sisi
 salah jadi benar,angkat jahitan 1 5,angkat jahitan < 5,angkat jahitan 1 s d 5,angka berbeda
 salah jadi benar,1g g anti toxoplasma,anti toxoplasma lg g,aviditas anti toxoplasma 1g g,analit/spesimen satu sisi
-salah jadi benar,pelvis lat,pelvis ap lat,pelvis,kata kontras
-salah jadi benar,vert. thoracal lat,vert. thoracal ap lat,vert. thoracal,kata kontras
 salah jadi benar,kelas 3 akomodasi,akomodasi kelas iii,akomodasi kamar kelas 3,angka berbeda
 salah jadi benar,ct scan genu kontras,ct scan genu dengan kontras,ct scan kontras,kata kontras
 salah jadi benar,ct abdomen atas dengan kontras,ct abdomen atas dengan kontras iv,ct scan abdomen atas dengan kontras,kata kontras
 salah jadi benar,paratiroidektomi,paratiroidektomi ga,paratiroidektomi partial,kata satu sisi
 salah jadi benar,bno polos ap,bno polos,bno ap polos tindakan,kata kontras
+benar jadi salah,sacrum cocygeus lat,sacrum cocygeus,sacrum lat,kata kontras
 salah jadi benar,release kontraktur skin graft,release kontraktur dengan skin graft,release kontrakture dan skin graft,kata kontras
 salah jadi benar,ig g anti dengue rapid,ig m ig g anti dengue rapid,ig g dengue rapid,analit/spesimen satu sisi
 salah jadi benar,kelas ii ugd rj,kelas i ii ugd rj,kelas ii ugd rj j,kata kontras
@@ -44,6 +42,7 @@ salah jadi benar,insisi abses lokal anastesi,insisi abses dengan anastesi lokal,
 salah jadi benar,ct scan pemeriksaan extremitas atas,ct scan extremitas pemeriksaan atas bawah,ct scan extremitas atas,kata kontras
 salah jadi benar,mahasiswa non kesehatan minggu orang,mahasiswa kesehatan minggu orang,mahasiswa non kesehatan,kata kontras
 salah jadi benar,cetak 2,cetak,b. cetak 2,angka berbeda
+benar jadi salah,vert. lumbal ap,vert. lumbal ap lat,vert. lumbal ap lap,kata kontras
 salah jadi benar,jenjang pendidikan s1,jenjang pendidikan d4 s1,jenjang pendidikan s1 per hari,angka berbeda
 salah jadi benar,ektraksi benda hidung dengan penyulit,ekstraksi benda hidung dengan tindakan penyulit,ekst raksi benda hidung dengan penyulit,kata kontras
 salah jadi benar,pemeriksaan neurobehaviour,2 pemeriksaan neurobehaviour,pemeriksaan neurobehavior,angka berbeda
@@ -52,6 +51,7 @@ salah jadi benar,luar kota per km pp,luar kota per km p,luar kota per km,analit/
 salah jadi benar,rekontruksi hidung telinga,rekonstruksi hidung telinga,rekontruksi telinga a,kata satu sisi
 salah jadi benar,tindakan medik operatif kecil b,tindakan medik non operatif kecil b,tindakan medik operatif kecil,kata kontras
 salah jadi benar,cucian non infeksius kg,cucian infeksius kg,cuci non infeksius kg,kata kontras
+benar jadi salah,foto femur ap,foto femur ap lat,femur ap,kata kontras
 salah jadi benar,ct scan whole abdomen abd atas bawah kontras,ct scan abdomen atas bawah dengan kontras,ct scan abd atas bawah kontras,kata kontras
 salah jadi benar,reposisi fraktur os maksila le fort,reposisi fraktur os maksila le fort 2,reposisi fraktur maksila,angka berbeda
 salah jadi benar,pengolahan darah,pengolahan darah paket,pengolahan darah prc,kata satu sisi
@@ -75,6 +75,7 @@ salah jadi benar,tendon extensor ekstremitas atas injury repair single,1 tendon 
 salah jadi benar,wrist ap dan lateral,wrist joint bilateral ap dan lateral,wrist joint ap lateral,kata satu sisi
 salah jadi benar,vertebrae lumbal 4,vertebrae lumbal,vertebrae lumbal 4 posisi,angka berbeda
 salah jadi benar,posterior lumbar interbody fusion plif posterior anterior stabilization,5 posterior lumbar interbody fusion plif posterior anterior stabilization,posterior lumbar interbody fusion plif posterior stabilisation,angka berbeda
+benar jadi salah,foto elbow joint lat,foto elbow joint d s,(konsep baru),kata kontras
 salah jadi benar,kelas is d kelas il,kelas i il,kelas d,kata kontras
 salah jadi benar,kelas akomodasi,akomodasi kelas i,akomodasi kelas ok,kata kontras
 salah jadi benar,amputasi mayor kaki diabetik atau kasus vaskuler,operasi besar ii amputasi mayor kaki diabetik atau kasus vaskular,mayor kaki diabetik atau kasus vaskular,kata kontras

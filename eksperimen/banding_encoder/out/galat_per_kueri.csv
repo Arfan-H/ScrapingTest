@@ -16,7 +16,7 @@ tfidf,e5small,ct scan nasofaring dengan kontras,ct scan nasofaring kontras,kata 
 tfidf,e5small,tmno besar dr umum,tmno bedah umum besar a,ejaan sangat mirip
 tfidf,e5small,terapi wicara kecil,terapi wicara,kata kontras
 tfidf,e5small,terapi latihan lain skoliosis osteoporosis koreksi nostur,mri terapi latihan lain skoliosis osteoporosis koreksi postur,kata kontras
-tfidf,e5small,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,kata kontras
+tfidf,e5small,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,ejaan sangat mirip
 tfidf,e5small,ringan jalan 6 me dit uji fungsi kardiorespirasi,uji fungsi kardiorespirasi ringan,angka berbeda
 tfidf,e5small,akomodasi one day care perhari,akomodasi perhari,ejaan sangat mirip
 tfidf,e5small,suction aktif slem suction,suction,ejaan sangat mirip
@@ -25,7 +25,7 @@ tfidf,e5small,ct scan leher tanpa kontras,ct- scan leher tanpa kontras,ejaan san
 tfidf,e5small,electro myografi emg,electro myografi,ejaan sangat mirip
 tfidf,e5small,biaya study banding orang,study banding orang,ejaan sangat mirip
 tfidf,e5small,pencabutan gigi dengan,pencabutan gigi anak dengan,kata satu sisi
-tfidf,e5small,v.lumbosacral ap lateral,v.lumbosacral ap lat,kata kontras
+tfidf,e5small,v.lumbosacral ap lateral,v.lumbosacral ap lat,ejaan sangat mirip
 tfidf,e5small,tonometri mata,tonometri,ejaan sangat mirip
 tfidf,e5small,pemberian tetes mata salep mata,pemberian obat tetes salep mata,ejaan sangat mirip
 tfidf,e5small,transplantasi,transplantasi sedang ga,kata satu sisi
@@ -814,7 +814,7 @@ tfidf,e5base,ct scan nasofaring dengan kontras,ct scan nasofaring kontras,kata k
 tfidf,e5base,tmno besar dr umum,tmno bedah umum besar a,ejaan sangat mirip
 tfidf,e5base,terapi wicara kecil,terapi wicara,kata kontras
 tfidf,e5base,terapi latihan lain skoliosis osteoporosis koreksi nostur,mri terapi latihan lain skoliosis osteoporosis koreksi postur,kata kontras
-tfidf,e5base,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,kata kontras
+tfidf,e5base,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,ejaan sangat mirip
 tfidf,e5base,ringan jalan 6 me dit uji fungsi kardiorespirasi,uji fungsi kardiorespirasi ringan,angka berbeda
 tfidf,e5base,akomodasi one day care perhari,akomodasi perhari,ejaan sangat mirip
 tfidf,e5base,suction aktif slem suction,suction,ejaan sangat mirip
@@ -823,7 +823,7 @@ tfidf,e5base,ct scan leher tanpa kontras,ct- scan leher tanpa kontras,ejaan sang
 tfidf,e5base,electro myografi emg,electro myografi,ejaan sangat mirip
 tfidf,e5base,biaya study banding orang,study banding orang,ejaan sangat mirip
 tfidf,e5base,pencabutan gigi dengan,pencabutan gigi anak dengan,kata satu sisi
-tfidf,e5base,v.lumbosacral ap lateral,v.lumbosacral ap lat,kata kontras
+tfidf,e5base,v.lumbosacral ap lateral,v.lumbosacral ap lat,ejaan sangat mirip
 tfidf,e5base,tonometri mata,tonometri,ejaan sangat mirip
 tfidf,e5base,pemberian tetes mata salep mata,pemberian obat tetes salep mata,ejaan sangat mirip
 tfidf,e5base,transplantasi,transplantasi sedang ga,kata satu sisi
@@ -1621,7 +1621,7 @@ tfidf,sapbert,ct scan nasofaring dengan kontras,ct scan nasofaring kontras,kata 
 tfidf,sapbert,tmno besar dr umum,tmno bedah umum besar a,ejaan sangat mirip
 tfidf,sapbert,terapi wicara kecil,terapi wicara,kata kontras
 tfidf,sapbert,terapi latihan lain skoliosis osteoporosis koreksi nostur,mri terapi latihan lain skoliosis osteoporosis koreksi postur,kata kontras
-tfidf,sapbert,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,kata kontras
+tfidf,sapbert,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,ejaan sangat mirip
 tfidf,sapbert,ringan jalan 6 me dit uji fungsi kardiorespirasi,uji fungsi kardiorespirasi ringan,angka berbeda
 tfidf,sapbert,akomodasi one day care perhari,akomodasi perhari,ejaan sangat mirip
 tfidf,sapbert,suction aktif slem suction,suction,ejaan sangat mirip
@@ -1630,7 +1630,7 @@ tfidf,sapbert,ct scan leher tanpa kontras,ct- scan leher tanpa kontras,ejaan san
 tfidf,sapbert,electro myografi emg,electro myografi,ejaan sangat mirip
 tfidf,sapbert,biaya study banding orang,study banding orang,ejaan sangat mirip
 tfidf,sapbert,pencabutan gigi dengan,pencabutan gigi anak dengan,kata satu sisi
-tfidf,sapbert,v.lumbosacral ap lateral,v.lumbosacral ap lat,kata kontras
+tfidf,sapbert,v.lumbosacral ap lateral,v.lumbosacral ap lat,ejaan sangat mirip
 tfidf,sapbert,tonometri mata,tonometri,ejaan sangat mirip
 tfidf,sapbert,pemberian tetes mata salep mata,pemberian obat tetes salep mata,ejaan sangat mirip
 tfidf,sapbert,transplantasi,transplantasi sedang ga,kata satu sisi
@@ -2039,7 +2039,7 @@ sapbert,sapbert,pembongkaran mahkota,pembongkaran kubur,ejaan agak mirip
 sapbert,sapbert,asites punksi,acites punksi,ejaan agak mirip
 sapbert,sapbert,sputum bakteri tahan asam lx,sputum bakteri tahan asam 3 x,angka berbeda
 sapbert,sapbert,konsultasi gizi dasar,konsultasi gizi utama,ejaan agak mirip
-sapbert,sapbert,cranium lat,cranium lateral,kata kontras
+sapbert,sapbert,cranium lat,cranium lateral,ejaan sangat mirip
 sapbert,sapbert,depigmentasi gingiva,depigmentasi gingival bleaching,ejaan agak mirip
 sapbert,sapbert,rekam medis cm,rekam medis pa.sien,kata kontras
 sapbert,sapbert,anti cytomegalovirus ig g,ig g anti cytomegalovirus,ejaan sangat mirip
@@ -2053,7 +2053,7 @@ sapbert,sapbert,perawatan pulpectomi gigi sulung anterior,perawatan pulpektomi g
 sapbert,sapbert,gigi lengkap 1 rahang,gigi lengkap satu rahang,angka berbeda
 sapbert,sapbert,pemakaian lemari pendingin,penggunaan lemari pendingin,ejaan agak mirip
 sapbert,sapbert,perawatan jenazah tindakan,perawatan jenazah per tindakan s.d,ejaan sangat mirip
-sapbert,sapbert,humerus d ap,humerus ap lat d,ejaan sangat mirip
+sapbert,sapbert,humerus d ap,humerus ap lat d,kata kontras
 sapbert,sapbert,angkat jahitan < 6 jahitan,angkat jahitan 6-10 jahitan,angka berbeda
 sapbert,sapbert,akomodasi kelas,akomodasi non kelas,kata kontras
 sapbert,sapbert,eksisi tumor sedang,eksisi tumor adneksa sedang,ejaan agak mirip
@@ -2341,7 +2341,7 @@ sapbert,sapbert,luar kota per km pp,luar kota per km p,analit/spesimen satu sisi
 sapbert,sapbert,rekontruksi hidung telinga,rekonstruksi hidung telinga,kata satu sisi
 sapbert,sapbert,b isolasi,ii isolasi,kata kontras
 sapbert,sapbert,enucleasi,enukleasi,makna berbeda
-sapbert,sapbert,wrist ap lateral,wrist ap lat,kata kontras
+sapbert,sapbert,wrist ap lateral,wrist ap lat,ejaan agak mirip
 sapbert,sapbert,s3 orang minggu,s3 orang hari,makna berbeda
 sapbert,sapbert,ultrasonografi 3 dimensi pertindakan,ultrasonografi lower abdomen pertindakan,angka berbeda
 sapbert,sapbert,alveolektomi per region,alveolektomi per regio,ejaan sangat mirip

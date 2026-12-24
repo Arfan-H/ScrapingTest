@@ -1,0 +1,109 @@
+kunci,konsep_id_v1,konsep_id,n_rs,n_baris,pusat_v1,alasan
+pelvis ap lat,K000380,K000380-L0,8,11,pelvis ap,kata kontras: lateral
+femur ap,K000316,K000316-L1,7,21,femur ap lat,kata kontras: lateral
+cranium ap,K000636,K000636-L2,7,13,cranium ap lat,kata kontras: lateral
+wrist joint ap,K000717,K000717-L3,7,7,wrist joint ap lat,kata kontras: lateral
+sacrum ap,K002412,K002412-L4,6,16,sacrum ap lat,kata kontras: lateral
+lumbosacral ap,K001430,K001430-L5,5,7,lumbosacral ap lat,kata kontras: lateral
+coxae ap lat,K003771,K003771-L6,5,5,coxae ap,kata kontras: lateral
+cruris ap,K000268,K000268-L7,5,5,cruris ap lat,kata kontras: lateral
+ankle joint ap,K000862,K000862-L8,4,5,ankle joint ap lat,kata kontras: lateral
+antebrachi ap,K002008,K002008-L9,3,7,antebrachi ap lat,kata kontras: lateral
+manus ap,K000713,K000713-L10,3,7,manus ap lat,kata kontras: lateral
+pedis ap,K000611,K000611-L11,3,7,pedis ap lat,kata kontras: lateral
+cervical lat,K000643,K000643-L12,3,6,cervical,kata kontras: lateral
+thorax dewasa ap lat,K008254,K008254-L13,3,4,thorax ap dewasa,kata kontras: lateral
+genu ap,K000355,K000355-L14,3,3,genu ap lat,kata kontras: lateral
+shoulder ap lat,K001646,K001646-L15,3,3,shoulder ap,kata kontras: lateral
+pelvis ap lat anak,K010658,K010658-L16,2,9,pelvis anak ap,kata kontras: lateral
+ankle joint ap l,K000862,K000862-L17,2,6,ankle joint ap lat,kata kontras: lateral
+cranium lat,K000902,K000902-L18,2,5,cranium,kata kontras: lateral
+wrist joint ap l,K000717,K000717-L19,2,5,wrist joint ap lat,kata kontras: lateral
+thorax ap pa lat,K000537,K000537-L20,2,4,thorax ap pa,kata kontras: lateral
+calcaneus ap,K003317,K003317-L21,2,2,calcaneus ap lat,kata kontras: lateral
+elbow joint ap,K001847,K001847-L22,2,2,elbow joint ap lat,kata kontras: lateral
+foto thorax lat,K004508,K004508-L23,2,2,thorax foto,kata kontras: lateral
+schedel ap l,K009131,K009131-L24,2,2,schedel ap lat,kata kontras: lateral
+soft tissue leher ap lat,K009168,K009168-L25,2,2,soft tissue leher ap,kata kontras: lateral
+thorax ap lat dewasa,K008254,K008254-L26,2,2,thorax ap dewasa,kata kontras: lateral
+vertebrae cervical ap lat,K011299,K011299-L27,2,2,vertebrae cervical ap,kata kontras: lateral
+foto thorax ap,K016839,K016839-L28,1,13,foto thorax ap lat,kata kontras: lateral
+lumbo sacral ap l,K004630,K004630-L29,1,5,lumbo sacral ap lat,kata kontras: lateral
+thoraco lumbal ap l,K006842,K006842-L30,1,5,thoraco lumbal ap lat,kata kontras: lateral
+vertebrae lumbal ap,K020239,K020239-L31,1,5,vertebrae lumbal ap lat,kata kontras: lateral
+vertebrae thoracal ap,K020241,K020241-L32,1,5,vertebrae thoracal ap lat,kata kontras: lateral
+bo vert.cervical ap,K004101,K004101-L33,1,4,vert.cervical ap lat,kata kontras: lateral
+vert. thoracal lat,K020227,K020227-L34,1,4,vert. thoracal,kata kontras: lateral
+vert.cervical ap,K004101,K004101-L35,1,4,vert.cervical ap lat,kata kontras: lateral
+vert.thoracal lat,K028208,K028208-L36,1,4,vert.thoracal,kata kontras: lateral
+calcaneus lat,K000550,K000550-L37,1,3,calcaneus,kata kontras: lateral
+shoulder joint ap lat,K001570,K001570-L38,1,3,shoulder joint ap,kata kontras: lateral
+humerus ap lat bilateral,K017131,K017131-L39,1,2,humerus bilateral ap,kata kontras: lateral
+thoracal ap anak,K050774,K050774-L40,1,2,thoracal anak ap lat,kata kontras: lateral
+v. lumbosacral ap lat,K020183,K020183-L41,1,2,v. lumbosacral ap,kata kontras: lateral
+antebrachi ap l,K002008,K002008-L42,1,1,antebrachi ap lat,kata kontras: lateral
+antebrachi ap l tindakan,K002008,K002008-L43,1,1,antebrachi ap lat,kata kontras: lateral
+cervical ap obliq d s,K065930,K065930-L44,1,1,cervical ap lat obliq ok,kata kontras: lateral
+cervical ap tindakan,K065933,K065933-L45,1,1,cervical ap lat tindakan,kata kontras: lateral
+coxigeus ap lat,K066862,K066862-L46,1,1,coxigeus ap,kata kontras: lateral
+cranium ap l,K000636,K000636-L47,1,1,cranium ap lat,kata kontras: lateral
+cruris ap l,K000268,K000268-L48,1,1,cruris ap lat,kata kontras: lateral
+cruris bilateral ap,K040034,K040034-L49,1,1,cruris ap lat bilateral,kata kontras: lateral
+cruris kanan ap lat,K067137,K067137-L50,1,1,cruris kanan ap,kata kontras: lateral
+cruris kiri ap lat,K067142,K067142-L51,1,1,cruris kiri ap,kata kontras: lateral
+cruris l ap lat tindakan,K067112,K067112-L52,1,1,cruris ap l tindakan,kata kontras: lateral
+cubiti ap,K002667,K002667-L53,1,1,cubiti ap lat,kata kontras: lateral
+extremitas bawah ao lat,K001235,K001235-L54,1,1,extremitas bawah,kata kontras: lateral
+femur bilateral ap,K073981,K073981-L55,1,1,femur ap lat bilateral orang kali,kata kontras: lateral
+femur kanan ap lat,K074007,K074007-L56,1,1,femur kanan ap,kata kontras: lateral
+femur kiri ap lat,K074010,K074010-L57,1,1,femur kiri ap,kata kontras: lateral
+femur l ap lat tindakan,K073979,K073979-L58,1,1,femur ap l tindakan,kata kontras: lateral
+foto ankle ap,K006949,K006949-L59,1,1,foto ankle ap lat,kata kontras: lateral
+foto antebrachii ap,K007866,K007866-L60,1,1,foto antebrachii ap lat,kata kontras: lateral
+foto cervical ap,K012768,K012768-L61,1,1,foto cervical ap lat,kata kontras: lateral
+foto cruris ap lat,K074687,K074687-L62,1,1,foto cruris ap,kata kontras: lateral
+foto elbow joint lat,K074707,K074707-L63,1,1,foto elbow joint d s,kata kontras: lateral
+foto femur ap,K006951,K006951-L64,1,1,foto femur ap lat,kata kontras: lateral
+foto genu ap,K004702,K004702-L65,1,1,foto genu ap lat,kata kontras: lateral
+foto humerus ap,K007295,K007295-L66,1,1,foto humerus ap lat,kata kontras: lateral
+foto humerus lat,K014187,K014187-L67,1,1,foto humerus d s,kata kontras: lateral
+foto manus ap,K007298,K007298-L68,1,1,foto manus ap lat,kata kontras: lateral
+foto on nasal lat,K011957,K011957-L69,1,1,foto nasal,kata kontras: lateral
+foto os nasal lat,K011957,K011957-L70,1,1,foto nasal,kata kontras: lateral
+foto pedis ap,K007299,K007299-L71,1,1,foto pedis ap lat,kata kontras: lateral
+foto thoracolumbal ap lat obliq,K014192,K014192-L72,1,1,foto thoracolumbal ap,kata kontras: lateral
+foto thoracolumbal ap lat pertindakan,K014192,K014192-L73,1,1,foto thoracolumbal ap,kata kontras: lateral
+foto wrist joint ap,K012793,K012793-L74,1,1,foto wrist joint ap lat,kata kontras: lateral
+genu bilateral ap,K041896,K041896-L75,1,1,genu ap lat bilateral,kata kontras: lateral
+genu kiri ap lat,K075810,K075810-L76,1,1,genu ap kiri,kata kontras: lateral
+genu l ap lat tindakan,K075811,K075811-L77,1,1,genu ap l tindakan,kata kontras: lateral
+genu s ap,K009741,K009741-L78,1,1,genu ap lat s,kata kontras: lateral
+humeri ap,K011006,K011006-L79,1,1,humeri ap lat,kata kontras: lateral
+humerus bilateral ap lat,K017131,K017131-L80,1,1,humerus bilateral ap,kata kontras: lateral
+humerus kanan ap lat,K017133,K017133-L81,1,1,humerus kanan ap,kata kontras: lateral
+humerus kiri ap lat,K017135,K017135-L82,1,1,humerus kiri ap,kata kontras: lateral
+humerus s ap,K009946,K009946-L83,1,1,humerus ap lat s,kata kontras: lateral
+knee joint ap,K008743,K008743-L84,1,1,knee joint ap lat,kata kontras: lateral
+knee joint ap l,K008743,K008743-L85,1,1,knee joint ap lat,kata kontras: lateral
+lumbo sacral ap,K004630,K004630-L86,1,1,lumbo sacral ap lat,kata kontras: lateral
+lumbo sacral ap tindakan,K004630,K004630-L87,1,1,lumbo sacral ap lat,kata kontras: lateral
+lumbo-sacral ap l,K015597,K015597-L88,1,1,vert. lumbo-sacral ap lat obl,kata kontras: lateral
+manus ap lat oblique,K001949,K001949-L89,1,1,manus ap oblique,kata kontras: lateral
+manus ap o,K000713,K000713-L90,1,1,manus ap lat,kata kontras: lateral
+manus bilateral ad lat,K002572,K002572-L91,1,1,manus bilateral,kata kontras: lateral
+manus l ap lat oblique tindakan,K001949,K001949-L92,1,1,manus ap oblique,kata kontras: lateral
+pelvis lat,K000058,K000058-L93,1,1,pelvis,kata kontras: lateral
+sacrum cocygeus lat,K031913,K031913-L94,1,1,sacrum cocygeus,kata kontras: lateral
+scapula d lat,K009990,K009990-L95,1,1,scapula d,kata kontras: lateral
+scapula s lat,K009991,K009991-L96,1,1,scapula s,kata kontras: lateral
+sella khusus lat,K002113,K002113-L97,1,1,sella khusus,kata kontras: lateral
+thoracal ap tindakan,K116396,K116396-L98,1,1,thoracal ap lat tindakan,kata kontras: lateral
+thoraco lumbal ap lat tindakan,K019811,K019811-L99,1,1,thoraco lumbal ap tindakan,kata kontras: lateral
+thorax ap pa dan lat,K000537,K000537-L100,1,1,thorax ap pa,kata kontras: lateral
+thorax lat dewasa,K003601,K003601-L101,1,1,thorax dewasa,kata kontras: lateral
+v. lumbal ap lat,K121636,K121636-L102,1,1,v. lumbal ap,kata kontras: lateral
+vert thoracal lat,K011782,K011782-L103,1,1,vert thoracal,kata kontras: lateral
+vert. lumbal ap,K005785,K005785-L104,1,1,vert. lumbal ap lat,kata kontras: lateral
+waters cadwell,K112740,K112740-L105,1,1,spn waters cadwell lat,kata kontras: lateral
+wrist joint l ap lat tindakan,K123008,K123008-L106,1,1,wrist joint ap l tindakan,kata kontras: lateral
+xr mandibula ap,K000851,K000851-L107,1,1,mandibula ap lat,kata kontras: lateral

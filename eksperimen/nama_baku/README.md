@@ -68,6 +68,13 @@ python -I eksperimen/nama_baku/uji_penjaga.py
 Konsep v1 yang terpecah hanya karena ejaan (electro/elektro, ct-scan/ct scan, reticulosit/retikulosit, "albumin" vs
 "albumin tindakan") digabung lewat kunci ejaan (normalisasi fonetik per kata + urutan kata diabaikan, atau tanpa spasi).
 Penggabungan tetap lewat penjaga (angka, kata kontras, kata satu sisi, analit) dan aturan "tidak muncul bersama di satu
-dokumen". `out/` (v1) tidak diubah karena gold_pasangan_v1 merujuk v1. Hasil awal: 161.016 -> 154.943 konsep; cakupan
-49,9% -> 52,2% (median per RS 52,7% -> 56,5%); tabrakan tetap 0,2%. Ketepatan belum diukur: nilai
+dokumen". `out/` (v1) tidak diubah karena gold_pasangan_v1 merujuk v1. Sebelum digabung, anggota v1 yang ditolak penjaga
+terbaru terhadap pusatnya dilepas (`out_v2/lepas_penjaga.csv`; setelah 'lat' diseragamkan menjadi 'lateral': 108 anggota,
+mis. "femur ap" kini terpisah dari "femur ap lat"). Hasil awal: 161.016 -> 155.032 konsep; cakupan 49,9% -> 52,2%
+(median per RS 52,7% -> 56,5%); tabrakan tetap 0,2%. Ketepatan belum diukur: nilai
 `out_v2/sampel_tinjau_gabung_ejaan.csv` (60 pasangan, dokumen pengembangan).
+
+## Penjaga: 'lat' -> 'lateral' (2026-12-24)
+`seragam()` kini mengubah 'lat' menjadi 'lateral' kecuali dalam konteks lain yang ditemukan di data (latihan di rehab
+medik, latissimus pada flap, 'alat' terpotong OCR). Nama baku v1 dibangun SEBELUM perubahan ini (tidak dibangun ulang).
+Uji unit: 46 kasus, semua lolos.

@@ -11,6 +11,9 @@ Kunci ejaan (sama = varian ejaan dari layanan yang sama):
 Penggabungan (union-find, dari konsep dengan RS terbanyak): dua konsep dengan kunci ejaan sama digabung HANYA bila
 lolos penjaga (bangun_nama_baku.tolak) antara nama pusatnya dan tidak ada dokumen yang memuat keduanya. Konsep
 generik (nama | bagian) tidak digabung lintas bagian.
+Langkah 0 (sebelum penggabungan): anggota konsep v1 yang DITOLAK penjaga terbaru terhadap pusat konsepnya dilepas
+menjadi konsep sendiri (id <konsep v1>-L<n>). Ini terjadi setelah penjaga diperbarui (mis. 'lat' -> 'lateral', sehingga
+'femur ap' tidak lagi bersatu dengan 'femur ap lat'). Daftarnya: out_v2/lepas_penjaga.csv.
 Pemakaian: python -I eksperimen/nama_baku/gabung_ejaan.py
 """
 import os
@@ -52,11 +55,41 @@ def kunci_ejaan(nama):
     return " ".join(sorted(toks)), "".join(toks)
 
 
+def lepas_ditolak(A, C, V):
+    """Langkah 0: lepas anggota yang ditolak penjaga terbaru terhadap pusat konsepnya."""
+    A = A.copy()
+    A["konsep_id_v1"] = A.konsep_id
+    pus = A[A.skor_tempel.isna()].set_index("konsep_id").kunci
+    mem = A.skor_tempel.notna().to_numpy()
+    why = np.array([""] * len(A), dtype=object)
+    why[mem] = [tolak(k.split(" | ")[0], pus[c].split(" | ")[0]) for k, c in zip(A.kunci[mem], A.konsep_id[mem])]
+    lepas = why != ""
+    A.loc[lepas, "konsep_id"] = A.konsep_id[lepas] + "-L" + pd.Series(np.arange(lepas.sum()), index=A.index[lepas]).astype(str)
+    A.loc[lepas, "skor_tempel"] = np.nan
+    A.loc[lepas, "nama_konsep"] = A.kunci[lepas]
+    L0 = A.loc[lepas, ["kunci", "konsep_id_v1", "konsep_id", "n_rs", "n_baris"]].assign(
+        pusat_v1=A.konsep_id_v1[lepas].map(pus).to_numpy(), alasan=why[lepas])
+    V = V.copy()
+    V["konsep_id_v1"] = V.konsep_id
+    V["konsep_id"] = V.kunci.map(A.set_index("kunci").konsep_id).fillna(V.konsep_id)
+    st = A.groupby("konsep_id").agg(n_kunci=("kunci", "size"), n_baris=("n_baris", "sum"),
+                                    alias=("kunci", lambda x: " ;; ".join(sorted(x)))).reset_index()
+    baru = A[lepas].assign(nama_baku=A.kunci[lepas].str.split(" | ", regex=False).str[0], generik=False)
+    baru["nama_tampil"] = baru.nama_baku
+    info = pd.concat([C[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik"]],
+                      baru[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik"]]])
+    C = st.merge(info, on="konsep_id", how="left")
+    C["n_rs"] = C.konsep_id.map(V.dropna(subset=["konsep_id"]).groupby("konsep_id").rs_id.nunique()).fillna(0).astype(int)
+    return A, C, V, L0
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     A = pd.read_csv(os.path.join(IN, "anggota.csv.gz"))
     C = pd.read_csv(os.path.join(IN, "konsep.csv.gz"))
     V = pd.read_csv(os.path.join(IN, "varian.csv.gz"), low_memory=False)
+    A, C, V, L0 = lepas_ditolak(A, C, V)
+    L0.to_csv(os.path.join(OUT, "lepas_penjaga.csv"), index=False)
     docs = V.dropna(subset=["konsep_id"]).groupby("konsep_id").dokumen_id.agg(frozenset)
     pusat = A[A.skor_tempel.isna()].set_index("konsep_id").kunci            # kunci pusat per konsep
     C["pusat_kunci"] = C.konsep_id.map(pusat)
@@ -109,7 +142,8 @@ def main():
 
     # ukuran: v1 vs v2
     V["nama_norm"] = V.nama_norm_v2
-    rows = [BA.ukur(V, "konsep_id", nama="nama baku v1"), BA.ukur(V, "konsep_id_v2", nama="nama baku v1.1 (gabung ejaan)")]
+    rows = [BA.ukur(V, "konsep_id_v1", nama="nama baku v1"), BA.ukur(V, "konsep_id", nama="v1 + lepas anggota yang ditolak penjaga terbaru"),
+            BA.ukur(V, "konsep_id_v2", nama="nama baku v1.1 (lepas + gabung ejaan)")]
     R = pd.DataFrame(rows)
     R.to_csv(os.path.join(OUT, "pengukuran_v2.csv"), index=False)
 
@@ -120,14 +154,16 @@ def main():
     S = G.sample(min(60, len(G)), random_state=7)[["nama_a", "nama_b", "jenis_kunci"]]
     S.assign(sama_layanan="", catatan="").to_csv(os.path.join(OUT, "sampel_tinjau_gabung_ejaan.csv"), index=False)
     tol = L[~L.digabung].alasan_tolak.str.split(":").str[0].value_counts().to_dict() if len(L) else {}
-    md = f"""# Nama baku v1.1: gabung konsep yang terpecah karena varian ejaan (HASIL AWAL)
+    md = f"""# Nama baku v1.1: lepas anggota yang ditolak penjaga terbaru + gabung varian ejaan (HASIL AWAL)
 
 Versi v1 (`out/`) tidak diubah; `gold_pasangan_v1.xlsx` tetap merujuk v1. Ketepatan penggabungan belum diukur:
 `sampel_tinjau_gabung_ejaan.csv` ({len(S)} pasangan dari dokumen pengembangan) perlu dinilai manusia.
 
 - Pasangan konsep dengan kunci ejaan sama yang diperiksa: {len(L):,}; digabung: {int(L.digabung.sum()) if len(L) else 0:,};
   ditolak: {tol}.
-- Konsep: v1 {C.konsep_id.nunique():,} -> v1.1 {C2.konsep_id_v2.nunique():,}; konsep terbesar v1.1: {int(C2.n_konsep_v1.max())} konsep v1.
+- Langkah 0: {len(L0):,} anggota ({int(L0.n_baris.sum()):,} baris, {L0.konsep_id_v1.nunique():,} konsep v1) dilepas karena ditolak
+  penjaga terbaru terhadap pusatnya: {L0.alasan.str.split(':').str[0].value_counts().to_dict()}. Daftar: `lepas_penjaga.csv`.
+- Konsep: v1 {A.konsep_id_v1.nunique():,} -> setelah lepas {C.konsep_id.nunique():,} -> v1.1 {C2.konsep_id_v2.nunique():,}; konsep terbesar v1.1: {int(C2.n_konsep_v1.max())} konsep v1.
 
 ## Ukuran (semua baris)
 {R.to_markdown(index=False)}

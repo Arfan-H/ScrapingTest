@@ -1,17 +1,20 @@
-# Nama baku v1.1: gabung konsep yang terpecah karena varian ejaan (HASIL AWAL)
+# Nama baku v1.1: lepas anggota yang ditolak penjaga terbaru + gabung varian ejaan (HASIL AWAL)
 
 Versi v1 (`out/`) tidak diubah; `gold_pasangan_v1.xlsx` tetap merujuk v1. Ketepatan penggabungan belum diukur:
 `sampel_tinjau_gabung_ejaan.csv` (60 pasangan dari dokumen pengembangan) perlu dinilai manusia.
 
-- Pasangan konsep dengan kunci ejaan sama yang diperiksa: 13,427; digabung: 6,073;
-  ditolak: {'muncul bersama di dokumen yang sama': 3779, 'kata kontras': 2295, 'kata satu sisi': 517, 'analit/spesimen satu sisi': 471, 'angka berbeda': 292}.
-- Konsep: v1 161,016 -> v1.1 154,943; konsep terbesar v1.1: 14 konsep v1.
+- Pasangan konsep dengan kunci ejaan sama yang diperiksa: 13,445; digabung: 6,092;
+  ditolak: {'muncul bersama di dokumen yang sama': 3772, 'kata kontras': 2306, 'kata satu sisi': 516, 'analit/spesimen satu sisi': 468, 'angka berbeda': 291}.
+- Langkah 0: 108 anggota (297 baris, 91 konsep v1) dilepas karena ditolak
+  penjaga terbaru terhadap pusatnya: {'kata kontras': 108}. Daftar: `lepas_penjaga.csv`.
+- Konsep: v1 161,016 -> setelah lepas 161,124 -> v1.1 155,032; konsep terbesar v1.1: 14 konsep v1.
 
 ## Ukuran (semua baris)
-| acuan                         |   baris_lingkup |   baris_tertaut |   id_unik |   cakupan_baris |   median_per_rs |   tabrakan_2nama |   tabrakan_3nama |   tabrakan_dgn_harga |   pct_beda_harga |
-|:------------------------------|----------------:|----------------:|----------:|----------------:|----------------:|-----------------:|-----------------:|---------------------:|-----------------:|
-| nama baku v1                  |          479733 |          479672 |    161016 |            49.9 |            52.7 |              0.2 |                0 |                  579 |             88.8 |
-| nama baku v1.1 (gabung ejaan) |          479733 |          479672 |    154943 |            52.2 |            56.5 |              0.2 |                0 |                  579 |             88.8 |
+| acuan                                           |   baris_lingkup |   baris_tertaut |   id_unik |   cakupan_baris |   median_per_rs |   tabrakan_2nama |   tabrakan_3nama |   tabrakan_dgn_harga |   pct_beda_harga |
+|:------------------------------------------------|----------------:|----------------:|----------:|----------------:|----------------:|-----------------:|-----------------:|---------------------:|-----------------:|
+| nama baku v1                                    |          479733 |          479672 |    161016 |            49.9 |            52.7 |              0.2 |                0 |                  579 |             88.8 |
+| v1 + lepas anggota yang ditolak penjaga terbaru |          479733 |          479672 |    161124 |            49.9 |            52.6 |              0.2 |                0 |                  579 |             88.8 |
+| nama baku v1.1 (lepas + gabung ejaan)           |          479733 |          479672 |    155032 |            52.2 |            56.5 |              0.2 |                0 |                  579 |             88.8 |
 
 ## Contoh penggabungan (dokumen pengembangan)
 | nama_a             | nama_b                                  | jenis_kunci   |

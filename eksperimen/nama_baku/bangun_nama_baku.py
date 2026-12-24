@@ -94,10 +94,19 @@ ANALIT = set("""na k cl ca mg fe p zn cu igg igm iga ige urine serum plasma fese
 ft3 ft4 tsh ldl hdl vldl sgot sgpt""".split())
 
 
+# 'lat' = lateral (posisi foto) KECUALI dalam konteks lain yang ditemukan di data: latihan (rehab medik),
+# latissimus (flap), 'alat' terpotong OCR (dialisis).
+LAT_BUKAN_LATERAL = re.compile(r"\b(?:fisik|aktivitas|tens|mwd|irr|latihan|s[ck]oliosis|ndt|pnf|dialisis|flap|"
+                               r"isimusdorsi|latissimus|dorsi|capo)\b")
+
+
 def seragam(s):
-    """Seragamkan token sebelum dibandingkan: 'ig g'/'lg m' -> igg/igm, urin -> urine, 'ci' (OCR) -> cl."""
+    """Seragamkan token sebelum dibandingkan: 'ig g'/'lg m' -> igg/igm, urin -> urine, 'ci' (OCR) -> cl,
+    'lat' -> lateral (kecuali konteks latihan/latissimus/alat)."""
     s = re.sub(r"\b[il]g ?([gmade])\b", r"ig\1", s)
     s = re.sub(r"\burin\b", "urine", s)
+    if not LAT_BUKAN_LATERAL.search(s):
+        s = re.sub(r"\blat\b", "lateral", s)
     return re.sub(r"\bci\b", "cl", s)
 
 

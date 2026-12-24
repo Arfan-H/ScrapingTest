@@ -1,11 +1,11 @@
 skenario,pengelompokan,grup,median_rs_per_grup,median_p90_p10,kuartil,pct_grup_ge3,median_cv,pct_baris_dalam_grup
 MIN_RS = 5,nama persis,2509,7.0,3.43,2.40-5.60,58.7,0.57,14.6
-MIN_RS = 5,konsep,3699,7.0,3.49,2.46-5.76,60.9,0.58,21.5
+MIN_RS = 5,konsep,3697,7.0,3.49,2.45-5.76,60.8,0.58,21.5
 MIN_RS = 20,nama persis,275,30.0,5.0,3.30-7.34,84.7,0.67,5.4
-MIN_RS = 20,konsep,423,30.0,4.92,3.37-7.18,83.5,0.68,8.0
+MIN_RS = 20,konsep,421,30.0,4.94,3.38-7.20,83.8,0.68,7.9
 tahun dokumen >= 2018,nama persis,590,15.0,3.69,2.70-5.66,66.1,0.59,7.9
-tahun dokumen >= 2018,konsep,940,15.0,3.78,2.74-5.78,67.9,0.6,12.0
+tahun dokumen >= 2018,konsep,933,15.0,3.8,2.75-5.79,68.2,0.6,12.0
 tahun dokumen >= 2021,nama persis,387,14.0,3.67,2.61-5.63,64.9,0.61,6.0
-tahun dokumen >= 2021,konsep,660,14.0,3.7,2.68-5.90,67.3,0.6,9.6
-konsep >= 2 kunci (hasil gabungan),konsep,1163,16.0,4.35,3.02-6.90,76.6,0.64,
+tahun dokumen >= 2021,konsep,656,14.0,3.71,2.70-5.93,67.7,0.6,9.5
+konsep >= 2 kunci (hasil gabungan),konsep,1158,16.0,4.36,3.03-6.91,76.9,0.65,
 konsep 1 kunci,konsep,74,13.0,4.62,3.24-6.37,82.4,0.69,

@@ -25,8 +25,8 @@ kalibrasi; angka dari separuh uji.
 |:---------|----------------------------:|----------------:|-------------------:|---------------------:|---------------:|-----------------:|----------------:|
 | e5base   |                           7 |              18 |                124 |                  168 |             51 |               21 |              61 |
 | e5small  |                           7 |              13 |                126 |                  165 |             50 |               21 |              59 |
-| sapbert  |                           6 |              36 |                170 |                  162 |            100 |               23 |             105 |
-| tfidf    |                           5 |              45 |                  3 |                  190 |             93 |               21 |               0 |
+| sapbert  |                           6 |              36 |                171 |                  162 |             99 |               23 |             105 |
+| tfidf    |                           5 |              45 |                  3 |                  192 |             91 |               21 |               0 |
 
 Tafsiran jenis: "beda angka / kata kontras / satu sisi / analit" = memilih layanan yang mirip tetapi berbeda (galat
 nyata); "ejaan sangat mirip" (kemiripan huruf >= 0,8) = tebakan hampir sama tulisannya dengan kueri, jadi kemungkinan label
@@ -103,7 +103,7 @@ silver (konsep) yang terpecah, bukan galat encoder; "ejaan agak mirip" (0,6-0,8)
 | tfidf | ejaan sangat mirip | electro myografi emg | electro myografi |
 | tfidf | kata kontras | pasang gips below knee fraktur | pasang gips below knee non- fraktur |
 | tfidf | kata kontras | terapi latihan lain skoliosis osteoporosis koreksi nostur | mri terapi latihan lain skoliosis osteoporosis koreksi postur |
-| tfidf | kata kontras | v.lumbosacral ap lateral | v.lumbosacral ap lat |
+| tfidf | kata kontras | ct scan pemeriksaan extremitas bawah | ct scan extremitas pemeriksaan atas bawah |
 | tfidf | kata satu sisi | pencabutan gigi dengan | pencabutan gigi anak dengan |
 | tfidf | kata satu sisi | transplantasi | transplantasi sedang ga |
 | tfidf | kata satu sisi | ganti kanul trakeostomi | kanul trakeostomi |
