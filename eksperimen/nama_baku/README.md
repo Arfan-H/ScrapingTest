@@ -63,3 +63,11 @@ python -I eksperimen/nama_baku/uji_penjaga.py
 - KPTL lengkap dan lampiran terminologi SATUSEHAT (sumber nama Indonesia dan bukti pendukung).
 - Langkah 9 rencana: parser menyimpan konteks tabel (RS dalam peraturan multi-RS, kelas RS, periode, jam) dan butir
   induk - setelah gold set ekstraksi dinilai.
+
+## v1.1: gabung varian ejaan (`gabung_ejaan.py` -> `out_v2/`)
+Konsep v1 yang terpecah hanya karena ejaan (electro/elektro, ct-scan/ct scan, reticulosit/retikulosit, "albumin" vs
+"albumin tindakan") digabung lewat kunci ejaan (normalisasi fonetik per kata + urutan kata diabaikan, atau tanpa spasi).
+Penggabungan tetap lewat penjaga (angka, kata kontras, kata satu sisi, analit) dan aturan "tidak muncul bersama di satu
+dokumen". `out/` (v1) tidak diubah karena gold_pasangan_v1 merujuk v1. Hasil awal: 161.016 -> 154.943 konsep; cakupan
+49,9% -> 52,2% (median per RS 52,7% -> 56,5%); tabrakan tetap 0,2%. Ketepatan belum diukur: nilai
+`out_v2/sampel_tinjau_gabung_ejaan.csv` (60 pasangan, dokumen pengembangan).
