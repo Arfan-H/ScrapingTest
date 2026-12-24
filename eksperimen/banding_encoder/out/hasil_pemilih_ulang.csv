@@ -1,0 +1,10 @@
+pengurut,K,tahap,hit1_bisa_dijawab,ambang,akurasi_dengan_ambang,presisi_jawaban,porsi_dijawab,tolak_benar_tanpa_padanan,auroc_skor,semua_kandidat_dicoret,salah_jadi_benar,benar_jadi_salah
+tfidf,5,sebelum,76.1,0.7922,74.3,66.7,74.5,73.0,0.77,0.0,,
+tfidf,5,sesudah pemilih ulang,83.8,0.7769,83.8,78.4,70.4,84.7,0.851,14.0,116.0,0.0
+tfidf,10,sesudah pemilih ulang,84.0,0.7769,83.7,78.1,70.7,84.5,0.85,12.8,120.0,0.0
+e5small,5,sebelum,70.4,0.9553,66.2,60.3,71.6,68.2,0.768,0.0,,
+e5small,5,sesudah pemilih ulang,74.1,0.9488,71.0,64.9,72.0,71.8,0.796,10.5,55.0,0.0
+e5small,10,sesudah pemilih ulang,74.4,0.9488,71.1,64.9,72.2,71.7,0.795,9.0,59.0,0.0
+hibrida e5small+tfidf (w=0.8),5,sebelum,80.5,0.9214,78.1,71.7,72.8,76.8,0.814,0.0,,
+hibrida e5small+tfidf (w=0.8),5,sesudah pemilih ulang,85.8,0.9212,84.8,80.3,69.2,86.7,0.863,12.0,79.0,0.0
+hibrida e5small+tfidf (w=0.8),10,sesudah pemilih ulang,85.8,0.9212,84.8,80.1,69.4,86.4,0.862,10.6,79.0,0.0
