@@ -1,2 +1,4 @@
 encoder,hit1_bisa_dijawab,hit5_bisa_dijawab,ambang,akurasi_dengan_ambang,presisi_jawaban,porsi_dijawab,tolak_benar_tanpa_padanan,auroc_skor
 hibrida e5small (w=0.8),80.5,98.9,0.9214,78.1,71.7,72.8,76.8,0.814
+hibrida e5base (w=0.8),80.3,98.1,0.9208,78.0,72.0,71.8,78.0,0.817
+hibrida sapbert (w=0.3),78.1,97.6,0.8201,75.7,69.8,70.1,79.3,0.793

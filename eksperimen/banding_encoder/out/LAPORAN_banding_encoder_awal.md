@@ -23,8 +23,11 @@ sehingga label condong menguntungkan kedua metode itu. Angka ini bukan ketepatan
 ## Hasil
 | encoder           |   hit1_bisa_dijawab |   akurasi_dengan_ambang |   porsi_dijawab |   hit5_bisa_dijawab |   ambang |   presisi_jawaban |   tolak_benar_tanpa_padanan |   auroc_skor |   detik |
 |:------------------|--------------------:|------------------------:|----------------:|--------------------:|---------:|------------------:|----------------------------:|-------------:|--------:|
-| cocok persis teks |                 0   |                    33.6 |             0.1 |               nan   | nan      |             nan   |                         nan |       nan    |     nan |
-| tfidf             |                76.1 |                    74.3 |            74.5 |                96.1 |   0.7922 |              66.7 |                          73 |         0.77 |      34 |
+| cocok persis teks |                 0   |                    33.6 |             0.1 |               nan   | nan      |             nan   |                       nan   |      nan     |     nan |
+| tfidf             |                76.1 |                    74.3 |            74.5 |                96.1 |   0.7922 |              66.7 |                        73   |        0.77  |      35 |
+| e5small           |                70.4 |                    66.2 |            71.6 |                95.7 |   0.9553 |              60.3 |                        68.2 |        0.768 |     829 |
+| e5base            |                69.8 |                    64.7 |            73.8 |                94   |   0.9488 |              58.3 |                        64.3 |        0.764 |    2823 |
+| sapbert           |                59.6 |                    57.8 |            58.9 |                85.2 |   0.8754 |              53.8 |                        77.3 |        0.743 |    2041 |
 
 Kolom: hit1/hit5 = konsep benar di peringkat 1 / 5 pada kueri yang bisa dijawab; akurasi_dengan_ambang = jawaban benar
 atau menolak dengan benar ("belum ada padanannya") memakai ambang skor top-1 dari separuh kalibrasi; presisi_jawaban =
