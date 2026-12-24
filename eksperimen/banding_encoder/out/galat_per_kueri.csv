@@ -1,0 +1,799 @@
+metode,pembanding,kueri,tebakan,jenis
+tfidf,e5small,kebidanan s.d,kebidanan dengan,kata kontras
+tfidf,e5small,pasang tampon bellocq,tampon bellocq,kata satu sisi
+tfidf,e5small,ambulance dengan dokter,ambulance dengan dokter umum,kata kontras
+tfidf,e5small,pasang gips below knee fraktur,pasang gips below knee non- fraktur,kata kontras
+tfidf,e5small,wa ktu protrombin pt,protrombin,makna berbeda
+tfidf,e5small,sectio caesaria dengan penyulit,section caesaria dengan penyulit,ejaan sangat mirip
+tfidf,e5small,fleksibel telelaringoskopi rigid,telelaringoskopi fleksibel,ejaan sangat mirip
+tfidf,e5small,magang psikologi umum,magang psikologi,kata kontras
+tfidf,e5small,terapi parafin bath,parafin bath,ejaan sangat mirip
+tfidf,e5small,cetak 1,cetak,angka berbeda
+tfidf,e5small,terapi kognitif rational,terapi kognitif rational emotif,ejaan sangat mirip
+tfidf,e5small,psarp abdomino perineal laparatomy,ipsarp abdomino perineal laparatomy 1,angka berbeda
+tfidf,e5small,jnsisi abses retroaurikula,insisi abses retroaurikula,ejaan sangat mirip
+tfidf,e5small,ct scan nasofaring dengan kontras,ct scan nasofaring kontras,kata kontras
+tfidf,e5small,tmno besar dr umum,tmno bedah umum besar a,ejaan sangat mirip
+tfidf,e5small,terapi wicara kecil,terapi wicara,kata kontras
+tfidf,e5small,terapi latihan lain skoliosis osteoporosis koreksi nostur,mri terapi latihan lain skoliosis osteoporosis koreksi postur,kata kontras
+tfidf,e5small,antebrachii ap lateral bilateral,antebrachii ap lat bilateral,kata kontras
+tfidf,e5small,ringan jalan 6 me dit uji fungsi kardiorespirasi,uji fungsi kardiorespirasi ringan,angka berbeda
+tfidf,e5small,akomodasi one day care perhari,akomodasi perhari,ejaan sangat mirip
+tfidf,e5small,suction aktif slem suction,suction,ejaan sangat mirip
+tfidf,e5small,rapid covid-19,rapid test covid-19,ejaan sangat mirip
+tfidf,e5small,ct scan leher tanpa kontras,ct- scan leher tanpa kontras,ejaan sangat mirip
+tfidf,e5small,electro myografi emg,electro myografi,ejaan sangat mirip
+tfidf,e5small,biaya study banding orang,study banding orang,ejaan sangat mirip
+tfidf,e5small,pencabutan gigi dengan,pencabutan gigi anak dengan,kata satu sisi
+tfidf,e5small,v.lumbosacral ap lateral,v.lumbosacral ap lat,kata kontras
+tfidf,e5small,tonometri mata,tonometri,ejaan sangat mirip
+tfidf,e5small,pemberian tetes mata salep mata,pemberian obat tetes salep mata,ejaan sangat mirip
+tfidf,e5small,transplantasi,transplantasi sedang ga,kata satu sisi
+tfidf,e5small,jahit luka 5 10 cm,jahit luka > 10 cm,angka berbeda
+tfidf,e5small,1 kali pertemuan,pertemuan,angka berbeda
+tfidf,e5small,pelavanan rekam medik,pelavanan rekam medik pasien lama,ejaan sangat mirip
+tfidf,e5small,tindakan medik operatif operasi khusus,tindakan medik operatif khusus,ejaan sangat mirip
+tfidf,e5small,tracheostomy pdt,tracheostomy pdt ok,ejaan sangat mirip
+tfidf,e5small,ct scan pemeriksaan extremitas bawah,ct scan extremitas pemeriksaan atas bawah,kata kontras
+tfidf,e5small,ct scan whole abdomen kontras,ct scan whole abdomen dengan kontras,kata kontras
+tfidf,e5small,konsul dr sub spesialis,konsul dr spesialis,ejaan sangat mirip
+tfidf,e5small,laparatomy appendektomi perforasi,laparatomi appendektomi pada app perforasi,ejaan sangat mirip
+tfidf,e5small,elektrokardiografi rd,elektrokardiografi,ejaan sangat mirip
+tfidf,e5small,pelayanan komponen darah,ct scan pelayanan komponen darah,kata kontras
+tfidf,e5small,miringotomi aspirasi telinga tengah,miringotomi i aspirasi telinga tengah,kata kontras
+tfidf,e5small,ganti kanul trakeostomi,kanul trakeostomi,kata satu sisi
+tfidf,e5small,lrigasi sinus unilateral,lrigasi sinus,kata kontras
+tfidf,e5small,vertebrae thoracal 4 posisi,vertebrae thoracal 1 posisi,angka berbeda
+tfidf,e5small,keterangan sehat,ct scan keterangan sehat,kata kontras
+tfidf,e5small,pemberian makanan susu via nasogastric tube,pemberian makanan via nasogastric tube,ejaan sangat mirip
+tfidf,e5small,ultrasonografi prosedur ekokardiografi pediatrik,ultrasonografi prosedur ekokardiografi,ejaan sangat mirip
+tfidf,e5small,kultur sensitifitas swab,kultur sensitifitas,ejaan sangat mirip
+tfidf,e5small,visite hari visite dokter spesialis hari,visite dokter spesialis hari,ejaan sangat mirip
+tfidf,e5small,ct scan angio ekstremitas atas,ct scan angio ekstremitas,kata kontras
+tfidf,e5small,milwauke brace s,milwauke brace,ejaan sangat mirip
+tfidf,e5small,fiksasi fraktur rahang sederhana perahang,fiksasi fraktur rahang sederhana,ejaan sangat mirip
+tfidf,e5small,gigi tiruan lengkap akrilik rahang atas rahang bawah,gigi tiruan lengkap rahang atas dan rahang bawah,ejaan sangat mirip
+tfidf,e5small,ct scan abdomen atas bawah kontras,ct scan abdomen atas bawah non kontras,kata kontras
+tfidf,e5small,sendi jari various lesions replacement arthroplasty,15 sendi jari various lesions replacement arthroplasty,angka berbeda
+tfidf,e5small,asites punksi,punksi asites,ejaan sangat mirip
+tfidf,e5small,cranium lat,cranium ap lat,kata kontras
+tfidf,e5small,depigmentasi gingiva,depigmentasi gingiva i regio,kata kontras
+tfidf,e5small,anti cytomegalovirus ig g,ig g anti cytomegalovirus,ejaan sangat mirip
+tfidf,e5small,tindakan pungsi percobaan,tindakan kecil pungsi percobaan,kata kontras
+tfidf,e5small,gigi lengkap 1 rahang,gigi lengkap satu rahang,angka berbeda
+tfidf,e5small,perawatan jenazah tindakan,perawatan jenazah anak tindakan,kata satu sisi
+tfidf,e5small,tromol kassa sedang,kassa tromol,kata kontras
+tfidf,e5small,electrokardiography elektrokardiografi,electro cardiography elektrokardiografi,ejaan sangat mirip
+tfidf,e5small,angkat jahitan < 6 jahitan,angkat jahitan < 5 jahitan,angka berbeda
+tfidf,e5small,akomodasi kelas,akomodasi kelas i,kata kontras
+tfidf,e5small,eksisi tumor sedang,operasi sedang eksisi tumor,ejaan sangat mirip
+tfidf,e5small,injeksi iv im ic subkutan,injeksi im subkutan iv ic,ejaan sangat mirip
+tfidf,e5small,water seal drainage,water seal drainage wsd,ejaan sangat mirip
+tfidf,e5small,tarif kamar hari,tarif kamar per hari,ejaan sangat mirip
+tfidf,e5small,nefrostomi pertindakan,ganti nefrostomi pertindakan,kata satu sisi
+tfidf,e5small,sgpt alt rd,sgpt alt,ejaan sangat mirip
+tfidf,e5small,tarif radiodiagnostik kecil b,tarif radiodiagnostik kecil,ejaan sangat mirip
+tfidf,e5small,penanganan luka bakar,penanganan luka bakar > 10,angka berbeda
+tfidf,e5small,pencetakan dengan bahan alginate rahang,pencetakan dengan alginate per rahang,ejaan sangat mirip
+tfidf,e5small,lumbal simpatektomi unilateral,lumbal simpatektomi unilateral kh ii,kata kontras
+tfidf,e5small,pemeriksaan konsultasi dokter gigi spesialis,pemeriksaan konsultasi dokter spesialis,ejaan sangat mirip
+tfidf,e5small,obat saluran akar,ganti obat saluran akar,kata satu sisi
+tfidf,e5small,ctg cardiotocography,cardiotocography ctg,ejaan sangat mirip
+tfidf,e5small,s1 kasus mahasiswa,mahasiswa iv s1,kata kontras
+tfidf,e5small,reposisi iris prolaps,reposisi prolaps,ejaan sangat mirip
+tfidf,e5small,gigi tambahan gigi berikutnya,tambahan per gigi berikutnya,ejaan sangat mirip
+tfidf,e5small,repair rupture palpebra,repair ruptur palpebra,ejaan sangat mirip
+tfidf,e5small,excision lay open flap repair pilonidal sinus disease,excission lay open flap repair pilonidal sinus disease,ejaan sangat mirip
+tfidf,e5small,terapi okupasi kecil,terapi okupasi,kata kontras
+tfidf,e5small,pterigium bare,pterigium,ejaan sangat mirip
+tfidf,e5small,pencabutan gigidengan komplikasi,pencabutan gigi dengan komplikasi,kata kontras
+tfidf,e5small,tumpatan tuang inlay gigi,tumpatan tuang inlay dan onlay,ejaan sangat mirip
+tfidf,e5small,reitz serum mh,reitz serum,ejaan sangat mirip
+tfidf,e5small,denda keterlambatan pengembalian buku hari,perpustakaan denda keterlambatan pengembalian buku,ejaan sangat mirip
+tfidf,e5small,visum mati visum dalam,visum mati,ejaan sangat mirip
+tfidf,e5small,sinus paranasal 3 foto,foto sinus paranasal,angka berbeda
+tfidf,e5small,konsultasi dokter spesialis datang,konsultasi dokter spesialis di visit datang,ejaan sangat mirip
+tfidf,e5small,pencabutan gigi dengan komplikasi ringan,pencabutan dengan komplikasi ringan,ejaan sangat mirip
+tfidf,e5small,kultur ss salmonella shigella,salmonella shigella,ejaan sangat mirip
+tfidf,e5small,episiotomi pertindakan,episiotomi tindakan,ejaan sangat mirip
+tfidf,e5small,analisa cairan tubuh lain,analisa cairan tubuh,ejaan sangat mirip
+tfidf,e5small,terapi wicara terapi artikulasi,terapi artikulasi,ejaan sangat mirip
+tfidf,e5small,tarif paket rawat inap,c tarif paket rawat inap khusus,kata kontras
+tfidf,e5small,pemeriksaan golongan darah metode,pemeriksaan golongan darah metode slide,ejaan sangat mirip
+tfidf,e5small,pelayanan kesehatan,pelayanan kesehatan umum,kata kontras
+tfidf,e5small,eksisi marsupialisasi ranula,marsupialisasi ranula,ejaan sangat mirip
+tfidf,e5small,ankle ap dan lateral,ankle ap lateral,ejaan sangat mirip
+tfidf,e5small,jacket crown porcelain fused to metal,jacket crown bridge fuse metal porcelain,ejaan sangat mirip
+tfidf,e5small,ekstaksi corpus alienum telinga,corpus alienum telinga,ejaan sangat mirip
+tfidf,e5small,bakteri tahan asam sps,bakteri tahan asam paket sps 3x,angka berbeda
+tfidf,e5small,vertebrae lumbalis ap lat,vertebrae lumbalis,kata kontras
+tfidf,e5small,colostomy per laparatomy,colostomy dengan laparatomy la,kata satu sisi
+tfidf,e5small,pemeriksaan konsul dokter spesialis poli,pemeriksaan poli dokter spesialis,ejaan sangat mirip
+tfidf,e5small,ect premedikasi,ect non premedikasi,kata kontras
+tfidf,e5small,angkat jahitan 1 5,angkat jahitan,angka berbeda
+tfidf,e5small,1g g anti toxoplasma,ig g anti toxoplasma,analit/spesimen satu sisi
+tfidf,e5small,tarif tindakan medik non operatif tmno kecil,tindakan medik non operatif tmno kecil,ejaan sangat mirip
+tfidf,e5small,visite dr umum gigi,visite dr umum,ejaan sangat mirip
+tfidf,e5small,pelvis lat,pelvis ap lat,kata kontras
+tfidf,e5small,vert. thoracal lat,vert. thoracal ap lat,kata kontras
+tfidf,e5small,perawatan luka dengan jahitan 6,perawatan luka dengan jahitan,angka berbeda
+tfidf,e5small,memasang naso gastrik tube nasogastric tube pd pasien,pasang naso gastric tube nasogastric tube,kata satu sisi
+tfidf,e5small,visite dokter spesialis hcu,spesialis hcu visite dokter umum,kata kontras
+tfidf,e5small,imobilisasi spalk gips,imobilisasi dengan spalk,kata kontras
+tfidf,e5small,jahit luka 6 10 jahitan,jahit luka > 10 jahitan,angka berbeda
+tfidf,e5small,lepas naso gastric tube nasogastric tube,pasang naso gastric tube nasogastric tube,kata satu sisi
+tfidf,e5small,ultrasonografi thyroid colli,ultrasonografi colli thyroid,ejaan sangat mirip
+tfidf,e5small,injeksi subkutan hari,injeksi im subkutan,ejaan sangat mirip
+tfidf,e5small,infus pump hari alat,infus pump hari,ejaan sangat mirip
+tfidf,e5small,tes kehamilan hcg,test kehamilan hcg,ejaan sangat mirip
+tfidf,e5small,ekstraksi corpus alenium,ekstraksi korpus alenium,ejaan sangat mirip
+tfidf,e5small,aplikasi fluor per regio,aplikasi fluor,ejaan sangat mirip
+tfidf,e5small,kelas 3 akomodasi,akomodasi kelas i,angka berbeda
+tfidf,e5small,ct scan genu kontras,ct scan genu dengan kontras,kata kontras
+tfidf,e5small,tarif penyimpanan jenazah,tarif penyimpanan jenazah denga 0,angka berbeda
+tfidf,e5small,persalinan normal oleh dokter umum,persalinan normal oleh dokter,kata kontras
+tfidf,e5small,terapi okupasi ringan,okupasi terapi,ejaan sangat mirip
+tfidf,e5small,bronchoscopy sikatan tmo kecil-lokal,bronchoscopy biopsi tmo kecil-lokal,kata satu sisi
+tfidf,e5small,pasang lepas kateter,lepas pasang kateter,ejaan sangat mirip
+tfidf,e5small,perinatolozi,ruang perinatolozi,ejaan sangat mirip
+tfidf,e5small,ct abdomen atas dengan kontras,ct abdomen atas dengan kontras iv,kata kontras
+tfidf,e5small,pemasangan ventilator respirator,pemasangan respirator,ejaan sangat mirip
+tfidf,e5small,ct sinus paranasalis dengan kontras,b dengan kontras sinus paranasalis,kata kontras
+tfidf,e5small,appendiktomi akut kronis tanpa penyulit,sedang appendiktomi akut kronis,kata satu sisi
+tfidf,e5small,free t4 f t4,free t4 f t4 ok,ejaan sangat mirip
+tfidf,e5small,paratiroidektomi,paratiroidektomi ga,kata satu sisi
+tfidf,e5small,eksterpasi polip serviks,eksterpasi polip cerviks tanpa,kata kontras
+tfidf,e5small,tmno khusus dr umum,tmno khusus,kata kontras
+tfidf,e5small,infus syringe pump hari,syringe pump infus pump,ejaan sangat mirip
+tfidf,e5small,ossiculoplasty tahap ii,ossiculoplasty,kata kontras
+tfidf,e5small,coccygeus rutin coccygeus ap,coccygeus,kata kontras
+tfidf,e5small,bno polos ap,bno polos,kata kontras
+tfidf,e5small,debridemen luka bakar pertindakan,debridemen luka besar pertindakan,kata kontras
+tfidf,e5small,nekrotomi debridemen sedang,debridemen nekrotomi,kata kontras
+tfidf,e5small,hbsag rd,hbsag,ejaan sangat mirip
+tfidf,e5small,tarif visite dokter umum,tarif visite dokter umum gigi,ejaan sangat mirip
+tfidf,e5small,local infra red therapy,infra red therapy,ejaan sangat mirip
+tfidf,e5small,baca hasil elektroensefalografi,baca elektroensefalografi,ejaan sangat mirip
+tfidf,e5small,orbita n,orbita,ejaan sangat mirip
+tfidf,e5small,gingivektomi gingivoplasti,gingivektomi gingivoplasty,ejaan sangat mirip
+tfidf,e5small,suction unit,suction unit kali,ejaan sangat mirip
+tfidf,e5small,ginjal sumsum tulang,ginjal sumsum tulang kulit,ejaan sangat mirip
+tfidf,e5small,reposisi manual hernia,reposisi manual hernia igd,ejaan sangat mirip
+tfidf,e5small,aff alat kontrasepsi dalam rahim pertindakan,pasang alat kontrasepsi dalam rahim pertindakan,kata satu sisi
+tfidf,e5small,low high level laser therapy berat,low high level laser therapy,ejaan sangat mirip
+tfidf,e5small,release kontraktur skin graft,release kontraktur dengan skin graft,kata kontras
+tfidf,e5small,ig g anti dengue rapid,ig m ig g anti dengue rapid,analit/spesimen satu sisi
+tfidf,e5small,tindakan medik non operatif tmno sederhana,tindakan medik non operatif sederhana,ejaan sangat mirip
+tfidf,e5small,oto acoustic emission oae,oto acoustic emission oae neuro otologi,ejaan sangat mirip
+tfidf,e5small,plat retensi,plat retensi i plat baru,kata kontras
+tfidf,e5small,kelas ii ugd rj,kelas i ii ugd rj,kata kontras
+tfidf,e5small,trepanasi gigi abses,trepanasi abses,ejaan sangat mirip
+tfidf,e5small,pengisian saluran akar ganda 2,pengisian saluran akar ganda,angka berbeda
+tfidf,e5small,luka bakar 1 9,luka bakar,angka berbeda
+tfidf,e5small,ct scan tangan manus,manus tangan,kata kontras
+tfidf,e5small,miringotomi aspirasi telinga tengah unilateral,miringotomi i aspirasi telinga tengah unilateral,kata kontras
+tfidf,e5small,ct scan abdomen pelvis dengan kontras,ct abdomen dan pelvis dengan kontras iv,kata kontras
+tfidf,e5small,memberikan salep mata kali,memberikan salep mata,ejaan sangat mirip
+tfidf,e5small,uji fungsi fleksibilitas dan lingkup gerak sendi rr,uji fungsi lingkup gerak sendi dan fleksibilitas,ejaan sangat mirip
+tfidf,e5small,skrinning metabolik,iskrinning metabolik,ejaan sangat mirip
+tfidf,e5small,dr. spesialis via telepon konsul per,konsultasi dr. spesialis via telepon per konsul,ejaan sangat mirip
+tfidf,e5small,anti tb fa g titer,anti tb ig g titer,analit/spesimen satu sisi
+tfidf,e5small,hygroma colli limphangioma besar,ihygroma colli limphangioma besar,ejaan sangat mirip
+tfidf,e5small,jahit luka per jahitan,jahit luka jahitan,ejaan sangat mirip
+tfidf,e5small,inlay onlay porselen per gigi,restorasi porselen inlay onlay,ejaan sangat mirip
+tfidf,e5small,uretrotomi interna,uretrotomi eksterna,ejaan sangat mirip
+tfidf,e5small,perawatan luka bakar 40,perawatan luka bakar > 40,ejaan sangat mirip
+tfidf,e5small,insisi abses wajah submandibula angina ludovici,insisi abses wajah submandibula angina tindakan ludovici,ejaan sangat mirip
+tfidf,e5small,koreksi ekstropion entropion,koreksi extropion entropion,ejaan sangat mirip
+tfidf,e5small,konseling dasar adiksi,konselin dasar adiksi,ejaan sangat mirip
+tfidf,e5small,endoskopi hidung nasoendoskopil,nasoendoskopi hidung,ejaan sangat mirip
+tfidf,e5small,uretero-ureterostomi,uretero-ureterostomi ga,kata satu sisi
+tfidf,e5small,kmc kanggoroo mother care,kanggoro mother care kmc,ejaan sangat mirip
+tfidf,e5small,dokter radiologi,radiologi,ejaan sangat mirip
+tfidf,e5small,cardiotokografi,kardiotokografi,ejaan sangat mirip
+tfidf,e5small,kelas hcu intermediate,kelas intermediate hcu,ejaan sangat mirip
+tfidf,e5small,bilirubin total e,bilirubin total,ejaan sangat mirip
+tfidf,e5small,jumlah retikulosit,retikulosit,makna berbeda
+tfidf,e5small,scalling pembersihan karang,scalling pembersihan karang gigi,ejaan sangat mirip
+tfidf,e5small,jenjang pendidikan s2 s3,jenjang pendidikan s3,angka berbeda
+tfidf,e5small,ekstraksi gigi sulung susu,ekstraksi gigi sulung,ejaan sangat mirip
+tfidf,e5small,insisi abses lokal anastesi,insisi abses dengan anastesi lokal,kata kontras
+tfidf,e5small,perawatan luka kecil ringan,perawatan luka ringan,kata kontras
+tfidf,e5small,ct scan pemeriksaan extremitas atas,ct scan extremitas pemeriksaan atas bawah,kata kontras
+tfidf,e5small,tes army alpha,test army alpha,ejaan sangat mirip
+tfidf,e5small,konsul dokter kelas ii spesialis,konsul dokter spesialis,kata kontras
+tfidf,e5small,obturator sebagian 1 gigi,obturator sebagian 1 gigi metal,ejaan sangat mirip
+tfidf,e5small,pewarnaan bakteri tahan asam ix,pewarnaan bakteri tahan asam,ejaan sangat mirip
+tfidf,e5small,ct scan msct cervical dengan kontras,scan cervical dengan kontras,kata kontras
+tfidf,e5small,mikroskopis untuk jamur,mikroskopis jamur,ejaan sangat mirip
+tfidf,e5small,mahasiswa non kesehatan minggu orang,mahasiswa kesehatan minggu orang,kata kontras
+tfidf,e5small,ultrasonografi carotid dopler,ultrasonografi carotid,ejaan sangat mirip
+tfidf,e5small,implant koklea,implan koklea,ejaan sangat mirip
+tfidf,e5small,cetak 2,cetak,angka berbeda
+tfidf,e5small,tmj temporo mandibula join,foto temporo mandibula join tmj,kata kontras
+tfidf,e5small,vert. lumbal ap,vert. lumbal,kata kontras
+tfidf,e5small,jenjang pendidikan s1,jenjang pendidikan d4 s1,angka berbeda
+tfidf,e5small,ektraksi benda hidung dengan penyulit,ekstraksi benda hidung dengan tindakan penyulit,kata kontras
+tfidf,e5small,opperculectomy gigi,opperculectomy,ejaan sangat mirip
+tfidf,e5small,open bur oclusal grinding,pemeriksaan open bur oclusal grinding,ejaan sangat mirip
+tfidf,e5small,cognitive behavior therapy,cognitive behavior therapy cognitive therapy behavior therapy,ejaan sangat mirip
+tfidf,e5small,pemeriksaan neurobehaviour,2 pemeriksaan neurobehaviour,angka berbeda
+tfidf,e5small,enukleaasi moluskum contagiosum kecil,enukleaasi moluskum contagiosum besar,kata kontras
+tfidf,e5small,pemeriksaan luar jenazah dengan kondisi,pemeriksaan luar jenazah dengan kondisi baik,ejaan sangat mirip
+tfidf,e5small,minggu perorang diploma iii,diploma iii per orang minggu,ejaan sangat mirip
+tfidf,e5small,enucleasi,enucleasi ringan,ejaan sangat mirip
+tfidf,e5small,alveolektomi per region,alveolektomi per regio,ejaan sangat mirip
+tfidf,e5small,tonometri pertindakan,tonometri tindakan,ejaan sangat mirip
+tfidf,e5small,ct orbita tanpa kontras,a tanpa kontras orbita,kata kontras
+tfidf,e5small,cucian non infeksius kg,cucian infeksius kg,kata kontras
+tfidf,e5small,kegiatan umum,umum per kegiatan,ejaan sangat mirip
+tfidf,e5small,rsud wonomulyo,wonomulyo,ejaan sangat mirip
+tfidf,e5small,tindakan medis operatif khusus ii,tindakan medis operatif khusus,kata kontras
+tfidf,e5small,klinik dokter umum gigi,klinik dokter umum,ejaan sangat mirip
+tfidf,e5small,free t3 f t3,free t3 f t3 ok,ejaan sangat mirip
+tfidf,e5small,pemasangan nasogastric tube per kali tindakan,pemasangan nasogastric tube tindakan,ejaan sangat mirip
+tfidf,e5small,ekstraksi alat kontrasepsi dalam rahim dan g .a,ekstraksi alat kontrasepsi dalam rahim,ejaan sangat mirip
+tfidf,e5small,tindakan medik operatif sedang c,tindakan medik operatif sedang,ejaan sangat mirip
+tfidf,e5small,pemeriksaan mikroskopis,pemeriksaan ddr mikroskopis,ejaan sangat mirip
+tfidf,e5small,tindakan medik operatif kecil a,tindakan medik operatif kecil,ejaan sangat mirip
+tfidf,e5small,ct scan whole abdomen abd atas bawah kontras,ct scan abdomen atas bawah non kontras,kata kontras
+tfidf,e5small,reposisi fraktur os maksila le fort,reposisi fraktur os maksila le fort 1,angka berbeda
+tfidf,e5small,laparascopi radikal histerektomi,laparascopy histerektomi,makna berbeda
+tfidf,e5small,pengolahan darah,pengolahan darah paket,kata satu sisi
+tfidf,e5small,surat klaim asuransi,surat klaim asuransi 800,angka berbeda
+tfidf,e5small,perawatan saluran akar gigi pulp,i 2 5 1 4 107 perawatan saluran akar gigi pulp,angka berbeda
+tfidf,e5small,pelayanan tes golongan darah rhesus,ct scan pelayanan tes golongan darah rhesus,kata kontras
+tfidf,e5small,microwave diathermy mwd pasien,microwave diathermy mwd,ejaan sangat mirip
+tfidf,e5small,akomodasi kelas perhari,akomodasi perhari,ejaan sangat mirip
+tfidf,e5small,protesa full denture,protesa full denture 1 rahang,angka berbeda
+tfidf,e5small,terapi okupasi khusus,okupasi terapi,kata kontras
+tfidf,e5small,terapi wicara tatalaksana gangguan artikulasi,terapi wicara tatalaksana gangguan sesi artikulasi,ejaan sangat mirip
+tfidf,e5small,kultur sensitifitas sekret,kultur sensitifitas,ejaan sangat mirip
+tfidf,e5small,lumbosacral 1 posisi,lumbosacral 2 posisi,angka berbeda
+tfidf,e5small,pen,a pen,ejaan sangat mirip
+tfidf,e5small,pembekuan ct,pembekuan,kata kontras
+tfidf,e5small,v. cervical ap lat 2,cervical ap lat,angka berbeda
+tfidf,e5small,gips body jacket,pasang gips body jacket,kata satu sisi
+tfidf,e5small,pemasangan monitor elektrokardiografi td,elektrokardiografi monitor,kata satu sisi
+tfidf,e5small,inlay onlay porselen,restorasi porselen inlay onlay,ejaan sangat mirip
+tfidf,e5small,eksisi epulis pertindakan,eksisi epulis tindakan,ejaan sangat mirip
+tfidf,e5small,nekrotomi debridemen besar,debridemen nekrotomi,kata kontras
+tfidf,e5small,valplast untuk gigi pertama,valplast gigi pertama,ejaan sangat mirip
+tfidf,e5small,therapy exercise manual,exercise therapy,ejaan sangat mirip
+tfidf,e5small,chemical peeling aha tca,chemical peeling aha tindakan,ejaan sangat mirip
+tfidf,e5small,tmno kecil dr umum,tmno kecil,kata kontras
+tfidf,e5small,pelayanan tindakan fisioterapi sederhana,pelayanan fisioterapi sederhana i,kata kontras
+tfidf,e5small,buginasi anal,buginasi,ejaan sangat mirip
+tfidf,e5small,kecil 1. kelas,kelas kecil,angka berbeda
+tfidf,e5small,sensor integrasi,sensori integrasi,ejaan sangat mirip
+tfidf,e5small,jahitan > 10 jahitan,> 10 jahitan,ejaan sangat mirip
+tfidf,e5small,memasang infus tali pusat,pasang infus tali pusat,kata satu sisi
+tfidf,e5small,fisioterapi ultrasound diathermi,terapi ultrasound diathermi,ejaan sangat mirip
+tfidf,e5small,pelayanan laboratorium klinik khusus,pelayanan laboratorium khusus i,kata kontras
+tfidf,e5small,terapi latihan lain skoliosis osteoporosis koreksi postur,mri terapi latihan lain skoliosis osteoporosis koreksi postur,kata kontras
+tfidf,e5small,ultrasonografi abdomen keseluruhan,ct abdomen keseluruhan,kata kontras
+tfidf,e5small,enukleaasi moluskum contagiosum sedang,enukleaasi moluskum contagiosum besar,kata kontras
+tfidf,e5small,aff hecting 1 3,hecting aff,angka berbeda
+tfidf,e5small,autopsi jenazah dengan kondisi rusak,autopsi jenazah dengan kondisi rusak di luar kota,ejaan sangat mirip
+tfidf,e5small,psikoterapi keluarga pada rawat inap,psikoterapi keluarga,kata kontras
+tfidf,e5small,msct scan thorax tanpa kontras,msct scan thorax dengan kontras,kata kontras
+tfidf,e5small,ginggivectomy alveolecto my frenectomy berat,ginggivectomy alveolectomy frenectomy berat,ejaan sangat mirip
+tfidf,e5small,ekstirpasi mukokel,ekstirpasi mukokel la,kata satu sisi
+tfidf,e5small,pewarnaan bakteri tahan asam kls 3,pewarnaan bakteri tahan asam,angka berbeda
+tfidf,e5small,sederajat,1 sederajat,angka berbeda
+tfidf,e5small,tindakan keperawatan per hari,tindakan keperawatan,ejaan sangat mirip
+tfidf,e5small,gula darah puasa 2 jam setelah makan,gula darah puasa dan 2 jam setelah puasa,ejaan sangat mirip
+tfidf,e5small,insisi drainage abses multiple kompleks,insisi drainage abses multiple kompleks be i,kata kontras
+tfidf,e5small,penggunaan ruang upacara,penggunaan ruang upacara per 2 jam,angka berbeda
+tfidf,e5small,unit gawat darurat,tarif unit gawat darurat,ejaan sangat mirip
+tfidf,e5small,anti hiv 1 2 rapid tes,anti hiv rapid tes,angka berbeda
+tfidf,e5small,pemeriksaan laboratorium sederhana,pemeriksaan laboratorium sederhana i,kata kontras
+tfidf,e5small,akomodasi ruang rawat inap,akomodasi ruang inap,kata kontras
+tfidf,e5small,oesophagus maag duodenum oesofagus maa gduodenum,oesofagus maag duodenum oesophagus maag duodenum,ejaan sangat mirip
+tfidf,e5small,suction slym hari l,suction slym hari,ejaan sangat mirip
+tfidf,e5small,ultrasonografi guide thorax,ultrasonografi thorax guide punksi,ejaan sangat mirip
+tfidf,e5small,ekstripasi tumor jinak > 5 cm,ekstripasi tumor jinak,angka berbeda
+tfidf,e5small,urea i ureum,ureum urea,kata kontras
+tfidf,e5small,ureterolithotomi proksimal tengah,operasi besar ureterolithotomi proksimal tengah,kata kontras
+tfidf,e5small,defibrilasi kardioversi,defibrilasi cardioversi,ejaan sangat mirip
+tfidf,e5small,spirometri portable dengan uji bronkodilat or,spirometri portable dengan uji bronkodilator,ejaan sangat mirip
+tfidf,e5small,splinting fiber,splinting fiber per gigi,ejaan sangat mirip
+tfidf,e5small,prosedur kardiovaskular perkutan,prosedur kardiovaskular perkutan sedang,kata kontras
+tfidf,e5small,aspirasiabses punksi,aspirasiabses,ejaan sangat mirip
+tfidf,e5small,tendon extensor ekstremitas atas injury repair single,1 tendon extensor extremitas atas injury repair single,angka berbeda
+tfidf,e5small,microwave diathermi,microwave 1x tindakan diathermi,angka berbeda
+tfidf,e5small,wrist ap dan lateral,wrist joint bilateral ap dan lateral,kata satu sisi
+tfidf,e5small,tindakan transfusi darah,tindakan transfusi darah ok,ejaan sangat mirip
+tfidf,e5small,hcu icu nicu,icu nicu hcu,ejaan sangat mirip
+tfidf,e5small,poliklinik spesialis konsultasi,konsultasi poliklinik spesialis,ejaan sangat mirip
+tfidf,e5small,akomodasi kelas ii perhari,akomodasi perhari,kata kontras
+tfidf,e5small,rehabilitasi prevokasional dan rehabilitasi vokasional,rehabilitasi prevokasional dan,ejaan sangat mirip
+tfidf,e5small,eksisi condiloma accuminata,38 eksisi condiloma accuminata,angka berbeda
+tfidf,e5small,vertebrae lumbal 4,vertebrae lumbal,angka berbeda
+tfidf,e5small,posterior lumbar interbody fusion plif posterior anterior stabilization,5 posterior lumbar interbody fusion plif posterior anterior stabilization,angka berbeda
+tfidf,e5small,konsultasi spesialis djk,konsul spesialis djk,ejaan sangat mirip
+tfidf,e5small,resusitasi jantung dan paru,resusitasi jantung paru,ejaan sangat mirip
+tfidf,e5small,pemeriksaan obstetri,pemeriksaan obstetri kali,ejaan sangat mirip
+tfidf,e5small,elektroforesis protein pemeriksaan,elektroforesis protein,ejaan sangat mirip
+tfidf,e5small,ct cardiac,cardiac,kata kontras
+tfidf,e5small,hapusan darah tepi malaria,malaria hapusan,analit/spesimen satu sisi
+tfidf,e5small,ultrasonografi echocardiografi stress dobutamin stress,ultrasonografi dobutamin stress echocardiografi,ejaan sangat mirip
+tfidf,e5small,jahit luka 2 5 jahitan,jahit luka jahitan,angka berbeda
+tfidf,e5small,sedimen mikroskopis urine,mikroskopis sedimen,analit/spesimen satu sisi
+tfidf,e5small,test fungsi keseimbangan,uji fungsi keseimbangan,ejaan sangat mirip
+tfidf,e5small,ana if profile,ana if ana profile,ejaan sangat mirip
+tfidf,e5small,te minat bakat,minat dan bakat,ejaan sangat mirip
+tfidf,e5small,ct scan whole abdomen non kontras,ct whole abdomen non kontras,ejaan sangat mirip
+tfidf,e5small,femur d ap,femur ap,ejaan sangat mirip
+tfidf,e5small,vert thoracal ap lat,vert thoracal,kata kontras
+tfidf,e5small,laparotomi reseksi dan anastomosis usus,reseksi dan anastomosis usus,ejaan sangat mirip
+tfidf,e5small,pengisian saluran akar ruang pulpa,pengisian saluran akar gigi dan pulpa,ejaan sangat mirip
+tfidf,e5small,abdomen polos re,abdomen polos,ejaan sangat mirip
+tfidf,e5small,konsultasi konseling laktasi,konseling laktasi,ejaan sangat mirip
+tfidf,e5small,ct sinus paranasalis tanpa kontras,a tanpa kontras sinus paranasalis,kata kontras
+tfidf,e5small,kelas akomodasi,akomodasi kelas i,kata kontras
+tfidf,e5small,pulse oxymetri hari,pulse oxymetri,ejaan sangat mirip
+tfidf,e5small,fistulografi rd,fistulografi,ejaan sangat mirip
+tfidf,e5small,gigi tiruan sebagian metal 1 gigi tambahan gigi berikutnya,gii tiruan sebagian metal 1 gigi tambahan gigi berikutnya,ejaan sangat mirip
+tfidf,e5small,phospate urine,pemeriksaan urine phospate urine,ejaan sangat mirip
+tfidf,e5small,ct mastoid dengan kontras,mastoid dengan kontras,kata kontras
+tfidf,e5small,inkubator per hari,inkubator hari,ejaan sangat mirip
+tfidf,e5small,konsultasi klinik gigi vct psikologi,konsultasi klinik psikologi,ejaan sangat mirip
+tfidf,e5small,tindakan medik operatif operasi kecil,tindakan medik operatif kecil,ejaan sangat mirip
+tfidf,e5small,pemeriksaan visum et repertum hidup,visum et repertum pemeriksaan,ejaan sangat mirip
+tfidf,e5small,visite dan konsultasi dokter umum gigi,visite dan konsultasi dokter umum,ejaan sangat mirip
+tfidf,e5small,amputasi mayor kaki diabetik atau kasus vaskuler,operasi besar ii amputasi mayor kaki diabetik atau kasus vaskular,kata kontras
+tfidf,e5small,analisa cairan acites pemeriksaan,analisa cairan acites,ejaan sangat mirip
+tfidf,e5small,alat kontrasepsi dalam rahim pasang,pasang alat kontrasepsi dalam rahim,ejaan sangat mirip
+tfidf,e5small,visum et repertum pemeriksaan luar korban hidup,visum et repertum korban hidup pemeriksaan luar,ejaan sangat mirip
+tfidf,e5small,selimut tipis,selimut tipis besar,kata kontras
+tfidf,e5small,tumpatan glass ionomer sinar gigi,tumpatan glass ionomer sinar,ejaan sangat mirip
+tfidf,e5small,audiometri tht,audiometri,ejaan sangat mirip
+tfidf,e5small,debridement luka < 10 cm,debridement luka,angka berbeda
+tfidf,e5small,hecting dalam 5 hecting,hecting,angka berbeda
+tfidf,e5small,angkat jahitan <.10 jahitan,angkat jahitan 10 jahitan,ejaan sangat mirip
+tfidf,e5small,debridement abses,debridement abses besar,kata kontras
+tfidf,e5small,foto toracolumbal ap,toracolumbal ap,kata kontras
+tfidf,e5small,mahkota porcelain,mahkota porcelain 1 gigi,angka berbeda
+tfidf,e5small,akomodasi perawatan rawat inap,akomodasi rawat inap per hari perawatan,ejaan sangat mirip
+e5small,e5small,kebidanan s.d,usl. kebidanan,makna berbeda
+e5small,e5small,pasang tampon bellocq,pasang tampon belloq,makna berbeda
+e5small,e5small,pasang gips below knee fraktur,pasang gips below knee-fraktur,makna berbeda
+e5small,e5small,wa ktu protrombin pt,protrombin time ptt,makna berbeda
+e5small,e5small,fleksibel telelaringoskopi rigid,rinolaringoskopi fleksibel telelaringoskopi rigid,ejaan sangat mirip
+e5small,e5small,magang psikologi umum,magang psikologi,kata kontras
+e5small,e5small,terapi parafin bath,parafin bath fisioterapi,ejaan sangat mirip
+e5small,e5small,free t-3,free t3,analit/spesimen satu sisi
+e5small,e5small,ct scan nasofaring dengan kontras,ct. scan dengan kontras nasofaring,ejaan sangat mirip
+e5small,e5small,dr sub spesialis,dr. sub spesialis,ejaan sangat mirip
+e5small,e5small,makanan cair diet hati,makanan cair hati,ejaan sangat mirip
+e5small,e5small,ver thoracolumbal ap lat,vert. thoracolumbal ap lat,ejaan sangat mirip
+e5small,e5small,psikoedukasi jam,psikoterapi jam,makna berbeda
+e5small,e5small,akomodasi one day care perhari,akomodasi kamar one day care,makna berbeda
+e5small,e5small,explorasi laring,eksplorasi laring,kata satu sisi
+e5small,e5small,l spirasi pneumotoraks,a spirasi penumotorak,makna berbeda
+e5small,e5small,rapid covid-19,rapid test covid-19,ejaan sangat mirip
+e5small,e5small,ct scan leher tanpa kontras,ct- scan leher tanpa kontras,ejaan sangat mirip
+e5small,e5small,khusus kl l,khusus kll,makna berbeda
+e5small,e5small,pemeriksaan fungsi ginjal ureum kreatinin,fungsi ginjal ureum creatin,kata kontras
+e5small,e5small,electro myografi emg,elektro myografi emg,makna berbeda
+e5small,e5small,pencabutan gigi dengan,pencabutan gigi anak dengan,kata satu sisi
+e5small,e5small,kelas i ar,kelas i r,makna berbeda
+e5small,e5small,antropometri pertindakan,pemariksaan antropometri,makna berbeda
+e5small,e5small,jahit luka 5 10 cm,jahit luka <5cm,angka berbeda
+e5small,e5small,pelavanan rekam medik,pelavanan rekam medlk,makna berbeda
+e5small,e5small,tindakan medik operatif operasi khusus,tindakan medik operatik khusus,makna berbeda
+e5small,e5small,latihan sensasi integrasi,latihan sensori integrasi,makna berbeda
+e5small,e5small,tracheostomy pdt,tracheostomy pdt ok,ejaan sangat mirip
+e5small,e5small,ct scan pemeriksaan extremitas bawah,ct scan extremitas pemeriksaan atas bawah,kata kontras
+e5small,e5small,gigi tiruan lucitone lengkap,gigi tiruan lengkap,makna berbeda
+e5small,e5small,ct scan whole abdomen kontras,ct-scan whole abdomen kontras,ejaan sangat mirip
+e5small,e5small,ekstirpasi kulit,extirpasi permukaan kulit,makna berbeda
+e5small,e5small,bleaching intrakoronal gigi,bleching intrakoronal per gigi,makna berbeda
+e5small,e5small,elektrokardiografi rd,elektrokardiografi,ejaan sangat mirip
+e5small,e5small,miringotomi aspirasi telinga tengah,miringotomi i aspirasi telinga tengah,kata kontras
+e5small,e5small,lrigasi sinus unilateral,lrigasi sinus,kata kontras
+e5small,e5small,vertebrae thoracal 4 posisi,vertebra thoracalis 4 posisi,makna berbeda
+e5small,e5small,pemberian makanan susu via nasogastric tube,pemberian susu via nasogastric tube,ejaan sangat mirip
+e5small,e5small,crown metal porselen,crown porselen,ejaan sangat mirip
+e5small,e5small,general infra red therapy,infra red therapy,ejaan sangat mirip
+e5small,e5small,eksplorasi luka tusuk paku,explorasi luka tusuk paku,kata satu sisi
+e5small,e5small,jassay faktor ix,faktor ix,makna berbeda
+e5small,e5small,ultrasonografi prosedur ekokardiografi pediatrik,ultrasonografi prosedur ekokardiografi,ejaan sangat mirip
+e5small,e5small,kultur sensitifitas swab,kultur swab,makna berbeda
+e5small,e5small,ct scan angio ekstremitas atas,ct scan angio ekstremitas,kata kontras
+e5small,e5small,milwauke brace s,milwaukee brace s,ejaan sangat mirip
+e5small,e5small,medik gigi kecil b,tindakan medis gigi mulut kecil b,makna berbeda
+e5small,e5small,fiksasi fraktur rahang sederhana perahang,fiksasi fraktur rahang sederhana,ejaan sangat mirip
+e5small,e5small,gigi tiruan lengkap akrilik rahang atas rahang bawah,gigi tirun penuh-akrilik rahang atas bawah,makna berbeda
+e5small,e5small,ct scan abdomen atas bawah kontras,ct scan abdomen atas bawah dengan kontras,kata kontras
+e5small,e5small,pembongkaran mahkota,pembongkaran tambalan,makna berbeda
+e5small,e5small,tes mmpl-2,tes mmpi-2,makna berbeda
+e5small,e5small,asites punksi,punksi asites,ejaan sangat mirip
+e5small,e5small,konsultasi gizi dasar,konsultasi gizi utama,makna berbeda
+e5small,e5small,cranium lat,cranium ap lat,kata kontras
+e5small,e5small,depigmentasi gingiva,depigmentasi gingival bleaching,makna berbeda
+e5small,e5small,anti cytomegalovirus ig g,ig g anti cytomegalovirus,ejaan sangat mirip
+e5small,e5small,tes psikologi sedang,pemeriksaan psikologi sedang,makna berbeda
+e5small,e5small,incisi bartolini,incisi bartolin,ejaan sangat mirip
+e5small,e5small,evaluasi kesulitan makan pada anak,uji fungsi kesulitan makan pada anak,makna berbeda
+e5small,e5small,pemakaian lemari pendingin,penggunaan lemari pendingin,makna berbeda
+e5small,e5small,perawatan jenazah tindakan,perawatan jenazah anak tindakan,kata satu sisi
+e5small,e5small,angkat jahitan < 6 jahitan,angkat jahitan operasi >6 jahitan,ejaan sangat mirip
+e5small,e5small,akomodasi kelas,akomodasi kelas i,kata kontras
+e5small,e5small,eksisi tumor sedang,excisi tumor sedang,makna berbeda
+e5small,e5small,pendinginan di,pendinginan di kulkas,makna berbeda
+e5small,e5small,injeksi iv im ic subkutan,injeksi ic im iv subkutan,ejaan sangat mirip
+e5small,e5small,tarif kamar hari,tarif kamar itermediate hari,makna berbeda
+e5small,e5small,nefrostomi pertindakan,ganti nefrostomi pertindakan,kata satu sisi
+e5small,e5small,sgpt alt rd,sgpt alt,ejaan sangat mirip
+e5small,e5small,tarif radiodiagnostik kecil b,tarif radiodiagnostik kecil,ejaan sangat mirip
+e5small,e5small,penanganan luka bakar,penanganan luka bakar sedang,kata kontras
+e5small,e5small,pencetakan dengan bahan alginate rahang,pencetakan dengan alginate per rahang,ejaan sangat mirip
+e5small,e5small,incubator cuvis hari,incubator hari,makna berbeda
+e5small,e5small,lumbal simpatektomi unilateral,lumbal simpatektomi unilateral kh ii,kata kontras
+e5small,e5small,asuhan keperawatan parsial care,asuhan keperawatan parsial partial care,ejaan sangat mirip
+e5small,e5small,pemeriksaan konsultasi dokter gigi spesialis,konsultasi dokter spesialis pemeriksaan dokter gigi spesialis,ejaan sangat mirip
+e5small,e5small,obat saluran akar,ganti obat saluran akar,kata satu sisi
+e5small,e5small,lefort advancemet set back maksilektomi,lefort advancement set back maksilektomy,ejaan sangat mirip
+e5small,e5small,nebulizer inhalasi,nebuliser inhalasi,makna berbeda
+e5small,e5small,restorasi penambalan sementara gigi,restorasi sementara per gigi,ejaan sangat mirip
+e5small,e5small,bronkoskopi untuk bronchial toilet,bronkoskopi untuk broncial toilet,ejaan sangat mirip
+e5small,e5small,ctg cardiotocography,cardiotocography ctg,ejaan sangat mirip
+e5small,e5small,perawatan gingivitis,perawatan gigi,makna berbeda
+e5small,e5small,s1 kasus mahasiswa,mahasiswa s-1,angka berbeda
+e5small,e5small,d u pembungkus,duk pembungkus,ejaan sangat mirip
+e5small,e5small,water sealed drainage pertindakan,pemasangan water seal drainage wsd pertindakan,kata satu sisi
+e5small,e5small,trans uretero ureterostomi,transuretero ureterostomi,ejaan sangat mirip
+e5small,e5small,foto thorax rd,foto thorax rld,makna berbeda
+e5small,e5small,repair rupture palpebra,repair ruptur palpebra,ejaan sangat mirip
+e5small,e5small,excision lay open flap repair pilonidal sinus disease,excission lay open flap repair pilonidal sinus disease,ejaan sangat mirip
+e5small,e5small,pencabutan gigidengan komplikasi,pencabutan gigi dengan komplikasi,kata kontras
+e5small,e5small,anestesi umum tmo kecil umum,kecil anestesi umum,ejaan sangat mirip
+e5small,e5small,home visit oleh perawat,kunjungan homecare perawat,makna berbeda
+e5small,e5small,tonometri non kontak nct,tonometri non contact nct,makna berbeda
+e5small,e5small,reitz serum mh,reitz serum,ejaan sangat mirip
+e5small,e5small,us abdomen,usa abdomen,makna berbeda
+e5small,e5small,ekstipasi tumor,ekstirpasi tumor,makna berbeda
+e5small,e5small,skala regional lokasi,skalaregional lokasi,makna berbeda
+e5small,e5small,visum mati visum dalam,visum orang mati,makna berbeda
+e5small,e5small,pemeriksaan pendengaran audiometri,pemeriksaan audiometri,makna berbeda
+e5small,e5small,kultur ss salmonella shigella,kultur salmonella-shigella ss,ejaan sangat mirip
+e5small,e5small,analisa cairan tubuh lain,lain-lain analisa cairan tubuh,ejaan sangat mirip
+e5small,e5small,tarif haemodialisa,tarif hemodialisa,makna berbeda
+e5small,e5small,tarif paket rawat inap,tarif rawat inap,kata satu sisi
+e5small,e5small,nefrolithotomi,nefrolitotomy,makna berbeda
+e5small,e5small,pemeriksaan golongan darah metode,pemeriksaan golongan darah,ejaan sangat mirip
+e5small,e5small,ultrasonografi msk wrist,ultrasonografi msk,ejaan sangat mirip
+e5small,e5small,pelayanan kesehatan,pelayanan medis,makna berbeda
+e5small,e5small,eksisi marsupialisasi ranula,excisi marsupialisasi ranula,ejaan sangat mirip
+e5small,e5small,ankle ap dan lateral,ankle ap lateral,ejaan sangat mirip
+e5small,e5small,tindakan fibrinolitik,fibrinogen tindakan,makna berbeda
+e5small,e5small,pemasangan alat kontrasepsi dalam rahim pertindakan,pasang alat kontrasepsi dalam rahim pertindakan,kata satu sisi
+e5small,e5small,jacket crown porcelain fused to metal,jacket crown bridge fuse metal porcelain,ejaan sangat mirip
+e5small,e5small,kelas i ok,akomodasi kelas i ok,makna berbeda
+e5small,e5small,bakteri tahan asam sps,mikrobiologi sputum bakteri tahan asam sps,analit/spesimen satu sisi
+e5small,e5small,surat keterangan visum et repertum,surat keterangan visum et refertum,makna berbeda
+e5small,e5small,colostomy per laparatomy,colostomy laparotomy,makna berbeda
+e5small,e5small,pemeriksaan konsul dokter spesialis poli,pemeriksaan konsultasi dokter poli khusus,kata kontras
+e5small,e5small,ect premedikasi,ect dengan premedikasi,kata kontras
+e5small,e5small,hemi mandibulektomi,hemimandibulektomi,makna berbeda
+e5small,e5small,sistokopi lokal,sistostomi lokal,makna berbeda
+e5small,e5small,tarif tindakan medik non operatif tmno kecil,tarif tindakan medis non operatif tmno igd kecil,ejaan sangat mirip
+e5small,e5small,sed. lang pewarnaan bakteri tahan asam,sediaan langsung sed.langs.pewarnaan bakteri tahan asam,makna berbeda
+e5small,e5small,pelvis lat,pelvis ap lat,kata kontras
+e5small,e5small,vert. thoracal lat,vert. thoracal ap lat,kata kontras
+e5small,e5small,tindakan khusus tindakan medik non operatif spesialis,tindakan medik non operatik khusus,kata kontras
+e5small,e5small,suntik ats tt,suntik tt,makna berbeda
+e5small,e5small,vesicolitotomi,vesikolitotomi,makna berbeda
+e5small,e5small,multipel fracture tulang panjang mipo orif,multiple fracture tulang panjang-mipo orif,makna berbeda
+e5small,e5small,memasang naso gastrik tube nasogastric tube pd pasien,pasang nasogastric tube nano gastrik tube,kata satu sisi
+e5small,e5small,visite dokter spesialis hcu,spesialis hcu visite dokter umum,kata kontras
+e5small,e5small,imobilisasi spalk gips,imobilisasi spalk grips,ejaan sangat mirip
+e5small,e5small,jahit luka 6 10 jahitan,jahit luka 6-10 jahitan,ejaan sangat mirip
+e5small,e5small,ultrasonografi thyroid colli,ultrasonografi colli thyroid,ejaan sangat mirip
+e5small,e5small,injeksi subkutan hari,injeksi hari,makna berbeda
+e5small,e5small,infus pump hari alat,pemasangan alat infus pump hari,kata satu sisi
+e5small,e5small,tes kehamilan hcg,test kehamilan hcg,ejaan sangat mirip
+e5small,e5small,gigi tiruan lengkap lepasan akrilik perrahang,gigi tiruan lengkap lepasan acrylic full,makna berbeda
+e5small,e5small,ureterosigmoidostomi,uretero sigmoidostomi,ejaan sangat mirip
+e5small,e5small,pemakaian neo puff,penggunaan neo puff,makna berbeda
+e5small,e5small,ekstraksi corpus alenium,ekstraksi corpus alineum,makna berbeda
+e5small,e5small,konseling pasien hiv aids tb,konsultasi konseling hiv aids,makna berbeda
+e5small,e5small,infant incubator hari,incubator hari,ejaan sangat mirip
+e5small,e5small,anti toxoolasma ig m,anti toxoplasma ig m,makna berbeda
+e5small,e5small,rheumatoid faktor rf,rf rhematoid faktor,makna berbeda
+e5small,e5small,fototherapi hari,fototerapi hari,makna berbeda
+e5small,e5small,urethroplasti hipospadia,ureotroplasty hipospadia,makna berbeda
+e5small,e5small,ct scan atas bawah dengan kontras,ct scan ext. bawah dengan kontras,kata kontras
+e5small,e5small,ct scan genu kontras,ct scan genu dengan kontras,kata kontras
+e5small,e5small,tarif penyimpanan jenazah,tarif perawatan jenazah,makna berbeda
+e5small,e5small,e.penambahan klamer 1,i.penambahan klamer,angka berbeda
+e5small,e5small,bronchoscopy sikatan tmo kecil-lokal,bronchoscopy sikatan tmo kecil lokal,ejaan sangat mirip
+e5small,e5small,anti cmvavidity,anti cmv avidity,makna berbeda
+e5small,e5small,pasang lepas kateter,pasang lepas katether,makna berbeda
+e5small,e5small,imunohistokimia ihk,immunohistokimia ihk,ejaan sangat mirip
+e5small,e5small,pemasangan ventilator respirator,pemasangan respirator,ejaan sangat mirip
+e5small,e5small,alveolectomi regio,alveolektomi regio,makna berbeda
+e5small,e5small,screening hiv rapid,anti hiv rapid screening,ejaan sangat mirip
+e5small,e5small,sequestrektomi,sequesterektomi,makna berbeda
+e5small,e5small,canalith repositional therapy,canalith repositioning therapy,ejaan sangat mirip
+e5small,e5small,curretage gingival pocket,curretage gingiva,makna berbeda
+e5small,e5small,infus syringe pump hari,infus pump hari,makna berbeda
+e5small,e5small,poli spesialis penyakit dalam,poli spesialis dr. spesialis,makna berbeda
+e5small,e5small,coccygeus rutin coccygeus ap,coccygeus ap laretal,makna berbeda
+e5small,e5small,troponin t kuantitatif,troponin t kualitatif,makna berbeda
+e5small,e5small,bno polos ap,bno polos,kata kontras
+e5small,e5small,anti hsv2ig m,anti hsv 2 ig m,analit/spesimen satu sisi
+e5small,e5small,nekrotomi debridemen sedang,debridemen nekrotomi,kata kontras
+e5small,e5small,hbsag rd,hbsag rdt,makna berbeda
+e5small,e5small,epss,epps,makna berbeda
+e5small,e5small,hsg foto cholecystography pertindakan,histerosalfongografi hsg per-tindakan,kata kontras
+e5small,e5small,local infra red therapy,infra red therapy,ejaan sangat mirip
+e5small,e5small,baca hasil elektroensefalografi,baca elektroensefalografi,ejaan sangat mirip
+e5small,e5small,biopsi tht dengan endoscopy,biopsi tht dengan endoskopi,makna berbeda
+e5small,e5small,orbita n,orbita,ejaan sangat mirip
+e5small,e5small,gingivektomi gingivoplasti,gingivektomi gingivoplasty,ejaan sangat mirip
+e5small,e5small,ginjal sumsum tulang,ginjal sumsum tulang kulit,ejaan sangat mirip
+e5small,e5small,pengisian saluran. akar tunggal per gigi,pengisian 1 saluran akar gigi,angka berbeda
+e5small,e5small,reposisi manual hernia,reposisi manual hernia igd,ejaan sangat mirip
+e5small,e5small,utama bedah khusus,bedah umum khusus,kata kontras
+e5small,e5small,low high level laser therapy berat,low laser therapy eswt rswt berat,makna berbeda
+e5small,e5small,pulse oximetry hari,oxsimetri hari,makna berbeda
+e5small,e5small,ig g anti dengue rapid,ig m ig g anti dengue rapid,analit/spesimen satu sisi
+e5small,e5small,circumsisi pertindakan,sirklase pertindakan,makna berbeda
+e5small,e5small,tindakan infant warmer,penggunaan infant warmer,makna berbeda
+e5small,e5small,tindakan blue light,penggunaan blue light,makna berbeda
+e5small,e5small,kasa7x7cm,kasa 7 x 7 cm,angka berbeda
+e5small,e5small,tambalan composite kecil gigi,tambalan gigi kecil,makna berbeda
+e5small,e5small,terapi wicara terapi menelan mengunyah berat,terapi wicara besar,kata kontras
+e5small,e5small,oto acoustic emission oae,oto accoustic emission oae,ejaan sangat mirip
+e5small,e5small,open kolesistektomi,kolesistektomi terbuka,makna berbeda
+e5small,e5small,per gula darah stik pemeriksaan,pemeriksaan gula darah stick,makna berbeda
+e5small,e5small,analisa cairan pleura perpemeriksaan,analisa cairan pleura,makna berbeda
+e5small,e5small,trepanasi gigi abses,trepanasi abses,ejaan sangat mirip
+e5small,e5small,fototerapi blue light,phototerapi blue light,ejaan sangat mirip
+e5small,e5small,repair fistel vesiko vagina,repair vesico vagina fistel,makna berbeda
+e5small,e5small,miringotomi aspirasi telinga tengah unilateral,miringotomi i aspirasi telinga tengah unilateral,kata kontras
+e5small,e5small,kreatinin klirens perpemeriksaan,kreatinin klirens,ejaan sangat mirip
+e5small,e5small,ct scan abdomen pelvis dengan kontras,ct scan pelvis dengan kontras,ejaan sangat mirip
+e5small,e5small,memberikan salep mata kali,memberikan salep mata,ejaan sangat mirip
+e5small,e5small,salmonella thypi ig m tubex,salmonella typhi ig m tubex,makna berbeda
+e5small,e5small,ct scan atas bawah tanpa kontras,ct scan ext. bawah tanpa kontras,kata kontras
+e5small,e5small,uji fungsi fleksibilitas dan lingkup gerak sendi rr,uji fungsi fleksibilitas dan lingkup gerak sendi,ejaan sangat mirip
+e5small,e5small,milwauke brace m,milwaukee brace m,ejaan sangat mirip
+e5small,e5small,pemeriksaan dan wawancara,pemeriksaan sosial dan wawancara,ejaan sangat mirip
+e5small,e5small,dr. spesialis via telepon konsul per,konsultasi dr. spesialis via telepon per konsul,ejaan sangat mirip
+e5small,e5small,anti tb fa g titer,anti tb-ig g titer,analit/spesimen satu sisi
+e5small,e5small,uji bronchodilator,uji bronkodilator,makna berbeda
+e5small,e5small,hygroma colli limphangioma besar,ihygroma colli limphangioma besar,ejaan sangat mirip
+e5small,e5small,jahit luka per jahitan,jahitan luka per jahitan,ejaan sangat mirip
+e5small,e5small,kolesterol stik,cholesterol stik,kata kontras
+e5small,e5small,induksi persalinan pertindakan,induksi persalinan per-tindakan,ejaan sangat mirip
+e5small,e5small,tes goiongan darah,tes golongan darah,makna berbeda
+e5small,e5small,dokter spesialis utama,dokter spesialis,ejaan sangat mirip
+e5small,e5small,uretrotomi interna,internal urethrotomi,makna berbeda
+e5small,e5small,terapi psikoanalisa,terapi psikoanalisa terapi,ejaan sangat mirip
+e5small,e5small,rapid tes,hav rapid tes,makna berbeda
+e5small,e5small,nail bed laceration repair single dan multiple,nail bed laceration repair single,ejaan sangat mirip
+e5small,e5small,peeling glic. acid 50,peeling glic.acid 50,makna berbeda
+e5small,e5small,insisi abses wajah submandibula angina ludovici,insisi abses wajah submandibula angina tindakan ludovici,ejaan sangat mirip
+e5small,e5small,koreksi ekstropion entropion,koreksi extropion entropion,ejaan sangat mirip
+e5small,e5small,konseling dasar adiksi,konselin dasar adiksi,ejaan sangat mirip
+e5small,e5small,curettage per regio,curretage per regio,makna berbeda
+e5small,e5small,penatalaksanaan epistaksis anterior,penanganan epistaksis anterior,makna berbeda
+e5small,e5small,pengantaran jenazah,penvimpanan jenazah,makna berbeda
+e5small,e5small,uretero-ureterostomi,uretero ureterostomi,makna berbeda
+e5small,e5small,kmc kanggoroo mother care,kanggoro mother care kmc,ejaan sangat mirip
+e5small,e5small,orientasi mahasiswa slta sederajat,orientasi mahasiswa l.slta sederajat,ejaan sangat mirip
+e5small,e5small,uji lokomotor,ultrasonografi uji lokomotor,ejaan sangat mirip
+e5small,e5small,cardiotokografi,kardiotokografi,ejaan sangat mirip
+e5small,e5small,kelas hcu intermediate,kelas intermediate hcu,ejaan sangat mirip
+e5small,e5small,perawatan luka dm berat,perawatan luka dm,ejaan sangat mirip
+e5small,e5small,epidural analgetik,epidural analgesic,makna berbeda
+e5small,e5small,bilirubin total e,bilirubin total,ejaan sangat mirip
+e5small,e5small,scalling pembersihan karang,skaling pembersihan karang,makna berbeda
+e5small,e5small,lnjeksi triger finger,iinjeksi trigeer finger2 sisi,angka berbeda
+e5small,e5small,jenjang pendidikan s2 s3,jenjang pendidikan s3,angka berbeda
+e5small,e5small,neuroleptisasi fiksasi,kedaruratan jiwa fiksasi neuroleptisasi,makna berbeda
+e5small,e5small,electro enchepalo grafi elektroensefalografi,elektro enchepalo grafi elektroensefalografi,ejaan sangat mirip
+e5small,e5small,crown all porcelen,crown all porcelain,makna berbeda
+e5small,e5small,ct scan pemeriksaan extremitas atas,ct scan extremitas pemeriksaan atas bawah,kata kontras
+e5small,e5small,tes army alpha,test army alpha,ejaan sangat mirip
+e5small,e5small,kecil dengan narcose,kecil dengan narkose,kata satu sisi
+e5small,e5small,pewarnaan bakteri tahan asam ix,pewarnaan bakteri tahan asam ix sputum,analit/spesimen satu sisi
+e5small,e5small,full denture acrylic ra rb,full denture ra dan rb,makna berbeda
+e5small,e5small,surat keterangan lahir mati,surat keterangan meninggal,makna berbeda
+e5small,e5small,ct scan msct cervical dengan kontras,ct-scan cervical dengan kontras,makna berbeda
+e5small,e5small,mikroskopis untuk jamur,mikroskopis jamur,ejaan sangat mirip
+e5small,e5small,mahasiswa non kesehatan minggu orang,mahasiswa kesehatan minggu orang,kata kontras
+e5small,e5small,parkir motor jam,parkir mobil jam,makna berbeda
+e5small,e5small,urine lengkap kimia,urine lengkap kimia urine sedimen urine,ejaan sangat mirip
+e5small,e5small,set laparotomi,set laparatomi,makna berbeda
+e5small,e5small,fitting contact lens,fitting lens kontak,makna berbeda
+e5small,e5small,ultrasonografi carotid dopler,ultrasonografi carotid doppler,ejaan sangat mirip
+e5small,e5small,oct angiografi,optical coherence tomography oct angiografi,makna berbeda
+e5small,e5small,oclusal adjusment,occlusal adjusment,ejaan sangat mirip
+e5small,e5small,vert. lumbal ap,vert. lumbal ap lap,ejaan sangat mirip
+e5small,e5small,canalith repositional,canalith repositioning therapy,makna berbeda
+e5small,e5small,ektraksi benda hidung dengan penyulit,ekstraksi benda hidung dengan tindakan penyulit,kata kontras
+e5small,e5small,open bur oclusal grinding,pemeriksaan open bur oclusal grinding,ejaan sangat mirip
+e5small,e5small,insisi abses > 10 cm,insisi abses > 10cm,angka berbeda
+e5small,e5small,anti hcv rapid perpemeriksaan,anti hcv rapid,makna berbeda
+e5small,e5small,cognitive behavior therapy,cognitive behaviour therapy,ejaan sangat mirip
+e5small,e5small,enukleaasi moluskum contagiosum kecil,enukleasi moluskum kecil,makna berbeda
+e5small,e5small,fracture artikuler-mjpo orif artikuler,fracture artikuler mipo orif artikuler,makna berbeda
+e5small,e5small,kuretase l,kuretase ll,ejaan sangat mirip
+e5small,e5small,pemeriksaan luar jenazah dengan kondisi,pemeriksaan luar jenazah dengan kondisi tindakan baik,ejaan sangat mirip
+e5small,e5small,ultrasonografi kepala bavi,ultrasonografi kepala bayi,kata satu sisi
+e5small,e5small,biaya laundry per kg,laundry pakaian harian per kg,makna berbeda
+e5small,e5small,luar kota per km pp,luar kota per km p,analit/spesimen satu sisi
+e5small,e5small,rekontruksi hidung telinga,rekonstruksi hidung telinga,kata satu sisi
+e5small,e5small,enucleasi,enukleasi,makna berbeda
+e5small,e5small,eksisi ganglion lipoma atheroma granuloma,eksisi lipoma ateroma ganglion,makna berbeda
+e5small,e5small,alveolektomi per region,alveolektomi per regio,ejaan sangat mirip
+e5small,e5small,pemeriksaan polymerase chain reaction pcr,pemeriksaan pcr,makna berbeda
+e5small,e5small,operasi frenektomi tindakan,frenektomi tindakan,ejaan sangat mirip
+e5small,e5small,microwave diathermy swd,diathermy swd,makna berbeda
+e5small,e5small,tindakan medik operatif kecil b,tindakan medik operatif sederhana kecil b,kata kontras
+e5small,e5small,rehabilitasi psikososial,rehabilitasi psikologi sosial,makna berbeda
+e5small,e5small,insisi drainase kelenjar liur,insisi drenase kelenjar liur,kata satu sisi
+e5small,e5small,small incision cataract surgery,small incision cataract surgery sics iol,ejaan sangat mirip
+e5small,e5small,mantouxtes,mantoux,makna berbeda
+e5small,e5small,insisi abses peritonsillar,insisi abses peritonsilaris,makna berbeda
+e5small,e5small,pemberian makanan via,pemberian nutrisi via,makna berbeda
+e5small,e5small,anti m tbc rapid,anti mtb rapid,makna berbeda
+e5small,e5small,gas medis oksigen per jam berikutnya,pemakaian oksigen jam berikutnya,makna berbeda
+e5small,e5small,perawatan infus perhari,perawatan infus,makna berbeda
+e5small,e5small,tindakan besar tindakan medik non operatif spesialis,tindakan medik non operatik besar,kata kontras
+e5small,e5small,pemasangan nasogastric tube per kali tindakan,pemasangan nasogastric tube tindakan,ejaan sangat mirip
+e5small,e5small,ekstraksi alat kontrasepsi dalam rahim dan g .a,ekstraksi alat kontrasepsi dalam rahim,ejaan sangat mirip
+e5small,e5small,ambulans 119 per km,ambulance 119 per km minimal 10 km,angka berbeda
+e5small,e5small,tindakan medik operatif sedang c,tindakan medik operatif sederhana sedang c,kata kontras
+e5small,e5small,pemeriksaan mikroskopis,pemeriksaan mikroskopik deteksi bakteri,makna berbeda
+e5small,e5small,insisi abces septum nasi,insisi abses septum nasi,makna berbeda
+e5small,e5small,tindakan medik operatif kecil a,tindakan medik kecil a,ejaan sangat mirip
+e5small,e5small,ultrasonografi obstetri abdomen,ultrasonografi abdomen,makna berbeda
+e5small,e5small,ekstirpasi kista atheroma,ekstirpasi kista atherom,ejaan sangat mirip
+e5small,e5small,ct scan whole abdomen abd atas bawah kontras,ct scan abdomen atas bawah dengan kontras,kata kontras
+e5small,e5small,reposisi fraktur os maksila le fort,reposisi fraktur os maksila le fort 2,angka berbeda
+e5small,e5small,pengolahan darah,pengolahan darah wbc,ejaan sangat mirip
+e5small,e5small,surat klaim asuransi,surat keterangan untuk klaim asuransi,ejaan sangat mirip
+e5small,e5small,pemeriksaan sitologi pap smear,pemeriksaan sitologi pap,ejaan sangat mirip
+e5small,e5small,eksisi veruca kecil,eksisi kecil,makna berbeda
+e5small,e5small,pelayanan tes golongan darah rhesus,pemeriksaan golongan darah rhesus,makna berbeda
+e5small,e5small,microwave diathermy mwd pasien,microwave diathermy mwd,ejaan sangat mirip
+e5small,e5small,injeksi syaraf perifer,injeksi saraf perifer,ejaan sangat mirip
+e5small,e5small,akomodasi kelas perhari,akomodasi perhari,ejaan sangat mirip
+e5small,e5small,tapping dan strapping sedang,tapping dan straping sedang,ejaan sangat mirip
+e5small,e5small,terapi okupasi khusus,terapi okupasi,kata kontras
+e5small,e5small,facial per tindakan s.d,per tindakan s.d,makna berbeda
+e5small,e5small,terapi wicara tatalaksana gangguan artikulasi,terapi wicara tatalaksana gangguan sesi artikulasi,ejaan sangat mirip
+e5small,e5small,kultur sensitifitas sekret,kultur sensitifitas,ejaan sangat mirip
+e5small,e5small,pen,a pen,ejaan sangat mirip
+e5small,e5small,surat keterangan cuti bersalin,surat keterangan cuti melahirkan,makna berbeda
+e5small,e5small,laparoscopy peritoneoscopy,laparascopy peritoneoscopy,ejaan sangat mirip
+e5small,e5small,urethrotomi,uretrotomi,makna berbeda
+e5small,e5small,aff kateter urine drain nasogastric tube ogt infus,aff kateter urine draien nasogastric tube ogt infus orofaring,makna berbeda
+e5small,e5small,gips body jacket,body jaket gips,makna berbeda
+e5small,e5small,pemasangan monitor elektrokardiografi td,pasang monitor elektrokardiografi,kata satu sisi
+e5small,e5small,extraksi corpus alienum,ekstraksi corpus alienum di,kata kontras
+e5small,e5small,electrocauter berat,elektrocauter berat,makna berbeda
+e5small,e5small,konsumsi snack,makan snack,makna berbeda
+e5small,e5small,eksisi epulis pertindakan,exterpasi epulis pertindakan,makna berbeda
+e5small,e5small,nekrotomi debridemen besar,nekrotomi debridimen besar,makna berbeda
+e5small,e5small,valplast untuk gigi pertama,valplast gigi pertama,ejaan sangat mirip
+e5small,e5small,therapy exercise manual,manual terapi,makna berbeda
+e5small,e5small,hecting luka dalam 10-20 cm,hecting luka 5-10 cm sedang,angka berbeda
+e5small,e5small,vertebrae thoracalis ap lat,vertebrae thorakalis ap lat,makna berbeda
+e5small,e5small,pelayanan tindakan fisioterapi sederhana,pelayanan fisioterapi sederhana i,kata kontras
+e5small,e5small,buginasi anal,businasi anal,makna berbeda
+e5small,e5small,sensor integrasi,sensori integrasi,ejaan sangat mirip
+e5small,e5small,jahitan > 10 jahitan,angat jahitan > 10 jahitan,ejaan sangat mirip
+e5small,e5small,memasang infus tali pusat,pasang infus tali pusat,kata satu sisi
+e5small,e5small,fisioterapi ultrasound diathermi,fisioterapi ultrasound diathermim usd sesi,makna berbeda
+e5small,e5small,enukleasi kista pertindakan,enucleatie kista pertindakan,makna berbeda
+e5small,e5small,pelayanan laboratorium klinik khusus,pemeriksaan laboratorium klinik khusus,makna berbeda
+e5small,e5small,terapi latihan lain skoliosis osteoporosis koreksi postur,terapi latihan lain skoliosis oseoporosis koreksi postur,ejaan sangat mirip
+e5small,e5small,enukleaasi moluskum contagiosum sedang,enukleaasi moluskum contagiosum besar,kata kontras
+e5small,e5small,sekret uretra vagina,sekret vagina urethra,makna berbeda
+e5small,e5small,odontektomi gigi,odantektomi gigi,makna berbeda
+e5small,e5small,msct scan thorax tanpa kontras,ct scan thorax tanpa kontras,kata kontras
+e5small,e5small,evakuasi cavum pleura,evacuasi efusi cavum pleura,makna berbeda
+e5small,e5small,ruang perawatan icu iccu nicu,ruang perawatan biasa penunjang iccu icu picu nicu,makna berbeda
+e5small,e5small,ginggivectomy alveolecto my frenectomy berat,ginggivectomy alveolectomy frenectomy berat,ejaan sangat mirip
+e5small,e5small,ekstirpasi mukokel,ekstirpasi mukokel la,kata satu sisi
+e5small,e5small,hiv stick 1 tes,hivstick 1test,angka berbeda
+e5small,e5small,retikulosit otomatis,retikulosit otomatik,ejaan sangat mirip
+e5small,e5small,tindakan intervensi,intervensi krisis tindakan,ejaan sangat mirip
+e5small,e5small,sederajat,sd sederajat,ejaan sangat mirip
+e5small,e5small,insisi drainage abses multiple kompleks,insisi drainage abses multiple kompleks be i,kata kontras
+e5small,e5small,microalbumin,mikroalbumin,makna berbeda
+e5small,e5small,urethrocystogram,uretrocystogram,makna berbeda
+e5small,e5small,trepanasi grinding,grinding trepanisi,makna berbeda
+e5small,e5small,scalling tiap kuadran,scaling tiap kuadran,ejaan sangat mirip
+e5small,e5small,oesophagus maag duodenum oesofagus maa gduodenum,oesophagus maag duodenum oesofago maag-duodenum,ejaan sangat mirip
+e5small,e5small,suction slym hari l,suction slym hari,ejaan sangat mirip
+e5small,e5small,tes fungsi luhur diagnostik lengkap,tes fungsi luhur,makna berbeda
+e5small,e5small,anti hsv2 ig g,anti hsv 2 ig g,angka berbeda
+e5small,e5small,pembongkaran jenazah di kab,pembongkaran jenazah dalam kota,makna berbeda
+e5small,e5small,urea i ureum,ureum urea,kata kontras
+e5small,e5small,defibrilasi kardioversi,defibrilasi cardioversi,ejaan sangat mirip
+e5small,e5small,tes schirmer,schirmertest,makna berbeda
+e5small,e5small,ct scan dental,ct scan msct dental,makna berbeda
+e5small,e5small,pemeriksaan sleep study,laboratorium tidur sleep study,makna berbeda
+e5small,e5small,surat untuk santunan jasa raharja,surat keterangan jasa raharja,makna berbeda
+e5small,e5small,spirometri portable dengan uji bronkodilat or,spirometri portable dengan uji bronkodilator,ejaan sangat mirip
+e5small,e5small,splinting fiber,splint fiber,ejaan sangat mirip
+e5small,e5small,debridement luka tanpa anastesi,debriderment luka tanpa anastcsi,makna berbeda
+e5small,e5small,prosedur kardiovaskular perkutan,prosedur kardiovaskular perkutan sedang,kata kontras
+e5small,e5small,tindakan medik operatif besar a,tindakan medik besar a,ejaan sangat mirip
+e5small,e5small,epilasi pencabutan bulu mata,epilasi cabut bulu mata,makna berbeda
+e5small,e5small,memasang melepas alat kontrasepsi dalam rahim,pasang lepas alat kontrasepsi dalam rahim,kata satu sisi
+e5small,e5small,snoezellen,snozelen,makna berbeda
+e5small,e5small,histerektomy radikal,histrectomy radikal,makna berbeda
+e5small,e5small,biopsi faring nasofaring orofaring hipofaring,biopsi faring nasofaring orofaring hipofaraing,ejaan sangat mirip
+e5small,e5small,microwave diathermi,microwave diatermi,makna berbeda
+e5small,e5small,wrist ap dan lateral,wrist joint kanan ap dan lateral,kata satu sisi
+e5small,e5small,tindakan transfusi darah,pemberian transfusi darah i tindakan,kata kontras
+e5small,e5small,hcu icu nicu,icu nicu hcu,ejaan sangat mirip
+e5small,e5small,perawatan dry socket gigi,perawatan dry soket gigi,makna berbeda
+e5small,e5small,poliklinik spesialis konsultasi,konsultasi poliklinik spesialis,ejaan sangat mirip
+e5small,e5small,akomodasi kelas ii perhari,akomodasi kelas ii,ejaan sangat mirip
+e5small,e5small,rehabilitasi prevokasional dan rehabilitasi vokasional,rehabilitasi prevokasional dan rehabilitasi okupasi,ejaan sangat mirip
+e5small,e5small,eksisi condiloma accuminata,eksisi condiloma acuminata,ejaan sangat mirip
+e5small,e5small,vertebrae lumbal 4,vertebra lumbal 4 pos,makna berbeda
+e5small,e5small,konsultasi spesialis djk,konsultasidokter spesialis djk,makna berbeda
+e5small,e5small,hiv antibody,hiv,makna berbeda
+e5small,e5small,resusitasi jantung dan paru,resusitasi jantung paru,ejaan sangat mirip
+e5small,e5small,pemeriksaan obstetri,pemeriksaan obstetri kali,ejaan sangat mirip
+e5small,e5small,hapusan darah tepi malaria,malaria darah tepi,makna berbeda
+e5small,e5small,ultrasonografi echocardiografi stress dobutamin stress,ultrasonografi dobutamin stress echocardiografi,ejaan sangat mirip
+e5small,e5small,tendon sheath ekstremitas atas tenosynovitis single dan multiple drainage,tendon sheath ekstremitas atas tenosynovitis single drainage,ejaan sangat mirip
+e5small,e5small,test fungsi keseimbangan,uji fungsi keseimbangan,ejaan sangat mirip
+e5small,e5small,ana if profile,ana if ana profile,ejaan sangat mirip
+e5small,e5small,foto elbow joint lat,foto elbow joint ap lat per-tindakan,kata kontras
+e5small,e5small,biakan mikro organisme medium padat dengan resistensi bahan darah kerokan sputum cairan,biakan mikro organisme medium cair dengan resistensi bahan darah kerokan sputum cairan,ejaan sangat mirip
+e5small,e5small,hemimandibulektoml,hemimandibulektomy,ejaan sangat mirip
+e5small,e5small,space maintainer lepasan rahang,space maintener lepasan rahang,makna berbeda
+e5small,e5small,gigi tiruan lengkap plat metal rahang atas rahang bawah,gigi tiruan penuh logam rahang atas bawah,makna berbeda
+e5small,e5small,ultrasonografi upper abdomen pertindakan,ultrasonografi upper abdomien pertindakan,ejaan sangat mirip
+e5small,e5small,ct scan whole abdomen non kontras,ct-scan whole abdomen non-kontras,makna berbeda
+e5small,e5small,test butawama,test buta wama,makna berbeda
+e5small,e5small,femur d ap,femur ap,ejaan sangat mirip
+e5small,e5small,laparotomi reseksi dan anastomosis usus,laparatomi reseksi anastomose usus,makna berbeda
+e5small,e5small,pengisian saluran akar ruang pulpa,pengisian saluran akar gigi pulp,makna berbeda
+e5small,e5small,abdomen polos re,abdomen polos,ejaan sangat mirip
+e5small,e5small,kelas is d kelas il,kelas i d,kata kontras
+e5small,e5small,konsultasi konseling laktasi,konseling laktasi,ejaan sangat mirip
+e5small,e5small,biopsi esofagus gaster colon 3-4 btl atau lebih,biopsi esof gaster colon 3-4 botol,makna berbeda
+e5small,e5small,konseling terapi psikologi,konseling psikoterapi,makna berbeda
+e5small,e5small,perawatan foto therapy,foto terapi,makna berbeda
+e5small,e5small,kelas akomodasi,akomodasi non kelas,kata kontras
+e5small,e5small,psikoterapi sesi terapi,psikoterapi kelompok sesi,makna berbeda
+e5small,e5small,ultrasonografi msk genu,ultrasonografi genu,ejaan sangat mirip
+e5small,e5small,gigi tiruan sebagian metal 1 gigi tambahan gigi berikutnya,gii tiruan sebagian metal 1 gigi tambahan gigi berikutnya,ejaan sangat mirip
+e5small,e5small,syiringe pump hari,syringe pump hari,makna berbeda
+e5small,e5small,terapi okupasi berat,terapi okupasi,ejaan sangat mirip
+e5small,e5small,tindakan medik operatif operasi kecil,tindakan medis operasi kecil,makna berbeda
+e5small,e5small,pemeriksaan visum et repertum hidup,visum et repertum pemeriksaan,ejaan sangat mirip
+e5small,e5small,amputasi mayor kaki diabetik atau kasus vaskuler,operasi besar ii amputasi mayor kaki diabetik atau kasus vaskular,kata kontras
+e5small,e5small,tambalan gic sedang gigi,tambalan gic,kata kontras
+e5small,e5small,semi rigid collar,cervical collar semi rigid,ejaan sangat mirip
+e5small,e5small,alat kontrasepsi dalam rahim pasang,pasang alat kontrasepsi dalam rahim,ejaan sangat mirip
+e5small,e5small,perekaman elektrokardiografi per kali tindakan,elektrokardiografi per kali tindakan,ejaan sangat mirip
+e5small,e5small,glukosa darah rapid poct,glukosa darah rapid,ejaan sangat mirip
+e5small,e5small,visum et repertum pemeriksaan luar korban hidup,visum et repertum korban hidup pemeriksaan luar,ejaan sangat mirip
+e5small,e5small,luka dengan jahitan 1- 5 per kali tindakan,luka dengan jahitan 1-5 per kali tindakan,ejaan sangat mirip
+e5small,e5small,scaling rahang,scalling rahang,makna berbeda
+e5small,e5small,selimut tipis,selimut tipis satuan,ejaan sangat mirip
+e5small,e5small,pembersihan karang gigi ra,pembersihan karang gigi rahang,ejaan sangat mirip
+e5small,e5small,tindakan induksi persalinan,induksi persalinan,ejaan sangat mirip
+e5small,e5small,tumpatan glass ionomer sinar gigi,tumpatan gigi sulung glass ionomer,ejaan sangat mirip
+e5small,e5small,audiometri tht,pemeriksaan tht audiometri,ejaan sangat mirip
+e5small,e5small,injeksi intra artikuler pertindakan,injeksi intra artikular,makna berbeda
+e5small,e5small,ambil sample darah vena,ambil sampel darah vena,makna berbeda
+e5small,e5small,hecting dalam 5 hecting,hecting kecil 5,kata kontras
+e5small,e5small,angkat jahitan <.10 jahitan,angkat jahitan >10 jahitan,makna berbeda
+e5small,e5small,debridement abses,debridement drainase abses,kata satu sisi
+e5small,e5small,c vip,c.vip,makna berbeda

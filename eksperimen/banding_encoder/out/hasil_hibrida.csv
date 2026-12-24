@@ -1,0 +1,2 @@
+encoder,hit1_bisa_dijawab,hit5_bisa_dijawab,ambang,akurasi_dengan_ambang,presisi_jawaban,porsi_dijawab,tolak_benar_tanpa_padanan,auroc_skor
+hibrida e5small (w=0.8),80.5,98.9,0.9214,78.1,71.7,72.8,76.8,0.814
