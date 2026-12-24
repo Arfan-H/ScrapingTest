@@ -1,0 +1,174 @@
+{
+ "catatan": "LLM dilatih dengan target v1 (tidak dilatih ulang); llm_peta = keluaran LLM dipetakan v1->v1.1 dengan kamus dari baris latih. Persen.",
+ "n_uji": 23523,
+ "v1": {
+  "ambang_dari_val": {
+   "H-aturan": 0.91,
+   "H-llm": 0.91
+  },
+  "porsi_konsep_dikenal": 41.3,
+  "tfidf": {
+   "baku_tepat": 37.5,
+   "baku_tepat_dikenal": 89.5,
+   "baku_tepat_baru": 0.9,
+   "konsep_tepat_longgar": 37.5,
+   "konsep_tepat_longgar_dikenal": 89.5,
+   "kategori_tepat": 74.8,
+   "kategori_tepat_dikenal": 95.1
+  },
+  "aturan": {
+   "baku_tepat": 74.1,
+   "baku_tepat_dikenal": 73.0,
+   "baku_tepat_baru": 74.9,
+   "konsep_tepat_longgar": 80.5,
+   "konsep_tepat_longgar_dikenal": 86.5
+  },
+  "H-aturan": {
+   "baku_tepat": 77.0,
+   "baku_tepat_dikenal": 84.1,
+   "baku_tepat_baru": 72.0,
+   "konsep_tepat_longgar": 80.2,
+   "konsep_tepat_longgar_dikenal": 90.1
+  },
+  "llm": {
+   "baku_tepat": 84.4,
+   "baku_tepat_dikenal": 83.9,
+   "baku_tepat_baru": 84.8,
+   "konsep_tepat_longgar": 90.0,
+   "konsep_tepat_longgar_dikenal": 96.3,
+   "kategori_tepat": 86.0,
+   "kategori_tepat_dikenal": 87.7
+  },
+  "H-llm": {
+   "baku_tepat": 83.7,
+   "baku_tepat_dikenal": 87.2,
+   "baku_tepat_baru": 81.2,
+   "konsep_tepat_longgar": 87.1,
+   "konsep_tepat_longgar_dikenal": 94.5
+  },
+  "bootstrap_RS_selisih_pp": {
+   "llm - tfidf": [
+    37.9,
+    46.7,
+    55.8
+   ],
+   "llm - H-aturan": [
+    4.4,
+    7.3,
+    11.9
+   ],
+   "llm - H-llm": [
+    -0.4,
+    0.7,
+    1.8
+   ]
+  },
+  "rs_menang": {
+   "llm > H-aturan": 31,
+   "H-aturan > llm": 3,
+   "n_rs": 34
+  }
+ },
+ "v1.1": {
+  "ambang_dari_val": {
+   "H-aturan": 0.91,
+   "H-llm": 0.91
+  },
+  "porsi_konsep_dikenal": 43.3,
+  "tfidf": {
+   "baku_tepat": 38.5,
+   "baku_tepat_dikenal": 87.7,
+   "baku_tepat_baru": 0.9,
+   "konsep_tepat_longgar": 38.5,
+   "konsep_tepat_longgar_dikenal": 87.7,
+   "kategori_tepat": 75.1,
+   "kategori_tepat_dikenal": 94.3
+  },
+  "aturan": {
+   "baku_tepat": 71.7,
+   "baku_tepat_dikenal": 68.1,
+   "baku_tepat_baru": 74.5,
+   "konsep_tepat_longgar": 80.5,
+   "konsep_tepat_longgar_dikenal": 86.3
+  },
+  "H-aturan": {
+   "baku_tepat": 75.8,
+   "baku_tepat_dikenal": 81.0,
+   "baku_tepat_baru": 71.8,
+   "konsep_tepat_longgar": 80.3,
+   "konsep_tepat_longgar_dikenal": 89.7
+  },
+  "llm": {
+   "baku_tepat": 82.0,
+   "baku_tepat_dikenal": 78.7,
+   "baku_tepat_baru": 84.5,
+   "konsep_tepat_longgar": 90.1,
+   "konsep_tepat_longgar_dikenal": 96.1,
+   "kategori_tepat": 85.6,
+   "kategori_tepat_dikenal": 86.4
+  },
+  "llm_peta": {
+   "baku_tepat": 83.1,
+   "baku_tepat_dikenal": 81.1,
+   "baku_tepat_baru": 84.5,
+   "konsep_tepat_longgar": 90.1,
+   "konsep_tepat_longgar_dikenal": 96.1
+  },
+  "H-llm": {
+   "baku_tepat": 82.5,
+   "baku_tepat_dikenal": 84.3,
+   "baku_tepat_baru": 81.1,
+   "konsep_tepat_longgar": 87.3,
+   "konsep_tepat_longgar_dikenal": 94.2
+  },
+  "bootstrap_RS_selisih_pp": {
+   "llm_peta - tfidf": [
+    35.3,
+    44.5,
+    53.8
+   ],
+   "llm_peta - H-aturan": [
+    4.3,
+    7.2,
+    11.7
+   ],
+   "llm_peta - H-llm": [
+    -0.5,
+    0.6,
+    1.7
+   ]
+  },
+  "rs_menang": {
+   "llm_peta > H-aturan": 31,
+   "H-aturan > llm_peta": 3,
+   "n_rs": 34
+  }
+ },
+ "label_berubah": {
+  "n": 704,
+  "pct": 3.0,
+  "tfidf": {
+   "v1": 39.2,
+   "v1.1": 65.8
+  },
+  "aturan": {
+   "v1": 80.3,
+   "v1.1": 0.0
+  },
+  "H-aturan": {
+   "v1": 79.4,
+   "v1.1": 36.2
+  },
+  "llm": {
+   "v1": 83.7,
+   "v1.1": 2.4
+  },
+  "H-llm": {
+   "v1": 83.5,
+   "v1.1": 41.1
+  },
+  "llm_peta": {
+   "v1.1": 37.2
+  }
+ }
+}
