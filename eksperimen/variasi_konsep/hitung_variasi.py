@@ -16,13 +16,15 @@ Menulis ke eksperimen/variasi_konsep/out/. Pemakaian: python -I eksperimen/varia
 """
 import os
 import re
+import sys
 
 import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-OUT = os.path.join(HERE, "out")
+VERSI = "v1.1" if "v1.1" in sys.argv[1:] else "v1"      # pakai: python -I hitung_variasi.py [v1.1]
+OUT = os.path.join(HERE, "out" if VERSI == "v1" else "out_v11")
 IHK = os.path.join(ROOT, "pilot", "ref", "ihk", "ihk_kesehatan_tahunan.csv")
 KELAS_STD = ["III", "II", "I", "VIP", "VVIP", "Utama", "Non-kelas"]
 GENERIK = re.compile(r"^(?:(?:tindakan|operasi|pemeriksaan|tarif|paket|kategori|golongan|tingkat)\s+)?"
@@ -34,11 +36,17 @@ def muat():
     T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "peraturan_jenis", "urutan_versi_rs", "tahun", "provinsi", "qc_masalah",
                              "verifikasi_harga", "nama_norm", "layanan_kunci", "kategori_std"])
-    V = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out", "varian.csv.gz"), low_memory=False,
-                    usecols=["tarif_id", "rs_id", "dokumen_id", "konsep_id", "kelas", "komponen", "varian",
-                             "penanda_varian", "harga"])
+    kol = ["tarif_id", "rs_id", "dokumen_id", "konsep_id", "kelas", "komponen", "varian", "penanda_varian", "harga"]
     C = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out", "konsep.csv.gz"),
                     usecols=["konsep_id", "nama_baku", "nama_tampil", "generik", "n_kunci"])
+    if VERSI == "v1.1":   # konsep hasil gabung varian ejaan (eksperimen/nama_baku/out_v2); id akar = id konsep v1
+        V = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2", "varian_v2.csv.gz"), low_memory=False,
+                        usecols=kol + ["konsep_id_v2"]).drop(columns="konsep_id").rename(columns={"konsep_id_v2": "konsep_id"})
+        C2 = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2", "konsep_v2.csv.gz"),
+                         usecols=["konsep_id_v2", "nama_baku", "nama_tampil", "n_kunci"]).rename(columns={"konsep_id_v2": "konsep_id"})
+        C = C2.merge(C[["konsep_id", "generik"]], on="konsep_id", how="left")
+    else:
+        V = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out", "varian.csv.gz"), low_memory=False, usecols=kol)
     X = V.merge(T, on="tarif_id", how="inner").merge(C, on="konsep_id", how="left")
     return X
 
@@ -135,7 +143,7 @@ def main(min_rs=10):
     U.to_csv(os.path.join(OUT, "ringkasan_pengelompokan.csv"), index=False)
     Ssens.to_csv(os.path.join(OUT, "sensitivitas.csv"), index=False)
     top20 = K.sort_values("n_rs", ascending=False).head(20)[["nama_tampil", "kelas", "n_rs", "n_kunci", "p10", "median", "p90", "rasio_p90_p10"]]
-    md = f"""# Variasi tarif antar-RSUD per konsep nama baku (HASIL AWAL)
+    md = f"""# Variasi tarif antar-RSUD per konsep nama baku {VERSI} (HASIL AWAL)
 
 **Label: AWAL.** Konsep nama baku (eksperimen/nama_baku) belum diukur ketepatannya dengan gold set pasangan; harga
 {'riil (IHK)' if os.path.exists(IHK) else 'NOMINAL'}. Jangan dikutip sebagai temuan akhir.
