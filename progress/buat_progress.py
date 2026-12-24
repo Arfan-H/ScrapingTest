@@ -2,7 +2,7 @@
 
 Isi ditulis di skrip ini supaya mudah diperbarui: ubah daftar di bawah, lalu jalankan
     python -I progress/buat_progress.py
-Status per 2026-12-11. Tidak memuat isi sampel gold set v3 (penilaian belum selesai).
+Status per 2026-12-24. Tidak memuat isi sampel gold set v3 (penilaian belum selesai).
 """
 import os
 
@@ -13,7 +13,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TANGGAL = "2026-12-11"
+TANGGAL = "2026-12-24"
 
 TAHAPAN = [
     # tahap, tujuan/RQ, status, persen, bukti, catatan
@@ -25,12 +25,12 @@ TAHAPAN = [
      "pilot/out/dataset/verifikasi_harga.csv", "99,9% harga cocok dengan teks baris PDF (451 tidak cocok); ~15% baris bertanda qc_masalah. Ini konsistensi teks, BUKAN akurasi terhadap gambar PDF."),
     ("D. Evaluasi akurasi ekstraksi (gold set)", "RQ1", "Berjalan: menunggu penilaian", 45,
      "pilot/eval/gold/ (v3), tag gold-v3-prereg", "Desain v3 + pra-registrasi selesai dan dikunci (tag dibuat 2026-11-23). Penilaian penilai 1 dan 2 belum dimulai. Unggah pra-registrasi ke OSF/Zenodo belum."),
-    ("E. Pemetaan kode ICD-9-CM / LOINC", "RQ2", "Berjalan: pipeline v2, menunggu gold set kode", 50,
-     "pilot/out/pemetaan/ (baseline_v1, v2)", "Baseline v1 disimpan; kamus alias v3 berkonteks; pipeline kandidat -> re-ranking -> keputusan (bobot/ambang sementara). Belum ada validasi PMIK; akurasi v1 vs v2 menunggu gold set kode."),
-    ("F. Analisis variasi tarif", "RQ3", "Awal (deskriptif); kunci layanan baru tersedia", 30,
-     "pilot/out/analisis/LAPORAN_variasi_awal.md", "826 grup nama x kelas, 330 RS; median p90/p10 = 4,36. Belum: kelompok nama + judul tabel, penyesuaian IHK, model campuran, kovariat RS."),
-    ("G. Knowledge graph", "RQ4", "Graf penuh dibangun; RQ4 menunggu gold set pasangan", 40,
-     "pilot/out/graf_v2/", "205.441 node, 1,37 juta relasi untuk 505 peraturan; usulan kode dan kandidat padanan belum divalidasi; manfaat graf untuk pencocokan belum diuji."),
+    ("E. Pemetaan kode ICD-9-CM / LOINC", "RQ2", "Berjalan: pipeline v2 + tautan bertipe, menunggu gold set kode", 55,
+     "pilot/out/pemetaan/ (baseline_v1, v2); pilot/ref/icd9cm_2010/; eksperimen/nama_baku/", "Kode dipakai sebagai TAUTAN bertipe (exact/broader/related), bukan identitas layanan. Referensi ICD-9-CM edisi 2010 (CMS v27): 0,4% tautan menunjuk kode yang belum ada di 2010. Belum ada validasi PMIK; KFA belum didapat."),
+    ("F. Analisis variasi tarif", "RQ3", "Awal per konsep nama baku; IHK belum tersedia", 45,
+     "eksperimen/variasi_konsep/ (out = v1, out_v11 = v1.1)", "Konsep v1.1: 1.237 grup konsep x kelas (>= 10 RS), median p90/p10 4,36; tahun >= 2018: 3,78. Harga masih nominal (seri IHK kesehatan BPS belum didapat). Belum: model campuran, kovariat RS."),
+    ("G. Knowledge graph", "RQ4", "Graf + nama baku dibangun; menunggu penilaian gold pasangan", 50,
+     "pilot/out/graf_v2/; eksperimen/nama_baku/ (out, out_v2); eksperimen/banding_encoder/", "Nama baku (model bintang dua lapis) v1.1: 154.943 konsep, cakupan antar-RS 52,2% (nama persis 41,6%), tabrakan 0,2%. Uji encoder (label silver): hibrida e5-small + TF-IDF terbaik (hit@1 80,5%). Ketepatan menunggu gold pasangan."),
     ("H. Literatur & penulisan", "Semua", "Berjalan", 15,
      "literatur/CLAUDE.md", "Peta tema, kata kunci, matriks metode. Rujukan 'ditemukan, belum dibaca penuh'. Draf paper belum."),
     ("I. Rilis dataset & lisensi", "Resource", "Belum", 10,
@@ -62,17 +62,26 @@ TUGAS = [
     ("E1d", "E", "Pipeline kandidat -> re-ranking -> keputusan (bobot sementara)", "Selesai", "Claude", "-", "pilot/out/pemetaan/v2/", "Bobot dan ambang akan dilatih/dikalibrasi dari bagian dev gold set kode."),
     ("E2", "E", "Desain gold set pemetaan kode (bertingkat ICD/LOINC/Lokal)", "Belum", "Claude", "Tinggi", "", "Disiplin sama dengan gold ekstraksi: held-out, pra-registrasi."),
     ("E3", "E", "Penilaian kode oleh PMIK (ICD-9-CM) dan analis lab (LOINC)", "Belum", "PMIK / Analis lab", "Tinggi", "", "Butuh ketersediaan ahli."),
-    ("E4", "E", "Bandingkan baseline: TF-IDF, e5, e5+kamus, reranker LLM, fine-tuning", "Belum", "Claude", "Sedang", "", "Reranker LLM hanya dinilai dengan gold manusia (bukan silver)."),
+    ("E1e", "E", "Referensi ICD-9-CM edisi 2010 (CMS v27) + banding v32", "Selesai", "Claude", "-", "pilot/ref/icd9cm_2010/", "46 kode baru di v32; 0,4% tautan menunjuk kode non-2010 (terutama 38.97)."),
+    ("E4", "E", "Bandingkan baseline: TF-IDF, e5, e5+kamus, reranker LLM, fine-tuning", "Berjalan", "Claude", "Sedang", "eksperimen/banding_encoder/", "Uji encoder nama -> konsep (label silver) selesai: TF-IDF 76,1 / e5-small 70,4 / e5-base 69,8 / SapBERT 59,6 / hibrida 80,5 hit@1. Angka resmi menunggu gold manusia."),
+    ("E5", "E", "LLM kecil MiniMind untuk normalisasi nama", "Berjalan", "Claude (sesi lain)", "Rendah", "eksperimen/llm_minimind/", "Dikerjakan di sesi Claude Code terpisah."),
+    ("E6", "E", "Data KFA (Kamus Farmasi & Alkes) SATUSEHAT", "Terblokir", "Anda", "Rendah", "pilot/ref/kfa/ (belum ada)", "Tidak ada unduhan resmi tanpa akun; host diblokir dari sesi Claude. Perlu unduh manual + SUMBER.md."),
     ("F1", "F", "Analisis variasi awal (nama persis)", "Selesai", "Claude", "-", "LAPORAN_variasi_awal.md", "Label 'awal, jangan dikutip'."),
     ("F2", "F", "Kelompok layanan = nama + judul tabel (kategori_asli), diberi versi", "Selesai", "Claude", "-", "layanan_kunci di dataset_v2", "Heuristik; belum diukur."),
-    ("F2b", "F", "Ulang analisis variasi memakai layanan_kunci", "Belum", "Claude", "Tinggi", "", ""),
+    ("F2b", "F", "Ulang analisis variasi memakai layanan_kunci dan konsep nama baku", "Selesai", "Claude", "-", "eksperimen/variasi_konsep/", "Nama persis 804 grup (4,32); layanan_kunci 549 (3,92); konsep v1 1.067 (4,35); konsep v1.1 1.237 (4,36)."),
     ("B3", "B", "Kolom template: satuan, jenis_rawat, kategori bertingkat, jejak sumber, identitas peraturan", "Selesai", "Claude", "-", "pilot/out/dataset_v2/", "Turunan heuristik tanpa mengubah parser; hierarki judul lengkap butuh perubahan parser (setelah gold set)."),
-    ("F3", "F", "Penyesuaian IHK kesehatan BPS ke tahun dasar", "Belum", "Claude", "Sedang", "", ""),
+    ("F3", "F", "Penyesuaian IHK kesehatan BPS ke tahun dasar", "Terblokir", "Anda / Claude", "Sedang", "pilot/ref/ihk/README.md", "bps.go.id diblokir dari sesi Claude; perlu unduh manual seri 2001-2026 (rantai basis 2002/2007/2012/2018/2022). Skrip siap."),
     ("F4", "F", "Kovariat RS: kelas RS, BLUD, jumlah TT, wilayah", "Belum", "Anda / Claude", "Sedang", "", "Sumber: RS Online/SIRS Kemenkes, BPS."),
     ("F5", "F", "Model campuran log-harga", "Belum", "Claude", "Sedang", "", "Efek acak layanan & RS; efek tetap tahun, kelas, tipe RS, wilayah, BHP."),
     ("G1", "G", "Bangun graf untuk 505 peraturan", "Selesai", "Claude", "-", "pilot/out/graf_v2/", "Relasi usulan kode & kandidat padanan belum divalidasi."),
     ("G1b", "G", "Kandidat padanan antar-layanan + fitur graf", "Selesai", "Claude", "-", "kandidat_padanan_layanan.csv.gz", "562.341 pasangan; label sementara."),
-    ("G2", "G", "Gold set pasangan layanan antar-RS untuk RQ4", "Belum", "Claude / PMIK", "Rendah", "", ""),
+    ("G1c", "G", "Nama baku v1: normalisasi berkonteks + model bintang + penjaga + tautan kode", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/", "161.016 konsep; cakupan 49,9%; 39 uji unit penjaga."),
+    ("G1d", "G", "Nama baku v1.1: gabung konsep yang terpecah karena varian ejaan", "Selesai", "Claude", "-", "eksperimen/nama_baku/out_v2/", "6.073 penggabungan; cakupan 52,2%; v1 tidak diubah."),
+    ("G2", "G", "Gold set pasangan layanan antar-RS (200 pasangan buta, dokumen pengembangan)", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/gold_pasangan_v1.xlsx", "Lembar siap dinilai; manifest terpisah, jangan dibuka."),
+    ("G3", "G", "Nilai gold_pasangan_v1.xlsx", "Belum", "Anda", "Tinggi", "", "Untuk ambang & ketepatan nama baku serta angka resmi uji encoder."),
+    ("G4", "G", "Nilai 60 pasangan sampel_tinjau_gabung_ejaan.csv", "Belum", "Anda", "Sedang", "eksperimen/nama_baku/out_v2/", "Ketepatan penggabungan varian ejaan v1.1."),
+    ("G5", "G", "Tinjau daftar_generik_untuk_ditinjau.csv (1.162 nama)", "Belum", "Anda", "Rendah", "eksperimen/nama_baku/out/", ""),
+    ("G6", "G", "Putuskan sumber uji held-out untuk gold pasangan", "Belum", "Anda", "Sedang", "", "Pool cadangan akan terpakai bila dipilih."),
     ("H1", "H", "Baca penuh rujukan inti per tema", "Belum", "Anda", "Sedang", "literatur/", ""),
     ("H2", "H", "Draf paper 1 (dataset + akurasi ekstraksi)", "Belum", "Anda / Claude", "Sedang", "", "Setelah D9."),
     ("I1", "I", "Datasheet + kamus data + lisensi + DOI", "Belum", "Anda / Claude", "Sedang", "", "Putuskan juga apakah tabel LOINC ikut dirilis."),
@@ -99,6 +108,11 @@ ANGKA = [
     ("Pemetaan v2: keputusan", "kuat 16.803 / lemah 59.350 / tanpa padanan 89.899 / lokal 33.887", "LAPORAN_pemetaan_v2.md", "Ambang sementara."),
     ("Pemetaan v2 vs baseline v1", "top-1 berubah 14,7% kunci berkode", "perbandingan_v1_v2.csv.gz", "Akurasi menunggu gold set kode."),
     ("Graf v2", "205.441 node; 1.366.046 relasi", "graf_v2/RINGKASAN_graf_v2.md", ""),
+    ("Nama baku v1 / v1.1: konsep", "161.016 / 154.943", "eksperimen/nama_baku/out, out_v2", "Ketepatan belum diukur."),
+    ("Cakupan antar-RS (baris, id di >= 2 RS)", "nama persis 41,6% / nama baku v1 49,9% / v1.1 52,2%", "LAPORAN.md, LAPORAN_v2.md", "Tabrakan di dalam dokumen 0,2%."),
+    ("Uji encoder nama -> konsep (hit@1, label silver)", "TF-IDF 76,1 / e5-small 70,4 / e5-base 69,8 / SapBERT 59,6 / hibrida 80,5", "eksperimen/banding_encoder/out/", "Label condong ke e5-small + TF-IDF; bukan angka resmi."),
+    ("Variasi tarif per konsep v1.1", "1.237 grup; median p90/p10 4,36 (tahun >= 2018: 3,78)", "eksperimen/variasi_konsep/out_v11/", "Harga nominal."),
+    ("ICD-9-CM 2010 vs v32", "46 kode baru; 0,4% tautan ke kode non-2010", "pilot/ref/icd9cm_2010/LAPORAN.md", ""),
 ]
 
 RIWAYAT = [
@@ -122,6 +136,13 @@ RIWAYAT = [
     ("2026-11-26", "1e3f8d0", "Excel progress proyek"),
     ("2026-12-11", "214bbfb..7d3f985", "Dataset v2 (kolom template), kamus alias v3, baseline pemetaan v1"),
     ("2026-12-11", "fd01540 + berikutnya", "Pemetaan v2, kandidat padanan, knowledge graph v2 semua peraturan"),
+    ("2026-12-16", "a399290", "Eksperimen acuan normalisasi + tautan bertipe ke LOINC/ICD-9-CM"),
+    ("2026-12-16", "71ca153..ac7ba2f", "Nama baku v1 (model bintang dua lapis, penjaga, tautan kode) + lembar gold pasangan v1"),
+    ("2026-12-24", "0f57ba7", "Referensi ICD-9-CM edisi 2010 (CMS v27) + perbandingan v32"),
+    ("2026-12-24", "27ee1d2, e137dc7", "Variasi tarif RQ3 per konsep nama baku v1 dan v1.1"),
+    ("2026-12-24", "971326f..8313433", "Uji banding encoder (TF-IDF, e5-small/base, SapBERT, hibrida, jenis galat)"),
+    ("2026-12-24", "a4a5e14", "Nama baku v1.1: gabung varian ejaan"),
+    ("2026-12-24", "461bdc2, 84155d1", "MiniMind (sesi Claude Code lain)"),
 ]
 
 SARAN = [
@@ -235,7 +256,7 @@ def main():
     ws.cell(r, 1, "Tiga langkah berikut").font = Font(bold=True, size=12)
     nxt = ["1. Anda (kapan saja): uji coba 10-15 butir gold set v3, lalu penilaian penuh; unggah pra-registrasi ke OSF/Zenodo.",
            "2. Anda + penilai kedua: penilaian penuh gold set v3 (penilai kedua sebaiknya orang di luar proyek).",
-           "3. Claude (paralel, tidak menyentuh gold set): ulang analisis variasi dengan layanan_kunci + IHK; siapkan desain gold set kode dan gold set pasangan dari keluaran v2."]
+           "3. Anda: nilai gold_pasangan_v1.xlsx (200 pasangan) dan unduh seri IHK kesehatan BPS ke pilot/ref/ihk/; Claude lalu mengukur nama baku dan menjalankan variasi harga riil."]
     for k, t in enumerate(nxt, r + 1):
         ws.cell(k, 1, t)
     ws.freeze_panes = None
