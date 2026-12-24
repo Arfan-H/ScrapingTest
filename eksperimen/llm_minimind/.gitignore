@@ -1,0 +1,6 @@
+# data turunan besar: buat ulang dengan `python siapkan_data.py`
+data/*.jsonl
+data/pasangan_sft.csv.gz
+__pycache__/
+# checkpoint sementara selama pelatihan; bobot final di-commit eksplisit
+model/*.pt

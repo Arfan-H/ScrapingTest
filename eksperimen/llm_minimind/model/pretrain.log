@@ -1,0 +1,16 @@
+[pretrain] contoh latih 13,919  token 2,528,693  val 500  (muat 4s)
+/usr/local/lib/python3.13/site-packages/transformers/configuration_utils.py:732: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+  warnings.warn(
+parameter: 6.66 M
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+  1.70 s/langkah -> total 1585 langkah (~5.03 epoch)
+  langkah 200/1585 ep 0 loss 5.676 lr 9.65e-04 913s
+  langkah 400/1585 ep 1 loss 4.848 lr 8.66e-04 1235s
+  langkah 600/1585 ep 1 loss 4.064 lr 7.18e-04 1534s
+  langkah 800/1585 ep 2 loss 3.640 lr 5.44e-04 1821s
+  langkah 1000/1585 ep 3 loss 2.749 lr 3.71e-04 2139s
+  ** val loss 3.1355
+  langkah 1200/1585 ep 3 loss 2.714 lr 2.25e-04 2483s
+  langkah 1400/1585 ep 4 loss 2.176 lr 1.30e-04 2807s
+  ** val loss 2.7858
+selesai -> /home/user/ScrapingTest/eksperimen/llm_minimind/model/pretrain.pt
