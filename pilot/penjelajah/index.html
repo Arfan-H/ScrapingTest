@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjelajah graf tarif RSUD</title>
+<meta name="claude:search" content="Penjelajah untuk memeriksa knowledge graph tarif rumah sakit daerah: konsep nama layanan yang digabung antar rumah sakit, harga tiap rumah sakit dengan halaman PDF sumbernya, dan tautan kode ICD-9-CM dan LOINC. Pengguna mencari konsep, membuka antrean tanda galat, dan memberi penilaian benar atau salah gabung. Tampilan gelap seperti konsol data, dengan tabel padat dan grafik titik harga. Juga disebut graph explorer atau alat audit data.">
+<meta name="description" content="Periksa konsep nama layanan graf v3: anggota, harga per RS dengan halaman PDF, tautan kode, dan tanda galat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="wordmark" href="#ringkasan" aria-label="Penjelajah graf tarif, ke ringkasan">Penjelajah graf tarif</a>
+    <form class="cari" role="search" id="form-cari">
+      <label class="cari__label" for="q">Cari</label>
+      <input class="input cari__input" id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="mis. ekg, sgot, sectio">
+    </form>
+    <a class="bar__review" id="bar-review" href="#ringkasan">Belum ada penilaian</a>
+    <claude-share></claude-share>
+    <claude-comment></claude-comment>
+  </div>
+</header>
+
+<div class="shell" id="shell" data-view="list">
+  <aside class="pane pane--list" id="daftar" aria-label="Daftar konsep">
+    <div class="list-head">
+      <a class="btn btn--quiet list-ringkasan" href="#ringkasan">Ringkasan graf dan penilaian</a>
+      <fieldset class="seg" id="mode">
+        <legend class="visually-hidden">Urutan daftar</legend>
+        <input type="radio" name="mode" id="mode-antrean" value="antrean" checked><label for="mode-antrean">Antrean cek</label>
+        <input type="radio" name="mode" id="mode-semua" value="semua"><label for="mode-semua">Semua</label>
+        <input type="radio" name="mode" id="mode-ditinjau" value="ditinjau"><label for="mode-ditinjau">Sudah dinilai</label>
+      </fieldset>
+      <div class="filters">
+        <div class="field">
+          <label for="f-kat">Kategori</label>
+          <select class="input" id="f-kat" name="kat"><option value="">Semua kategori</option></select>
+        </div>
+        <div class="field">
+          <label for="f-tanda">Tanda</label>
+          <select class="input" id="f-tanda" name="tanda"><option value="">Semua tanda</option></select>
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="f-belum" name="belum"> Belum dinilai saja</label>
+        <label class="check"><input type="checkbox" id="f-satu" name="satu"> Sertakan konsep 1 RS</label>
+      </div>
+      <p class="list-status" id="list-status" role="status" aria-live="polite">Memuat daftar konsep.</p>
+    </div>
+    <ol class="list" id="list" aria-label="Konsep">
+      <li class="list__skel" aria-hidden="true"></li><li class="list__skel" aria-hidden="true"></li><li class="list__skel" aria-hidden="true"></li>
+      <li class="list__skel" aria-hidden="true"></li><li class="list__skel" aria-hidden="true"></li><li class="list__skel" aria-hidden="true"></li>
+    </ol>
+    <div class="list-foot"><button class="btn" type="button" id="list-more" hidden>Tampilkan 100 lagi</button></div>
+  </aside>
+
+  <main class="pane pane--detail" id="utama" tabindex="-1">
+    <section class="view" id="view-ringkasan" aria-labelledby="h-ringkasan">
+      <h1 id="h-ringkasan">Ringkasan graf v3</h1>
+      <p class="lead" id="ringkasan-lead">Konsep nama baku menghubungkan nama layanan yang berbeda di tiap RS. Di sini Anda memeriksa apakah sambungan itu benar.</p>
+      <noscript><p class="note note--bad">Penjelajah ini butuh JavaScript untuk memuat data graf.</p></noscript>
+      <dl class="stats" id="stats-graf"></dl>
+
+      <h2>Skema graf</h2>
+      <p class="sub">Jenis node dan relasi, dengan jumlahnya di graf penuh. Garis biru adalah lapisan konsep yang baru di v3.</p>
+      <div class="scroll diagram-wrap"><div id="skema" class="diagram" role="img" aria-label="Diagram skema graf v3: jenis node dan relasi beserta jumlahnya"></div></div>
+
+      <h2>Cakupan penjelajah</h2>
+      <div class="cakupan" id="cakupan">
+        <p>Penjelajah hanya memuat dokumen pengembangan, yaitu dokumen yang sudah dipakai saat parser dikembangkan. Dokumen gold set ekstraksi v3 dan pool cadangan tidak ditampilkan, supaya penilaian dan uji berikutnya tetap bersih. Nama yang ada di lembar gold pasangan juga disembunyikan, supaya penilaian pasangan tetap buta.</p>
+      </div>
+
+      <h2>Tanda galat otomatis</h2>
+      <p class="sub">Dihitung oleh skrip, bukan oleh orang. Tanda menunjukkan tempat yang perlu dicek, bukan kepastian salah.</p>
+      <div class="scroll"><table class="tbl stack" id="tbl-tanda">
+        <thead><tr><th scope="col">Tanda</th><th scope="col">Artinya</th><th scope="col" class="num">Konsep di 2+ RS</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+
+      <h2>Penilaian Anda</h2>
+      <div class="review-sum" id="review-sum">
+        <p id="review-store" role="status" aria-live="polite">Menyiapkan tempat penyimpanan penilaian.</p>
+        <dl class="stats stats--small" id="review-stats"></dl>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="btn-mulai">Mulai dari antrean</button>
+          <button class="btn btn--quiet" type="button" id="btn-salin">Salin penilaian (CSV)</button>
+        </div>
+        <p class="help" id="salin-status" role="status" aria-live="polite"></p>
+        <textarea class="input csv-out" id="csv-out" readonly hidden aria-label="Penilaian dalam format CSV"></textarea>
+      </div>
+    </section>
+
+    <section class="view" id="view-konsep" aria-labelledby="h-konsep" hidden>
+      <div class="detail-nav">
+        <button class="btn btn--quiet" type="button" id="btn-kembali">Kembali ke daftar</button>
+        <div class="detail-nav__step">
+          <button class="btn btn--quiet" type="button" id="btn-prev">Sebelumnya</button>
+          <button class="btn btn--quiet" type="button" id="btn-next">Berikutnya</button>
+        </div>
+      </div>
+      <h1 id="h-konsep">Konsep</h1>
+      <p class="lead" id="konsep-lead"></p>
+      <dl class="stats" id="stats-konsep"></dl>
+
+      <div class="grid-2">
+        <form class="panel verdict" id="verdict" novalidate>
+          <fieldset class="seg seg--verdict">
+            <legend>Penilaian Anda untuk konsep ini</legend>
+            <input type="radio" name="nilai" id="nilai-benar" value="benar" data-langsung><label for="nilai-benar">Benar</label>
+            <input type="radio" name="nilai" id="nilai-salah" value="salah gabung" data-langsung><label for="nilai-salah">Salah gabung</label>
+            <input type="radio" name="nilai" id="nilai-ragu" value="ragu" data-langsung><label for="nilai-ragu">Ragu</label>
+          </fieldset>
+          <label class="field-label" for="catatan">Catatan</label>
+          <textarea class="input" id="catatan" name="catatan" rows="2" data-langsung placeholder="mis. anggota ke-3 adalah bahan, bukan pemeriksaan"></textarea>
+          <div class="verdict__foot">
+            <p class="help" id="verdict-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--quiet" type="button" id="btn-hapus">Hapus penilaian</button>
+          </div>
+        </form>
+        <div class="panel flags" id="flags-konsep" aria-live="polite"></div>
+      </div>
+
+      <h2>Sidik harga</h2>
+      <p class="sub" id="sidik-sub">Tiap titik adalah satu RS: median harga total tanpa varian. Sumbu harga logaritmik.</p>
+      <div class="kelas-pick" id="kelas-pick" role="group" aria-label="Pilih kelas"></div>
+      <figure class="sidik" id="sidik">
+        <svg id="sidik-svg" class="chart" role="img" aria-label="Grafik titik harga per nama anggota"></svg>
+        <figcaption class="help" id="sidik-cap"></figcaption>
+      </figure>
+
+      <div class="tabs" id="tabs">
+        <div class="tablist" role="tablist" aria-label="Rincian konsep">
+          <button role="tab" type="button" id="tab-anggota" aria-controls="p-anggota" aria-selected="true">Anggota</button>
+          <button role="tab" type="button" id="tab-rs" aria-controls="p-rs" aria-selected="false" tabindex="-1">RS dan harga</button>
+          <button role="tab" type="button" id="tab-baris" aria-controls="p-baris" aria-selected="false" tabindex="-1">Baris tarif</button>
+          <button role="tab" type="button" id="tab-kode" aria-controls="p-kode" aria-selected="false" tabindex="-1">Kode</button>
+          <button role="tab" type="button" id="tab-mirip" aria-controls="p-mirip" aria-selected="false" tabindex="-1">Mirip tapi terpisah</button>
+        </div>
+        <section role="tabpanel" id="p-anggota" aria-labelledby="tab-anggota" class="tabpanel"></section>
+        <section role="tabpanel" id="p-rs" aria-labelledby="tab-rs" class="tabpanel" hidden></section>
+        <section role="tabpanel" id="p-baris" aria-labelledby="tab-baris" class="tabpanel" hidden>
+          <div class="baris-filter">
+            <div class="field"><label for="b-rs">RS</label><select class="input" id="b-rs"><option value="">Semua RS</option></select></div>
+            <div class="field"><label for="b-mem">Nama</label><select class="input" id="b-mem"><option value="">Semua nama</option></select></div>
+            <label class="check"><input type="checkbox" id="b-tanda"> Hanya baris bertanda</label>
+          </div>
+          <div id="baris-isi"></div>
+        </section>
+        <section role="tabpanel" id="p-kode" aria-labelledby="tab-kode" class="tabpanel" hidden></section>
+        <section role="tabpanel" id="p-mirip" aria-labelledby="tab-mirip" class="tabpanel" hidden></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-galat" hidden>
+      <h1>Data tidak bisa dimuat</h1>
+      <p class="lead" id="galat-pesan">Berkas data penjelajah tidak terbaca.</p>
+      <div class="actions"><button class="btn btn--primary" type="button" id="btn-ulang">Coba muat lagi</button></div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot__in">
+    <p id="foot-sumber">Sumber: graf v3 (pilot/out/graf_v3) dan nama baku v1.1 (eksperimen/nama_baku/out_v2). Konsep dan tautan kode adalah keluaran otomatis yang belum divalidasi.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-langsung]),textarea:not([data-langsung]),select:not([data-langsung])').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

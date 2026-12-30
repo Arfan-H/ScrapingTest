@@ -76,6 +76,8 @@ TUGAS = [
     ("G1", "G", "Bangun graf untuk 505 peraturan", "Selesai", "Claude", "-", "pilot/out/graf_v2/", "Relasi usulan kode & kandidat padanan belum divalidasi."),
     ("G1b", "G", "Kandidat padanan antar-layanan + fitur graf", "Selesai", "Claude", "-", "kandidat_padanan_layanan.csv.gz", "562.341 pasangan; label sementara."),
     ("G1e", "G", "Graf v3: graf v2 + lapisan Konsep nama baku v1.1 (ANGGOTA_KONSEP, MENARIFKAN, TAUTAN_KODE bertipe)", "Selesai", "Claude", "-", "pilot/out/graf_v3/", "360.473 node, 2,03 juta relasi; 25.122 konsep di >= 2 RS. Konsep & tautan kode belum divalidasi."),
+    ("G1f", "G", "Penjelajah graf v3 untuk memeriksa konsep, harga per RS (dengan halaman PDF), kode, dan tanda galat", "Selesai", "Claude", "-", "pilot/penjelajah/ (artefak claude.ai)", "Hanya dokumen pengembangan (185 dok, 149 RS); 408 nama gold pasangan disembunyikan. Penilaian tersimpan di database artefak."),
+    ("G7", "G", "Tinjau konsep di penjelajah (mulai dari Antrean cek)", "Belum", "Anda", "Sedang", "pilot/penjelajah/", "Penilaian benar / salah gabung / ragu dibaca Claude untuk memperbaiki nama baku."),
     ("G1c", "G", "Nama baku v1: normalisasi berkonteks + model bintang + penjaga + tautan kode", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/", "161.016 konsep; cakupan 49,9%; 39 uji unit penjaga."),
     ("G1d", "G", "Nama baku v1.1: gabung konsep yang terpecah karena varian ejaan", "Selesai", "Claude", "-", "eksperimen/nama_baku/out_v2/", "108 anggota dilepas (penjaga lat->lateral) + 6.092 penggabungan; cakupan 52,2%; v1 tidak diubah."),
     ("G2", "G", "Gold set pasangan layanan antar-RS (200 pasangan buta, dokumen pengembangan)", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/gold_pasangan_v1.xlsx", "Lembar siap dinilai; manifest terpisah, jangan dibuka."),
@@ -146,7 +148,8 @@ RIWAYAT = [
     ("2026-12-24", "a4a5e14", "Nama baku v1.1: gabung varian ejaan"),
     ("2026-12-24", "461bdc2, 84155d1", "MiniMind (sesi Claude Code lain)"),
     ("2026-12-24", "109958f", "Penjaga lat -> lateral; v1.1 melepas 108 anggota salah gabung"),
-    ("2026-12-30", "(commit ini)", "Knowledge graph v3: lapisan konsep nama baku untuk semua RS"),
+    ("2026-12-30", "faa4d44", "Knowledge graph v3: lapisan konsep nama baku untuk semua RS"),
+    ("2026-12-30", "(commit ini)", "Penjelajah graf v3 (tampilan pemeriksaan, tema Hallmark Console)"),
 ]
 
 SARAN = [

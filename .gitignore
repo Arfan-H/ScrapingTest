@@ -23,3 +23,6 @@ Loinc_2.83/**
 !bpk_v3/metadata_dryrun.csv
 !bpk_v3/details_done.txt
 .~lock.*#
+# penjelajah graf: data dibuat ulang oleh pilot/src/buat_data_penjelajah.py; tangkapan layar sloplint
+pilot/penjelajah/data/
+pilot/penjelajah/.hallmark/
