@@ -38,6 +38,7 @@ ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 from bangun_dataset import load_wilayah, norm_daerah, parse_peraturan, resolve_wilayah, rs_from_judul, slug  # noqa: E402
 from turunkan_komponen import angka, rinci  # noqa: E402
+import baca_ulang_ocr  # noqa: E402
 
 OCR_DIR = os.path.join(ROOT, "pilot", "out", "bpk", "ocr_penuh")
 KERJA = os.path.join(ROOT, "pilot", "out", "bpk_ocr")
@@ -101,16 +102,48 @@ def verifikasi(T):
         di_baris = set(angka(r.baris_mentah)) | set(angka(r.baris_mentah, True))
         for teks, top, bot in cands[:2]:
             sejajar = [b for b in pg["rapid"] if min(bot, b[5]) - max(top, b[4]) >= 0.5 * min(bot - top, b[5] - b[4])]
-            cocok = [b for b in sejajar if h in angka(b[0]) or h in angka(b[0], True)]
+            cocok = [b for b in sejajar if h in baca_ulang_ocr.nums(b[0])]
             if cocok:
                 ok = True
                 # angka lain di KANAN harga pada baris yang sama yang tidak terbaca parser: harga ini mungkin komponen,
                 # bukan total (baris scan miring terpotong, mis. "15.000 | 5.000 | 20.000" terbaca 15.000)
                 x1 = max(b[3] for b in cocok)
-                kanan = any(b[2] > x1 and any(v not in di_baris for v in angka(b[0])) for b in sejajar)
+                kanan = any(b[2] > x1 and any(v not in di_baris for v in baca_ulang_ocr.nums(b[0])) for b in sejajar)
                 break
         hasil.append("angka_lain_di_kanan" if ok and kanan else "dua_mesin_sepakat" if ok else "belum_terverifikasi")
     return hasil
+
+
+LABEL_VER = {"dua_mesin_sepakat": "dua mesin OCR sepakat di baris yang sama", "jumlah_cocok": "jumlah komponen cocok",
+             "bacaan_ulang_sepakat": "bacaan ulang 400 dpi sepakat dengan harga tersimpan",
+             "diperbaiki_jumlah_cocok": "harga dibetulkan: komponen berjumlah persis total",
+             "diperbaiki_dua_bacaan": "harga dibetulkan: RapidOCR dan bacaan ulang Tesseract sepakat",
+             "angka_lain_di_kanan": "dua mesin sepakat, tetapi ada angka lain di kanan harga (mungkin komponen)",
+             "komponen_ganda": "komponen dari baris yang totalnya sudah tercatat",
+             "belum_terverifikasi": "belum terverifikasi"}
+
+
+def pita_baris():
+    """-> fungsi r -> (teks baris Tesseract, top, bottom, kotak RapidOCR sejajar) atau None."""
+    cache = {}
+
+    def f(r):
+        if pd.isna(r.harga) or pd.isna(r.halaman):
+            return None
+        if r.file not in cache:
+            p = os.path.join(OCR_DIR, "kotak", r.file + ".json.gz")
+            cache[r.file] = json.load(gzip.open(p, "rt", encoding="utf-8")) if os.path.exists(p) else {}
+        pg = cache[r.file].get(str(int(r.halaman)))
+        if not pg:
+            return None
+        h, kb = int(r.harga), kata(r.baris_mentah)
+        cands = [ln for ln in baris_tess(pg) if h in angka(ln[0]) or h in angka(ln[0], True)]
+        if not cands:
+            return None
+        teks, top, bot = max(cands, key=lambda ln: len(kata(ln[0]) & kb))
+        rap = [b for b in (pg.get("rapid") or []) if min(bot, b[5]) - max(top, b[4]) >= 0.5 * min(bot - top, b[5] - b[4])]
+        return teks, top, bot, rap
+    return f
 
 
 def main():
@@ -184,7 +217,15 @@ def main():
     T["qc_masalah"] = T["flags"].map(lambda f: bool(set(f.split("|")) & PROBLEM))
     T["verifikasi_harga"] = [check(r, h) for r, h in zip(T.baris_mentah, T.harga)]
     T["verifikasi_ocr"] = verifikasi(T)
-    bad = T.verifikasi_ocr.isin(["belum_terverifikasi", "angka_lain_di_kanan"])
+    # baca ulang + perbaikan berbukti (baca_ulang_ocr.py); nama yang berubah dinormalisasi ulang
+    kos0 = {ln.strip() for ln in open(os.path.join(ROOT, "pilot", "config", "kosakata_tarif.txt"), encoding="utf-8")
+            if ln.strip() and not ln.startswith("#")}
+    T = baca_ulang_ocr.perbaiki(T.reset_index(drop=True), kos0, pita_baris())
+    ubah = T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)
+    T.loc[ubah, "nama_norm"] = T.loc[ubah, "nama_asli"].astype(str).map(norm_name)
+    T.loc[ubah, "kategori_std"] = [std_category(k if isinstance(k, str) else "", n) for k, n in
+                                   zip(T.loc[ubah, "kategori_asli"], T.loc[ubah, "nama_norm"])]
+    bad = T.verifikasi_ocr.isin(["belum_terverifikasi", "angka_lain_di_kanan", "komponen_ganda"])
     T.loc[bad, "qc_masalah"] = True
     T.loc[bad, "flag_qc"] = (T.loc[bad, "flag_qc"].replace("ok", "") + ";harga_ocr_belum_terverifikasi").str.strip(";")
     T["metode_ekstraksi"] = "ocr_penuh"
@@ -197,12 +238,14 @@ def main():
         return round(sum(x in kos for x in w) / len(w), 2) if w else None
     T["mutu_nama"] = T.nama_asli.map(mutu_nama)
     alasan = []
-    for v, m, ada, kel, kom, h, raw, nm in zip(T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))),
-                                               T.kelas, T.komponen, T.harga, T.baris_mentah.astype(str), T.nama_asli):
+    for v, m, ada, kel, kom, h, raw, nm, cb in zip(T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))),
+                                                   T.kelas, T.komponen, T.harga, T.baris_mentah.astype(str), T.nama_asli,
+                                                   T.catatan_baca_ulang):
         a = []
         n = angka(raw)
         # total tanpa kolom kelas mestinya angka terakhir di baris; ada angka lebih besar sesudahnya = mungkin komponen
-        if kel == "Non-kelas" and kom == "total" and pd.notna(h) and int(h) in n and n[-1] != int(h) and max(n) > int(h):
+        if (kel == "Non-kelas" and kom == "total" and pd.notna(h) and int(h) in n and n[-1] != int(h) and max(n) > int(h)
+                and v not in ("diperbaiki_jumlah_cocok", "jumlah_cocok", "bacaan_ulang_sepakat")):
             a.append("bukan angka terakhir di baris (mungkin komponen)")
         # angka - kata - angka: baris memuat dua tabel berdampingan, nama bisa tercampur
         if re.search(r"(?:\d{1,3}(?:[.,]\d{3})+|\d{4,})\S*\s+(?:\S+\s+)*?[A-Za-z]{3,}[^\d]*(?:\d{1,3}(?:[.,]\d{3})+|\d{4,})", raw):
@@ -213,6 +256,12 @@ def main():
             a.append("harga belum terverifikasi")
         elif v == "angka_lain_di_kanan":
             a.append("ada angka lain di kanan harga (mungkin komponen, bukan total)")
+        elif v == "komponen_ganda":
+            a.append("komponen dari baris yang totalnya sudah tercatat")
+        if isinstance(cb, str) and "bertumpuk" in cb:
+            a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
+        if isinstance(cb, str) and "total di depan" in cb:
+            a.append("total di depan, harga tersimpan mungkin komponen")
         if m is None or m != m or m < 0.5:
             a.append("nama layanan rusak atau tak dikenal")
         if ada:
@@ -229,11 +278,14 @@ def main():
     cols = ["tarif_id", "dokumen_id", "rs_id", "tahun", "status_bpk", "file", "halaman", "kategori_asli", "nama_asli",
             "nama_norm", "kategori_std", "kelas", "varian", "komponen", "harga", "termasuk_bhp", "sumber_bhp", "n_kolom_harga",
             "sumber_harga", "metode_ekstraksi", "flag_qc", "qc_masalah", "verifikasi_harga", "verifikasi_ocr",
-            "mutu_nama", "kelompok", "alasan_dicek", "dokumen_sudah_ada", "baris_mentah"]
+            "mutu_nama", "kelompok", "alasan_dicek", "harga_ocr_awal", "nama_ocr_awal", "catatan_baca_ulang",
+            "dokumen_sudah_ada", "baris_mentah"]
     T[cols].to_csv(os.path.join(OUT, "tarif_tambahan.csv.gz"), index=False)
 
     q = T.groupby("dokumen_id").agg(n_baris=("tarif_id", "size"),
-                                    n_terverifikasi=("verifikasi_ocr", lambda s: int(s.isin(["jumlah_cocok", "dua_mesin_sepakat"]).sum())),
+                                    n_terverifikasi=("verifikasi_ocr", lambda s: int(s.isin(["jumlah_cocok", "dua_mesin_sepakat",
+                                                                                               "bacaan_ulang_sepakat", "diperbaiki_jumlah_cocok",
+                                                                                               "diperbaiki_dua_bacaan"]).sum())),
                                     n_siap_pakai=("kelompok", lambda s: int((s == "siap_pakai").sum())))
     D = D.join(q, on="dokumen_id")
     D["n_baris"] = D.n_baris.fillna(0).astype(int)
@@ -275,10 +327,16 @@ Parser beku dijalankan pada salinan PDF berlapis teks hasil OCR penuh (`pilot/sr
 {chr(10).join(f'    - {k}: {n:,}' for k, n in alas.items())}
 
 ## Verifikasi harga
-- jumlah komponen cocok: {int(v.get('jumlah_cocok', 0)):,}
-- dua mesin OCR sepakat di baris yang sama: {int(v.get('dua_mesin_sepakat', 0)):,}
-- dua mesin sepakat, tetapi mesin kedua melihat angka lain di kanan harga (mungkin komponen): {int(v.get('angka_lain_di_kanan', 0)):,}
-- belum terverifikasi: {int(v.get('belum_terverifikasi', 0)):,}
+{chr(10).join(f'- {LABEL_VER.get(k, k)}: {n:,}' for k, n in v.items())}
+
+## Baca ulang dan perbaikan (pilot/src/baca_ulang_ocr.py)
+- Harga dibetulkan: {int((T.harga != T.harga_ocr_awal).sum()):,} baris. Harga awal disimpan di harga_ocr_awal, alasannya di
+  catatan_baca_ulang.
+  - Dibetulkan bila komponen berjumlah persis sama dengan total (hanya tabel tanpa kolom kelas, tepat satu kelompok
+    jumlah).
+  - Atau bila RapidOCR dan bacaan ulang Tesseract 400 dpi sepakat pada satu angka.
+- Nama dibetulkan: {int((T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)).sum()):,} baris. Nama dari bacaan RapidOCR
+  yang sebaris dipakai bila kata-katanya jelas lebih dikenal. Nama awal disimpan di nama_ocr_awal.
 
 ## Cek manual ke gambar scan (2026-12-30)
 Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar scan di posisi barisnya.
@@ -293,6 +351,14 @@ Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar sca
     - komponen pertama rusak OCR ("Sitologi Cairan Efusi" 200.000, totalnya 400.000);
     - dua tabel berdampingan.
 - Nama layanan dari scan masih bisa salah eja ("Debridemen lika"). Nama yang terlalu rusak masuk perlu_dicek.
+- Setelah baca ulang dan perbaikan:
+  - 12 baris "siap pakai" acak: 11 benar atau masuk akal, dan 1 tidak bisa dipastikan karena potongan gambarnya tidak
+    memuat angka. Tidak ada yang salah.
+  - Perbaikan yang dicek benar, mis. "Anti Toxoplasma IgM (ELISA)" 255.000 -> 235.000, "Perawatan luka kolostomi per
+    hari" 280.001 -> 28.000, "Siswa SMK... 28.000 + 22.000" 2.200 -> 50.000, dan nama "Tw UU" -> "Retikulosit".
+  - Dua jebakan ditutup:
+    - di tabel berkolom kelas, jumlah bisa milik kelas lain, jadi koreksi jumlah tidak dipakai di sana;
+    - nama dari dua baris bertumpuk ("Pelayanan Berat Pelayanan Sedang") kini hanya diambil dari kotak yang sebaris.
 
 ## Per peraturan
 {per[['dokumen_id', 'nama_rs', 'tahun', 'jenis_scan', 'baris', 'siap_pakai', 'persen_siap', 'dokumen_sudah_ada']].to_markdown(index=False)}
