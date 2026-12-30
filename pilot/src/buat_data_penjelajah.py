@@ -24,6 +24,10 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize as l2
 
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "eksperimen", "nama_baku"))
+from gabung_ejaan import inti  # noqa: E402  nama inti v1.2 (tanpa pengisi, awalan kategori, kepanjangan singkatan)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 NB = os.path.join(ROOT, "eksperimen", "nama_baku")
@@ -108,9 +112,15 @@ def main():
     A["pusat"] = A.konsep_id_v2.map(pusat)
     A["asal"] = np.select([A.kunci == A.pusat, A.konsep_id.str.contains("-L", regex=False), A.konsep_id != A.konsep_id_v2,
                            A.skor_tempel.notna()], ["pusat", "dilepas penjaga", "gabung ejaan", "ditempel"], "pusat konsep v1")
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit(pd.concat([A.kunci, A.pusat.dropna()]).unique())
+    # kemiripan huruf dihitung pada nama INTI, supaya "laboratorium sgpt alt" tidak dianggap jauh dari "sgpt alt"
+    ik = A.kunci.map(lambda x: " ".join(inti(x)) or x)
+    ip = A.pusat.map(lambda x: (" ".join(inti(x)) or x) if isinstance(x, str) else x)
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit(pd.concat([ik, ip.dropna()]).unique())
     ok = A.pusat.notna()
-    A.loc[ok, "mirip"] = np.asarray(l2(vec.transform(A.kunci[ok])).multiply(l2(vec.transform(A.pusat[ok]))).sum(1)).ravel()
+    A.loc[ok, "mirip"] = np.asarray(l2(vec.transform(ik[ok])).multiply(l2(vec.transform(ip[ok]))).sum(1)).ravel()
+    # nama yang hanya beda spasi (OCR terpecah, "w i d a l" = "widal") dianggap mirip penuh
+    rapat = ok & (ik.str.replace(" ", "", regex=False) == ip.fillna("").str.replace(" ", "", regex=False))
+    A.loc[rapat, "mirip"] = 1.0
     A["pembeda"] = [" ".join(sorted((kata(k) ^ kata(p)) & KATA_PEMBEDA)) if isinstance(p, str) else ""
                     for k, p in zip(A.kunci, A.pusat)]
     st = V.groupby("kunci").agg(n_baris_dev=("tarif_id", "size"), n_rs_dev=("rs_id", "nunique"))
@@ -120,7 +130,7 @@ def main():
     st["penanda"] = pen[pen.p != ""].groupby("kunci").p.agg(lambda s: ";".join(sorted(set(s))))
     A = A.join(st, on="kunci")
 
-    # ---- tautan kode (v1 -> v1.1 lewat baris pusat konsep v1) ----
+    # ---- tautan kode (v1 -> v1.2 lewat baris pusat konsep v1) ----
     TK = pd.read_csv(os.path.join(NB, "out", "tautan_kode.csv.gz"), dtype={"kode": str})
     allA = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["konsep_id", "konsep_id_v1", "konsep_id_v2", "skor_tempel"])
     pz = allA[allA.skor_tempel.isna() & (allA.konsep_id == allA.konsep_id_v1)].drop_duplicates("konsep_id_v1")
@@ -241,7 +251,7 @@ def main():
     # ---- meta ----
     teks = open(os.path.join(ROOT, "pilot", "out", "graf_v3", "RINGKASAN_graf_v3.md"), encoding="utf-8").read()
     to_d = lambda s: {a: int(b) for a, b in re.findall(r"'([A-Za-z_]+)': (\d+)", s)}  # noqa: E731
-    meta = dict(dibuat=datetime.date.today().isoformat(), versi_konsep="nama baku v1.1 (awal, belum divalidasi)",
+    meta = dict(dibuat=datetime.date.today().isoformat(), versi_konsep="nama baku v1.2 (awal, belum divalidasi)",
                 graf=dict(node=int(re.search(r"\| node \| ([\d,]+) \|", teks).group(1).replace(",", "")),
                           relasi=int(re.search(r"\| relasi \| ([\d,]+) \|", teks).group(1).replace(",", "")),
                           node_per_label=to_d(re.search(r"Node per label: (\{.*\})", teks).group(1)),

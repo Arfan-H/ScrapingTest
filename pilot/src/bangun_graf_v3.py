@@ -1,11 +1,11 @@
-"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.1 (hasil awal).
+"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.2 (hasil awal).
 
 Masukan (hanya dibaca): pilot/out/graf_v2/{nodes,edges}.csv.gz, pilot/out/dataset_v2/tarif_v2.csv.gz,
 eksperimen/nama_baku/out_v2/{konsep_v2,varian_v2,anggota_v2}.csv.gz, eksperimen/nama_baku/out/tautan_kode.csv.gz.
 Keluaran: pilot/out/graf_v3/ (graf v2 tidak diubah).
 
 Tambahan terhadap v2:
-- node `Konsep` (konsep nama baku v1.1): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris.
+- node `Konsep` (konsep nama baku v1.2): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris.
 - `ANGGOTA_KONSEP`  Layanan -> Konsep : baris tarif layanan itu yang masuk konsep (n_baris, penanda varian).
 - `MENARIFKAN`      RS -> Konsep      : ringkasan per RS (n_baris, n_dokumen, harga min/median/maks untuk
                                         komponen total tanpa penanda varian); jalan pintas untuk membandingkan RS.
@@ -33,7 +33,7 @@ DS2 = os.path.join(ROOT, "pilot", "out", "dataset_v2")
 NB = os.path.join(ROOT, "eksperimen", "nama_baku")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3")
 RANK = {"exact": 3, "broader": 2, "related": 1}
-VERSI = "nama baku v1.1 (awal, belum divalidasi)"
+VERSI = "nama baku v1.2 (awal, belum divalidasi)"
 
 
 def js(d):
@@ -123,7 +123,7 @@ def main():
     md = f"""# Knowledge graph v3 (semua peraturan + lapisan konsep nama baku)
 
 Dibuat oleh `pilot/src/bangun_graf_v3.py`: graf v2 (`pilot/out/graf_v2/`, tidak diubah) ditambah lapisan **Konsep**
-dari nama baku v1.1 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
+dari nama baku v1.2 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
 (menunggu `gold_pasangan_v1.xlsx` dan gold set kode).
 
 | | jumlah |

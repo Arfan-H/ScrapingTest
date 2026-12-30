@@ -25,8 +25,8 @@
     { bit: 16, nama: 'harga sangat lebar', bobot: 2, arti: 'Rasio p90/p10 harga antar-RS di kelas dominan lebih dari 10.', cek: 'Lihat sidik harga: nama yang titiknya mengelompok jauh dari nama lain mungkin layanan berbeda.' },
     { bit: 32, nama: 'kode ganda', bobot: 2, arti: 'Lebih dari satu kode berstatus exact.', cek: 'Tautan kode tidak konsisten. Lihat tab Kode.' },
     { bit: 64, nama: 'kode bukan edisi 2010', bobot: 1, arti: 'Tautan ICD-9-CM (exact atau broader) ke kode yang belum ada di edisi 2010.', cek: 'Cari padanan kode edisi 2010 di tab Kode.' },
-    { bit: 128, nama: 'gabung ejaan', bobot: 1, arti: 'Konsep ini hasil penggabungan varian ejaan di v1.1.', cek: 'Pastikan anggota bertanda gabung ejaan memang ejaan lain dari layanan yang sama.' },
-    { bit: 256, nama: 'dilepas penjaga', bobot: 0, arti: 'Konsep ini dilepas dari konsep v1 setelah penjaga menyeragamkan lat menjadi lateral.', cek: 'Informasi saja.' },
+    { bit: 128, nama: 'gabung ejaan', bobot: 1, arti: 'Konsep ini hasil penggabungan v1.2: ejaan lain, awalan kategori atau kepanjangan singkatan dibuang, atau daftar ganda di satu dokumen.', cek: 'Pastikan anggota bertanda gabung ejaan memang layanan yang sama.' },
+    { bit: 256, nama: 'dilepas penjaga', bobot: 0, arti: 'Konsep ini dilepas dari konsep v1 oleh penjaga terbaru (lat menjadi lateral, atau tindakan tambahan seperti MOW).', cek: 'Informasi saja.' },
   ];
   const WARN = 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128;
   const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung' };
@@ -34,7 +34,7 @@
   const LS_KEY = 'penjelajah-graf-v3/tinjauan';
 
   const S = {
-    meta: null, multi: [], tunggal: null, rs: [], dok: [], byId: new Map(), extra: new Map(), shards: new Map(),
+    meta: null, multi: [], tunggal: null, rs: [], dok: [], byId: new Map(), extra: new Map(), anggotaPersis: new Map(), shards: new Map(),
     view: { mode: 'antrean', q: '', kat: '', tanda: 0, belum: false, satu: false, shown: 100 },
     order: [], cur: null, D: null, tab: 'anggota', kelas: -1, sidik: null,
     b: { rs: '', mem: '', tanda: false, page: 0 },
@@ -79,7 +79,11 @@
     try {
       const [meta, multi, kunci, rs, dok] = await Promise.all(['meta', 'konsep', 'kunci', 'rs', 'dok'].map((n) => ambil('data/' + n + '.json')));
       S.meta = meta; S.rs = rs; S.dok = dok;
-      for (const [k, id] of kunci) S.extra.set(id, (S.extra.get(id) || '') + ' ' + k);
+      for (const [k, id] of kunci) {
+        S.extra.set(id, (S.extra.get(id) || '') + ' ' + k);
+        if (!S.anggotaPersis.has(id)) S.anggotaPersis.set(id, new Set());
+        S.anggotaPersis.get(id).add(k.split(' | ')[0]);
+      }
       S.multi = multi.map((r) => rekam(r, false));
     } catch (e) {
       tampilGalat('Berkas data penjelajah tidak terbaca (' + e.message + '). Bila halaman dibuka dari berkas lokal, jalankan server: python -m http.server di folder pilot/penjelajah.');
@@ -134,7 +138,7 @@
     let out = src.filter((r) => (kat === -2 || r.kat === kat) && (!v.tanda || (r.tanda & v.tanda)) && (!v.belum || !S.marks.has('k-' + r.id)) && toks.every((t) => r.cari.includes(t)));
     if (toks.length) {
       const q = toks.join(' ');
-      const rank = (r) => (r.tampil.toLowerCase() === q || (r.baku || '').toLowerCase() === q ? 0 : r.tampil.toLowerCase().startsWith(q) ? 1 : 2);
+      const rank = (r) => (r.tampil.toLowerCase() === q || (r.baku || '').toLowerCase() === q || S.anggotaPersis.get(r.id)?.has(q) ? 0 : 1);
       out.sort((a, b) => rank(a) - rank(b) || b.nrs - a.nrs || b.nb - a.nb);
     } else if (v.mode === 'antrean') {
       out = out.filter((r) => r.tanda & WARN).sort((a, b) => b.skor - a.skor || b.nrs - a.nrs);
@@ -175,7 +179,7 @@
       return;
     }
     const cur = S.cur && S.cur.id;
-    list.innerHTML = items.map((r) => '<li><a class="item" href="#' + esc(r.id) + '" aria-current="' + (r.id === cur) + '"><span class="item__name">' + esc(r.tampil) + '</span><span class="item__meta"><span>' + esc(S.meta.kategori[r.kat] || 'tanpa kategori') + '</span><span class="mono">' + nf(r.nrs) + NB + 'RS</span>' + chipsTanda(r.tanda, 2) + chipNilai(r.id) + '</span></a></li>').join('');
+    list.innerHTML = items.map((r) => '<li><a class="item" href="#' + esc(r.id) + '" aria-current="' + (r.id === cur) + '"><span class="item__name">' + esc(r.tampil) + '</span>' + (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? '<span class="item__baku">' + esc(r.baku) + '</span>' : '') + '<span class="item__meta"><span>' + esc(S.meta.kategori[r.kat] || 'tanpa kategori') + '</span><span class="mono">' + nf(r.nrs) + NB + 'RS</span>' + chipsTanda(r.tanda, 2) + chipNilai(r.id) + '</span></a></li>').join('');
     const asal = v.q.trim() ? 'cocok dengan pencarian' : v.mode === 'antrean' ? 'bertanda, paling mencurigakan di atas' : v.mode === 'ditinjau' ? 'sudah Anda nilai, terbaru di atas' : 'urut jumlah RS';
     st.textContent = nf(S.order.length) + ' konsep ' + asal + (v.satu ? '' : ' (konsep di 2 RS atau lebih)') + '.';
     const more = $('list-more');

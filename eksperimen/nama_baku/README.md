@@ -78,3 +78,23 @@ mis. "femur ap" kini terpisah dari "femur ap lat"). Hasil awal: 161.016 -> 155.0
 `seragam()` kini mengubah 'lat' menjadi 'lateral' kecuali dalam konteks lain yang ditemukan di data (latihan di rehab
 medik, latissimus pada flap, 'alat' terpotong OCR). Nama baku v1 dibangun SEBELUM perubahan ini (tidak dibangun ulang).
 Uji unit: 46 kasus, semua lolos.
+
+## v1.2: gabung konsep yang terpecah (`gabung_ejaan.py` -> `out_v2/`, 2026-12-30)
+Aturan tambahan (uji: `uji_gabung.py`, 42 kasus; penjaga: `uji_penjaga.py`):
+- **Daftar ganda**: dua nama yang muncul di dokumen yang sama tidak lagi otomatis ditolak. Penolakan hanya bila keduanya
+  di halaman yang sama tanpa harga yang sama, di >= 30% dokumen bersama. Contoh: "SGPT" hlm. 34 dan "Pemeriksaan SGPT"
+  hlm. 25, keduanya Rp 42.000.
+- **Ejaan**: -cti/-ctie/-ctio/-ction -> -ksi (sectie = sectio = section = seksio), -gram -> -grafi, tio -> sio;
+  satu huruf vokal beda pada kata >= 7 huruf (caesaria = caesarea). keloid != koloid dan ilium != ileum tetap terpisah.
+- **Kata pengisi dan awalan kategori** dibuang: operasi, pelayanan, laboratorium, lab, kimia klinik, kimia darah,
+  fungsi/faal hati, dan lainnya.
+- **Kepanjangan singkatan** dibuang: "SGPT (Serum Glutamic Pyruvic Transaminase)" -> SGPT.
+- **Penjaga**: tindakan tambahan (MOW, tubektomi, sterilisasi, histerektomi, miomektomi, kistektomi, apendektomi) di satu
+  sisi berarti layanan gabungan lain. Akibatnya "SC + MOW" dilepas dari konsep SC.
+- **Angka Romawi** tidak lagi dirapatkan (iii tidak menjadi i).
+
+Hasil: 148.484 konsep; cakupan antar-RS 54,1% (v1: 49,9%), median per RS 58,0%. Contoh: SGPT 190 RS, EKG 193 RS,
+Sectio Caesaria 40 RS, Vena Seksi 124 RS.
+
+Catatan: "tabrakan" (dua nama berbeda dalam satu konsep di satu dokumen) naik ke 1,5%, karena daftar ganda di tabel lain
+kini sengaja digabung. `sampel_tinjau_gabung_ejaan.csv` dibuat ulang: 60 pasangan, 12 per aturan.

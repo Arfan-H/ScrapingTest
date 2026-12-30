@@ -13,7 +13,8 @@ HARUS_TOLAK = [("kolesterol hdl", "kolesterol ldl"), ("gtt", "gamma gt"), ("ggt"
                ("igm anti dengue", "igg anti dengue"), ("dengue ig g", "dengue ig g ig m"), ("ig m dengue", "dengue ig g ig m"),
                ("elektrolit k", "elektrolit na k cl"), ("elektrolit na k cl ca mg", "elektrolit na k cl"),
                ("elektrolit na k cl", "elektrolit na k cl urine"), ("cranium ap lat", "cranium lat"),
-               ("thorax ap lat", "thorax pa"), ("lat fisik general", "lat fisik general lateral")]
+               ("thorax ap lat", "thorax pa"), ("lat fisik general", "lat fisik general lateral"),
+               ("sectio caesaria mow", "sectio caesaria"), ("sectio caesarea histerektomi", "sectio caesarea")]
 HARUS_TERIMA = [("cholesterol hdl", "hdl cholesterol"), ("sinuskopi", "sinuscopy"), ("supositoria", "suppositoria"),
                 ("aptt masa thromboplastin parsial", "aptt masa tromboplastin parsial"), ("chlorida urine", "chlorida urin"),
                 ("elektrolit na k cl", "na k cl elektrolit"), ("elektrolit na k ci", "elektrolit na k cl"),

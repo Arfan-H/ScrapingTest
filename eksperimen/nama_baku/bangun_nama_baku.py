@@ -60,6 +60,9 @@ kategori level tingkat lain lainnya dll""".split())
 MODALITAS = {"ct scan": "ct scan", "mri": "mri", "usg": "ultrasonografi"}
 RX_MODAL = re.compile(r"\bct\b|ct.?scan|\bmri\b|ultrasonografi|\busg\b|\bfoto\b|x.?ray|rontgen")
 BERTENTANGAN_EXTRA = [{"gtt", "ggt", "gamma"}]
+# tindakan tambahan: bila hanya ada di satu nama, itu layanan gabungan yang lain (SC + MOW bukan SC)
+SATU_SISI_EXTRA = {"mow", "tubektomi", "sterilisasi", "steril", "ligasi", "miomektomi", "histerektomi", "kistektomi",
+                   "apendektomi", "appendektomi"}
 
 
 def bersih(nama):
@@ -119,6 +122,9 @@ def tolak(a, b):
     r = BA.bertentangan(a, b)
     if r:
         return r
+    one = ((ta - tb) | (tb - ta)) & SATU_SISI_EXTRA
+    if one:
+        return "kata satu sisi: " + "/".join(sorted(one))
     ta, tb = BA.toks(a), BA.toks(b)
     for g in BERTENTANGAN_EXTRA:
         if (ta & g) != (tb & g) and ((ta - tb) & g or (tb - ta) & g):

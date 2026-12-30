@@ -113,6 +113,7 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .item:focus-visible { outline-offset: -3px; }
 .item[aria-current="true"] { background: var(--color-paper-2); box-shadow: inset 3px 0 0 var(--color-cool); }
 .item__name { font-weight: 500; overflow-wrap: anywhere; }
+.item__baku { font-size: var(--text-sm); color: var(--color-ink-2); overflow-wrap: anywhere; }
 .item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 .list__skel { height: 64px; background: linear-gradient(var(--color-paper-2), var(--color-paper-2)) var(--space-lg) var(--space-sm) / 55% 14px no-repeat, linear-gradient(var(--color-paper-2), var(--color-paper-2)) var(--space-lg) 38px / 35% 10px no-repeat; }
 .list-foot { padding: var(--space-md) var(--space-lg) var(--space-2xl); }
