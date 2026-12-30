@@ -12,6 +12,11 @@ Tambahan terhadap v2:
 - `TAUTAN_KODE`     Konsep -> Kode    : tautan bertipe (atribut tipe = exact / broader / related) dari eksperimen nama baku; untuk konsep
                                         hasil gabungan, gabungan tautan konsep v1 penyusunnya (tipe terkuat dipertahankan).
 - `KATEGORI`        Konsep -> KategoriStd.
+- Lapisan turunan (pilot/src/lapisan_turunan.py) diterapkan pada salinan baris sebelum relasi dibuat:
+  - label kolom: "kolom k/n (judul tak terbaca)" diganti label dari judul kolom PDF;
+  - kelas dari nama: kelas kamar yang nyasar ke nama layanan dipindah ke kolom kelas, dan barisnya masuk ke konsep
+    layanannya ("Odontectomy Kelas 1" -> Odontectomy; "Kamar VIP" -> Akomodasi).
+  Penggabungan konsep ini hanya di graf; data tabular tidak diubah.
 - node `Paket` + `TERDIRI_DARI` Paket -> Konsep, `ADALAH_PAKET` Konsep -> Paket, `HARGA_PAKET` RS -> Paket (pilot/src/paket.py):
   nama layanan yang menggabungkan >= 2 tes laboratorium tunggal ("SGOT, SGPT") dan harga gabungannya per RS. HARGA_PAKET
   berisi harga paket di PDF apa adanya, atau jumlah harga item terpisah di RS yang menarifkan tes itu satu per satu,
@@ -31,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 from bangun_graf_v2 import muat_graf  # noqa: E402
+import lapisan_turunan  # noqa: E402
 import paket as paket_mod  # noqa: E402
 
 G2 = os.path.join(ROOT, "pilot", "out", "graf_v2")
@@ -52,7 +58,8 @@ def main():
     E2 = pd.read_csv(os.path.join(G2, "edges.csv.gz"), keep_default_na=False)
     T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "layanan_kunci"], low_memory=False)
     V = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
-                    usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "komponen", "varian", "penanda_varian", "harga"])
+                    usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kelas", "komponen", "varian", "penanda_varian", "harga"])
+    V = lapisan_turunan.terapkan(V)
     C = pd.read_csv(os.path.join(NB, "out_v2", "konsep_v2.csv.gz"))
     A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["konsep_id", "konsep_id_v1", "konsep_id_v2", "skor_tempel"])
     TK = pd.read_csv(os.path.join(NB, "out", "tautan_kode.csv.gz"))
@@ -113,6 +120,7 @@ def main():
                               "varian", "penanda_varian", "harga"])
     PA = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"])
     PT = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman", "judul_bagian"], low_memory=False)
+    PV = lapisan_turunan.terapkan(PV).drop(columns=["catatan_turunan", "pindah_konsep"])
     PK, PP, PJ, PKon, pring = paket_mod.bangun(PV, PA, C, PT)
     for r in PK.itertuples():
         nodes.append((f"paket:{r.paket_id}", "Paket", r.nama,
@@ -194,6 +202,10 @@ Relasi per jenis: {E.relasi.value_counts().to_dict()}
 - `TAUTAN_KODE`: {tk}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
 
 {tks.to_markdown()}
+
+## Lapisan turunan yang diterapkan
+- Baris dengan kelas/kolom dari judul kolom PDF atau dari nama layanan: {int(V.catatan_turunan.notna().sum()):,}.
+- Baris yang dipindah ke konsep layanannya karena kelasnya ada di nama layanan: {int(V.pindah_konsep.sum()):,}.
 
 ## Lapisan paket (hanya di graf)
 Nama layanan yang menggabungkan >= 2 tes laboratorium tunggal, misalnya "SGOT, SGPT" atau "Fungsi Ginjal (Ureum,

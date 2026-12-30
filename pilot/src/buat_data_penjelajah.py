@@ -74,20 +74,14 @@ def main():
     T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "halaman", "baris_mentah", "verifikasi_harga", "qc_masalah", "judul_bagian"])
     V = V.merge(T, on="tarif_id", how="left")
-    # label kolom turunan (pilot/out/label_kolom_turunan): "kolom k/n (judul tak terbaca)" diganti bila judul kolomnya
-    # terbaca di PDF; dataset v2 tidak diubah. Asal label dicatat di kolom catatan.
-    LK = pd.read_csv(os.path.join(ROOT, "pilot", "out", "label_kolom_turunan", "label_kolom.csv.gz"))
-    lk = V[["tarif_id"]].merge(LK[["tarif_id", "jenis", "label", "sumber", "label_asli", "catatan"]], on="tarif_id", how="left")
-    jen, lab = lk.jenis.to_numpy(object), lk.label.to_numpy(object)
-    ada = lk.jenis.notna().to_numpy()
-    V.loc[ada, "kelas"] = np.where(jen[ada] == "kelas", lab[ada], "Non-kelas")
-    for j, kol, nilai in (("komponen", "komponen", None), ("total", "komponen", "total"), ("varian", "varian", None)):
-        m = ada & (jen == j)
-        V.loc[m, kol] = lab[m] if nilai is None else nilai
-    V["catatan_label"] = np.where(ada, "Kelas/kolom dibaca dari " + lk.sumber.fillna("").astype(str) + " (label parser: "
-                                  + lk.label_asli.fillna("").astype(str) + ")" + np.where(lk.catatan.notna(), "; " + lk.catatan.fillna("").astype(str), ""),
-                                  np.where(lk.catatan.notna(), "Judul kolom tak terbaca; " + lk.catatan.fillna("").astype(str), None))
+    # lapisan turunan (label kolom + kelas dari nama); dataset v2 tidak diubah, asal perubahan dicatat per baris
+    import lapisan_turunan
+    V = lapisan_turunan.terapkan(V)
+    V["catatan_label"] = V.catatan_turunan
     A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"))
+    # anggota baru untuk baris yang dipindah ke konsep layanannya (kelas dari nama)
+    baru = V[V.pindah_konsep][["konsep_id_v2", "kunci"]].drop_duplicates()
+    A = pd.concat([A, baru.assign(konsep_id=baru.konsep_id_v2 + "-KN", konsep_id_v1=baru.konsep_id_v2)], ignore_index=True)
     C = pd.read_csv(os.path.join(NB, "out_v2", "konsep_v2.csv.gz"))
     RS = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset", "rumah_sakit.csv"))
     D = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset", "dokumen.csv"))
@@ -126,6 +120,7 @@ def main():
     A["pusat"] = A.konsep_id_v2.map(pusat)
     A["asal"] = np.select([A.kunci == A.pusat, A.konsep_id.str.contains("-L", regex=False), A.konsep_id != A.konsep_id_v2,
                            A.skor_tempel.notna()], ["pusat", "dilepas penjaga", "gabung ejaan", "ditempel"], "pusat konsep v1")
+    A.loc[A.konsep_id.str.endswith("-KN"), "asal"] = "kelas dari nama"
     # kemiripan huruf dihitung pada nama INTI, supaya "laboratorium sgpt alt" tidak dianggap jauh dari "sgpt alt"
     ik = A.kunci.map(lambda x: " ".join(inti(x)) or x)
     ip = A.pusat.map(lambda x: (" ".join(inti(x)) or x) if isinstance(x, str) else x)

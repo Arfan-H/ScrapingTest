@@ -29,7 +29,7 @@
     { bit: 256, nama: 'dilepas penjaga', bobot: 0, arti: 'Konsep ini dilepas dari konsep v1 oleh penjaga terbaru (lat menjadi lateral, atau tindakan tambahan seperti MOW).', cek: 'Informasi saja.' },
   ];
   const WARN = 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128;
-  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung' };
+  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan' };
   const NILAI = ['benar', 'salah gabung', 'ragu'];
   const LS_KEY = 'penjelajah-graf-v3/tinjauan';
 
