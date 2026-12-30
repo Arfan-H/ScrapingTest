@@ -115,7 +115,7 @@ def verifikasi(T):
 
 
 LABEL_VER = {"dua_mesin_sepakat": "dua mesin OCR sepakat di baris yang sama", "jumlah_cocok": "jumlah komponen cocok",
-             "bacaan_ulang_sepakat": "bacaan ulang 400 dpi sepakat dengan harga tersimpan",
+             "bacaan_ulang_sepakat": "bacaan ulang RapidOCR 300 dpi sepakat dengan harga tersimpan",
              "diperbaiki_jumlah_cocok": "harga dibetulkan: komponen berjumlah persis total",
              "diperbaiki_dua_bacaan": "harga dibetulkan: RapidOCR dan bacaan ulang Tesseract sepakat",
              "angka_lain_di_kanan": "dua mesin sepakat, tetapi ada angka lain di kanan harga (mungkin komponen)",
@@ -265,7 +265,7 @@ def main():
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
             a.append("total di depan, harga tersimpan mungkin komponen")
-        # nama tak dikenal kosakata tetap boleh bila dua bacaan berbeda membacanya sama (mis. nama tempat "CIKONENG")
+        # nama tak dikenal kosakata tetap boleh bila mesin OCR lain membacanya sama persis (mis. nama tempat "Trowulan")
         if (m is None or m != m or m < 0.5) and kn != "ya":
             a.append("nama layanan rusak atau tak dikenal")
 

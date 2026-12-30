@@ -7,9 +7,11 @@ harga tersimpan dan paling mirip dengan teks baris parser. Lalu:
    pita itu, dua baris tabel terbaca sebagai satu, dan nama atau harga bisa tertukar antar-baris (contoh: "Fundusecopi"
    mendapat harga "Tonometri"). Baris seperti ini ditandai.
 2. Bacaan ulang, hanya untuk baris yang hargannya belum terverifikasi atau mungkin komponen.
-   - Pita dipotong dan dibaca lagi pada 400 dpi dengan Tesseract psm 7 (satu baris) dan RapidOCR.
+   - Pita dipotong dengan ruang 30 pt di atas dan bawahnya, dibaca lagi pada 300 dpi dengan Tesseract dan RapidOCR, dan
+     hanya teks yang melintasi garis tengah pita yang diambil.
    - Angka dirapikan dulu: "1:241.520" dibaca 1.241.520.
-   - Bila harga tersimpan muncul di bacaan ulang, statusnya bacaan_ulang_sepakat.
+   - Bila harga tersimpan muncul di bacaan ulang RapidOCR (mesin lain dari Tesseract yang membaca harga itu pertama kali),
+     statusnya bacaan_ulang_sepakat. Tesseract yang membaca ulang dirinya sendiri tidak dihitung.
 3. Perbaikan harga, hanya dengan bukti jumlah. Bila salah satu bacaan memuat >= 2 angka yang berjumlah PERSIS sama dengan
    angka terakhir di pita itu, angka terakhir itu adalah total.
    - Harga tersimpan yang berbeda diganti total itu, dan harga awal disimpan di harga_ocr_awal. Contoh: "Siswa SMK 28.000
@@ -20,7 +22,9 @@ harga tersimpan dan paling mirip dengan teks baris parser. Lalu:
    - Dipilih yang kata-katanya paling banyak dikenal kosakata tarif. Kandidat lain hanya dipakai bila jelas lebih baik
      (>= 0,5 dan lebih tinggi >= 0,2).
    - Nama awal disimpan di nama_ocr_awal.
-Hasil bacaan ulang disimpan di cache (pilot/out/bpk_ocr/baca_ulang.json.gz) supaya bisa diulang tanpa OCR lagi.
+5. Bacaan ketiga untuk SEMUA baris (fungsi konfirmasi): konfirmasi harga dan nama oleh mesin lain, perbaikan nama rusak
+   yang dibaca sama persis oleh dua mesin, dan koreksi ejaan hati-hati.
+Hasil bacaan ulang disimpan di cache (pilot/out/bpk_ocr/baca_ulang_v2.json.gz) supaya bisa diulang tanpa OCR lagi.
 """
 import gzip
 import json
@@ -69,15 +73,77 @@ def nama_sebelum_angka(t):
     return re.sub(r"\s+", " ", s).strip(" .,:;-|()[]")
 
 
-def _baca(args):
-    """Bacaan ulang satu pita: (file, halaman, top, bottom) -> dict(tess=teks, rapid=teks).
-    Potongan diberi ruang 30 pt di atas dan bawah (detektor teks butuh konteks; potongan tipis sering tak terbaca), lalu
-    hanya kata/kotak yang melintasi garis tengah pita yang diambil (baris yang sama)."""
+CACHE_V1 = os.path.join(ROOT, "pilot", "out", "bpk_ocr", "baca_ulang.json.gz")
+
+
+def _baca_v1(args):
+    """Bacaan ulang VERSI PERTAMA (tidak dipanggil lagi; hasilnya dibekukan di baca_ulang.json.gz untuk 2.191 pita dan
+    dipakai sebagai bacaan tambahan): pita +-3 pt, Tesseract psm 7 400 dpi, RapidOCR 3x pada potongan tipis yang sama."""
     f, hal, top, bot = args
     import numpy as np
     import pymupdf
-    doc = pymupdf.open(os.path.join(OCR_DIR, "pdf", f))
-    page = doc[int(hal) - 1]
+    page = pymupdf.open(os.path.join(OCR_DIR, "pdf", f))[int(hal) - 1]
+    clip = pymupdf.Rect(0, max(0, top - 3), page.rect.width, min(page.rect.height, bot + 3))
+    z = 400 / 72
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip, colorspace=pymupdf.csGRAY)
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, "p.png")
+        pix.save(png)
+        env = {**os.environ, "OMP_THREAD_LIMIT": "1"}
+        tess = subprocess.run(["tesseract", png, "-", "-l", "ind+eng", "--psm", "7"], capture_output=True, text=True,
+                              env=env).stdout.strip()
+    p2 = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=clip)
+    img = np.frombuffer(p2.samples, dtype=np.uint8).reshape(p2.height, p2.width, p2.n)[:, :, :3]
+    bx, _ = _rapid()(img)
+    rapid = " ".join(t for _, t, _ in sorted(bx or [], key=lambda b: min(p[0] for p in b[0])))
+    return f"{f}|{hal}|{top:.1f}|{bot:.1f}", dict(tess=tess, rapid=rapid)
+
+
+def _rapid():
+    global _R
+    if "_R" not in globals():
+        from rapidocr_onnxruntime import RapidOCR
+        _R = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
+    return _R
+
+
+def _rapid_pita(page, top, bot):
+    """RapidOCR 300 dpi pada potongan pita dengan ruang 60 pt di atas dan bawah. Potongan dipecah per ubin 1.600 px yang
+    bertumpang 600 px: detektor RapidOCR tidak menemukan teks apa pun pada potongan yang sangat lebar dan pendek (2.592 x
+    311 px). Hanya kotak yang melintasi garis tengah pita yang diambil; kotak ganda dari ubin bertumpang dibuang (yang
+    teksnya lebih panjang dipertahankan). -> (teks, [[x0, x1, teks], ...] dalam pt)"""
+    import numpy as np
+    import pymupdf
+    clip = pymupdf.Rect(0, max(0, top - 60), page.rect.width, min(page.rect.height, bot + 60))
+    z = 300 / 72
+    pusat = ((top + bot) / 2 - clip.y0) * z
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip)
+    img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3]
+    W, UBIN, LANGKAH = img.shape[1], 1600, 1000
+    seb = []
+    for x0 in ([0] if W <= UBIN else range(0, W - (UBIN - LANGKAH), LANGKAH)):
+        bx, _ = _rapid()(np.ascontiguousarray(img[:, x0:x0 + UBIN]))
+        for b, t, _s in (bx or []):
+            if min(q[1] for q in b) <= pusat <= max(q[1] for q in b):
+                seb.append([min(q[0] for q in b) + x0, max(q[0] for q in b) + x0, t])
+    out = []
+    for a in sorted(seb, key=lambda a: a[0]):
+        k = next((i for i, o in enumerate(out) if min(a[1], o[1]) - max(a[0], o[0]) > 0.5 * min(a[1] - a[0], o[1] - o[0])), None)
+        if k is None:
+            out.append(a)
+        elif len(a[2]) > len(out[k][2]):
+            out[k] = a
+    out.sort(key=lambda a: a[0])
+    return " ".join(a[2] for a in out), [[round(a[0] / z, 1), round(a[1] / z, 1), a[2]] for a in out]
+
+
+def _baca(args):
+    """Bacaan ulang satu pita: (file, halaman, top, bottom) -> dict(tess, rapid, rapid_kotak, rv=2).
+    Tesseract: potongan dengan ruang 30 pt, 300 dpi, psm 6, hanya kata yang melintasi garis tengah pita.
+    RapidOCR: _rapid_pita (300 dpi, ruang 60 pt, berubin)."""
+    f, hal, top, bot = args
+    import pymupdf
+    page = pymupdf.open(os.path.join(OCR_DIR, "pdf", f))[int(hal) - 1]
     clip = pymupdf.Rect(0, max(0, top - 30), page.rect.width, min(page.rect.height, bot + 30))
     z = 300 / 72
     pusat = ((top + bot) / 2 - clip.y0) * z
@@ -93,17 +159,39 @@ def _baca(args):
         r = ln.split("\t")
         if len(r) >= 12 and r[0] == "5" and r[11].strip() and int(r[7]) <= pusat <= int(r[7]) + int(r[9]):
             kata.append((int(r[6]), r[11]))
-    tess = " ".join(t for _, t in sorted(kata))
-    from rapidocr_onnxruntime import RapidOCR
-    global _R
-    if "_R" not in globals():
-        _R = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
-    p2 = page.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip)
-    img = np.frombuffer(p2.samples, dtype=np.uint8).reshape(p2.height, p2.width, p2.n)[:, :, :3]
-    bx, _ = _R(img)
-    seb = [(min(q[0] for q in b), t) for b, t, _ in (bx or []) if min(q[1] for q in b) <= pusat <= max(q[1] for q in b)]
-    rapid = " ".join(t for _, t in sorted(seb))
-    return f"{f}|{hal}|{top:.1f}|{bot:.1f}", dict(tess=tess, rapid=rapid)
+    rapid, kotak = _rapid_pita(page, top, bot)
+    return f"{f}|{hal}|{top:.1f}|{bot:.1f}", dict(tess=" ".join(t for _, t in sorted(kata)), rapid=rapid, rapid_kotak=kotak, rv=2)
+
+
+def _baca_rapid(args):
+    """Hanya bagian RapidOCR (untuk pita yang bacaan Tesseract-nya sudah ada di cache)."""
+    f, hal, top, bot = args
+    import pymupdf
+    page = pymupdf.open(os.path.join(OCR_DIR, "pdf", f))[int(hal) - 1]
+    rapid, kotak = _rapid_pita(page, top, bot)
+    return f"{f}|{hal}|{top:.1f}|{bot:.1f}", dict(rapid=rapid, rapid_kotak=kotak, rv=2)
+
+
+def _isi_cache(cache, pita, label):
+    """Pastikan tiap pita (file, hal, top, bot) punya bacaan ulang versi 2 di cache; simpan cache berkala."""
+    penuh, rapid_saja = {}, {}
+    for a in pita:
+        key = f"{a[0]}|{a[1]}|{a[2]:.1f}|{a[3]:.1f}"
+        if key not in cache:
+            penuh[key] = a
+        elif cache[key].get("rv") != 2:
+            rapid_saja[key] = a
+    for fn, jobs in ((_baca, penuh), (_baca_rapid, rapid_saja)):
+        if not jobs:
+            continue
+        with mp.Pool(4) as pool:
+            for k, (key, res) in enumerate(pool.imap_unordered(fn, list(jobs.values()), chunksize=8), 1):
+                cache.setdefault(key, {}).update(res)
+                if k % 500 == 0 or k == len(jobs):
+                    print(f"  {label}: {k}/{len(jobs)}", flush=True)
+                    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+                    with gzip.open(CACHE, "wt", encoding="utf-8") as h:
+                        json.dump(cache, h)
 
 
 def perbaiki(T, kos, pita_of):
@@ -125,19 +213,9 @@ def perbaiki(T, kos, pita_of):
                 and n[-1] != int(r.harga) and max(n) > int(r.harga))
     perlu = [v in ("belum_terverifikasi", "angka_lain_di_kanan") or bukan_terakhir(r)
              for v, r in zip(T.verifikasi_ocr, T.itertuples())]
-    jobs = {}
-    for i, (r, p) in enumerate(zip(T.itertuples(), pita)):
-        if p and perlu[i]:
-            key = f"{r.file}|{int(r.halaman)}|{p[1]:.1f}|{p[2]:.1f}"
-            if key not in cache:
-                jobs[key] = (r.file, int(r.halaman), p[1], p[2])
-    if jobs:
-        with mp.Pool(4) as pool:
-            for key, res in pool.imap_unordered(_baca, list(jobs.values()), chunksize=8):
-                cache[key] = res
-        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-        with gzip.open(CACHE, "wt", encoding="utf-8") as h:
-            json.dump(cache, h)
+    _isi_cache(cache, {(r.file, int(r.halaman), p[1], p[2]) for i, (r, p) in enumerate(zip(T.itertuples(), pita)) if p and perlu[i]},
+               "bacaan ulang")
+    lama = json.load(gzip.open(CACHE_V1, "rt", encoding="utf-8")) if os.path.exists(CACHE_V1) else {}
 
     T["harga_ocr_awal"] = T.harga
     T["nama_ocr_awal"] = T.nama_asli
@@ -171,16 +249,18 @@ def perbaiki(T, kos, pita_of):
                           for k, a in enumerate(angka_box) for b in angka_box[k + 1:])
         # bacaan RapidOCR untuk baris ini saja: kotak yang pusat vertikalnya dekat pusat baris Tesseract
         sebaris = [b for b in rap if abs((b[4] + b[5]) / 2 - pusat) <= 0.35 * max(bot - top, 1)]
-        bacaan = [" ".join(b[0] for b in sorted(sebaris if pita_tumpuk else rap, key=lambda b: b[2]))]
+        rapid200 = " ".join(b[0] for b in sorted(sebaris if pita_tumpuk else rap, key=lambda b: b[2]))
         key = f"{r.file}|{int(r.halaman)}|{top:.1f}|{bot:.1f}"
-        if key in cache:
-            bacaan += [cache[key]["tess"], cache[key]["rapid"]]
+        # bacaan ulang: Tesseract (v2 300 dpi psm 6; v1 400 dpi psm 7) dan RapidOCR (v2 300 dpi berubin; v1 potongan tipis)
+        tess_ulang = [c[key]["tess"] for c in (cache, lama) if key in c]
+        rapid_ulang = [c[key]["rapid"] for c in (cache, lama) if key in c]
+        bacaan = [rapid200] + tess_ulang + rapid_ulang
         h = int(r.harga) if pd.notna(r.harga) else None
         # 2-3. harga
         if perlu[i] and h is not None:
             # Tesseract yang membaca ulang dirinya sendiri bisa mengulang salah baca yang sama (60.000 -> 60.002):
             # konfirmasi harus dari mesin lain (RapidOCR)
-            if ver[i] == "belum_terverifikasi" and len(bacaan) == 3 and h in nums(bacaan[2]) and not tumpuk:
+            if ver[i] == "belum_terverifikasi" and any(h in nums(x) for x in rapid_ulang) and not tumpuk:
                 ver[i] = "bacaan_ulang_sepakat"
             tot = [t for t in (total_jumlah(nums(b)) for b in bacaan) if t] if r.kelas == "Non-kelas" else []
             if tot and not tumpuk:
@@ -194,11 +274,14 @@ def perbaiki(T, kos, pita_of):
                         catat[i].append(f"harga dibetulkan {h:,} -> {t:,} (komponen berjumlah persis total)".replace(",", "."))
                 elif ver[i] in ("angka_lain_di_kanan", "belum_terverifikasi"):
                     ver[i] = "jumlah_cocok"
+        # harga dibetulkan bila RapidOCR (200 dpi atau bacaan ulang) DAN Tesseract yang membaca ulang sama-sama membaca
+        # tepat satu angka yang sama t, dan tidak ada bacaan ulang yang membaca harga tersimpan sebagai satu-satunya angka
         if (perlu[i] and ver[i] == "belum_terverifikasi" and h is not None and not tumpuk and not pita_tumpuk
-                and r.kelas == "Non-kelas" and len(bacaan) == 3):
-            satu = [nums(b) for b in bacaan]
-            if all(len(x) == 1 for x in satu[:2]) and satu[0][0] == satu[1][0] and len(nums(r.baris_mentah)) <= 1:
-                t = satu[0][0]
+                and r.kelas == "Non-kelas" and tess_ulang and len(nums(r.baris_mentah)) <= 1):
+            tunggal = lambda xs: {nums(x)[0] for x in xs if len(nums(x)) == 1}
+            calon = (tunggal([rapid200] + rapid_ulang) & tunggal(tess_ulang)) - {h}
+            if len(calon) == 1 and h not in tunggal(tess_ulang + rapid_ulang):
+                t = calon.pop()
                 harga[i], ver[i] = t, "diperbaiki_dua_bacaan"
                 catat[i].append(f"harga dibetulkan {h:,} -> {t:,} (RapidOCR dan bacaan ulang Tesseract sepakat)".replace(",", "."))
         if h is not None and not tumpuk:
@@ -212,7 +295,7 @@ def perbaiki(T, kos, pita_of):
         # dipakai bila RapidOCR tidak memberi nama dan pita tidak bertumpuk
         kand = [nama_sebelum_angka(" ".join(b[0] for b in sorted(sebaris, key=lambda b: b[2])))]
         if not kand[0] and not pita_tumpuk:
-            kand = [nama_sebelum_angka(b) for b in bacaan[1:]]
+            kand = [nama_sebelum_angka(b) for b in tess_ulang + rapid_ulang]
         best = max(kand, key=mutu) if kand else ""
         if best and mutu(best) >= 0.5 and mutu(best) >= mutu(nama[i]) + 0.2 and not tumpuk:
             catat[i].append(f'nama dibetulkan dari bacaan lain: "{nama[i]}" -> "{best}"')
@@ -222,6 +305,11 @@ def perbaiki(T, kos, pita_of):
     T["nama_asli"] = nama
     T["catatan_baca_ulang"] = ["; ".join(c) if c else None for c in catat]
     return T
+
+
+def _kata(x):
+    """Kata-kata huruf (>= 2 huruf, huruf kecil) sebagai urutan: pembanding nama yang mengabaikan tanda baca, angka, kapital."""
+    return re.findall(r"[a-z]{2,}", str(x).lower())
 
 
 def _mirip(a, b):
@@ -266,26 +354,15 @@ def koreksi_ejaan(nama, kos, kos_per_len):
 
 
 def konfirmasi(T, kos, pita_of):
-    """Bacaan ketiga untuk SEMUA baris: pita dibaca ulang 400 dpi (Tesseract psm 7 + RapidOCR). Menambah kolom:
-    konfirmasi_harga (ya/tidak/-) dan konfirmasi_nama (ya/tidak/-), lalu koreksi ejaan hati-hati untuk nama yang masih
-    rusak (nama_ocr_awal tetap menyimpan nama asli OCR)."""
+    """Bacaan ketiga untuk SEMUA baris: pita dibaca ulang 300 dpi dengan ruang 30 pt (Tesseract + RapidOCR, hanya teks yang
+    melintasi garis tengah pita). Menambah kolom konfirmasi_harga (ya / konflik / tak_terbaca / -) dan konfirmasi_nama
+    (ya / mirip / tak_terbaca / -). Konfirmasi hanya positif: tak terbaca BUKAN bukti salah. Lalu nama yang masih rusak
+    dibetulkan bila dua mesin membacanya sama persis, atau dengan koreksi ejaan hati-hati (nama_ocr_awal menyimpan nama asli
+    OCR)."""
     import pandas as pd
     cache = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
     pita = [pita_of(r) for r in T.assign(harga=T.harga_ocr_awal).itertuples()]
-    jobs = {}
-    for r, p in zip(T.itertuples(), pita):
-        if p:
-            key = f"{r.file}|{int(r.halaman)}|{p[1]:.1f}|{p[2]:.1f}"
-            if key not in cache:
-                jobs[key] = (r.file, int(r.halaman), p[1], p[2])
-    if jobs:
-        with mp.Pool(4) as pool:
-            for k, (key, res) in enumerate(pool.imap_unordered(_baca, list(jobs.values()), chunksize=8), 1):
-                cache[key] = res
-                if k % 500 == 0:
-                    print(f"  bacaan ketiga {k}/{len(jobs)}", flush=True)
-        with gzip.open(CACHE, "wt", encoding="utf-8") as h:
-            json.dump(cache, h)
+    _isi_cache(cache, {(r.file, int(r.halaman), p[1], p[2]) for r, p in zip(T.itertuples(), pita) if p}, "bacaan ketiga")
 
     def mutu(n):
         w = [x for x in re.findall(r"[a-z]+", str(n).lower()) if len(x) >= 3]
@@ -302,21 +379,48 @@ def konfirmasi(T, kos, pita_of):
             kn.append("-")
             continue
         rb = cache[key]
-        # hanya konfirmasi positif dari mesin lain (RapidOCR); tidak menemukan harga = tak terbaca, BUKAN bukti salah.
-        # Konflik: semua bacaan RapidOCR (pita awal dan potongan ulang) memuat angka, tetapi tidak satu pun memuat harga ini,
-        # dan baris ini berharga tunggal (satu angka) -> mesin kedua membaca angka lain
+        # harga: bacaan ketiga = RapidOCR 300 dpi (potongan lega, teks yang melintasi garis tengah pita).
+        #   ya          : harga tersimpan terbaca lagi
+        #   konflik     : baris berharga tunggal; bacaan ketiga membaca SATU angka lain, dan RapidOCR 200 dpi juga tidak
+        #                 pernah membaca harga ini (mesin kedua dua kali membaca lain)
+        #   beda        : seperti konflik, tetapi RapidOCR 200 dpi dulu membaca harga ini (dua bacaan lawan satu)
+        #   tak_terbaca : harga tidak ditemukan; BUKAN bukti salah (garis tengah bisa meleset dari sel harga)
         h = int(r.harga)
-        rn = nums(rb["rapid"]) + [v for b in (p[3] or []) for v in nums(b[0])]
-        if h in rn:
+        n3 = nums(rb["rapid"])
+        n2 = [v for b in (p[3] or []) for v in nums(b[0])]
+        if h in n3:
             kh.append("ya")
-        elif rn and len(set(nums(rb["rapid"]))) == 1 and len(nums(r.baris_mentah)) <= 1:
-            kh.append("konflik")
+        elif len(set(n3)) == 1 and len(nums(r.baris_mentah)) <= 1:
+            kh.append("beda" if h in n2 else "konflik")
         else:
             kh.append("tak_terbaca")
-        nb = [nama_sebelum_angka(rb["tess"]), nama_sebelum_angka(rb["rapid"])]
-        sim = max(_mirip(nama[i], x) for x in nb)
-        kn.append("ya" if sim >= 0.6 else "tak_terbaca" if re.search(r"[A-Za-z]{3,}", str(nama[i])) else "-")
-        if mutu(nama[i]) < 0.5:
+        # nama: konfirmasi hanya dari mesin LAIN dari sumber nama tersimpan. Nama asli dari Tesseract -> dibandingkan dengan
+        # RapidOCR (kotak sebaris 200 dpi dan potongan 300 dpi); nama yang sudah dibetulkan dari RapidOCR -> dengan Tesseract.
+        # "ya" = kata-katanya sama persis (huruf saja, abaikan tanda baca/angka/huruf besar); "mirip" = kemiripan >= 0,75.
+        dari_rapid = isinstance(catat[i], str) and "nama dibetulkan dari bacaan lain" in catat[i]
+        sebaris = " ".join(b[0] for b in sorted(p[3] or [], key=lambda b: b[2])
+                           if abs((b[4] + b[5]) / 2 - (p[1] + p[2]) / 2) <= 0.35 * max(p[2] - p[1], 1))
+        lain = [nama_sebelum_angka(rb["tess"])] if dari_rapid else [nama_sebelum_angka(rb["rapid"]), nama_sebelum_angka(sebaris)]
+        lain = [x for x in lain if re.search(r"[A-Za-z]{3,}", x)]
+        if not re.search(r"[A-Za-z]{3,}", str(nama[i])):
+            kn.append("-")
+        elif any(_kata(nama[i]) == _kata(x) for x in lain):
+            kn.append("ya")
+        elif any(_mirip(nama[i], x) >= 0.75 for x in lain):
+            kn.append("mirip")
+        else:
+            # nama tersimpan rusak, tetapi DUA mesin berbeda (Tesseract dan RapidOCR potongan 300 dpi) membaca nama yang sama
+            # persis, dan pita hanya satu baris teks (bukan sel nama bertingkat yang bisa terpotong) -> nama itu dipakai
+            a, b = nama_sebelum_angka(rb["tess"]), nama_sebelum_angka(rb["rapid"])
+            if (mutu(nama[i]) < 0.5 and _kata(a) and _kata(a) == _kata(b) and p[2] - p[1] <= 18
+                    and all(len(w) >= 3 for w in _kata(b))):
+                catat[i] = ((catat[i] + "; ") if isinstance(catat[i], str) else "") + \
+                    f'nama dibetulkan, dua mesin membaca sama: "{nama[i]}" -> "{b}"'
+                nama[i] = b
+                kn.append("ya")
+            else:
+                kn.append("tak_terbaca")
+        if mutu(nama[i]) < 0.5 and kn[-1] != "ya":
             baru, n = koreksi_ejaan(nama[i], kos, kos_per_len)
             if n and mutu(baru) >= 0.5:
                 catat[i] = ((catat[i] + "; ") if isinstance(catat[i], str) else "") + f'ejaan nama dikoreksi: "{nama[i]}" -> "{baru}"'
