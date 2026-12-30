@@ -80,6 +80,8 @@
       const [meta, multi, kunci, rs, dok] = await Promise.all(['meta', 'konsep', 'kunci', 'rs', 'dok'].map((n) => ambil('data/' + n + '.json')));
       S.meta = meta; S.rs = rs; S.dok = dok;
       try { S.paket = await ambil('data/paket.json'); } catch (e) { S.paket = { p: {}, k: {}, a: {} }; }
+      S.tahunList = [...new Set(S.dok.map((d) => d[2] || ''))].sort((a, b) => (b || '0').localeCompare(a || '0'));
+      tulisTombolTahun();
       for (const [k, id] of kunci) {
         S.extra.set(id, (S.extra.get(id) || '') + ' ' + k);
         if (!S.anggotaPersis.has(id)) S.anggotaPersis.set(id, new Set());
@@ -279,7 +281,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     if (!S.meta) return;
     if (!h || h === 'ringkasan') {
-      S.cur = null; S.D = null;
+      S.cur = null; S.D = null; S.D0 = null;
       tandaiAktif();
       setView('view-ringkasan');
       $('shell').dataset.view = h === 'ringkasan' ? 'detail' : 'list';
@@ -296,7 +298,7 @@
     $('shell').dataset.view = 'detail';
     if (!rec) { renderTidakAda(id); return; }
     const baru = !S.cur || S.cur.id !== id;
-    S.cur = rec; S.D = null; S.sidik = null;
+    S.cur = rec; S.D = null; S.D0 = null; S.sidik = null;
     if (baru) S.paketPilih = null;
     aturTabPaket();
     tandaiAktif();
@@ -319,7 +321,8 @@
       if (!S.cur || S.cur.id !== id) return;
       const d = sh.k[id];
       if (!d) throw new Error('konsep ' + id + ' tidak ada di berkas rincian');
-      S.D = urai(sh.s, d);
+      S.D0 = urai(sh.s, d);
+      S.D = saringD(S.D0);
     } catch (e) {
       if (!S.cur || S.cur.id !== id) return;
       $('konsep-lead').textContent = 'Rincian konsep tidak bisa dimuat (' + e.message + ').';
@@ -333,7 +336,7 @@
   }
 
   function renderTidakAda(id) {
-    S.cur = null; S.D = null;
+    S.cur = null; S.D = null; S.D0 = null;
     aturTabPaket();
     $('h-konsep').textContent = 'Konsep tidak ditemukan';
     $('konsep-lead').textContent = 'Konsep ' + id + ' tidak ada di cakupan penjelajah (dokumen pengembangan). Kembali ke daftar dan cari dengan nama layanan.';
@@ -353,8 +356,10 @@
     const kat = S.meta.kategori[r.kat] || 'tanpa kategori';
     $('konsep-lead').textContent = (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? 'Nama baku: ' + r.baku + '. ' : '') + 'Kategori ' + kat + '. Id konsep ' + r.id + '.';
     const kelasDom = pilihKelasAwal();
-    $('stats-konsep').innerHTML = stat('RS', nf(r.nrs)) + stat('Nama anggota', nf(D.anggota.length)) + stat('Baris tarif', nf(D.baris.length))
-      + stat('Rasio harga p90/p10', r.rasio == null ? 'kurang data' : dec(r.rasio, 2), r.rasio == null ? 'butuh 3 RS di satu kelas' : 'kelas ' + (S.meta.kelas[kelasDom] || ''));
+    const rasio = S.tahun ? rasioKelas(kelasDom) : r.rasio;
+    $('stats-konsep').innerHTML = stat('RS', nf(S.tahun ? new Set(D.baris.map((b) => b.rs)).size : r.nrs), S.tahun ? 'tahun terpilih' : '')
+      + stat('Nama anggota', nf(S.tahun ? D.anggota.filter((a) => a.nb > 0).length : D.anggota.length)) + stat('Baris tarif', nf(D.baris.length))
+      + stat('Rasio harga p90/p10', rasio == null ? 'kurang data' : dec(rasio, 2), rasio == null ? 'butuh 3 RS di satu kelas' : 'kelas ' + (S.meta.kelas[kelasDom] || ''));
     const on = TANDA.filter((t) => r.tanda & t.bit);
     $('flags-konsep').innerHTML = '<h2>Tanda otomatis</h2>' + (on.length
       ? '<ul class="flag-list">' + on.map((t) => '<li><span><span class="chip chip--cool">' + esc(t.nama) + '</span></span><p>' + esc(t.arti) + ' ' + esc(t.cek) + '</p></li>').join('') + '</ul>'
@@ -621,7 +626,12 @@
     const cx = W / 2, cy = H / 2;
     const R = Math.min((W - 2 * sisi) / 2 - 30, H / 2 - 34);
     const R1 = R * 0.44, R2 = R * 0.96;
-    const urut = D.anggota.map((a, i) => ({ i, a })).sort((x, y) => y.a.nrs - x.a.nrs || y.a.nb - x.a.nb);
+    if (!D.baris.length) {
+      svg.innerHTML = '';
+      $('graf-cap').textContent = 'Tidak ada baris tarif konsep ini di tahun yang dipilih. Ubah pilihan tahun di atas.';
+      return;
+    }
+    const urut = D.anggota.map((a, i) => ({ i, a })).filter((x) => x.a.nb > 0).sort((x, y) => y.a.nrs - x.a.nrs || y.a.nb - x.a.nb);
     const MAXA = lebar ? 11 : 7;
     const tampak = urut.slice(0, MAXA), lain = urut.slice(MAXA);
     const kOf = new Map(tampak.map((x, k) => [x.i, k]));
@@ -773,6 +783,61 @@
     ({ anggota: renderAnggota, rs: renderRs, baris: renderBaris, kode: renderKode, mirip: renderMirip, paket: renderPaket })[S.tab]();
   }
 
+  /* ---------- filter tahun dokumen ---------- */
+  const tahunDok = (d) => (S.dok[d] && S.dok[d][2]) || '';
+  const lolosTahun = (d) => !S.tahun || S.tahun.has(tahunDok(d));
+
+  function saringD(D0) {
+    if (!S.tahun) return D0;
+    const baris = D0.baris.filter((b) => lolosTahun(b.dok));
+    const rs = new Map(), nb = new Map();
+    for (const b of baris) {
+      if (!rs.has(b.mem)) rs.set(b.mem, new Set());
+      rs.get(b.mem).add(b.rs);
+      nb.set(b.mem, (nb.get(b.mem) || 0) + 1);
+    }
+    return { ...D0, baris, anggota: D0.anggota.map((a, i) => ({ ...a, nrs: rs.has(i) ? rs.get(i).size : 0, nb: nb.get(i) || 0 })) };
+  }
+
+  function rasioKelas(kel) {
+    const per = new Map();
+    for (const b of rowsDasar()) if (b.kel === kel) { if (!per.has(b.rs)) per.set(b.rs, []); per.get(b.rs).push(b.harga); }
+    const m = [...per.values()].map((h) => median(h)).sort((a, b) => a - b);
+    if (m.length < 3) return null;
+    const q = (p) => { const x = (m.length - 1) * p, lo = Math.floor(x), hi = Math.ceil(x); return m[lo] + (m[hi] - m[lo]) * (x - lo); };
+    return q(0.1) > 0 ? q(0.9) / q(0.1) : null;
+  }
+
+  function tulisTombolTahun() {
+    const t = S.tahun;
+    $('btn-tahun-teks').textContent = !t ? 'Semua tahun' : !t.size ? 'Tidak ada tahun' : t.size <= 3 ? [...t].sort().map((x) => x || 'tanpa tahun').join(', ') : nf(t.size) + ' dari ' + nf(S.tahunList.length) + ' tahun';
+    $('saring-cap').textContent = !t ? '' : 'Graf, sidik harga, RS dan harga, baris tarif, dan paket hanya memakai dokumen tahun terpilih. Daftar konsep di kiri tetap menghitung semua tahun.';
+  }
+
+  function isiDaftarTahun() {
+    const per = new Map();
+    if (S.D0) for (const b of S.D0.baris) { const t = tahunDok(b.dok); if (!per.has(t)) per.set(t, new Set()); per.get(t).add(b.rs); }
+    $('daftar-tahun').innerHTML = (S.tahunList || []).map((t) => '<label class="check dd__opsi"><input type="checkbox" value="' + esc(t) + '"' + (!S.tahun || S.tahun.has(t) ? ' checked' : '') + '><span>' + esc(t || 'tanpa tahun') + '</span>'
+      + (S.D0 ? '<span class="dd__n mono">' + nf(per.has(t) ? per.get(t).size : 0) + NB + 'RS</span>' : '') + '</label>').join('');
+  }
+
+  function terapkanTahun() {
+    tulisTombolTahun();
+    if (!S.D0) return;
+    S.D = saringD(S.D0); S.sidik = null;
+    S.b = { rs: '', mem: '', tanda: false, page: 0 };
+    renderKonsep();
+  }
+
+  function bukaTahun(buka) {
+    const p = $('panel-tahun');
+    if (buka === undefined) buka = p.hidden;
+    if (buka === !p.hidden) return;
+    p.hidden = !buka;
+    $('btn-tahun').setAttribute('aria-expanded', String(buka));
+    if (buka) { isiDaftarTahun(); p.querySelector('input')?.focus(); }
+  }
+
   /* ---------- paket (lapisan graf): harga gabungan ---------- */
   function paketOf(id) {
     const P = S.paket;
@@ -800,7 +865,8 @@
   }
 
   function tabelPaket(pid) {
-    const P = S.paket.p[pid];
+    const P0 = S.paket.p[pid];
+    const P = { ...P0, b: P0.b.filter((b) => lolosTahun(b[1])) };
     const isi = P.isi.map(([k, n]) => (S.byId.has(k) && (!S.cur || S.cur.id !== k) ? '<a href="#' + esc(k) + '">' + esc(n) + '</a>' : esc(n))).join(' + ');
     const nk = P.b.filter((b) => b[2] === 'Non-kelas');
     const rsPdf = new Set(P.b.filter((b) => b[4] === 0).map((b) => b[0])), rsJml = new Set(P.b.filter((b) => b[4] === 1).map((b) => b[0]));
@@ -853,9 +919,10 @@
     const dasar = new Set(rowsDasar());
     const per = new Map();
     for (const b of S.D.baris) {
-      if (!per.has(b.rs)) per.set(b.rs, { rs: b.rs, n: 0, h: [], bad: false });
+      if (!per.has(b.rs)) per.set(b.rs, { rs: b.rs, n: 0, h: [], bad: false, th: new Set() });
       const p = per.get(b.rs);
       p.n++;
+      p.th.add(tahunDok(b.dok));
       if (dasar.has(b) && b.kel === S.kelas) p.h.push(b.harga);
       if (b.fb & 3) p.bad = true;
     }
@@ -870,11 +937,12 @@
       const harga = p.med == null ? '<span class="muted">tidak ada di kelas ini</span>' : '<span class="mono">' + esc(rp(p.med)) + '</span>';
       const rentang = p.med == null || p.min === p.max ? '' : '<span class="mono muted">' + esc(rp(p.min)) + ' sampai ' + esc(rp(p.max)) + '</span>';
       return '<tr' + (p.bad ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Kab/kota', esc(rs[2]), 'muted') + td('Provinsi', esc(rs[3]), 'muted')
+        + td('Tahun', esc([...p.th].sort().map((x) => x || 'tanpa tahun').join(', ')), 'mono muted')
         + td('Baris', nf(p.n), 'num mono') + td('Median kelas ' + kel, harga, 'num') + td('Rentang', rentang)
         + td('Aksi', '<button class="btn btn--mini" type="button" data-lihat-rs="' + p.rs + '">Lihat baris</button>') + '</tr>';
     }).join('');
     $('p-rs').innerHTML = '<p class="sub">Harga total tanpa varian di kelas ' + esc(kel) + ', urut termurah. Baris merah bata memuat harga bertanda. Ganti kelas lewat tombol di atas sidik harga.</p>'
-      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Kab/kota</th><th scope="col">Provinsi</th><th scope="col" class="num">Baris</th><th scope="col" class="num">Median kelas ' + esc(kel) + '</th><th scope="col">Rentang</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Kab/kota</th><th scope="col">Provinsi</th><th scope="col">Tahun</th><th scope="col" class="num">Baris</th><th scope="col" class="num">Median kelas ' + esc(kel) + '</th><th scope="col">Rentang</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function isiBarisFilter() {
@@ -904,12 +972,12 @@
       const nm = b.mem >= 0 && S.D.anggota[b.mem] ? S.D.anggota[b.mem].kunci : '';
       return '<tr' + (b.fb & 3 ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Dokumen', '<span class="mono">' + esc(dk[0]) + '</span>', 'wrap') + td('Halaman', hal)
         + td('Nama', esc(nm), 'wrap') + td('Kelas', esc(S.meta.kelas[b.kel] || '')) + td('Komponen', esc(S.meta.komponen[b.komp] || '')) + td('Varian', esc(b.vari), 'muted')
-        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Rincian komponen', b.rinci ? esc(b.rinci) : '', 'muted wrap') + td('Teks baris PDF', b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>')
+        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Rincian dan catatan', b.rinci ? esc(b.rinci) : '', 'muted wrap') + td('Teks baris PDF', b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>')
         + td('Tanda', '<span class="chips">' + tanda + '</span>') + '</tr>';
     }).join('');
     const pager = pages > 1 ? '<div class="pager"><button class="btn btn--mini" type="button" data-hal="-1"' + (f.page === 0 ? ' disabled' : '') + '>Halaman sebelumnya</button><span class="mono">' + (f.page + 1) + ' / ' + pages + '</span><button class="btn btn--mini" type="button" data-hal="1"' + (f.page >= pages - 1 ? ' disabled' : '') + '>Halaman berikutnya</button></div>' : '';
-    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Harga adalah total. Rincian komponen (jasa sarana, jasa pelayanan, dan seterusnya) diturunkan dari teks baris PDF bila jumlahnya persis sama dengan total; namanya dari judul kolom tabel, atau "komponen 1, 2" bila judul tak terbaca.</p>'
-      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Komponen</th><th scope="col">Varian</th><th scope="col" class="num">Harga</th><th scope="col">Rincian komponen</th><th scope="col">Teks baris PDF</th><th scope="col">Tanda</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
+    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Harga adalah total. Rincian komponen (jasa sarana, jasa pelayanan, dan seterusnya) diturunkan dari teks baris PDF bila jumlahnya persis sama dengan total; namanya dari judul kolom tabel, atau "komponen 1, 2" bila judul tak terbaca. Kelas atau kolom yang tadinya berlabel "kolom k/n (judul tak terbaca)" diganti bila judul kolomnya terbaca di PDF; asal labelnya ditulis di kolom catatan.</p>'
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Komponen</th><th scope="col">Varian</th><th scope="col" class="num">Harga</th><th scope="col">Rincian dan catatan</th><th scope="col">Teks baris PDF</th><th scope="col">Tanda</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
   }
 
   function renderKode() {
@@ -1066,6 +1134,22 @@
     const b = e.target.closest('button[data-mem]');
     if (b) simpanAnggota(+b.dataset.mem, b.dataset.nilai);
     if (e.target.closest('button[data-aksi="ulang-konsep"]') && S.cur) bukaKonsep(S.cur.id);
+  });
+  $('btn-tahun').addEventListener('click', () => bukaTahun());
+  document.addEventListener('click', (e) => { if (!$('dd-tahun').contains(e.target)) bukaTahun(false); });
+  $('dd-tahun').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('panel-tahun').hidden) { e.preventDefault(); bukaTahun(false); $('btn-tahun').focus(); } });
+  $('daftar-tahun').addEventListener('change', () => {
+    const on = [...$('daftar-tahun').querySelectorAll('input:checked')].map((i) => i.value);
+    S.tahun = on.length === S.tahunList.length ? null : new Set(on);
+    terapkanTahun();
+  });
+  $('panel-tahun').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-tahun-aksi]');
+    if (!a) return;
+    S.tahun = a.dataset.tahunAksi === 'semua' ? null : new Set();
+    isiDaftarTahun();
+    a.focus();
+    terapkanTahun();
   });
   $('p-paket').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-paket]');

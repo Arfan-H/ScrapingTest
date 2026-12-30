@@ -15,6 +15,13 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
   harga gabungan per RS: harga paket di PDF apa adanya, atau jumlah harga item terpisah lengkap dengan rinciannya.
   - Baris "mirip harga satu item" diberi tafsiran kedua (harga x jumlah tes), karena bisa berarti harga per tes.
   - Di graf lingkungan, isi paket atau paket yang memuat tes itu tampil sebagai node belah ketupat di kiri.
+- **filter tahun dokumen**: dropdown berisi kotak centang per tahun (Pilih semua / Hapus semua, jumlah RS per tahun
+  untuk konsep yang dibuka). Berlaku untuk angka ringkasan, graf lingkungan, sidik harga, RS dan harga (dengan kolom
+  Tahun), baris tarif, dan paket. Pilihan tahun tetap saat pindah konsep. Daftar konsep di kiri tetap menghitung semua
+  tahun;
+- label kelas/kolom turunan: baris yang di dataset berlabel "kolom k/n (judul tak terbaca)" memakai label dari
+  `pilot/out/label_kolom_turunan/` bila judul kolomnya terbaca di PDF. Asal labelnya ditulis di kolom "Rincian dan
+  catatan".
 - penilaian **benar / salah gabung / ragu** per konsep dan per anggota.
 
 ## Cakupan (sengaja dibatasi)

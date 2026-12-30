@@ -74,6 +74,19 @@ def main():
     T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "halaman", "baris_mentah", "verifikasi_harga", "qc_masalah", "judul_bagian"])
     V = V.merge(T, on="tarif_id", how="left")
+    # label kolom turunan (pilot/out/label_kolom_turunan): "kolom k/n (judul tak terbaca)" diganti bila judul kolomnya
+    # terbaca di PDF; dataset v2 tidak diubah. Asal label dicatat di kolom catatan.
+    LK = pd.read_csv(os.path.join(ROOT, "pilot", "out", "label_kolom_turunan", "label_kolom.csv.gz"))
+    lk = V[["tarif_id"]].merge(LK[["tarif_id", "jenis", "label", "sumber", "label_asli", "catatan"]], on="tarif_id", how="left")
+    jen, lab = lk.jenis.to_numpy(object), lk.label.to_numpy(object)
+    ada = lk.jenis.notna().to_numpy()
+    V.loc[ada, "kelas"] = np.where(jen[ada] == "kelas", lab[ada], "Non-kelas")
+    for j, kol, nilai in (("komponen", "komponen", None), ("total", "komponen", "total"), ("varian", "varian", None)):
+        m = ada & (jen == j)
+        V.loc[m, kol] = lab[m] if nilai is None else nilai
+    V["catatan_label"] = np.where(ada, "Kelas/kolom dibaca dari " + lk.sumber.fillna("").astype(str) + " (label parser: "
+                                  + lk.label_asli.fillna("").astype(str) + ")" + np.where(lk.catatan.notna(), "; " + lk.catatan.fillna("").astype(str), ""),
+                                  np.where(lk.catatan.notna(), "Judul kolom tak terbaca; " + lk.catatan.fillna("").astype(str), None))
     A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"))
     C = pd.read_csv(os.path.join(NB, "out_v2", "konsep_v2.csv.gz"))
     RS = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset", "rumah_sakit.csv"))
@@ -210,6 +223,7 @@ def main():
     KP["teks"] = KP.label + " " + KP.harga.map(rp)
     rinci_of = KP.sort_values(["tarif_id", "urutan"]).groupby("tarif_id").teks.agg(" + ".join)
     V["rinci"] = V.tarif_id.map(rinci_of)
+    V["rinci"] = [" · ".join(x for x in (a, b) if isinstance(x, str) and x) or None for a, b in zip(V.rinci, V.catatan_label)]
     cols = dict(rs=V.rs_id.map(rs_i).to_numpy(), dok=V.dokumen_id.map(dok_i).to_numpy(), mem=V.j.fillna(-1).astype(int).to_numpy(),
                 kel=V.kelas.map(kelas_i).fillna(-1).astype(int).to_numpy(), komp=V.komponen.map(komp_i).fillna(-1).astype(int).to_numpy(),
                 harga=V.harga.astype(np.int64).to_numpy(), hal=V.halaman.fillna(-1).astype(int).to_numpy(), fb=V.fb.to_numpy())

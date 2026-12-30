@@ -215,6 +215,20 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .g-kode { fill: var(--color-cool-soft); stroke: var(--color-cool); stroke-width: 1; cursor: pointer; }
 .g-mirip { fill: var(--color-paper-2); stroke: var(--color-muted); stroke-width: 1.5; cursor: pointer; }
 .g-paket { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 1.5; cursor: pointer; }
+.saring { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin-block: var(--space-sm) var(--space-md); }
+.saring__cap { flex: 1 1 18rem; margin: 0; max-width: 60ch; }
+.dd { position: relative; }
+.dd__btn[aria-expanded="true"] { border-color: var(--color-accent); color: var(--color-ink); }
+.dd__caret { font-size: var(--text-xs); color: var(--color-muted); }
+.dd__panel { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2xs)); left: 0; width: max-content; min-width: 15rem; max-width: min(22rem, calc(100vw - 2 * var(--space-md))); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); overflow: hidden; }
+.dd__aksi { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.dd__aksi-btn { min-height: 40px; padding: 0 var(--space-sm); border: 0; background: transparent; color: var(--color-accent); font: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; }
+.dd__aksi-btn + .dd__aksi-btn { border-left: var(--rule-hair) solid var(--color-rule); }
+.dd__aksi-btn:hover { background: var(--color-paper-3); }
+.dd__daftar { display: grid; max-height: 18rem; overflow-y: auto; padding: var(--space-2xs) 0; }
+.dd__opsi { padding: 0 var(--space-md); }
+.dd__opsi:hover { background: var(--color-paper-3); }
+.dd__n { margin-left: auto; padding-left: var(--space-md); color: var(--color-muted); font-size: var(--text-xs); }
 .paket-judul { font-size: var(--text-lg); font-weight: 500; margin-block: var(--space-md) var(--space-2xs); }
 .paket-pilih { margin-block-end: var(--space-sm); }
 .g-node:hover, .g-node.is-on { stroke: var(--color-ink); stroke-width: 2; }

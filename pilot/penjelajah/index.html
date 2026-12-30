@@ -107,6 +107,22 @@
       </div>
       <h1 id="h-konsep">Konsep</h1>
       <p class="lead" id="konsep-lead"></p>
+      <div class="saring" id="saring">
+        <span class="field-label" id="saring-label">Tahun dokumen</span>
+        <div class="dd" id="dd-tahun">
+          <button class="btn dd__btn" type="button" id="btn-tahun" aria-haspopup="true" aria-expanded="false" aria-controls="panel-tahun">
+            <span class="visually-hidden">Tahun dokumen: </span><span id="btn-tahun-teks">Semua tahun</span><span class="dd__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="dd__panel" id="panel-tahun" role="group" aria-labelledby="saring-label" hidden>
+            <div class="dd__aksi">
+              <button class="dd__aksi-btn" type="button" data-tahun-aksi="semua">Pilih semua</button>
+              <button class="dd__aksi-btn" type="button" data-tahun-aksi="hapus">Hapus semua</button>
+            </div>
+            <div class="dd__daftar" id="daftar-tahun"></div>
+          </div>
+        </div>
+        <p class="help saring__cap" id="saring-cap" aria-live="polite"></p>
+      </div>
       <dl class="stats" id="stats-konsep"></dl>
 
       <div class="grid-2">
