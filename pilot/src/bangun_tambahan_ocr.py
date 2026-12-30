@@ -259,6 +259,8 @@ def main():
             a.append("ada angka lain di kanan harga (mungkin komponen, bukan total)")
         elif v == "komponen_ganda":
             a.append("komponen dari baris yang totalnya sudah tercatat")
+        if kh == "konflik":
+            a.append("mesin OCR kedua membaca angka lain di baris ini")
         if isinstance(cb, str) and "bertumpuk" in cb:
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
@@ -266,10 +268,7 @@ def main():
         # nama tak dikenal kosakata tetap boleh bila dua bacaan berbeda membacanya sama (mis. nama tempat "CIKONENG")
         if (m is None or m != m or m < 0.5) and kn != "ya":
             a.append("nama layanan rusak atau tak dikenal")
-        if kh == "tidak":
-            a.append("bacaan ketiga tidak menemukan harga ini")
-        if kn == "tidak" and not (m is None or m != m or m < 0.5):
-            a.append("nama tidak cocok dengan bacaan ketiga")
+
         if ada:
             a.append("peraturan sudah ada di dataset utama")
         alasan.append("; ".join(a))

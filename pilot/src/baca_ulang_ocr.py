@@ -33,7 +33,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 OCR_DIR = os.path.join(ROOT, "pilot", "out", "bpk", "ocr_penuh")
-CACHE = os.path.join(ROOT, "pilot", "out", "bpk_ocr", "baca_ulang.json.gz")
+CACHE = os.path.join(ROOT, "pilot", "out", "bpk_ocr", "baca_ulang_v2.json.gz")
 
 
 def rapikan(t):
@@ -70,29 +70,39 @@ def nama_sebelum_angka(t):
 
 
 def _baca(args):
-    """Bacaan ulang satu pita: (file, halaman, top, bottom) -> dict(tess=teks, rapid=teks)."""
+    """Bacaan ulang satu pita: (file, halaman, top, bottom) -> dict(tess=teks, rapid=teks).
+    Potongan diberi ruang 30 pt di atas dan bawah (detektor teks butuh konteks; potongan tipis sering tak terbaca), lalu
+    hanya kata/kotak yang melintasi garis tengah pita yang diambil (baris yang sama)."""
     f, hal, top, bot = args
     import numpy as np
     import pymupdf
     doc = pymupdf.open(os.path.join(OCR_DIR, "pdf", f))
     page = doc[int(hal) - 1]
-    clip = pymupdf.Rect(0, max(0, top - 3), page.rect.width, min(page.rect.height, bot + 3))
-    z = 400 / 72
+    clip = pymupdf.Rect(0, max(0, top - 30), page.rect.width, min(page.rect.height, bot + 30))
+    z = 300 / 72
+    pusat = ((top + bot) / 2 - clip.y0) * z
     pix = page.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip, colorspace=pymupdf.csGRAY)
     with tempfile.TemporaryDirectory() as tmp:
         png = os.path.join(tmp, "p.png")
         pix.save(png)
         env = {**os.environ, "OMP_THREAD_LIMIT": "1"}
-        tess = subprocess.run(["tesseract", png, "-", "-l", "ind+eng", "--psm", "7"], capture_output=True, text=True,
-                              env=env).stdout.strip()
+        out = subprocess.run(["tesseract", png, "-", "-l", "ind+eng", "--psm", "6", "tsv"], capture_output=True, text=True,
+                             env=env).stdout
+    kata = []
+    for ln in out.splitlines()[1:]:
+        r = ln.split("\t")
+        if len(r) >= 12 and r[0] == "5" and r[11].strip() and int(r[7]) <= pusat <= int(r[7]) + int(r[9]):
+            kata.append((int(r[6]), r[11]))
+    tess = " ".join(t for _, t in sorted(kata))
     from rapidocr_onnxruntime import RapidOCR
     global _R
     if "_R" not in globals():
         _R = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
-    p2 = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=clip)
+    p2 = page.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip)
     img = np.frombuffer(p2.samples, dtype=np.uint8).reshape(p2.height, p2.width, p2.n)[:, :, :3]
     bx, _ = _R(img)
-    rapid = " ".join(t for _, t, _ in sorted(bx or [], key=lambda b: min(p[0] for p in b[0])))
+    seb = [(min(q[0] for q in b), t) for b, t, _ in (bx or []) if min(q[1] for q in b) <= pusat <= max(q[1] for q in b)]
+    rapid = " ".join(t for _, t in sorted(seb))
     return f"{f}|{hal}|{top:.1f}|{bot:.1f}", dict(tess=tess, rapid=rapid)
 
 
@@ -168,7 +178,9 @@ def perbaiki(T, kos, pita_of):
         h = int(r.harga) if pd.notna(r.harga) else None
         # 2-3. harga
         if perlu[i] and h is not None:
-            if ver[i] == "belum_terverifikasi" and any(h in nums(b) for b in bacaan[1:]) and not tumpuk:
+            # Tesseract yang membaca ulang dirinya sendiri bisa mengulang salah baca yang sama (60.000 -> 60.002):
+            # konfirmasi harus dari mesin lain (RapidOCR)
+            if ver[i] == "belum_terverifikasi" and len(bacaan) == 3 and h in nums(bacaan[2]) and not tumpuk:
                 ver[i] = "bacaan_ulang_sepakat"
             tot = [t for t in (total_jumlah(nums(b)) for b in bacaan) if t] if r.kelas == "Non-kelas" else []
             if tot and not tumpuk:
@@ -290,10 +302,20 @@ def konfirmasi(T, kos, pita_of):
             kn.append("-")
             continue
         rb = cache[key]
-        kh.append("ya" if int(r.harga) in nums(rb["tess"]) or int(r.harga) in nums(rb["rapid"]) else "tidak")
+        # hanya konfirmasi positif dari mesin lain (RapidOCR); tidak menemukan harga = tak terbaca, BUKAN bukti salah.
+        # Konflik: semua bacaan RapidOCR (pita awal dan potongan ulang) memuat angka, tetapi tidak satu pun memuat harga ini,
+        # dan baris ini berharga tunggal (satu angka) -> mesin kedua membaca angka lain
+        h = int(r.harga)
+        rn = nums(rb["rapid"]) + [v for b in (p[3] or []) for v in nums(b[0])]
+        if h in rn:
+            kh.append("ya")
+        elif rn and len(set(nums(rb["rapid"]))) == 1 and len(nums(r.baris_mentah)) <= 1:
+            kh.append("konflik")
+        else:
+            kh.append("tak_terbaca")
         nb = [nama_sebelum_angka(rb["tess"]), nama_sebelum_angka(rb["rapid"])]
         sim = max(_mirip(nama[i], x) for x in nb)
-        kn.append("ya" if sim >= 0.6 else "tidak" if re.search(r"[A-Za-z]{3,}", str(nama[i])) else "-")
+        kn.append("ya" if sim >= 0.6 else "tak_terbaca" if re.search(r"[A-Za-z]{3,}", str(nama[i])) else "-")
         if mutu(nama[i]) < 0.5:
             baru, n = koreksi_ejaan(nama[i], kos, kos_per_len)
             if n and mutu(baru) >= 0.5:
