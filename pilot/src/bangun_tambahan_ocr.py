@@ -221,6 +221,7 @@ def main():
     kos0 = {ln.strip() for ln in open(os.path.join(ROOT, "pilot", "config", "kosakata_tarif.txt"), encoding="utf-8")
             if ln.strip() and not ln.startswith("#")}
     T = baca_ulang_ocr.perbaiki(T.reset_index(drop=True), kos0, pita_baris())
+    T = baca_ulang_ocr.konfirmasi(T, kos0, pita_baris())          # bacaan ketiga untuk semua baris
     ubah = T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)
     T.loc[ubah, "nama_norm"] = T.loc[ubah, "nama_asli"].astype(str).map(norm_name)
     T.loc[ubah, "kategori_std"] = [std_category(k if isinstance(k, str) else "", n) for k, n in
@@ -238,9 +239,9 @@ def main():
         return round(sum(x in kos for x in w) / len(w), 2) if w else None
     T["mutu_nama"] = T.nama_asli.map(mutu_nama)
     alasan = []
-    for v, m, ada, kel, kom, h, raw, nm, cb in zip(T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))),
-                                                   T.kelas, T.komponen, T.harga, T.baris_mentah.astype(str), T.nama_asli,
-                                                   T.catatan_baca_ulang):
+    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn in zip(
+            T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))), T.kelas, T.komponen,
+            T.harga, T.baris_mentah.astype(str), T.nama_asli, T.catatan_baca_ulang, T.konfirmasi_harga, T.konfirmasi_nama):
         a = []
         n = angka(raw)
         # total tanpa kolom kelas mestinya angka terakhir di baris; ada angka lebih besar sesudahnya = mungkin komponen
@@ -262,8 +263,13 @@ def main():
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
             a.append("total di depan, harga tersimpan mungkin komponen")
-        if m is None or m != m or m < 0.5:
+        # nama tak dikenal kosakata tetap boleh bila dua bacaan berbeda membacanya sama (mis. nama tempat "CIKONENG")
+        if (m is None or m != m or m < 0.5) and kn != "ya":
             a.append("nama layanan rusak atau tak dikenal")
+        if kh == "tidak":
+            a.append("bacaan ketiga tidak menemukan harga ini")
+        if kn == "tidak" and not (m is None or m != m or m < 0.5):
+            a.append("nama tidak cocok dengan bacaan ketiga")
         if ada:
             a.append("peraturan sudah ada di dataset utama")
         alasan.append("; ".join(a))
@@ -278,7 +284,8 @@ def main():
     cols = ["tarif_id", "dokumen_id", "rs_id", "tahun", "status_bpk", "file", "halaman", "kategori_asli", "nama_asli",
             "nama_norm", "kategori_std", "kelas", "varian", "komponen", "harga", "termasuk_bhp", "sumber_bhp", "n_kolom_harga",
             "sumber_harga", "metode_ekstraksi", "flag_qc", "qc_masalah", "verifikasi_harga", "verifikasi_ocr",
-            "mutu_nama", "kelompok", "alasan_dicek", "harga_ocr_awal", "nama_ocr_awal", "catatan_baca_ulang",
+            "mutu_nama", "kelompok", "alasan_dicek", "konfirmasi_harga", "konfirmasi_nama", "harga_ocr_awal", "nama_ocr_awal",
+            "catatan_baca_ulang",
             "dokumen_sudah_ada", "baris_mentah"]
     T[cols].to_csv(os.path.join(OUT, "tarif_tambahan.csv.gz"), index=False)
 

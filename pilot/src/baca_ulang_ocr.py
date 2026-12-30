@@ -210,3 +210,97 @@ def perbaiki(T, kos, pita_of):
     T["nama_asli"] = nama
     T["catatan_baca_ulang"] = ["; ".join(c) if c else None for c in catat]
     return T
+
+
+def _mirip(a, b):
+    import difflib
+    a = re.sub(r"[^a-z0-9 ]", " ", str(a).lower())
+    b = re.sub(r"[^a-z0-9 ]", " ", str(b).lower())
+    a, b = " ".join(a.split()), " ".join(b.split())
+    return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0.0
+
+
+def koreksi_ejaan(nama, kos, kos_per_len):
+    """Koreksi ejaan hati-hati: kata >= 5 huruf yang tak dikenal diganti kata kosakata tarif bila ada TEPAT SATU kandidat
+    dengan jarak sunting 1 (atau 2 untuk kata >= 8 huruf). -> (nama baru, jumlah kata diganti)."""
+    def jarak(a, b, batas):
+        if abs(len(a) - len(b)) > batas:
+            return batas + 1
+        prev = list(range(len(b) + 1))
+        for i, ca in enumerate(a, 1):
+            cur = [i] + [0] * len(b)
+            for j, cb in enumerate(b, 1):
+                cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+            if min(cur) > batas:
+                return batas + 1
+            prev = cur
+        return prev[-1]
+    n_ganti = 0
+
+    def ganti(m):
+        nonlocal n_ganti
+        w = m.group(0)
+        lw = w.lower()
+        if len(lw) < 5 or lw in kos:
+            return w
+        batas = 2 if len(lw) >= 8 else 1
+        kand = {k for L in range(len(lw) - batas, len(lw) + batas + 1) for k in kos_per_len.get(L, ()) if jarak(lw, k, batas) <= batas}
+        if len(kand) != 1:
+            return w
+        n_ganti += 1
+        k = kand.pop()
+        return k.upper() if w.isupper() else k.capitalize() if w[:1].isupper() else k
+    return re.sub(r"[A-Za-z]+", ganti, str(nama)), n_ganti
+
+
+def konfirmasi(T, kos, pita_of):
+    """Bacaan ketiga untuk SEMUA baris: pita dibaca ulang 400 dpi (Tesseract psm 7 + RapidOCR). Menambah kolom:
+    konfirmasi_harga (ya/tidak/-) dan konfirmasi_nama (ya/tidak/-), lalu koreksi ejaan hati-hati untuk nama yang masih
+    rusak (nama_ocr_awal tetap menyimpan nama asli OCR)."""
+    import pandas as pd
+    cache = json.load(gzip.open(CACHE, "rt", encoding="utf-8")) if os.path.exists(CACHE) else {}
+    pita = [pita_of(r) for r in T.assign(harga=T.harga_ocr_awal).itertuples()]
+    jobs = {}
+    for r, p in zip(T.itertuples(), pita):
+        if p:
+            key = f"{r.file}|{int(r.halaman)}|{p[1]:.1f}|{p[2]:.1f}"
+            if key not in cache:
+                jobs[key] = (r.file, int(r.halaman), p[1], p[2])
+    if jobs:
+        with mp.Pool(4) as pool:
+            for k, (key, res) in enumerate(pool.imap_unordered(_baca, list(jobs.values()), chunksize=8), 1):
+                cache[key] = res
+                if k % 500 == 0:
+                    print(f"  bacaan ketiga {k}/{len(jobs)}", flush=True)
+        with gzip.open(CACHE, "wt", encoding="utf-8") as h:
+            json.dump(cache, h)
+
+    def mutu(n):
+        w = [x for x in re.findall(r"[a-z]+", str(n).lower()) if len(x) >= 3]
+        return sum(x in kos for x in w) / len(w) if w else 0.0
+    kos_per_len = {}
+    for k in kos:
+        if k.isalpha():
+            kos_per_len.setdefault(len(k), set()).add(k)
+    kh, kn, nama, catat = [], [], T.nama_asli.astype(object).to_list(), T.catatan_baca_ulang.astype(object).to_list()
+    for i, (r, p) in enumerate(zip(T.itertuples(), pita)):
+        key = f"{r.file}|{int(r.halaman)}|{p[1]:.1f}|{p[2]:.1f}" if p else None
+        if not key or key not in cache or pd.isna(r.harga):
+            kh.append("-")
+            kn.append("-")
+            continue
+        rb = cache[key]
+        kh.append("ya" if int(r.harga) in nums(rb["tess"]) or int(r.harga) in nums(rb["rapid"]) else "tidak")
+        nb = [nama_sebelum_angka(rb["tess"]), nama_sebelum_angka(rb["rapid"])]
+        sim = max(_mirip(nama[i], x) for x in nb)
+        kn.append("ya" if sim >= 0.6 else "tidak" if re.search(r"[A-Za-z]{3,}", str(nama[i])) else "-")
+        if mutu(nama[i]) < 0.5:
+            baru, n = koreksi_ejaan(nama[i], kos, kos_per_len)
+            if n and mutu(baru) >= 0.5:
+                catat[i] = ((catat[i] + "; ") if isinstance(catat[i], str) else "") + f'ejaan nama dikoreksi: "{nama[i]}" -> "{baru}"'
+                nama[i] = baru
+    T["konfirmasi_harga"] = kh
+    T["konfirmasi_nama"] = kn
+    T["nama_asli"] = nama
+    T["catatan_baca_ulang"] = catat
+    return T
