@@ -128,7 +128,7 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .view > h2 { margin-top: var(--space-xl); font-size: var(--text-xl); }
 .view > h2 + .sub { margin-top: calc(-1 * var(--space-xs)); }
 .lead { color: var(--color-ink-2); max-width: 70ch; }
-.sub { font-size: var(--text-sm); color: var(--color-muted); max-width: 70ch; }
+.sub { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
 .note { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper-2); }
 .note--bad { background: var(--color-bad-soft); }
 
@@ -198,6 +198,27 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .c-all-label { fill: var(--color-muted); font-family: var(--font-body); font-size: 12px; }
 .c-band { fill: var(--color-paper-2); }
 .c-empty { fill: var(--color-muted); font-family: var(--font-body); font-size: 14px; }
+
+/* the neighbourhood graph: nodes and relations of one concept */
+.graf { margin: 0; padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-3); }
+.graf-svg { width: 100%; height: auto; overflow: visible; }
+.g-e { stroke: var(--color-rule-2); stroke-width: 1; fill: none; stroke-opacity: 0.6; }
+.g-e--inti { stroke: var(--color-cool); stroke-width: 1.5; stroke-opacity: 0.9; }
+.g-e--kode { stroke: var(--color-cool); stroke-opacity: 0.7; }
+.g-e--mirip { stroke: var(--color-muted); stroke-opacity: 0.8; }
+.g-e.is-on { stroke: var(--color-ink); stroke-opacity: 1; stroke-width: 1.5; }
+.g-pusat { fill: var(--color-cool-soft); stroke: var(--color-cool); stroke-width: 2; }
+.g-anggota { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1.5; cursor: pointer; }
+.g-rs { fill: var(--color-muted); cursor: pointer; }
+.g-rs--bad { fill: var(--color-bad); }
+.g-kode { fill: var(--color-cool-soft); stroke: var(--color-cool); stroke-width: 1; cursor: pointer; }
+.g-mirip { fill: var(--color-paper-2); stroke: var(--color-muted); stroke-width: 1.5; cursor: pointer; }
+.g-node:hover, .g-node.is-on { stroke: var(--color-ink); stroke-width: 2; }
+.g-node:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.g-t { fill: var(--color-ink-2); font-family: var(--font-body); font-size: 12.5px; paint-order: stroke; stroke: var(--color-paper-3); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.g-t--pusat { fill: var(--color-ink); font-size: 14px; font-weight: 500; }
+.g-t--n { fill: var(--color-muted); font-family: var(--font-outlier); font-size: 11.5px; }
+.g-t--judul { fill: var(--color-muted); font-size: 12px; stroke: none; }
 
 /* tabs */
 .tabs { margin-top: var(--space-lg); }

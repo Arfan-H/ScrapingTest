@@ -4,6 +4,9 @@ Masukan (hanya dibaca): eksperimen/nama_baku/out/{anggota,konsep,varian}.csv.gz 
 gold_pasangan_v1 disusun dari versi itu). Keluaran: eksperimen/nama_baku/out_v2/.
 
 Nama inti (dibandingkan antar-konsep):
+- kode dan angka sisa parser dibuang dulu (buang_kode): penomoran di awal ("1 4 .1 4 2 40 ..."), kode bertitik
+  ("lb.lak.008"), kode kasus ("j-4-16-iii"), kode huruf+angka di tepi ("notht15"), kode akhir ("lab-46"), harga di akhir
+  ("215 000", "26-500"); angka bermakna (2 jam, 5 cm, 64 slice, b12, ns1) tetap.
 - nama pusat konsep tanpa konteks bagian; tanda baca -> spasi; kata pengisi (tindakan, pemeriksaan, tarif, biaya,
   operasi, pelayanan) dibuang; awalan kategori di depan nama (laboratorium, lab, kimia klinik, kimia darah,
   hematologi, imunologi, serologi, mikrobiologi, patologi klinik, fungsi/faal hati, fungsi/faal ginjal) dibuang;
@@ -49,6 +52,9 @@ AWALAN = sorted((tuple(x.split()) for x in ["laboratorium", "lab", "kimia klinik
                                            "imunoserologi", "serologi", "mikrobiologi", "patologi klinik", "fungsi hati",
                                            "faal hati", "fungsi ginjal", "faal ginjal"]), key=len, reverse=True)
 VOKAL = set("aeiou")
+# sisa nama yang terlalu umum untuk berdiri sendiri: awalan kategori tidak dibuang bila yang tersisa hanya kata ini
+SISA_UMUM = {"rutin", "lengkap", "sederhana", "sedang", "besar", "kecil", "khusus", "analyzer", "analizer", "manual",
+             "otomatis", "paket", "darah", "urine", "urin", "feses", "cairan", "lainnya", "lain", "biasa", "umum", "cito"}
 
 
 def kata_fonetik(t):
@@ -67,6 +73,69 @@ def kata_fonetik(t):
     if len(t) > 5 and t.endswith("e"):
         t = t[:-1]
     return t
+
+
+SATUAN = {"jam", "hari", "kali", "menit", "detik", "cm", "mm", "ml", "cc", "lembar", "posisi", "parameter", "gram", "gr", "mg",
+          "minggu", "bulan", "tahun", "porsi", "buah", "sesi", "slice", "film", "lapang", "titik", "lokasi", "jari", "ruas",
+          "kantong", "unit", "botol", "ampul", "tablet", "kapsul", "orang", "pasien", "km", "kg", "liter", "lt", "x"}
+
+
+def _penomoran(t):
+    return bool(re.fullmatch(r"[\d.,:;\-)(/]+", t) or re.fullmatch(r"[a-z][.)]", t) or re.fullmatch(r"[ivx]+[.)]", t))
+
+
+def _kode(t, posisi_tepi):
+    if re.fullmatch(r"[a-z]{1,6}(?:\.[a-z]{1,6})*\.\d{2,4}", t):          # gm.68, kk.14, lb.lak.008
+        return True
+    if re.fullmatch(r"[a-z]{1,3}(?:-[0-9ivx]{1,4}){2,}", t):               # j-4-16-iii, u-3-11-0, n-1-12-1
+        return True
+    return posisi_tepi and bool(re.fullmatch(r"[a-z]{5,}\d{2,}", t))      # notht15, pdrdb102 (hanya di awal/akhir nama)
+
+
+def buang_kode(toks):
+    """Indeks kata yang dipertahankan setelah kode dan angka sisa parser dibuang (kata dalam huruf kecil).
+
+    Dibuang: penomoran di awal ("1 4 .1 4 2 40", "a.", "iv."; angka sebelum satuan seperti "2 jam" tetap), kode bertitik,
+    kode kasus berantai, kode huruf+angka panjang di awal/akhir, kode akhir tiga huruf ("lab-46", "fis-11"), dan harga
+    yang terbawa di akhir ("215 000", "26-500", "247.00 0 r p"). Bila tak tersisa kata huruf >= 3, nama tidak diubah."""
+    n = len(toks)
+    keep = list(range(n))
+    j = 0
+    while j < n - 1 and (_penomoran(toks[j]) or (re.fullmatch(r"[ivx]+", toks[j]) and _penomoran(toks[j + 1]))):
+        j += 1
+    if j > 0 and j < n and toks[j] in SATUAN and re.search(r"\d", toks[j - 1]):
+        j -= 1                                                            # "2 jam pp": angka sebelum satuan tetap
+    keep = keep[j:]
+    keep = [i for i in keep if not _kode(toks[i], i in (keep[0], keep[-1]) if keep else False)]
+    for _ in range(4):                                                    # harga dan sisa "rp" di akhir nama
+        if len(keep) < 2:
+            break
+        a, b = toks[keep[-2]], toks[keep[-1]]
+        if b == "p" and a == "r" and len(keep) >= 3 and re.search(r"\d", toks[keep[-3]]):
+            keep = keep[:-2]
+        elif b in {"rp", "rp.", "r", "p"} and re.search(r"\d", a):
+            keep.pop()
+        elif re.fullmatch(r"0{3}", b) and re.fullmatch(r"\d{1,3}", a):
+            keep = keep[:-2]
+        elif re.fullmatch(r"\d{1,3}(?:[.,:\-]\d{3})+", b):
+            keep.pop()
+        elif re.fullmatch(r"\d", b) and re.fullmatch(r"\d{1,3}[.,]\d{2}", a):
+            keep = keep[:-2]
+        elif re.fullmatch(r"[a-z]{3}-\d{2}", b):
+            keep.pop()
+        else:
+            break
+    if not any(re.fullmatch(r"[a-z]{3,}", toks[i]) for i in keep):
+        return list(range(n))
+    return keep
+
+
+def bersihkan_tampil(s):
+    """Nama tampil/nama baku tanpa kode dan angka sisa parser (huruf besar-kecil asli dipertahankan)."""
+    if not isinstance(s, str):
+        return s
+    t = s.split()
+    return " ".join(t[i] for i in buang_kode([w.lower() for w in t])) or s
 
 
 def unik(xs):
@@ -94,10 +163,14 @@ def buang_kepanjangan(toks):
 
 def inti(nama):
     """Kata inti nama (sebelum normalisasi bunyi): tanpa bagian, pengisi, awalan kategori, kepanjangan singkatan."""
-    toks = [w for w in re.findall(r"[a-z0-9]+", nama.split(" | ")[0].lower()) if w not in PENGISI]
+    mentah = nama.split(" | ")[0].lower().split()
+    bersih = " ".join(mentah[i] for i in buang_kode(mentah))
+    toks = [w for w in re.findall(r"[a-z0-9]+", bersih) if w not in PENGISI]
     for aw in AWALAN:
         if len(toks) > len(aw) and tuple(toks[:len(aw)]) == aw:
-            toks = toks[len(aw):]
+            sisa = toks[len(aw):]
+            if any(w not in SISA_UMUM and not w.isdigit() for w in sisa):    # "hematologi rutin" tetap utuh
+                toks = sisa
             break
     wakil, lihat = [], set()
     for w in buang_kepanjangan(toks):      # satu kata mentah per bunyi (seksio dan sectio dihitung sekali)
@@ -130,6 +203,9 @@ def rapat_sama(ia, ib):
     """Hanya beda spasi: bunyi tanpa spasi sama; untuk nama pendek (< 6 huruf) hurufnya harus persis sama (lpb != l.ppb)."""
     ra, rb = "".join(fon(ia)), "".join(fon(ib))
     if ra != rb or len(ra) < 3:
+        return False
+    angka = lambda ts: sorted(t for t in ts if re.search(r"\d", t))  # noqa: E731
+    if angka(ia) != angka(ib):              # "1 5" bukan "15" (aff hecting 1-5 != aff hecting >15)
         return False
     return len(ra) >= 6 or "".join(ia) == "".join(ib)
 
@@ -314,6 +390,9 @@ def main():
         n_konsep_v1=("konsep_id", "size"), n_kunci=("n_kunci", "sum"), n_baris=("n_baris", "sum"),
         alias=("alias", lambda s: " ;; ".join(s))).reset_index()
     C2["n_rs"] = C2.konsep_id_v2.map(V.dropna(subset=["konsep_id_v2"]).groupby("konsep_id_v2").rs_id.nunique())
+    C2["nama_tampil_asli"] = C2.nama_tampil
+    C2["nama_tampil"] = C2.nama_tampil.map(bersihkan_tampil)
+    C2["nama_baku"] = C2.nama_baku.map(bersihkan_tampil)
     C2.sort_values("n_baris", ascending=False).to_csv(os.path.join(OUT, "konsep_v2.csv.gz"), index=False)
 
     # ukuran: v1 vs v2

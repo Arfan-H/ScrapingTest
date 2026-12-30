@@ -4,6 +4,9 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
 
 - daftar konsep nama baku, dengan antrean cek yang mengurutkan konsep paling mencurigakan di atas;
 - kartu konsep berisi nama anggota beserta asal penggabungannya;
+- **graf lingkungan** (node dan relasi): konsep di tengah, nama anggota (node Layanan) di cincin dalam, RS yang
+  menarifkan di cincin luar menurut nama yang dipakai, kode di kiri, konsep mirip yang tidak digabung di kanan. Node bisa
+  diklik untuk menyaring baris tarif atau membuka konsep lain;
 - **sidik harga**, yaitu harga tiap RS per nama anggota pada satu sumbu logaritmik;
 - tabel RS dan harga, baris tarif dengan teks baris PDF dan tautan ke halaman PDF BPK, tautan kode ICD-9-CM/LOINC, dan pasangan mirip yang tidak digabung;
 - penilaian **benar / salah gabung / ragu** per konsep dan per anggota.

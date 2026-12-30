@@ -80,7 +80,7 @@ medik, latissimus pada flap, 'alat' terpotong OCR). Nama baku v1 dibangun SEBELU
 Uji unit: 46 kasus, semua lolos.
 
 ## v1.2: gabung konsep yang terpecah (`gabung_ejaan.py` -> `out_v2/`, 2026-12-30)
-Aturan tambahan (uji: `uji_gabung.py`, 42 kasus; penjaga: `uji_penjaga.py`):
+Aturan tambahan (uji: `uji_gabung.py`, 64 kasus; penjaga: `uji_penjaga.py`):
 - **Daftar ganda**: dua nama yang muncul di dokumen yang sama tidak lagi otomatis ditolak. Penolakan hanya bila keduanya
   di halaman yang sama tanpa harga yang sama, di >= 30% dokumen bersama. Contoh: "SGPT" hlm. 34 dan "Pemeriksaan SGPT"
   hlm. 25, keduanya Rp 42.000.
@@ -93,8 +93,20 @@ Aturan tambahan (uji: `uji_gabung.py`, 42 kasus; penjaga: `uji_penjaga.py`):
   sisi berarti layanan gabungan lain. Akibatnya "SC + MOW" dilepas dari konsep SC.
 - **Angka Romawi** tidak lagi dirapatkan (iii tidak menjadi i).
 
-Hasil: 148.484 konsep; cakupan antar-RS 54,1% (v1: 49,9%), median per RS 58,0%. Contoh: SGPT 190 RS, EKG 193 RS,
-Sectio Caesaria 40 RS, Vena Seksi 124 RS.
+- **Kode dan angka sisa parser** dibuang dari nama inti (`buang_kode`), dan juga dari nama tampil dan nama baku:
+  - penomoran di awal ("1 4 .1 4 2 40 prosedur ...", "a.", "iv.");
+  - kode bertitik ("lb.lak.008", "gm.68");
+  - kode kasus ("j-4-16-iii");
+  - kode huruf+angka di tepi ("notht15");
+  - kode akhir ("lab-46", "fis-11");
+  - harga di akhir ("215 000", "26-500", "247.00 0 r p").
+
+  Angka yang bermakna tetap: 2 jam, 5 cm, 64 slice, B12, NS1, HbA1c. Data asli tidak diubah. Aturan "tanpa spasi" tidak
+  berlaku bila angkanya beda ("aff hecting 1-5" bukan ">15"), dan awalan kategori tidak dibuang bila sisanya kata umum
+  ("hematologi rutin" tetap utuh).
+
+Hasil: 143.841 konsep; cakupan antar-RS 55,5% (v1: 49,9%), median per RS 58,9%. Contoh: SGPT 194 RS (37 nama), EKG
+193 RS, Sectio Caesaria 40 RS, Vena Seksi 124 RS.
 
 Catatan: "tabrakan" (dua nama berbeda dalam satu konsep di satu dokumen) naik ke 1,5%, karena daftar ganda di tabel lain
 kini sengaja digabung. `sampel_tinjau_gabung_ejaan.csv` dibuat ulang: 60 pasangan, 12 per aturan.

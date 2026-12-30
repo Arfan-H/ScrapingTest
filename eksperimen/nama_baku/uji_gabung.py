@@ -15,6 +15,11 @@ HARUS_SAMA = [
     ("fungsi hati sgpt alt", "sgpt alt"), ("kolesterol total", "kolestrol total"), ("glukosa puasa", "glukose puasa"),
     ("ct scan kepala", "ctscan kepala"), ("aspiration biopsi", "aspirasi biopsi"),
     ("elektrokardiogram elektrokardiografi", "elektrokardiografi"), ("mammogram", "mamografi"), ("vena sectie", "vena seksi"),
+    ("sgpt alt 35 000", "sgpt alt"), ("4- sgpt alt 26-500", "sgpt alt"), ("lb.lak.008 sgpt alt", "sgpt alt"),
+    ("1 4 .1 4 2 40 prosedur tonsil adenoid anak", "prosedur tonsil adenoid anak"), ("gm.68 labioplasti unilateral lokal", "labioplasti unilateral lokal"),
+    ("notht15 caustik kimia", "caustik kimia"), ("j-4-16-iii simple pneumonia whooping cough", "simple pneumonia whooping cough"),
+    ("tsh lab-46", "tsh"), ("c. crown", "crown"), ("prolaktin 215 000", "prolaktin"), ("8 bno intravenous pyelografi", "bno intravenous pyelografi"),
+    ("1 2 5 2 4 23 buka tampon telinga 247.00 0 r p", "buka tampon telinga"), ("hematologi analyzer lab-58", "hematologi analizer"),
 ]
 HARUS_BEDA = [
     ("kalium", "kalsium"), ("ilium", "ileum"), ("ureter", "uretra"), ("kreatinin", "kreatin"), ("sgpt alt i", "sgpt alt"),
@@ -23,7 +28,9 @@ HARUS_BEDA = [
     ("fungsi hati sgot ast sgpt alt", "sgpt alt"), ("foto thorax ap", "foto thorax pa"), ("kolesterol hdl", "kolesterol ldl"),
     ("ct scan cervical thoracal", "ct scan"), ("sectio alta", "sectio caesarea"), ("jahit luka 5 cm", "jahit luka 10 cm"),
     ("gula darah puasa", "gula darah sewaktu"), ("elektrolit k", "elektrolit na k cl"),
-    ("injeksi keloid", "injeksi koloid"), ("lpb", "l.ppb"), ("askep askeb iii", "askep i askeb i"), ("sinistra iii", "sinistra i iii"), ("operasi sedang ii polipektomi", "operasi sedang iii polipektomi"),
+    ("injeksi keloid", "injeksi koloid"), ("lpb", "l.ppb"), ("2 jam pp gula darah", "gula darah"), ("1 kali pertemuan", "pertemuan"),
+    ("aff hecting 1-5", "aff hecting >15"), ("hematologi rutin", "rutin"), ("hematologi analyzer", "analyzer"),
+    ("ct scan 64 slice kepala", "ct scan kepala"), ("vitamin b12", "vitamin"), ("ns1 antigen", "antigen"), ("24 jam observasi", "observasi"), ("askep askeb iii", "askep i askeb i"), ("sinistra iii", "sinistra i iii"), ("operasi sedang ii polipektomi", "operasi sedang iii polipektomi"),
 ]
 
 

@@ -6,40 +6,40 @@ dari nama baku v1.2 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep 
 
 | | jumlah |
 |---|---|
-| node | 353,925 |
-| relasi | 2,012,760 |
-| komponen terhubung lemah | 1 (terbesar: 353,925 node) |
+| node | 349,282 |
+| relasi | 2,004,272 |
+| komponen terhubung lemah | 1 (terbesar: 349,282 node) |
 
-Node per label: {'Layanan': 199939, 'Konsep': 148484, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
+Node per label: {'Layanan': 199939, 'Konsep': 143841, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
 
-Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATEGORI': 348423, 'MENARIFKAN': 241588, 'ANGGOTA_KONSEP': 200318, 'USULAN_KODE': 166052, 'DI_BAGIAN': 114665, 'TAUTAN_KODE': 56324, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
+Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATEGORI': 343780, 'MENARIFKAN': 239539, 'ANGGOTA_KONSEP': 200318, 'USULAN_KODE': 166052, 'DI_BAGIAN': 114665, 'TAUTAN_KODE': 54528, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
 
 ## Lapisan konsep
-- Konsep: 148,484; konsep yang ditarifkan di >= 2 RS: 24,403; di >= 10 RS: 2,100.
+- Konsep: 143,841; konsep yang ditarifkan di >= 2 RS: 25,073; di >= 10 RS: 2,150.
 - Node Layanan yang terhubung ke konsep: 199,927 dari 199,939; baris tarif yang masuk konsep:
   479,672 dari 479,708 relasi MENETAPKAN_TARIF.
-- `MENARIFKAN` (RS -> Konsep): 241,588 pasangan RS-konsep; harga min/median/maks hanya dari komponen total tanpa
+- `MENARIFKAN` (RS -> Konsep): 239,539 pasangan RS-konsep; harga min/median/maks hanya dari komponen total tanpa
   penanda varian (kelas dicampur -- untuk perbandingan per kelas pakai relasi MENETAPKAN_TARIF).
-- `TAUTAN_KODE`: {'related': 31352, 'broader': 18017, 'exact': 6955}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
+- `TAUTAN_KODE`: {'related': 30276, 'broader': 17559, 'exact': 6693}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
 
 | kode_sistem   |   broader |   exact |   related |
 |:--------------|----------:|--------:|----------:|
-| ICD-9-CM      |     18017 |    5926 |     24507 |
-| LOINC         |         0 |    1029 |      6845 |
+| ICD-9-CM      |     17559 |    5732 |     23665 |
+| LOINC         |         0 |     961 |      6611 |
 
 ## 10 konsep dengan RS terbanyak
 | konsep_id_v2   | nama_tampil     | kategori      |   n_rs |   n_kunci |
 |:---------------|:----------------|:--------------|-------:|----------:|
-| K000000        | SGOT            | Laboratorium  |    196 |        28 |
-| K000003        | EKG             | Tindakan Lain |    193 |        39 |
-| K000002        | SGPT            | Laboratorium  |    190 |        30 |
-| K000011        | Protein Total   | Laboratorium  |    187 |        17 |
-| K000006        | Trigliserida    | Laboratorium  |    184 |        35 |
-| K000025        | Kreatinin       | Laboratorium  |    184 |        25 |
-| K000007        | Bilirubin Total | Laboratorium  |    173 |        33 |
-| K000001        | Albumin         | Laboratorium  |    173 |        12 |
-| K000005        | Ureum           | Laboratorium  |    170 |        20 |
-| K000004        | Asam Urat       | Laboratorium  |    164 |        13 |
+| K000000        | SGOT            | Laboratorium  |    200 |        33 |
+| K000002        | SGPT            | Laboratorium  |    194 |        37 |
+| K000003        | EKG             | Tindakan Lain |    193 |        43 |
+| K000011        | Protein Total   | Laboratorium  |    191 |        24 |
+| K000025        | Kreatinin       | Laboratorium  |    187 |        31 |
+| K000006        | Trigliserida    | Laboratorium  |    187 |        41 |
+| K000007        | Bilirubin Total | Laboratorium  |    177 |        38 |
+| K000001        | Albumin         | Laboratorium  |    176 |        19 |
+| K000005        | Ureum           | Laboratorium  |    174 |        25 |
+| K000004        | Asam Urat       | Laboratorium  |    167 |        20 |
 
 ## Contoh penelusuran
 ```python

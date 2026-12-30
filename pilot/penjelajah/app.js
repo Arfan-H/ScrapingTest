@@ -304,6 +304,8 @@
     $('stats-konsep').innerHTML = '';
     $('flags-konsep').innerHTML = '';
     $('sidik-svg').innerHTML = '';
+    $('graf-svg').innerHTML = '';
+    $('graf-cap').textContent = '';
     $('kelas-pick').innerHTML = '';
     $('sidik-cap').textContent = '';
     for (const p of document.querySelectorAll('.tabpanel')) if (p.id !== 'p-baris') p.innerHTML = '<div class="skel-block" aria-hidden="true"></div>';
@@ -336,6 +338,10 @@
     for (const p of document.querySelectorAll('.tabpanel')) if (p.id !== 'p-baris') p.innerHTML = '';
     $('baris-isi').innerHTML = '';
     $('sidik-svg').innerHTML = '';
+    $('sidik-cap').textContent = '';
+    $('kelas-pick').innerHTML = '';
+    $('graf-svg').innerHTML = '';
+    $('graf-cap').textContent = 'Tidak ada graf: konsep ini tidak ada di cakupan penjelajah atau sudah digabung ke konsep lain. Cari namanya di daftar.';
   }
 
   function renderKonsep() {
@@ -350,6 +356,7 @@
       ? '<ul class="flag-list">' + on.map((t) => '<li><span><span class="chip chip--cool">' + esc(t.nama) + '</span></span><p>' + esc(t.arti) + ' ' + esc(t.cek) + '</p></li>').join('') + '</ul>'
       : '<p class="flags__none">Tidak ada tanda otomatis. Tetap periksa nama anggota dan sidik harga.</p>');
     S.kelas = kelasDom;
+    gambarGraf();
     renderKelasPick();
     renderSidik();
     const cnt = { anggota: D.anggota.length, rs: new Set(D.baris.map((b) => b.rs)).size, baris: D.baris.length, kode: D.kode.length, mirip: D.mirip.length };
@@ -596,6 +603,136 @@
     const nBad = sd.pts.filter((p) => p.bad).length;
     svg.setAttribute('aria-label', 'Sidik harga ' + r.tampil + ', kelas ' + kel + ': ' + sd.nRs + ' RS, median ' + (sd.allMed ? rp(sd.allMed) : 'tidak ada') + '.');
     $('sidik-cap').textContent = 'Kelas ' + kel + ': ' + nf(sd.nRs) + ' RS punya harga. Garis tegak di tiap baris adalah median nama itu; angka di samping nama adalah jumlah RS.' + (nBad ? ' Titik merah: ' + nf(nBad) + ' harga pencilan.' : '') + (sisa > 0 ? ' ' + nf(sisa) + ' nama lain ada di tab Anggota.' : '') + ' Klik titik untuk melihat barisnya.';
+  }
+
+  /* ---------- graf lingkungan ---------- */
+  function gambarGraf() {
+    const svg = $('graf-svg');
+    const D = S.D, r = S.cur;
+    if (!D || !r) return;
+    const W = Math.max(300, Math.round(svg.getBoundingClientRect().width || svg.parentNode.clientWidth || 700));
+    const lebar = W >= 760;
+    const H = lebar ? Math.min(640, Math.max(460, Math.round(W * 0.6))) : Math.round(W * 1.02);
+    const sisi = lebar ? Math.min(230, Math.round(W * 0.22)) : 0;
+    const cx = W / 2, cy = H / 2;
+    const R = Math.min((W - 2 * sisi) / 2 - 30, H / 2 - 34);
+    const R1 = R * 0.44, R2 = R * 0.96;
+    const urut = D.anggota.map((a, i) => ({ i, a })).sort((x, y) => y.a.nrs - x.a.nrs || y.a.nb - x.a.nb);
+    const MAXA = lebar ? 11 : 7;
+    const tampak = urut.slice(0, MAXA), lain = urut.slice(MAXA);
+    const kOf = new Map(tampak.map((x, k) => [x.i, k]));
+    const kLain = lain.length ? tampak.length : -1;
+    const nM = tampak.length + (lain.length ? 1 : 0);
+    const rsMem = new Map(), rsBad = new Set();
+    for (const b of D.baris) {
+      const k = kOf.has(b.mem) ? kOf.get(b.mem) : kLain;
+      if (k < 0) continue;
+      if (!rsMem.has(b.rs)) rsMem.set(b.rs, new Map());
+      const m = rsMem.get(b.rs);
+      m.set(k, (m.get(k) || 0) + 1);
+      if (b.fb & 3) rsBad.add(b.rs);
+    }
+    const rsList = [...rsMem.entries()].map(([rs, m]) => {
+      let prim = 0, n = -1;
+      for (const [k, c] of m) if (c > n) { n = c; prim = k; }
+      return { rs, prim, mems: [...m.keys()] };
+    });
+    const per = Array.from({ length: nM }, () => []);
+    for (const x of rsList) per[x.prim].push(x);
+    for (const p of per) p.sort((a, b) => (S.rs[a.rs]?.[1] || '').localeCompare(S.rs[b.rs]?.[1] || ''));
+    const N = Math.max(1, rsList.length);
+    const minU = Math.max(1, (N * 0.9) / Math.max(1, nM));
+    const unit = per.map((p) => Math.max(p.length, minU));
+    const tot = unit.reduce((a, b) => a + b, 0);
+    let a0 = -Math.PI / 2 - (unit[0] / tot) * Math.PI;
+    const sektor = unit.map((u) => { const s = { mulai: a0, lebar: (u / tot) * 2 * Math.PI }; a0 += s.lebar; return s; });
+    const pos = (ang, rad) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+    const mPos = sektor.map((s) => pos(s.mulai + s.lebar / 2, R1));
+    const rsPos = new Map();
+    per.forEach((p, k) => p.forEach((x, j) => rsPos.set(x.rs, pos(sektor[k].mulai + (sektor[k].lebar * (j + 0.5)) / p.length, R2 - (p.length > 40 ? (j % 2) * 9 : 0)))));
+    const f = (v) => v.toFixed(1);
+    const potong = (s, n) => (s.length > n ? s.slice(0, n - 1) + '\u2026' : s);
+    let e = '', nd = '', tx = '';
+    for (const x of rsList) {
+      const [rx, ry] = rsPos.get(x.rs);
+      for (const k of x.mems) e += '<line class="g-e" data-m="' + k + '" data-r="' + x.rs + '" x1="' + f(rx) + '" y1="' + f(ry) + '" x2="' + f(mPos[k][0]) + '" y2="' + f(mPos[k][1]) + '"/>';
+    }
+    mPos.forEach(([mx, my], k) => { e += '<line class="g-e g-e--inti" data-m="' + k + '" x1="' + f(cx) + '" y1="' + f(cy) + '" x2="' + f(mx) + '" y2="' + f(my) + '"/>'; });
+    // kode (kiri) dan konsep mirip (kanan)
+    const kode = lebar ? D.kode.slice(0, 6) : [];
+    const mirip = lebar ? D.mirip.slice(0, 6) : [];
+    const kolom = (n, x) => Array.from({ length: n }, (_, j) => [x, cy + (j - (n - 1) / 2) * Math.min(56, (H - 80) / Math.max(1, n))]);
+    const kPos = kolom(kode.length, 18), qPos = kolom(mirip.length, W - 18);
+    const lengkung = (x1, y1, x2, y2) => 'M' + f(x1) + ' ' + f(y1) + ' Q' + f((x1 + x2) / 2) + ' ' + f(y1) + ' ' + f(x2) + ' ' + f(y2);
+    kPos.forEach(([x, y]) => { e += '<path class="g-e g-e--kode" d="' + lengkung(x, y, cx, cy) + '"/>'; });
+    qPos.forEach(([x, y]) => { e += '<path class="g-e g-e--mirip" d="' + lengkung(x, y, cx, cy) + '"/>'; });
+    // node RS
+    for (const x of rsList) {
+      const [rx, ry] = rsPos.get(x.rs);
+      const nama = S.rs[x.rs] ? S.rs[x.rs][1] : 'RS';
+      nd += '<circle class="g-node g-rs' + (rsBad.has(x.rs) ? ' g-rs--bad' : '') + '" data-r="' + x.rs + '" cx="' + f(rx) + '" cy="' + f(ry) + '" r="4.5"><title>' + esc(nama + (rsBad.has(x.rs) ? ', ada baris bertanda' : '')) + '</title></circle>';
+    }
+    if (rsList.length <= 14) for (const x of rsList) {
+      const [rx, ry] = rsPos.get(x.rs);
+      const ang = Math.atan2(ry - cy, rx - cx), kanan = Math.cos(ang) >= 0;
+      tx += '<text class="g-t g-t--n" x="' + f(rx + (kanan ? 8 : -8)) + '" y="' + f(ry + 4) + '" text-anchor="' + (kanan ? 'start' : 'end') + '">' + esc(potong(S.rs[x.rs] ? S.rs[x.rs][1] : 'RS', 26)) + '</text>';
+    }
+    // node anggota
+    mPos.forEach(([mx, my], k) => {
+      const isLain = k === kLain;
+      const a = isLain ? null : tampak[k].a;
+      const nm = isLain ? nf(lain.length) + ' nama lain' : a.kunci.split(' | ')[0];
+      const nrs = isLain ? lain.reduce((s, x) => s + x.a.nrs, 0) : a.nrs;
+      const rad = 7 + Math.min(9, Math.sqrt(nrs) * 1.2);
+      nd += '<circle class="g-node g-anggota" data-m="' + k + '" data-i="' + (isLain ? -1 : tampak[k].i) + '" cx="' + f(mx) + '" cy="' + f(my) + '" r="' + f(rad) + '" tabindex="0" role="button" aria-label="' + esc(nm + ', ' + nrs + ' RS. Lihat barisnya') + '"><title>' + esc(nm + ': ' + nrs + ' RS') + '</title></circle>';
+      const ang = Math.atan2(my - cy, mx - cx), kanan = Math.cos(ang) >= 0;
+      if (nM > 5) {          /* label diputar searah jari-jari supaya nama yang berdekatan tidak bertumpuk */
+        const lx = mx + (rad + 5) * Math.cos(ang), ly = my + (rad + 5) * Math.sin(ang);
+        const deg = (ang * 180) / Math.PI + (kanan ? 0 : 180);
+        tx += '<text class="g-t" x="' + f(lx) + '" y="' + f(ly) + '" dy="4" text-anchor="' + (kanan ? 'start' : 'end') + '" transform="rotate(' + f(deg) + ' ' + f(lx) + ' ' + f(ly) + ')">' + esc(potong(nm, lebar ? 28 : 18)) + '</text>';
+      } else {
+        const lx = mx + (kanan ? rad + 5 : -rad - 5), ly = my + (Math.sin(ang) > 0.5 ? rad + 12 : Math.sin(ang) < -0.5 ? -rad - 4 : 4);
+        tx += '<text class="g-t" x="' + f(lx) + '" y="' + f(ly) + '" text-anchor="' + (kanan ? 'start' : 'end') + '">' + esc(potong(nm, lebar ? 28 : 18)) + '</text>';
+      }
+    });
+    // pusat
+    nd += '<circle class="g-pusat" cx="' + f(cx) + '" cy="' + f(cy) + '" r="20"><title>' + esc(r.tampil + ': konsep ' + r.id) + '</title></circle>';
+    tx += '<text class="g-t g-t--pusat" x="' + f(cx) + '" y="' + f(cy + 38) + '" text-anchor="middle">' + esc(potong(r.tampil, 30)) + '</text>';
+    // kode dan konsep mirip
+    if (kode.length) tx += '<text class="g-t g-t--judul" x="10" y="' + f(kPos[0][1] - 26) + '">Kode</text>';
+    kode.forEach((k, j) => {
+      const [x, y] = kPos[j];
+      nd += '<rect class="g-node g-kode" data-kode="1" x="' + f(x - 7) + '" y="' + f(y - 7) + '" width="14" height="14" rx="3" tabindex="0" role="button" aria-label="' + esc(k.sistem + ' ' + k.kode + ', ' + k.tipe + '. Buka tab Kode') + '"><title>' + esc(k.sistem + ' ' + k.kode + ' (' + k.tipe + '): ' + k.nama) + '</title></rect>';
+      tx += '<text class="g-t" x="' + f(x + 12) + '" y="' + f(y + 4) + '">' + esc(k.kode + ' ' + k.tipe) + '</text>';
+    });
+    if (mirip.length) tx += '<text class="g-t g-t--judul" x="' + f(W - 10) + '" y="' + f(qPos[0][1] - 26) + '" text-anchor="end">Mirip, terpisah</text>';
+    mirip.forEach((m, j) => {
+      const [x, y] = qPos[j];
+      const o = S.byId.get(m.id);
+      const nm = o ? o.tampil : m.sana;
+      nd += '<circle class="g-node g-mirip" data-ke="' + esc(m.id) + '" cx="' + f(x) + '" cy="' + f(y) + '" r="7" tabindex="0" role="button" aria-label="' + esc('Buka konsep ' + nm) + '"><title>' + esc(nm + ': ' + m.alasan) + '</title></circle>';
+      tx += '<text class="g-t" x="' + f(x - 12) + '" y="' + f(y + 4) + '" text-anchor="end">' + esc(potong(nm, 24)) + '</text>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '<g>' + e + '</g><g>' + nd + '</g><g>' + tx + '</g>';
+    svg.setAttribute('aria-label', 'Graf lingkungan ' + r.tampil + ': ' + D.anggota.length + ' nama anggota, ' + rsList.length + ' RS, ' + D.kode.length + ' kode, ' + D.mirip.length + ' konsep mirip.');
+    const nBad = rsList.filter((x) => rsBad.has(x.rs)).length;
+    $('graf-cap').textContent = nf(D.anggota.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + nf(D.mirip.length) + ' konsep mirip' : '') + '.'
+      + (lain.length ? ' ' + nf(lain.length) + ' nama dengan RS paling sedikit digabung dalam satu node.' : '')
+      + (nBad ? ' Titik merah: ' + nf(nBad) + ' RS dengan baris bertanda.' : '')
+      + (lebar ? '' : ' Kode dan konsep mirip ada di tab di bawah.') + ' Arahkan penunjuk ke node untuk namanya.';
+  }
+
+  function aksiGraf(t) {
+    if (!t || !S.D) return;
+    if (t.dataset.ke) { location.hash = t.dataset.ke; return; }
+    if (t.dataset.kode) { pilihTab('kode', false); $('tabs').scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.i !== undefined && +t.dataset.i >= 0) S.b = { rs: '', mem: t.dataset.i, tanda: false, page: 0 };
+    else if (t.dataset.r !== undefined && t.classList.contains('g-rs')) S.b = { rs: t.dataset.r, mem: '', tanda: false, page: 0 };
+    else return;
+    isiBarisFilter();
+    pilihTab('baris', false);
+    $('tabs').scrollIntoView({ block: 'start' });
   }
 
   /* ---------- tab ---------- */
@@ -873,6 +1010,20 @@
 
   const ro = new ResizeObserver(() => { if (S.sidik && !$('view-konsep').hidden) gambarSidik(); });
   ro.observe($('sidik'));
+  const roGraf = new ResizeObserver(() => { if (S.D && !$('view-konsep').hidden) gambarGraf(); });
+  roGraf.observe($('graf'));
+  const sorot = (t, on) => {
+    if (!t) return;
+    const k = t.dataset.m, r = t.dataset.r;
+    const sel = t.classList.contains('g-anggota') ? '.g-e[data-m="' + k + '"]' : t.classList.contains('g-rs') ? '.g-e[data-r="' + r + '"]' : null;
+    if (sel) for (const l of $('graf-svg').querySelectorAll(sel)) l.classList.toggle('is-on', on);
+  };
+  $('graf-svg').addEventListener('pointerover', (ev) => sorot(ev.target.closest('.g-node'), true));
+  $('graf-svg').addEventListener('pointerout', (ev) => sorot(ev.target.closest('.g-node'), false));
+  $('graf-svg').addEventListener('focusin', (ev) => sorot(ev.target.closest('.g-node'), true));
+  $('graf-svg').addEventListener('focusout', (ev) => sorot(ev.target.closest('.g-node'), false));
+  $('graf-svg').addEventListener('click', (ev) => aksiGraf(ev.target.closest('.g-node')));
+  $('graf-svg').addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('.g-node')) { ev.preventDefault(); aksiGraf(ev.target.closest('.g-node')); } });
   addEventListener('hashchange', route);
 
   init();
