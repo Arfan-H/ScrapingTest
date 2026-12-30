@@ -2,7 +2,7 @@
 
 Isi ditulis di skrip ini supaya mudah diperbarui: ubah daftar di bawah, lalu jalankan
     python -I progress/buat_progress.py
-Status per 2026-12-24. Tidak memuat isi sampel gold set v3 (penilaian belum selesai).
+Status per 2026-12-30. Tidak memuat isi sampel gold set v3 (penilaian belum selesai).
 """
 import os
 
@@ -13,7 +13,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TANGGAL = "2026-12-24"
+TANGGAL = "2026-12-30"
 
 TAHAPAN = [
     # tahap, tujuan/RQ, status, persen, bukti, catatan
@@ -30,7 +30,7 @@ TAHAPAN = [
     ("F. Analisis variasi tarif", "RQ3", "Awal per konsep nama baku; IHK belum tersedia", 45,
      "eksperimen/variasi_konsep/ (out = v1, out_v11 = v1.1)", "Konsep v1.1: 1.232 grup konsep x kelas (>= 10 RS), median p90/p10 4,37; tahun >= 2018: 3,78. Harga masih nominal (seri IHK kesehatan BPS belum didapat). Belum: model campuran, kovariat RS."),
     ("G. Knowledge graph", "RQ4", "Graf + nama baku dibangun; menunggu penilaian gold pasangan", 50,
-     "pilot/out/graf_v2/; eksperimen/nama_baku/ (out, out_v2); eksperimen/banding_encoder/", "Nama baku (model bintang dua lapis) v1.1: 155.032 konsep, cakupan antar-RS 52,2% (nama persis 41,6%), tabrakan 0,2%. Uji encoder (label silver): hibrida e5-small + TF-IDF + pemilih ulang berbasis penjaga terbaik (hit@1 85,2%). Ketepatan menunggu gold pasangan."),
+     "pilot/out/graf_v3/ (graf v2 + konsep); eksperimen/nama_baku/ (out, out_v2); eksperimen/banding_encoder/", "Nama baku (model bintang dua lapis) v1.1: 155.032 konsep, cakupan antar-RS 52,2% (nama persis 41,6%), tabrakan 0,2%. Uji encoder (label silver): hibrida e5-small + TF-IDF + pemilih ulang berbasis penjaga terbaik (hit@1 85,2%). Ketepatan menunggu gold pasangan."),
     ("H. Literatur & penulisan", "Semua", "Berjalan", 15,
      "literatur/CLAUDE.md", "Peta tema, kata kunci, matriks metode. Rujukan 'ditemukan, belum dibaca penuh'. Draf paper belum."),
     ("I. Rilis dataset & lisensi", "Resource", "Belum", 10,
@@ -75,6 +75,7 @@ TUGAS = [
     ("F5", "F", "Model campuran log-harga", "Belum", "Claude", "Sedang", "", "Efek acak layanan & RS; efek tetap tahun, kelas, tipe RS, wilayah, BHP."),
     ("G1", "G", "Bangun graf untuk 505 peraturan", "Selesai", "Claude", "-", "pilot/out/graf_v2/", "Relasi usulan kode & kandidat padanan belum divalidasi."),
     ("G1b", "G", "Kandidat padanan antar-layanan + fitur graf", "Selesai", "Claude", "-", "kandidat_padanan_layanan.csv.gz", "562.341 pasangan; label sementara."),
+    ("G1e", "G", "Graf v3: graf v2 + lapisan Konsep nama baku v1.1 (ANGGOTA_KONSEP, MENARIFKAN, TAUTAN_KODE bertipe)", "Selesai", "Claude", "-", "pilot/out/graf_v3/", "360.473 node, 2,03 juta relasi; 25.122 konsep di >= 2 RS. Konsep & tautan kode belum divalidasi."),
     ("G1c", "G", "Nama baku v1: normalisasi berkonteks + model bintang + penjaga + tautan kode", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/", "161.016 konsep; cakupan 49,9%; 39 uji unit penjaga."),
     ("G1d", "G", "Nama baku v1.1: gabung konsep yang terpecah karena varian ejaan", "Selesai", "Claude", "-", "eksperimen/nama_baku/out_v2/", "108 anggota dilepas (penjaga lat->lateral) + 6.092 penggabungan; cakupan 52,2%; v1 tidak diubah."),
     ("G2", "G", "Gold set pasangan layanan antar-RS (200 pasangan buta, dokumen pengembangan)", "Selesai", "Claude", "-", "eksperimen/nama_baku/out/gold_pasangan_v1.xlsx", "Lembar siap dinilai; manifest terpisah, jangan dibuka."),
@@ -108,6 +109,7 @@ ANGKA = [
     ("Pemetaan v2: keputusan", "kuat 16.803 / lemah 59.350 / tanpa padanan 89.899 / lokal 33.887", "LAPORAN_pemetaan_v2.md", "Ambang sementara."),
     ("Pemetaan v2 vs baseline v1", "top-1 berubah 14,7% kunci berkode", "perbandingan_v1_v2.csv.gz", "Akurasi menunggu gold set kode."),
     ("Graf v2", "205.441 node; 1.366.046 relasi", "graf_v2/RINGKASAN_graf_v2.md", ""),
+    ("Graf v3 (+ konsep nama baku v1.1)", "360.473 node; 2.025.549 relasi; 245.796 pasangan RS-konsep", "graf_v3/RINGKASAN_graf_v3.md", "Lapisan konsep belum divalidasi."),
     ("Nama baku v1 / v1.1: konsep", "161.016 / 155.032", "eksperimen/nama_baku/out, out_v2", "Ketepatan belum diukur."),
     ("Cakupan antar-RS (baris, id di >= 2 RS)", "nama persis 41,6% / nama baku v1 49,9% / v1.1 52,2%", "LAPORAN.md, LAPORAN_v2.md", "Tabrakan di dalam dokumen 0,2%."),
     ("Uji encoder nama -> konsep (hit@1, label silver)", "TF-IDF 76,1 / e5-small 70,4 / e5-base 69,8 / SapBERT 59,6 / hibrida 80,5 / hibrida + pemilih ulang 85,2", "eksperimen/banding_encoder/out/", "Label condong ke e5-small + TF-IDF; bukan angka resmi."),
@@ -143,6 +145,8 @@ RIWAYAT = [
     ("2026-12-24", "971326f..8313433", "Uji banding encoder (TF-IDF, e5-small/base, SapBERT, hibrida, jenis galat)"),
     ("2026-12-24", "a4a5e14", "Nama baku v1.1: gabung varian ejaan"),
     ("2026-12-24", "461bdc2, 84155d1", "MiniMind (sesi Claude Code lain)"),
+    ("2026-12-24", "109958f", "Penjaga lat -> lateral; v1.1 melepas 108 anggota salah gabung"),
+    ("2026-12-30", "(commit ini)", "Knowledge graph v3: lapisan konsep nama baku untuk semua RS"),
 ]
 
 SARAN = [
