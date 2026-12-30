@@ -9,6 +9,12 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
   diklik untuk menyaring baris tarif atau membuka konsep lain;
 - **sidik harga**, yaitu harga tiap RS per nama anggota pada satu sumbu logaritmik;
 - tabel RS dan harga, baris tarif dengan teks baris PDF dan tautan ke halaman PDF BPK, tautan kode ICD-9-CM/LOINC, dan pasangan mirip yang tidak digabung;
+- kolom **Rincian komponen** di Baris tarif (jasa sarana, jasa pelayanan, BHP, ...). Diturunkan dari teks baris PDF
+  bila jumlahnya persis sama dengan harga total (`pilot/out/komponen_turunan/`);
+- tab **Paket**, dari lapisan paket graf v3. Muncul pada konsep paket ("SGOT, SGPT") dan pada tes penyusunnya. Isinya
+  harga gabungan per RS: harga paket di PDF apa adanya, atau jumlah harga item terpisah lengkap dengan rinciannya.
+  - Baris "mirip harga satu item" diberi tafsiran kedua (harga x jumlah tes), karena bisa berarti harga per tes.
+  - Di graf lingkungan, isi paket atau paket yang memuat tes itu tampil sebagai node belah ketupat di kiri.
 - penilaian **benar / salah gabung / ragu** per konsep dan per anggota.
 
 ## Cakupan (sengaja dibatasi)

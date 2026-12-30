@@ -79,6 +79,7 @@
     try {
       const [meta, multi, kunci, rs, dok] = await Promise.all(['meta', 'konsep', 'kunci', 'rs', 'dok'].map((n) => ambil('data/' + n + '.json')));
       S.meta = meta; S.rs = rs; S.dok = dok;
+      try { S.paket = await ambil('data/paket.json'); } catch (e) { S.paket = { p: {}, k: {}, a: {} }; }
       for (const [k, id] of kunci) {
         S.extra.set(id, (S.extra.get(id) || '') + ' ' + k);
         if (!S.anggotaPersis.has(id)) S.anggotaPersis.set(id, new Set());
@@ -296,6 +297,8 @@
     if (!rec) { renderTidakAda(id); return; }
     const baru = !S.cur || S.cur.id !== id;
     S.cur = rec; S.D = null; S.sidik = null;
+    if (baru) S.paketPilih = null;
+    aturTabPaket();
     tandaiAktif();
     if (baru && !narrow.matches) scrollTo({ top: 0 });
     document.title = rec.tampil + ', penjelajah graf tarif';
@@ -331,6 +334,7 @@
 
   function renderTidakAda(id) {
     S.cur = null; S.D = null;
+    aturTabPaket();
     $('h-konsep').textContent = 'Konsep tidak ditemukan';
     $('konsep-lead').textContent = 'Konsep ' + id + ' tidak ada di cakupan penjelajah (dokumen pengembangan). Kembali ke daftar dan cari dengan nama layanan.';
     $('stats-konsep').innerHTML = '';
@@ -661,10 +665,18 @@
     // kode (kiri) dan konsep mirip (kanan)
     const kode = lebar ? D.kode.slice(0, 6) : [];
     const mirip = lebar ? D.mirip.slice(0, 6) : [];
+    const pinfo = lebar ? paketOf(r.id) : null;
+    const pk = !pinfo ? [] : pinfo.sbg.length
+      ? S.paket.p[pinfo.sbg[0]].isi.map(([k, n]) => ({ ke: S.byId.has(k) ? k : '', n, p: pinfo.sbg[0] }))
+      : pinfo.isi.slice(0, 5).map((p) => ({ ke: '', n: S.paket.p[p].n, p }));
+    const pkJudul = pinfo && pinfo.sbg.length ? 'Isi paket' : 'Dalam paket';
     const kolom = (n, x) => Array.from({ length: n }, (_, j) => [x, cy + (j - (n - 1) / 2) * Math.min(56, (H - 80) / Math.max(1, n))]);
-    const kPos = kolom(kode.length, 18), qPos = kolom(mirip.length, W - 18);
+    const celah = kode.length && pk.length ? 1 : 0;
+    const kiri = kolom(kode.length + celah + pk.length, 18);
+    const kPos = kiri.slice(0, kode.length), pPos = kiri.slice(kode.length + celah), qPos = kolom(mirip.length, W - 18);
     const lengkung = (x1, y1, x2, y2) => 'M' + f(x1) + ' ' + f(y1) + ' Q' + f((x1 + x2) / 2) + ' ' + f(y1) + ' ' + f(x2) + ' ' + f(y2);
     kPos.forEach(([x, y]) => { e += '<path class="g-e g-e--kode" d="' + lengkung(x, y, cx, cy) + '"/>'; });
+    pPos.forEach(([x, y]) => { e += '<path class="g-e g-e--paket" d="' + lengkung(x, y, cx, cy) + '"/>'; });
     qPos.forEach(([x, y]) => { e += '<path class="g-e g-e--mirip" d="' + lengkung(x, y, cx, cy) + '"/>'; });
     // node RS
     for (const x of rsList) {
@@ -705,6 +717,13 @@
       nd += '<rect class="g-node g-kode" data-kode="1" x="' + f(x - 7) + '" y="' + f(y - 7) + '" width="14" height="14" rx="3" tabindex="0" role="button" aria-label="' + esc(k.sistem + ' ' + k.kode + ', ' + k.tipe + '. Buka tab Kode') + '"><title>' + esc(k.sistem + ' ' + k.kode + ' (' + k.tipe + '): ' + k.nama) + '</title></rect>';
       tx += '<text class="g-t" x="' + f(x + 12) + '" y="' + f(y + 4) + '">' + esc(k.kode + ' ' + k.tipe) + '</text>';
     });
+    if (pk.length) tx += '<text class="g-t g-t--judul" x="10" y="' + f(pPos[0][1] - 22) + '">' + pkJudul + '</text>';
+    pk.forEach((q, j) => {
+      const [x, y] = pPos[j];
+      const aksi = q.ke ? ' data-ke="' + esc(q.ke) + '" aria-label="' + esc('Buka konsep ' + q.n) + '"' : ' data-paket="' + esc(q.p) + '" aria-label="' + esc('Harga gabungan paket ' + q.n + '. Buka tab Paket') + '"';
+      nd += '<path class="g-node g-paket"' + aksi + ' d="M' + f(x) + ' ' + f(y - 8) + ' L' + f(x + 8) + ' ' + f(y) + ' L' + f(x) + ' ' + f(y + 8) + ' L' + f(x - 8) + ' ' + f(y) + ' Z" tabindex="0" role="button"><title>' + esc(q.n) + '</title></path>';
+      tx += '<text class="g-t" x="' + f(x + 13) + '" y="' + f(y + 4) + '">' + esc(potong(q.n, 26)) + '</text>';
+    });
     if (mirip.length) tx += '<text class="g-t g-t--judul" x="' + f(W - 10) + '" y="' + f(qPos[0][1] - 26) + '" text-anchor="end">Mirip, terpisah</text>';
     mirip.forEach((m, j) => {
       const [x, y] = qPos[j];
@@ -715,7 +734,7 @@
     });
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = '<g>' + e + '</g><g>' + nd + '</g><g>' + tx + '</g>';
-    svg.setAttribute('aria-label', 'Graf lingkungan ' + r.tampil + ': ' + D.anggota.length + ' nama anggota, ' + rsList.length + ' RS, ' + D.kode.length + ' kode, ' + D.mirip.length + ' konsep mirip.');
+    svg.setAttribute('aria-label', 'Graf lingkungan ' + r.tampil + ': ' + D.anggota.length + ' nama anggota, ' + rsList.length + ' RS, ' + D.kode.length + ' kode, ' + D.mirip.length + ' konsep mirip' + (pk.length ? ', ' + pk.length + ' simpul paket' : '') + '.');
     const nBad = rsList.filter((x) => rsBad.has(x.rs)).length;
     $('graf-cap').textContent = nf(D.anggota.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + nf(D.mirip.length) + ' konsep mirip' : '') + '.'
       + (lain.length ? ' ' + nf(lain.length) + ' nama dengan RS paling sedikit digabung dalam satu node.' : '')
@@ -727,6 +746,7 @@
     if (!t || !S.D) return;
     if (t.dataset.ke) { location.hash = t.dataset.ke; return; }
     if (t.dataset.kode) { pilihTab('kode', false); $('tabs').scrollIntoView({ block: 'start' }); return; }
+    if (t.dataset.paket) { S.paketPilih = t.dataset.paket; pilihTab('paket', false); $('tabs').scrollIntoView({ block: 'start' }); return; }
     if (t.dataset.i !== undefined && +t.dataset.i >= 0) S.b = { rs: '', mem: t.dataset.i, tanda: false, page: 0 };
     else if (t.dataset.r !== undefined && t.classList.contains('g-rs')) S.b = { rs: t.dataset.r, mem: '', tanda: false, page: 0 };
     else return;
@@ -750,7 +770,60 @@
 
   function renderTab() {
     if (!S.D) return;
-    ({ anggota: renderAnggota, rs: renderRs, baris: renderBaris, kode: renderKode, mirip: renderMirip })[S.tab]();
+    ({ anggota: renderAnggota, rs: renderRs, baris: renderBaris, kode: renderKode, mirip: renderMirip, paket: renderPaket })[S.tab]();
+  }
+
+  /* ---------- paket (lapisan graf): harga gabungan ---------- */
+  function paketOf(id) {
+    const P = S.paket;
+    if (!P || !id) return null;
+    const sbg = (P.k[id] || []).filter((p) => P.p[p]);
+    const isi = (P.a[id] || []).filter((p) => P.p[p] && !sbg.includes(p));
+    return sbg.length || isi.length ? { sbg, isi, semua: [...sbg, ...isi] } : null;
+  }
+
+  function aturTabPaket() {
+    const ada = !!(S.cur && paketOf(S.cur.id));
+    $('tab-paket').hidden = !ada;
+    if (!ada && S.tab === 'paket') pilihTab('anggota', false);
+  }
+
+  function renderPaket() {
+    const el = $('p-paket'), info = paketOf(S.cur && S.cur.id);
+    if (!info) { el.innerHTML = ''; return; }
+    const pid = info.semua.includes(S.paketPilih) ? S.paketPilih : info.semua[0];
+    let h = info.sbg.length
+      ? '<p class="sub">Konsep ini adalah paket: satu harga untuk beberapa tes. Supaya RS bisa dibandingkan, harga di RS yang menarifkan tes-tes itu satu per satu dijumlahkan, lengkap dengan rinciannya. Penggabungan ini hanya ada di graf; data tabel tetap satu baris per baris PDF.</p>'
+      : '<p class="sub">Di sebagian RS, tes ini ditarifkan di dalam paket bersama tes lain, jadi harganya tidak bisa dipisah. Bandingkan di tingkat paket: harga RS yang menarifkannya terpisah dijumlahkan, lengkap dengan rinciannya.</p>';
+    if (info.semua.length > 1) h += '<div class="kelas-pick paket-pilih" role="group" aria-label="Pilih paket">' + info.semua.map((p) => '<button class="btn btn--mini" type="button" data-paket="' + esc(p) + '" aria-pressed="' + (p === pid) + '">' + esc(S.paket.p[p].n) + '</button>').join('') + '</div>';
+    el.innerHTML = h + tabelPaket(pid);
+  }
+
+  function tabelPaket(pid) {
+    const P = S.paket.p[pid];
+    const isi = P.isi.map(([k, n]) => (S.byId.has(k) && (!S.cur || S.cur.id !== k) ? '<a href="#' + esc(k) + '">' + esc(n) + '</a>' : esc(n))).join(' + ');
+    const nk = P.b.filter((b) => b[2] === 'Non-kelas');
+    const rsPdf = new Set(P.b.filter((b) => b[4] === 0).map((b) => b[0])), rsJml = new Set(P.b.filter((b) => b[4] === 1).map((b) => b[0]));
+    const md = (xs) => (xs.length ? median(xs) : null);
+    const mPdf = md(nk.filter((b) => b[4] === 0 && !b[6]).map((b) => b[3])), mJml = md(nk.filter((b) => b[4] === 1).map((b) => b[3]));
+    const nMirip = new Set(P.b.filter((b) => b[4] === 0 && b[6]).map((b) => b[0])).size;
+    const halLink = (dk, hal) => (hal >= 0 ? (dk && httpsOnly(dk[3]) ? '<a href="' + esc(dk[3] + '#page=' + hal) + '" target="_blank" rel="noopener">hlm. ' + hal + '</a>' : 'hlm. ' + hal) : '');
+    const rows = P.b.map((b) => {
+      const dk = S.dok[b[1]], rs = S.rs[b[0]];
+      let rin = b[5].map(([n, hg, hal]) => esc(n) + ' <span class="mono">' + esc(rp(hg)) + '</span>' + (hal >= 0 ? ' (' + halLink(dk, hal) + ')' : '')).join(' + ');
+      if (b[4] === 0 && b[6]) rin += '. Bila harga per tes: ' + P.isi.length + ' × ' + esc(rp(b[3])) + ' = <span class="mono">' + esc(rp(b[3] * P.isi.length)) + '</span>';
+      const sumber = b[4] === 0
+        ? '<span class="chip chip--cool">harga paket di PDF</span>' + (b[6] ? ' <span class="chip chip--bad">mirip harga satu item</span>' : '')
+        : '<span class="chip">jumlah item terpisah</span>' + (b[6] ? ' <span class="chip">RS ini juga punya harga paket</span>' : '');
+      return '<tr>' + td('RS', esc(rs ? rs[1] : 'RS')) + td('Dokumen', '<span class="mono">' + esc(dk ? dk[0] : '') + '</span>', 'muted')
+        + td('Kelas', esc(b[2])) + td('Harga gabungan', '<span class="mono">' + esc(rp(b[3])) + '</span>', 'num')
+        + td('Sumber', sumber) + td('Rincian', rin, 'wrap') + '</tr>';
+    }).join('');
+    return '<h3 class="paket-judul">' + esc(P.n) + '</h3><p>Isi paket: ' + isi + '.</p>'
+      + '<p class="sub">' + nf(rsPdf.size) + ' RS mencantumkan harga paket ini di PDF' + (mPdf != null ? ' (median Non-kelas ' + esc(rp(mPdf)) + (nMirip ? ', tanpa ' + nf(nMirip) + ' RS yang harganya mirip harga satu item' : '') + ')' : '') + '. '
+      + nf(rsJml.size) + ' RS menarifkan tesnya terpisah, dan harganya dijumlahkan' + (mJml != null ? ' (median Non-kelas ' + esc(rp(mJml)) + ')' : '') + '. Harga paket di PDF bisa lebih murah dari jumlah itemnya karena potongan paket.</p>'
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Kelas</th><th scope="col" class="num">Harga gabungan</th><th scope="col">Sumber</th><th scope="col">Rincian</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<p class="help">Mirip harga satu item: harga paket di PDF hampir sama dengan harga satu tesnya. Angka itu bisa harga per tes (contoh: PMK 94/2024 menulis "SGOT, SGPT, per pemeriksaan, Rp 40.000"), atau satu pemeriksaan yang sudah mencakup semua tes. Cek halaman PDF sebelum membandingkan.</p>';
   }
 
   function td(label, html, cls) { return '<td data-l="' + esc(label) + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>'; }
@@ -980,18 +1053,26 @@
   const tabs = [...document.querySelectorAll('#tabs [role="tab"]')];
   for (const t of tabs) t.addEventListener('click', () => pilihTab(t.id.slice(4), false));
   $('tabs').querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
-    const i = tabs.indexOf(document.activeElement);
+    const vis = tabs.filter((t) => !t.hidden);
+    const i = vis.indexOf(document.activeElement);
     if (i < 0) return;
-    const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    const j = e.key === 'ArrowRight' ? (i + 1) % vis.length : e.key === 'ArrowLeft' ? (i - 1 + vis.length) % vis.length : e.key === 'Home' ? 0 : e.key === 'End' ? vis.length - 1 : -1;
     if (j < 0) return;
     e.preventDefault();
-    pilihTab(tabs[j].id.slice(4), true);
+    pilihTab(vis[j].id.slice(4), true);
   });
 
   $('p-anggota').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-mem]');
     if (b) simpanAnggota(+b.dataset.mem, b.dataset.nilai);
     if (e.target.closest('button[data-aksi="ulang-konsep"]') && S.cur) bukaKonsep(S.cur.id);
+  });
+  $('p-paket').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-paket]');
+    if (!b) return;
+    S.paketPilih = b.dataset.paket;
+    renderPaket();
+    $('p-paket').querySelector('button[data-paket="' + b.dataset.paket + '"]')?.focus();
   });
   $('p-rs').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-lihat-rs]');

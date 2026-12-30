@@ -6,13 +6,13 @@ dari nama baku v1.2 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep 
 
 | | jumlah |
 |---|---|
-| node | 349,282 |
-| relasi | 2,004,272 |
-| komponen terhubung lemah | 1 (terbesar: 349,282 node) |
+| node | 349,330 |
+| relasi | 2,007,128 |
+| komponen terhubung lemah | 1 (terbesar: 349,330 node) |
 
-Node per label: {'Layanan': 199939, 'Konsep': 143841, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
+Node per label: {'Layanan': 199939, 'Konsep': 143841, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Paket': 48, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
 
-Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATEGORI': 343780, 'MENARIFKAN': 239539, 'ANGGOTA_KONSEP': 200318, 'USULAN_KODE': 166052, 'DI_BAGIAN': 114665, 'TAUTAN_KODE': 54528, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
+Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATEGORI': 343780, 'MENARIFKAN': 239539, 'ANGGOTA_KONSEP': 200318, 'USULAN_KODE': 166052, 'DI_BAGIAN': 114665, 'TAUTAN_KODE': 54528, 'HARGA_PAKET': 2676, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'TERDIRI_DARI': 115, 'ADALAH_PAKET': 65, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
 
 ## Lapisan konsep
 - Konsep: 143,841; konsep yang ditarifkan di >= 2 RS: 25,073; di >= 10 RS: 2,150.
@@ -26,6 +26,37 @@ Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATE
 |:--------------|----------:|--------:|----------:|
 | ICD-9-CM      |     17559 |    5732 |     23665 |
 | LOINC         |         0 |     961 |      6611 |
+
+## Lapisan paket (hanya di graf)
+Nama layanan yang menggabungkan >= 2 tes laboratorium tunggal, misalnya "SGOT, SGPT" atau "Fungsi Ginjal (Ureum,
+Kreatinin, Asam Urat)". Dibuat oleh `pilot/src/paket.py`. Data tabular tidak diubah dan tidak diberi baris jumlahan.
+- Node `Paket`: 48 susunan tes. Relasi `TERDIRI_DARI` (Paket -> Konsep tes): 115.
+  `ADALAH_PAKET` (Konsep paket -> Paket): 65.
+- `HARGA_PAKET` (RS -> Paket): 2,676 relasi.
+  - Harga paket di PDF: 223 relasi dari 278 baris. 79 di antaranya
+    ditandai "harga hampir sama dengan satu item" dan diberi tafsiran kedua `harga_bila_per_item` (harga x jumlah tes).
+    Contoh nyata: PMK 94/2024 hlm. 83 menulis "SGOT, SGPT | per pemeriksaan | 40.000", yaitu harga per tes.
+  - Jumlah item terpisah: 2,453 relasi, masing-masing dengan rincian per item (harga, halaman, tarif_id).
+    178 kombinasi dokumen-kelas dilewati karena satu tes punya lebih dari satu harga.
+- Aturan: nama >= 2 tes laboratorium tunggal dipisah koma/+/&/dan atau daftar dalam kurung; '/' bukan pemisah paket; harga gabungan RS lain = jumlah harga item terpisah per dokumen dan kelas.
+
+| paket_id   | nama                                      |   RS harga paket di PDF |   RS dijumlahkan dari item terpisah |
+|:-----------|:------------------------------------------|------------------------:|------------------------------------:|
+| P0001      | Golongan Darah + Rhesus                   |                      31 |                                  20 |
+| P0002      | Dengue IgG + Dengue IgM                   |                      14 |                                   6 |
+| P0003      | SGOT + SGPT                               |                      12 |                                 172 |
+| P0004      | Golongan Darah ABO + Rhesus               |                       7 |                                   4 |
+| P0005      | Analisa Gas Darah + Elektrolit            |                       5 |                                  13 |
+| P0006      | Gol darah + Rhesus                        |                       5 |                                   2 |
+| P0007      | MCH + MCV + MCHC                          |                       5 |                                  16 |
+| P0008      | Anti Dengue IgG + Anti Dengue IgM         |                       4 |                                   4 |
+| P0009      | Ureum + Kreatinin + Asam Urat             |                       3 |                                 115 |
+| P0010      | Gula Darah Puasa + Gula darah 2 jam PP    |                       3 |                                  16 |
+| P0011      | Anti Toxoplasma IgG + Anti Toxoplasma IgM |                       3 |                                  45 |
+| P0012      | AGD + Laktat                              |                       3 |                                   4 |
+| P0013      | Dengue Blot IgG + Dengue Blot IgM         |                       3 |                                   8 |
+| P0014      | Ureum + Kreatinin                         |                       2 |                                 144 |
+| P0015      | HBsAg + Anti HBs                          |                       2 |                                  52 |
 
 ## 10 konsep dengan RS terbanyak
 | konsep_id_v2   | nama_tampil     | kategori      |   n_rs |   n_kunci |

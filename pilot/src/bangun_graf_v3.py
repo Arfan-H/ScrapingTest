@@ -12,6 +12,10 @@ Tambahan terhadap v2:
 - `TAUTAN_KODE`     Konsep -> Kode    : tautan bertipe (atribut tipe = exact / broader / related) dari eksperimen nama baku; untuk konsep
                                         hasil gabungan, gabungan tautan konsep v1 penyusunnya (tipe terkuat dipertahankan).
 - `KATEGORI`        Konsep -> KategoriStd.
+- node `Paket` + `TERDIRI_DARI` Paket -> Konsep, `ADALAH_PAKET` Konsep -> Paket, `HARGA_PAKET` RS -> Paket (pilot/src/paket.py):
+  nama layanan yang menggabungkan >= 2 tes laboratorium tunggal ("SGOT, SGPT") dan harga gabungannya per RS. HARGA_PAKET
+  berisi harga paket di PDF apa adanya, atau jumlah harga item terpisah di RS yang menarifkan tes itu satu per satu,
+  lengkap dengan rinciannya. Penggabungan ini HANYA di graf; data tabular tidak diberi baris jumlahan.
 Konsep nama baku, tautan kode, USULAN_KODE, dan KANDIDAT_PADANAN adalah keluaran otomatis yang BELUM divalidasi.
 Pemakaian: python -I pilot/src/bangun_graf_v3.py
 """
@@ -27,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 from bangun_graf_v2 import muat_graf  # noqa: E402
+import paket as paket_mod  # noqa: E402
 
 G2 = os.path.join(ROOT, "pilot", "out", "graf_v2")
 DS2 = os.path.join(ROOT, "pilot", "out", "dataset_v2")
@@ -102,6 +107,50 @@ def main():
                       js(dict(tipe=r.relasi, skor=float(r.skor), modifier=r.modifier if isinstance(r.modifier, str) else None,
                               status="usulan otomatis, belum divalidasi"))))
 
+    # Paket (lapisan graf saja)
+    PV = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
+                     usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kunci", "nama_asli", "kelas", "komponen",
+                              "varian", "penanda_varian", "harga"])
+    PA = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"])
+    PT = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman", "judul_bagian"], low_memory=False)
+    PK, PP, PJ, PKon, pring = paket_mod.bangun(PV, PA, C, PT)
+    for r in PK.itertuples():
+        nodes.append((f"paket:{r.paket_id}", "Paket", r.nama,
+                      js(dict(isi=r.isi, n_rs_paket_pdf=r.n_rs_pdf, n_rs_jumlah_item=r.n_rs_jumlah, n_baris_pdf=r.n_baris_pdf,
+                              n_ambigu=r.n_ambigu, aturan=paket_mod.ATURAN, status="otomatis, belum divalidasi"))))
+        for i, c in enumerate(r.isi, start=1):
+            edges.append((f"paket:{r.paket_id}", f"konsep:{c}", "TERDIRI_DARI", js(dict(urutan=i))))
+    for r in PKon.itertuples():
+        edges.append((f"konsep:{r.konsep_id_v2}", f"paket:{r.paket_id}", "ADALAH_PAKET",
+                      js(dict(n_baris=int(r.n_baris), porsi_baris_konsep=float(r.porsi)))))
+    pdf = (PP.groupby(["paket_id", "rs_id", "dokumen_id", "kelas", "harga"], dropna=False)
+           .agg(tarif_id=("tarif_id", list), halaman=("halaman", lambda s: sorted({int(x) for x in s.dropna()})),
+                nama_asli=("nama_asli", "first"), per_item=("per_item", "any")).reset_index())
+    n_tes = dict(zip(PK.paket_id, PK.isi.map(len)))
+    n_hp = 0
+    for r in pdf.itertuples():
+        if f"rs:{r.rs_id}" not in ids:
+            continue
+        cat = "harga tercantum untuk nama paket di PDF"
+        if r.per_item:
+            cat += ("; harga hampir sama dengan satu item: bisa harga per item, atau satu pemeriksaan yang sudah mencakup "
+                    "semuanya; cek PDF")
+        p = dict(sumber="paket di PDF", dokumen_id=r.dokumen_id, kelas=r.kelas, harga=int(r.harga), nama_asli=r.nama_asli,
+                 halaman=r.halaman, tarif_id=r.tarif_id, dugaan_per_item=bool(r.per_item), catatan=cat)
+        if r.per_item:          # tafsiran kedua: harga itu berlaku untuk tiap tes
+            p["harga_bila_per_item"] = int(r.harga) * n_tes[r.paket_id]
+        edges.append((f"rs:{r.rs_id}", f"paket:{r.paket_id}", "HARGA_PAKET", js(p)))
+        n_hp += 1
+    for r in PJ.itertuples():
+        if f"rs:{r.rs_id}" not in ids:
+            continue
+        edges.append((f"rs:{r.rs_id}", f"paket:{r.paket_id}", "HARGA_PAKET",
+                      js(dict(sumber="jumlah item terpisah", dokumen_id=r.dokumen_id, kelas=r.kelas,
+                              judul_tabel=r.judul if isinstance(r.judul, str) else None, harga=int(r.harga),
+                              rincian=r.rincian, catatan="dijumlahkan dari item terpisah: " + r.catatan,
+                              rs_juga_punya_harga_paket=bool(r.juga_ada_pdf)))))
+        n_hp += 1
+
     N = pd.concat([N2, pd.DataFrame(nodes, columns=N2.columns)]).drop_duplicates("id")
     E = pd.concat([E2, pd.DataFrame(edges, columns=E2.columns)], ignore_index=True)
     allid = set(N.id)
@@ -145,6 +194,21 @@ Relasi per jenis: {E.relasi.value_counts().to_dict()}
 - `TAUTAN_KODE`: {tk}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
 
 {tks.to_markdown()}
+
+## Lapisan paket (hanya di graf)
+Nama layanan yang menggabungkan >= 2 tes laboratorium tunggal, misalnya "SGOT, SGPT" atau "Fungsi Ginjal (Ureum,
+Kreatinin, Asam Urat)". Dibuat oleh `pilot/src/paket.py`. Data tabular tidak diubah dan tidak diberi baris jumlahan.
+- Node `Paket`: {len(PK):,} susunan tes. Relasi `TERDIRI_DARI` (Paket -> Konsep tes): {int(PK.isi.map(len).sum()):,}.
+  `ADALAH_PAKET` (Konsep paket -> Paket): {len(PKon):,}.
+- `HARGA_PAKET` (RS -> Paket): {n_hp:,} relasi.
+  - Harga paket di PDF: {len(pdf):,} relasi dari {pring["baris_pdf"]:,} baris. {int(pdf.per_item.sum()):,} di antaranya
+    ditandai "harga hampir sama dengan satu item" dan diberi tafsiran kedua `harga_bila_per_item` (harga x jumlah tes).
+    Contoh nyata: PMK 94/2024 hlm. 83 menulis "SGOT, SGPT | per pemeriksaan | 40.000", yaitu harga per tes.
+  - Jumlah item terpisah: {len(PJ):,} relasi, masing-masing dengan rincian per item (harga, halaman, tarif_id).
+    {pring["ambigu"]:,} kombinasi dokumen-kelas dilewati karena satu tes punya lebih dari satu harga.
+- Aturan: {paket_mod.ATURAN}.
+
+{PK.head(15)[["paket_id", "nama", "n_rs_pdf", "n_rs_jumlah"]].rename(columns=dict(n_rs_pdf="RS harga paket di PDF", n_rs_jumlah="RS dijumlahkan dari item terpisah")).to_markdown(index=False)}
 
 ## 10 konsep dengan RS terbanyak
 {top.to_markdown(index=False)}

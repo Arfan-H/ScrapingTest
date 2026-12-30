@@ -69,6 +69,7 @@ def main():
                              "varian", "penanda_varian", "satuan", "harga"])
     G = pd.read_excel(os.path.join(NB, "out", "gold_pasangan_v1.xlsx"), sheet_name="nilai_pasangan", usecols=["nama_a", "nama_b"])
     keluar = set(V[V.nama_asli.isin(set(G.nama_a) | set(G.nama_b))].kunci)
+    sembunyi = set(V.loc[V.kunci.isin(keluar), "tarif_id"])          # baris bernama gold: juga tidak muncul di paket
     V = V[V.dokumen_id.isin(dev) & V.konsep_id_v2.notna() & ~V.kunci.isin(keluar)].copy()
     T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "halaman", "baris_mentah", "verifikasi_harga", "qc_masalah", "judul_bagian"])
@@ -255,6 +256,50 @@ def main():
         sh["k"][k] = [anggota, baris, kode, mirip]
     ukuran = sum(tulis(f"detail/{n:03d}.json", {"s": sh["s"], "k": sh["k"]}) for n, sh in shards.items())
 
+    # ---- paket (dari graf v3: node Paket, TERDIRI_DARI, ADALAH_PAKET, HARGA_PAKET); dokumen pengembangan saja ----
+    GV = os.path.join(ROOT, "pilot", "out", "graf_v3")
+    GN = pd.read_csv(os.path.join(GV, "nodes.csv.gz"), keep_default_na=False)
+    GN = GN[GN.label == "Paket"]
+    GE = pd.read_csv(os.path.join(GV, "edges.csv.gz"), keep_default_na=False)
+    GE = GE[GE.relasi.isin(["TERDIRI_DARI", "ADALAH_PAKET", "HARGA_PAKET"])]
+    nama_k = dict(zip(C.konsep_id_v2, C.nama_tampil))
+    nama_k.update(dict(zip(Cd.index, Cd.nama_tampil)))
+    pk = {}
+    for r in GN.itertuples():
+        pr = json.loads(r.props)
+        pk[r.id.split(":", 1)[1]] = dict(n=r.nama, isi=[[c, nama_k.get(c, c)] for c in pr["isi"]], b=[])
+    n_pk_gold = 0
+    for r in GE[GE.relasi == "HARGA_PAKET"].itertuples():
+        pr = json.loads(r.props)
+        rs, pid = r.sumber.split(":", 1)[1], r.target.split(":", 1)[1]
+        if pr["dokumen_id"] not in dok_i or rs not in rs_i:
+            continue
+        if pr["sumber"] == "paket di PDF":
+            tids, src, fl = pr["tarif_id"], 0, int(pr["dugaan_per_item"])
+            items = [[pr["nama_asli"], pr["harga"], (pr["halaman"] or [-1])[0]]]
+        else:
+            tids, src, fl = [d["tarif_id"] for d in pr["rincian"]], 1, int(pr["rs_juga_punya_harga_paket"])
+            items = [[d["nama"], d["harga"], d["halaman"] if d["halaman"] else -1] for d in pr["rincian"]]
+        if any(t in sembunyi for t in tids):
+            n_pk_gold += 1
+            continue
+        pk[pid]["b"].append([rs_i[rs], dok_i[pr["dokumen_id"]], pr["kelas"], int(pr["harga"]), src, items, fl])
+    pk = {p: v for p, v in pk.items() if v["b"]}
+    for v in pk.values():
+        v["b"].sort(key=lambda b: (b[2] != "Non-kelas", b[2], b[3]))
+    sbg, dlm = {}, {}
+    for r in GE[GE.relasi == "ADALAH_PAKET"].itertuples():
+        k, p = r.sumber.split(":", 1)[1], r.target.split(":", 1)[1]
+        if k in nrs_of and p in pk:
+            sbg.setdefault(k, []).append(p)
+    for r in GE[GE.relasi == "TERDIRI_DARI"].itertuples():
+        p, k = r.sumber.split(":", 1)[1], r.target.split(":", 1)[1]
+        if k in nrs_of and p in pk:
+            dlm.setdefault(k, []).append(p)
+    ringkas_pk = dict(paket=len(pk), baris_pdf=sum(b[4] == 0 for v in pk.values() for b in v["b"]),
+                      baris_jumlah=sum(b[4] == 1 for v in pk.values() for b in v["b"]), dikeluarkan_gold=n_pk_gold,
+                      konsep_paket=len(sbg), konsep_isi=len(dlm))
+
     # ---- meta ----
     teks = open(os.path.join(ROOT, "pilot", "out", "graf_v3", "RINGKASAN_graf_v3.md"), encoding="utf-8").read()
     to_d = lambda s: {a: int(b) for a, b in re.findall(r"'([A-Za-z_]+)': (\d+)", s)}  # noqa: E731
@@ -268,11 +313,12 @@ def main():
                              kunci_gold_dikeluarkan=len(keluar)),
                 jumlah_tanda=[int(((Cd.tanda & (1 << i)) > 0).sum()) for i in range(9)],
                 jumlah_tanda_2rs=[int(((Cd.tanda[Cd.n_rs >= 2] & (1 << i)) > 0).sum()) for i in range(9)],
-                kategori=kat_list, kelas=kelas_list, komponen=komp_list, n_shard=N_SHARD)
+                kategori=kat_list, kelas=kelas_list, komponen=komp_list, n_shard=N_SHARD, paket=ringkas_pk)
     u = {"meta.json": tulis("meta.json", meta), "konsep.json": tulis("konsep.json", multi, True),
          "konsep_1rs.json": tulis("konsep_1rs.json", tunggal, True), "kunci.json": tulis("kunci.json", kunci_tab, True),
-         "rs.json": tulis("rs.json", rs_tab, True), "dok.json": tulis("dok.json", dok_tab, True)}
-    print(json.dumps(meta["cakupan"]), meta["jumlah_tanda"], meta["jumlah_tanda_2rs"])
+         "rs.json": tulis("rs.json", rs_tab, True), "dok.json": tulis("dok.json", dok_tab, True),
+         "paket.json": tulis("paket.json", {"p": pk, "k": sbg, "a": dlm})}
+    print(json.dumps(meta["cakupan"]), meta["jumlah_tanda"], meta["jumlah_tanda_2rs"], json.dumps(ringkas_pk))
     print({k: f"{v / 1e6:.2f} MB" for k, v in u.items()}, f"detail: {ukuran / 1e6:.1f} MB dalam {len(shards)} berkas")
 
 
