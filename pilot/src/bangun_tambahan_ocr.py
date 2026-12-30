@@ -239,9 +239,13 @@ def main():
         return round(sum(x in kos for x in w) / len(w), 2) if w else None
     T["mutu_nama"] = T.nama_asli.map(mutu_nama)
     alasan = []
-    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn in zip(
+    pf = pita_baris()
+    sim_pita = [baca_ulang_ocr._mirip(p[0], r.baris_mentah) if p else None
+                for r, p in ((r, pf(r)) for r in T.assign(harga=T.harga_ocr_awal).itertuples())]
+    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn, sp in zip(
             T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))), T.kelas, T.komponen,
-            T.harga, T.baris_mentah.astype(str), T.nama_asli, T.catatan_baca_ulang, T.konfirmasi_harga, T.konfirmasi_nama):
+            T.harga, T.baris_mentah.astype(str), T.nama_asli, T.catatan_baca_ulang, T.konfirmasi_harga, T.konfirmasi_nama,
+            sim_pita):
         a = []
         n = angka(raw)
         # total tanpa kolom kelas mestinya angka terakhir di baris; ada angka lebih besar sesudahnya = mungkin komponen
@@ -265,9 +269,22 @@ def main():
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
             a.append("total di depan, harga tersimpan mungkin komponen")
-        # nama tak dikenal kosakata tetap boleh bila mesin OCR lain membacanya sama persis (mis. nama tempat "Trowulan")
-        if (m is None or m != m or m < 0.5) and kn != "ya":
+        # nama terbaca: semua kata dikenal kosakata tarif, atau kata isi yang dikenal >= 2x kata tak dikenal
+        # (baca_ulang_ocr.nama_terbaca). Nama tak dikenal tetap boleh bila mesin OCR lain membacanya sama persis
+        # (mis. nama tempat "Trowulan").
+        # nama satu kata pendek (<= 3 huruf) yang kebetulan ada di kosakata ("Pfr", "LIL") harus dibaca sama oleh mesin lain
+        kata_nm = [x for x in re.findall(r"[a-z]+", str(nm).lower()) if len(x) >= 3]
+        pendek = len(kata_nm) == 1 and len(kata_nm[0]) <= 3 and kn not in ("ya", "mirip")
+        hanya_umum = bool(kata_nm) and all(x in baca_ulang_ocr.GENERIK for x in kata_nm)
+        if ((not baca_ulang_ocr.nama_terbaca(nm, kos) or pendek) and kn != "ya") or hanya_umum:
             a.append("nama layanan rusak atau tak dikenal")
+        # pita baris di scan tidak bisa dipastikan: teks pita jauh dari teks baris parser (mis. baris parser hanya
+        # "Rp 50,000" dan harga yang sama ada di baris lain); pemeriksaan silang dua mesin mungkin terjadi di baris lain
+        if sp is not None and sp < 0.4:
+            a.append("baris di scan tidak bisa dipastikan (harga yang sama ada di baris lain)")
+        # baris "Jumlah"/"Total" saja: baris jumlah tabel, bukan layanan
+        if re.fullmatch(r"\W*(?:sub\s*)?(?:jumlah|total|grand\s*total)\b[\W\d]*(?:rp\W*)?[\W\d]*", str(nm).lower()):
+            a.append("nama hanya label jumlah/total, bukan layanan")
 
         if ada:
             a.append("peraturan sudah ada di dataset utama")
@@ -336,35 +353,68 @@ Parser beku dijalankan pada salinan PDF berlapis teks hasil OCR penuh (`pilot/sr
 {chr(10).join(f'- {LABEL_VER.get(k, k)}: {n:,}' for k, n in v.items())}
 
 ## Baca ulang dan perbaikan (pilot/src/baca_ulang_ocr.py)
-- Harga dibetulkan: {int((T.harga != T.harga_ocr_awal).sum()):,} baris. Harga awal disimpan di harga_ocr_awal, alasannya di
-  catatan_baca_ulang.
-  - Dibetulkan bila komponen berjumlah persis sama dengan total (hanya tabel tanpa kolom kelas, tepat satu kelompok
-    jumlah).
-  - Atau bila RapidOCR dan bacaan ulang Tesseract 400 dpi sepakat pada satu angka.
-- Nama dibetulkan: {int((T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)).sum()):,} baris. Nama dari bacaan RapidOCR
-  yang sebaris dipakai bila kata-katanya jelas lebih dikenal. Nama awal disimpan di nama_ocr_awal.
+Pita baris yang harganya belum terverifikasi atau mungkin komponen dibaca ulang. Ada dua versi bacaan ulang, keduanya
+dipakai: versi 1 (Tesseract psm 7 400 dpi dan RapidOCR pada potongan tipis, dibekukan di baca_ulang.json.gz) dan versi 2
+(Tesseract 300 dpi dan RapidOCR 300 dpi berubin pada potongan dengan ruang konteks, di baca_ulang_v2.json.gz). Harga awal
+disimpan di harga_ocr_awal, nama awal di nama_ocr_awal, alasannya di catatan_baca_ulang.
+- Harga dibetulkan: {int((T.harga != T.harga_ocr_awal).sum()):,} baris.
+  - {int((T.verifikasi_ocr == 'diperbaiki_jumlah_cocok').sum()):,} karena komponen berjumlah persis sama dengan total
+    (hanya tabel tanpa kolom kelas, tepat satu kelompok jumlah, dan bacaan memuat sedikitnya sebanyak angka baris
+    parser).
+  - {int((T.verifikasi_ocr == 'diperbaiki_dua_bacaan').sum()):,} karena RapidOCR dan Tesseract yang membaca ulang sama-sama
+    membaca satu angka berformat harga yang sama, tidak ada bacaan ulang yang membaca harga tersimpan, dan bacaan ulang
+    tidak sekadar kehilangan digit depan harga tersimpan (15.000 yang terbaca ulang 5.000 tidak diubah).
+- Harga tersimpan yang terbaca lagi oleh RapidOCR saat dibaca ulang (bacaan_ulang_sepakat):
+  {int((T.verifikasi_ocr == 'bacaan_ulang_sepakat').sum()):,} baris. Tesseract yang membaca ulang dirinya sendiri tidak dihitung
+  sebagai bukti, karena bisa mengulang salah baca yang sama ("laparoskopi" 60.000 terbaca 60.002 dua kali).
+- Nama dibetulkan: {int((T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)).sum()):,} baris.
+  - {int(T.catatan_baca_ulang.fillna('').str.contains('nama dibetulkan dari RapidOCR sebaris').sum()):,} dari kotak RapidOCR di baris
+    harga yang sama (rantai angka diikuti dari harga ke kiri), hanya bila nama tersimpan tidak terbaca, nama RapidOCR
+    terbaca, keduanya mirip (>= 0,5), dan pita memang baris parser ini.
+  - {int(T.catatan_baca_ulang.fillna('').str.contains('dua mesin membaca sama').sum()):,} karena Tesseract dan RapidOCR membaca
+    nama yang sama persis pada pita satu baris yang harganya juga terbaca lagi, tanpa kata yang hilang (nama tempat seperti
+    "Mangun Harja" tidak ada di kosakata tarif).
+- Nama dianggap terbaca bila semua katanya (>= 3 huruf) dikenal kosakata tarif, atau kata isi yang dikenal (>= 4 huruf,
+  bukan kata umum seperti "tindakan", "per", "pemeriksaan") sedikitnya dua kali jumlah kata yang tak dikenal. Nama yang
+  hanya berisi kata umum ("hari", "Kelas") dan nama satu kata pendek ("Pfr") yang tidak dibaca sama oleh mesin lain
+  tidak dianggap terbaca. Koreksi ejaan dengan
+  kosakata pernah dicoba lalu dibuang: ia mengubah nama sampah menjadi kata kamus ("Geese zhona" -> "Reese zona") dan salah
+  membetulkan ("Terars" -> "Teras", padahal di PDF "Terapi").
 
-## Cek manual ke gambar scan (2026-12-30)
+## Bacaan ketiga untuk semua baris (konfirmasi_harga, konfirmasi_nama)
+Setiap pita baris dibaca sekali lagi oleh RapidOCR 300 dpi (resolusi lain dari bacaan RapidOCR pertama di 200 dpi). Hanya
+teks yang melintasi garis tengah pita yang diambil. Tidak menemukan harga BUKAN bukti salah: garis tengah bisa meleset dari
+sel harga pada sel bertingkat atau scan miring.
+- konfirmasi_harga, semua baris: {', '.join(f'{k} {n:,}' for k, n in T.konfirmasi_harga.value_counts().items())}.
+- konfirmasi_harga, baris siap_pakai: {', '.join(f'{k} {n:,}' for k, n in T[T.kelompok == 'siap_pakai'].konfirmasi_harga.value_counts().items())}.
+  - ya: harga tersimpan terbaca lagi.
+  - beda: baris berharga tunggal; bacaan ketiga membaca satu angka lain, padahal RapidOCR 200 dpi dulu membaca harga
+    tersimpan (dua bacaan lawan satu).
+  - konflik: seperti beda, tetapi RapidOCR tidak pernah membaca harga tersimpan; baris masuk perlu_dicek.
+- konfirmasi_nama (mesin lain dari sumber nama tersimpan): {', '.join(f'{k} {n:,}' for k, n in T.konfirmasi_nama.value_counts().items())}.
+  "ya" = kata-katanya sama persis, "mirip" = kemiripan >= 0,75. Nama yang tidak dikenal kosakata tarif tetap boleh siap
+  pakai bila konfirmasi_nama "ya".
+
+## Cek manual ke gambar scan (30 Desember 2026)
 Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar scan di posisi barisnya.
-- Uji awal (8 file): 7 harga terverifikasi yang terbaca di gambar semuanya benar. 3 dari 3 harga belum terverifikasi
-  memang salah baca, mis. "Cruris Ap-Lateral" terbaca 1.300.007 padahal 130.000/250.000.
-- Dua putaran berikutnya, masing-masing 12 baris "siap pakai":
-  - 18 benar.
-  - 3 tidak bisa dipastikan karena potongan gambarnya tidak memuat angka.
-  - 3 bermasalah, dan semuanya sekarang tersaring ke perlu_dicek oleh pemeriksaan tambahan:
-    - komponen terbaca sebagai total karena baris scan miring terpotong ("Vaginal/Rectal Toucher" 15.000, totalnya
-      20.000);
-    - komponen pertama rusak OCR ("Sitologi Cairan Efusi" 200.000, totalnya 400.000);
-    - dua tabel berdampingan.
-- Nama layanan dari scan masih bisa salah eja ("Debridemen lika"). Nama yang terlalu rusak masuk perlu_dicek.
-- Setelah baca ulang dan perbaikan:
-  - 12 baris "siap pakai" acak: 11 benar atau masuk akal, dan 1 tidak bisa dipastikan karena potongan gambarnya tidak
-    memuat angka. Tidak ada yang salah.
-  - Perbaikan yang dicek benar, mis. "Anti Toxoplasma IgM (ELISA)" 255.000 -> 235.000, "Perawatan luka kolostomi per
-    hari" 280.001 -> 28.000, "Siswa SMK... 28.000 + 22.000" 2.200 -> 50.000, dan nama "Tw UU" -> "Retikulosit".
-  - Dua jebakan ditutup:
-    - di tabel berkolom kelas, jumlah bisa milik kelas lain, jadi koreksi jumlah tidak dipakai di sana;
-    - nama dari dua baris bertumpuk ("Pelayanan Berat Pelayanan Sedang") kini hanya diambil dari kotak yang sebaris.
+- Putaran awal (sebelum baca ulang): harga terverifikasi yang terlihat di gambar umumnya benar, dan harga belum
+  terverifikasi memang sering salah baca ("Cruris Ap-Lateral" terbaca 1.300.007 padahal 130.000/250.000).
+- Putaran pemeriksaan ulang (bacaan ketiga untuk semua baris, sekitar 200 baris dilihat). Kesalahan yang ditemukan dan
+  ditutup dengan aturan:
+  - perbaikan harga yang salah: "Gula Darah" 15.000 diubah 5.000 (digit depan samar), "luka bakar 20-40 %" diubah 2.040
+    (angka di nama terbaca sebagai harga), "IUD: Kontrol" dan "PROSEDUR ... (SEDANG)" diganti total kelompok kolom lain;
+  - nama dari baris tetangga: "Test SPM" menjadi "Eysenck's Q", "Feeding Aid" menjadi "Pasak Tuang", "Inlay/Onlay
+    Composite" menjadi "Gigi tiruan sebagian ...";
+  - nama rusak yang lolos: "Reese zona" (hasil koreksi ejaan, kini dibuang), "Tw ion) z0ocol", "Pfr", "LIL", "hari";
+  - 40 halaman dari 5 file tampil kosong di salinan OCR (teks vektor ikut terhapus); bacaan ulang kini dari PDF asli.
+- Sampel akhir, 24 baris siap_pakai (satu per dokumen): 23 harganya cocok dengan scan. 1 tidak bisa dipastikan karena pita
+  yang ditemukan ternyata baris lain berharga sama; baris seperti ini kini masuk perlu_dicek. "Mobil Jenazah" 20.000 adalah
+  komponen jasa sarana dan memang tercatat begitu di kolom komponen.
+- Nama di siap_pakai sebagian masih tidak lengkap: hanya satu baris dari nama bertingkat, atau tanpa judul kelompoknya
+  ("Melalui Stoma", "Dengan Komplikasi").
+- Risiko yang tersisa: pada scan yang sangat miring, harga bisa milik baris tetangga walaupun dua mesin sepakat dan
+  jumlahnya cocok. Ditemukan satu: "PROSEDUR LUTUT DAN TUNGKAI BAWAH SELAIN KAKI (SEDANG)" mendapat angka baris (BERAT).
+  Pemeriksaan otomatis untuk ini dicoba, tetapi terlalu banyak salah tandai (1-3 benar dari 12), jadi tidak dipakai.
 
 ## Per peraturan
 {per[['dokumen_id', 'nama_rs', 'tahun', 'jenis_scan', 'baris', 'siap_pakai', 'persen_siap', 'dokumen_sudah_ada']].to_markdown(index=False)}
