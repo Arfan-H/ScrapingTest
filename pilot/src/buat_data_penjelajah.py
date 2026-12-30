@@ -203,11 +203,18 @@ def main():
     keep_m = multi_rs | (V.fb.to_numpy() > 0)
     V["mentah"] = np.where(keep_m & V.baris_mentah.notna(), V.baris_mentah.astype(str).str.slice(0, 120), None)
     V["var"] = np.where(V.varian.notna(), V.varian, V.penanda_varian)
+    # rincian komponen turunan (pilot/out/komponen_turunan): "jasa sarana Rp 4.050.000 + jasa pelayanan Rp 4.050.000"
+    KP = pd.read_csv(os.path.join(ROOT, "pilot", "out", "komponen_turunan", "komponen_dari_baris.csv.gz"))
+    rp = lambda v: "Rp " + f"{int(v):,}".replace(",", ".")  # noqa: E731
+    KP["teks"] = KP.label + " " + KP.harga.map(rp)
+    rinci_of = KP.sort_values(["tarif_id", "urutan"]).groupby("tarif_id").teks.agg(" + ".join)
+    V["rinci"] = V.tarif_id.map(rinci_of)
     cols = dict(rs=V.rs_id.map(rs_i).to_numpy(), dok=V.dokumen_id.map(dok_i).to_numpy(), mem=V.j.fillna(-1).astype(int).to_numpy(),
                 kel=V.kelas.map(kelas_i).fillna(-1).astype(int).to_numpy(), komp=V.komponen.map(komp_i).fillna(-1).astype(int).to_numpy(),
                 harga=V.harga.astype(np.int64).to_numpy(), hal=V.halaman.fillna(-1).astype(int).to_numpy(), fb=V.fb.to_numpy())
     obj = dict(var=V["var"].to_numpy(object), sat=V.satuan.to_numpy(object), mentah=V.mentah.to_numpy(object),
-               judul=V.judul_bagian.astype(object).where(V.judul_bagian.notna(), None).to_numpy(object))
+               judul=V.judul_bagian.astype(object).where(V.judul_bagian.notna(), None).to_numpy(object),
+               rinci=V.rinci.astype(object).where(V.rinci.notna(), None).to_numpy(object))
     kons = V.konsep_id_v2.to_numpy(object)
     starts = np.flatnonzero(np.r_[True, kons[1:] != kons[:-1]])
     ends = np.r_[starts[1:], len(kons)]
@@ -235,7 +242,7 @@ def main():
         baris = [list(t) for t in zip(cols["rs"][sl].tolist(), cols["dok"][sl].tolist(), cols["mem"][sl].tolist(), cols["kel"][sl].tolist(),
                                       cols["komp"][sl].tolist(), [s_(x) for x in obj["var"][sl]], [s_(x) for x in obj["sat"][sl]],
                                       cols["harga"][sl].tolist(), cols["hal"][sl].tolist(), [s_(x) for x in obj["mentah"][sl]],
-                                      [s_(x) for x in obj["judul"][sl]], cols["fb"][sl].tolist())]
+                                      [s_(x) for x in obj["judul"][sl]], cols["fb"][sl].tolist(), [s_(x) for x in obj["rinci"][sl]])]
         kode = []
         if k in kode_per:
             g = kode_per[k]

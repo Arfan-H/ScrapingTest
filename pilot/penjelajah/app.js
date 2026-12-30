@@ -117,7 +117,7 @@
     const t = (i) => (i >= 0 ? s[i] : '');
     return {
       anggota: d[0].map((a) => ({ kunci: t(a[0]), contoh: t(a[1]), nrs: a[2], nb: a[3], asal: t(a[4]), skor: a[5], mirip: a[6], pembeda: t(a[7]), penanda: t(a[8]) })),
-      baris: d[1].map((b) => ({ rs: b[0], dok: b[1], mem: b[2], kel: b[3], komp: b[4], vari: t(b[5]), sat: t(b[6]), harga: b[7], hal: b[8], mentah: t(b[9]), judul: t(b[10]), fb: b[11] })),
+      baris: d[1].map((b) => ({ rs: b[0], dok: b[1], mem: b[2], kel: b[3], komp: b[4], vari: t(b[5]), sat: t(b[6]), harga: b[7], hal: b[8], mentah: t(b[9]), judul: t(b[10]), fb: b[11], rinci: t(b[12] ?? -1) })),
       kode: d[2].map((k) => ({ sistem: k[0], kode: k[1], nama: t(k[2]), tipe: k[3], skor: k[4], mod: t(k[5]), non2010: k[6] })),
       mirip: d[3].map((m) => ({ id: m[0], sini: t(m[1]), sana: t(m[2]), skor: m[3], alasan: t(m[4]) })),
     };
@@ -831,12 +831,12 @@
       const nm = b.mem >= 0 && S.D.anggota[b.mem] ? S.D.anggota[b.mem].kunci : '';
       return '<tr' + (b.fb & 3 ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Dokumen', '<span class="mono">' + esc(dk[0]) + '</span>', 'wrap') + td('Halaman', hal)
         + td('Nama', esc(nm), 'wrap') + td('Kelas', esc(S.meta.kelas[b.kel] || '')) + td('Komponen', esc(S.meta.komponen[b.komp] || '')) + td('Varian', esc(b.vari), 'muted')
-        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Teks baris PDF', b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>')
+        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Rincian komponen', b.rinci ? esc(b.rinci) : '', 'muted wrap') + td('Teks baris PDF', b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>')
         + td('Tanda', '<span class="chips">' + tanda + '</span>') + '</tr>';
     }).join('');
     const pager = pages > 1 ? '<div class="pager"><button class="btn btn--mini" type="button" data-hal="-1"' + (f.page === 0 ? ' disabled' : '') + '>Halaman sebelumnya</button><span class="mono">' + (f.page + 1) + ' / ' + pages + '</span><button class="btn btn--mini" type="button" data-hal="1"' + (f.page >= pages - 1 ? ' disabled' : '') + '>Halaman berikutnya</button></div>' : '';
-    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Teks baris PDF adalah teks yang dibaca parser; cocokkan harganya dengan halaman PDF lewat tautan halaman. Teks disertakan untuk konsep di 2 RS atau lebih dan untuk baris bertanda.</p>'
-      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Komponen</th><th scope="col">Varian</th><th scope="col" class="num">Harga</th><th scope="col">Teks baris PDF</th><th scope="col">Tanda</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
+    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Harga adalah total. Rincian komponen (jasa sarana, jasa pelayanan, dan seterusnya) diturunkan dari teks baris PDF bila jumlahnya persis sama dengan total; namanya dari judul kolom tabel, atau "komponen 1, 2" bila judul tak terbaca.</p>'
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Komponen</th><th scope="col">Varian</th><th scope="col" class="num">Harga</th><th scope="col">Rincian komponen</th><th scope="col">Teks baris PDF</th><th scope="col">Tanda</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
   }
 
   function renderKode() {
