@@ -26,3 +26,4 @@ Loinc_2.83/**
 # penjelajah graf: data dibuat ulang oleh pilot/src/buat_data_penjelajah.py; tangkapan layar sloplint
 pilot/penjelajah/data/
 pilot/penjelajah/.hallmark/
+pilot/out/bpk/ocr_penuh/pdf/
