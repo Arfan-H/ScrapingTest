@@ -1,0 +1,35 @@
+rs_id,nama_rs,kab_kota,provinsi,nama_generik,n_dokumen,rs_sudah_ada
+RS-ERNALDI-BAHAR-SUMATERA-SELATAN,RS Ernaldi Bahar,,Sumatera Selatan,False,1,False
+RSU-DR-FERDINAND-LUMBANTOBING-KOTA-SIBOLGA,RSU Dr. Ferdinand Lumbantobing Sibolga,Kota Sibolga,Sumatera Utara,False,1,False
+RSU-KABUPATEN-BOMBANA,RSU Kabupaten Bombana,Kabupaten Bombana,Sulawesi Tenggara,False,1,True
+RSU-KABUPATEN-TANJUNG-JABUNG-TIMUR,RSU Kabupaten Tanjung Jabung Timur,Kabupaten Tanjung Jabung Timur,Jambi,False,1,False
+RSU-LASINRANG-KABUPATEN-PINRANG,RSU Lasinrang Kabupaten Pinrang,Kabupaten Pinrang,Sulawesi Selatan,False,1,True
+RSU-PAYANGAN-KABUPATEN-GIANYAR,RSU Payangan,Kabupaten Gianyar,Bali,False,1,False
+RSUD-AJIBARANG-KABUPATEN-BANYUMAS,RSUD Ajibarang Kabupaten Banyumas,Kabupaten Banyumas,Jawa Tengah,False,1,True
+RSUD-AL-IHSAN-JAWA-BARAT,RSUD Al Ihsan Provinsi Jawa Barat,,Jawa Barat,False,1,False
+RSUD-ANDI-DJEMMA-MASAMBA-KABUPATEN-LUWU-UTARA,RSUD Andi Djemma Masamba,Kabupaten Luwu Utara,Sulawesi Selatan,False,3,True
+RSUD-ARGA-MAKMUR-KABUPATEN-BENGKULU-UTARA,RSUD Arga Makmur,Kabupaten Bengkulu Utara,Bengkulu,False,1,True
+RSUD-CURUP-KABUPATEN-REJANG-LEBONG,RSUD Curup Kabupaten Rejang Lebong,Kabupaten Rejang Lebong,Bengkulu,False,1,False
+RSUD-DATU-SANGGUL-RANTAU-KABUPATEN-TAPIN,RSUD Datu Sanggul Rantau,Kabupaten Tapin,Kalimantan Selatan,False,1,True
+RSUD-DAYAKU-RAJA-KABUPATEN-KUTAI-KARTANEGARA,RSUD Dayaku Raja,Kabupaten Kutai Kartanegara,Kalimantan Timur,False,1,True
+RSUD-DR-DORIS-SYLVANUS-PALANGKARAYA-KALIMANTAN-TENGAH,RSUD Dr.Doris Sylvanus Palangkaraya Kelas B Non Pendidikan,,Kalimantan Tengah,False,1,False
+RSUD-DR-LA-PALALOI-KABUPATEN-MAROS,RSUD dr. LA Palaloi Kabupaten Maros,Kabupaten Maros,Sulawesi Selatan,False,1,False
+RSUD-DR-TJITROWARDOJO-KABUPATEN-PURWOREJO,RSUD Dr. Tjitrowardojo Purworejo,Kabupaten Purworejo,Jawa Tengah,False,1,False
+RSUD-GANDUS-KOTA-PALEMBANG,RSUD Gandus,Kota Palembang,Sumatera Selatan,False,1,False
+RSUD-IBNU-SINA-KABUPATEN-GRESIK,RSUD Ibnu Sina Kabupaten Gresik,Kabupaten Gresik,Jawa Timur,False,1,False
+RSUD-KABUPATEN-JOMBANG,RSUD Kabupaten Jombang,Kabupaten Jombang,Jawa Timur,False,1,True
+RSUD-KABUPATEN-LAMANDAU,RSUD Lamandau,Kabupaten Lamandau,Kalimantan Tengah,False,1,False
+RSUD-KABUPATEN-LUWU-UTARA,RSUD Kabupaten Luwu Utara,Kabupaten Luwu Utara,Sulawesi Selatan,True,1,False
+RSUD-KABUPATEN-MAGELANG,RSUD Kabupaten Magelang,Kabupaten Magelang,Jawa Tengah,False,1,False
+RSUD-KABUPATEN-MUARO-JAMBI,RSUD Kabupaten Muaro Jambi,Kabupaten Muaro Jambi,Jambi,False,1,False
+RSUD-KABUPATEN-NABIRE,RSUD Kabupaten Nabire,Kabupaten Nabire,Papua,True,1,False
+RSUD-KABUPATEN-REJANG-LEBONG,RSUD Kabupaten Rejang Lebong,Kabupaten Rejang Lebong,Bengkulu,True,1,False
+RSUD-KABUPATEN-SEKADAU,RSUD Sekadau,Kabupaten Sekadau,Kalimantan Barat,False,1,True
+RSUD-KOTA-DEPOK,RSUD Kota Depok,Kota Depok,Jawa Barat,False,1,True
+RSUD-KOTA-SALATIGA,RSUD Kota Salatiga,Kota Salatiga,Jawa Tengah,False,1,True
+RSUD-MADISING-KABUPATEN-PINRANG,RSUD Madising Kabupaten Pinrang,Kabupaten Pinrang,Sulawesi Selatan,False,1,False
+RSUD-PANGKAJENEN-KABUPATEN-PANGKAJENE-DAN-KEPULAUAN,RSUD Kabupaten Pangkajenen DAN Kepulauan,Kabupaten Pangkajene Dan Kepulauan,Sulawesi Selatan,False,1,False
+RSUD-RADEN-ACHMAD-BASOENI-KABUPATEN-MOJOKERTO,RSUD Raden Achmad Basoeni,Kabupaten Mojokerto,Jawa Timur,False,1,False
+RSUD-SARAS-HUSADA-KABUPATEN-PURWOREJO,RSUD Saras Husada Purworejo,Kabupaten Purworejo,Jawa Tengah,False,1,False
+RSUD-SAWERIGADING-KOTA-PALOPO,RSUD Sawerigading Kota Palopo,Kota Palopo,Sulawesi Selatan,False,1,False
+RSUD-WAIBAKUL-KABUPATEN-SUMBA-TENGAH,RSUD Waibakul,Kabupaten Sumba Tengah,Nusa Tenggara Timur,False,1,False
