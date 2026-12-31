@@ -38,7 +38,8 @@ ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 from bangun_dataset import load_wilayah, norm_daerah, parse_peraturan, resolve_wilayah, rs_from_judul, slug  # noqa: E402
 from turunkan_komponen import angka, rinci  # noqa: E402
-import baca_ulang_ocr  # noqa: E402
+import baca_ulang_ocr
+import sel_tabel  # noqa: E402
 
 OCR_DIR = os.path.join(ROOT, "pilot", "out", "bpk", "ocr_penuh")
 KERJA = os.path.join(ROOT, "pilot", "out", "bpk_ocr")
@@ -118,6 +119,8 @@ LABEL_VER = {"dua_mesin_sepakat": "dua mesin OCR sepakat di baris yang sama", "j
              "bacaan_ulang_sepakat": "bacaan ulang RapidOCR 300 dpi sepakat dengan harga tersimpan",
              "diperbaiki_jumlah_cocok": "harga dibetulkan: komponen berjumlah persis total",
              "diperbaiki_dua_bacaan": "harga dibetulkan: RapidOCR dan bacaan ulang Tesseract sepakat",
+             "sel_sepakat": "sel tabel 400 dpi: Tesseract dan RapidOCR sepakat dengan harga tersimpan",
+             "diperbaiki_sel": "harga dibetulkan: sel tabel 400 dpi, Tesseract dan RapidOCR sepakat",
              "angka_lain_di_kanan": "dua mesin sepakat, tetapi ada angka lain di kanan harga (mungkin komponen)",
              "komponen_ganda": "komponen dari baris yang totalnya sudah tercatat",
              "belum_terverifikasi": "belum terverifikasi"}
@@ -222,6 +225,7 @@ def main():
             if ln.strip() and not ln.startswith("#")}
     T = baca_ulang_ocr.perbaiki(T.reset_index(drop=True), kos0, pita_baris())
     T = baca_ulang_ocr.konfirmasi(T, kos0, pita_baris())          # bacaan ketiga untuk semua baris
+    T = sel_tabel.terapkan(T, kos0, pita_baris())                 # putaran kedua: garis tabel dan baca sel
     ubah = T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)
     T.loc[ubah, "nama_norm"] = T.loc[ubah, "nama_asli"].astype(str).map(norm_name)
     T.loc[ubah, "kategori_std"] = [std_category(k if isinstance(k, str) else "", n) for k, n in
@@ -242,10 +246,10 @@ def main():
     pf = pita_baris()
     sim_pita = [baca_ulang_ocr._mirip(p[0], r.baris_mentah) if p else None
                 for r, p in ((r, pf(r)) for r in T.assign(harga=T.harga_ocr_awal).itertuples())]
-    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn, sp in zip(
+    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn, sp, stl, bsl in zip(
             T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))), T.kelas, T.komponen,
             T.harga, T.baris_mentah.astype(str), T.nama_asli, T.catatan_baca_ulang, T.konfirmasi_harga, T.konfirmasi_nama,
-            sim_pita):
+            sim_pita, T.sel_tabel, T.baca_sel):
         a = []
         n = angka(raw)
         # total tanpa kolom kelas mestinya angka terakhir di baris; ada angka lebih besar sesudahnya = mungkin komponen
@@ -263,8 +267,13 @@ def main():
             a.append("ada angka lain di kanan harga (mungkin komponen, bukan total)")
         elif v == "komponen_ganda":
             a.append("komponen dari baris yang totalnya sudah tercatat")
-        if kh == "konflik":
+        if kh == "konflik" and v not in ("sel_sepakat", "diperbaiki_sel"):
             a.append("mesin OCR kedua membaca angka lain di baris ini")
+        # putaran kedua (sel_tabel.py): garis tabel memisahkan nama dan harga; atau sel harga dibaca lain oleh dua mesin
+        if stl == "beda_sel":
+            a.append("nama dan harga dipisah garis tabel (bisa beda baris)")
+        if bsl == "lain" and v != "diperbaiki_jumlah_cocok":
+            a.append("sel harga terbaca lain oleh dua mesin (lihat harga_sel)")
         if isinstance(cb, str) and "bertumpuk" in cb:
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
@@ -300,15 +309,16 @@ def main():
     cols = ["tarif_id", "dokumen_id", "rs_id", "tahun", "status_bpk", "file", "halaman", "kategori_asli", "nama_asli",
             "nama_norm", "kategori_std", "kelas", "varian", "komponen", "harga", "termasuk_bhp", "sumber_bhp", "n_kolom_harga",
             "sumber_harga", "metode_ekstraksi", "flag_qc", "qc_masalah", "verifikasi_harga", "verifikasi_ocr",
-            "mutu_nama", "kelompok", "alasan_dicek", "konfirmasi_harga", "konfirmasi_nama", "harga_ocr_awal", "nama_ocr_awal",
-            "catatan_baca_ulang",
+            "mutu_nama", "kelompok", "alasan_dicek", "konfirmasi_harga", "konfirmasi_nama", "sel_tabel", "baca_sel", "harga_sel",
+            "saran_nama_sel", "harga_ocr_awal", "nama_ocr_awal", "catatan_baca_ulang",
             "dokumen_sudah_ada", "baris_mentah"]
     T[cols].to_csv(os.path.join(OUT, "tarif_tambahan.csv.gz"), index=False)
 
     q = T.groupby("dokumen_id").agg(n_baris=("tarif_id", "size"),
                                     n_terverifikasi=("verifikasi_ocr", lambda s: int(s.isin(["jumlah_cocok", "dua_mesin_sepakat",
                                                                                                "bacaan_ulang_sepakat", "diperbaiki_jumlah_cocok",
-                                                                                               "diperbaiki_dua_bacaan"]).sum())),
+                                                                                               "diperbaiki_dua_bacaan", "sel_sepakat",
+                                                                                               "diperbaiki_sel"]).sum())),
                                     n_siap_pakai=("kelompok", lambda s: int((s == "siap_pakai").sum())))
     D = D.join(q, on="dokumen_id")
     D["n_baris"] = D.n_baris.fillna(0).astype(int)
@@ -395,6 +405,29 @@ sel harga pada sel bertingkat atau scan miring.
   "ya" = kata-katanya sama persis, "mirip" = kemiripan >= 0,75. Nama yang tidak dikenal kosakata tarif tetap boleh siap
   pakai bila konfirmasi_nama "ya".
 
+## Putaran kedua: garis tabel dan sel (pilot/src/garis_tabel.py, pilot/src/sel_tabel.py)
+Garis tabel dideteksi di gambar scan (PDF asli). Dua kotak ada di baris yang sama bila tidak ada garis horizontal yang
+memotong segmen di antara keduanya; garis yang miring diikuti kemiringannya.
+- Kesejajaran nama-harga (sel_tabel): {', '.join(f'{k} {n:,}' for k, n in T.sel_tabel.value_counts().items())}.
+  "beda_sel" = kata nama dan kata harga di baris Tesseract yang sama ternyata dipisah garis tabel; baris masuk perlu_dicek.
+- Baca sel harga (baca_sel): sel dipotong tepat di dalam garis tabel dari PDF asli 400 dpi, dibaca Tesseract dan RapidOCR.
+  {', '.join(f'{k} {n:,}' for k, n in T.baca_sel.value_counts().items())}.
+  - sepakat: dua mesin membaca harga tersimpan lagi (konfirmasi keempat).
+  - dibetulkan: dua mesin sepakat pada angka lain; harga diganti angka sel ({int((T.verifikasi_ocr == 'diperbaiki_sel').sum()):,} baris,
+    {int(T.catatan_baca_ulang.fillna('').str.contains('verifikasi sebelumnya (?!belum)', regex=True).sum()):,} di antaranya tadinya dianggap terverifikasi).
+  - lain: dua mesin sepakat pada angka lain, tetapi harga tidak diganti (harga hasil penjumlahan komponen, atau bacaan sel
+    hanya kehilangan digit depan); angkanya di harga_sel.
+  - tak_sepakat: dua mesin tidak sepakat di sel; tidak dipakai.
+- Nama dari isi sel (hanya nama yang tidak terbaca): {int(T.catatan_baca_ulang.fillna('').str.contains('nama dari sel tabel').sum()):,} dibetulkan
+  (didukung bacaan RapidOCR 300 dpi); {int(T.saran_nama_sel.notna().sum()):,} lainnya hanya disimpan di saran_nama_sel.
+- Audit ke gambar (sampel acak, 12 per jenis): harga sel untuk baris belum terverifikasi 12/12 benar; sel yang dibaca lain
+  dari harga tersimpan 12/12 bacaan sel yang benar (mis. "LENGKONG" tersimpan 850.000, di scan 250.000; "Kanula" tersimpan
+  21.000 yang ternyata harga baris "Kantong Plastik", harga Kanula 27.000; "Operasi Priapismus" sempat dibetulkan ke 5.250,
+  di scan 5.250.000); perbaikan harga dari sel 12/12 benar; nama dari sel 12/12 benar ("Corte" -> "Cortisol").
+- Sampel akhir putaran kedua, 24 baris siap_pakai satu per dokumen (12 acak, 12 dari baris yang TIDAK terkonfirmasi sel):
+  24/24 harga cocok dengan scan. Nama: sebagian masih tanpa konteks judul tabel ("MINGGU", "Pada Keracunan") atau berisi
+  sisa angka; satu nama berisi judul tabel, bukan layanannya.
+
 ## Cek manual ke gambar scan (30 Desember 2026)
 Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar scan di posisi barisnya.
 - Putaran awal (sebelum baca ulang): harga terverifikasi yang terlihat di gambar umumnya benar, dan harga belum
@@ -412,9 +445,10 @@ Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar sca
   komponen jasa sarana dan memang tercatat begitu di kolom komponen.
 - Nama di siap_pakai sebagian masih tidak lengkap: hanya satu baris dari nama bertingkat, atau tanpa judul kelompoknya
   ("Melalui Stoma", "Dengan Komplikasi").
-- Risiko yang tersisa: pada scan yang sangat miring, harga bisa milik baris tetangga walaupun dua mesin sepakat dan
-  jumlahnya cocok. Ditemukan satu: "PROSEDUR LUTUT DAN TUNGKAI BAWAH SELAIN KAKI (SEDANG)" mendapat angka baris (BERAT).
-  Pemeriksaan otomatis untuk ini dicoba, tetapi terlalu banyak salah tandai (1-3 benar dari 12), jadi tidak dipakai.
+- Koreksi (31 Desember 2026): putaran pertama mencatat "PROSEDUR LUTUT DAN TUNGKAI BAWAH SELAIN KAKI (SEDANG)" mendapat
+  angka baris (BERAT). Itu keliru: garis tabel halaman itu miring turun ke kanan, dan bila garisnya diikuti, angka
+  20.143.400 memang di sel baris (SEDANG); urutan RINGAN < SEDANG < BERAT juga cocok. Pemeriksaan baris miring yang
+  mengandaikan baris datar (dicoba di putaran pertama) memang salah tandai; putaran kedua memakai garis tabel.
 
 ## Per peraturan
 {per[['dokumen_id', 'nama_rs', 'tahun', 'jenis_scan', 'baris', 'siap_pakai', 'persen_siap', 'dokumen_sudah_ada']].to_markdown(index=False)}
