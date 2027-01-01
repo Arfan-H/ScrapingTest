@@ -16,9 +16,9 @@ import struktur_tabel as ST
 
 NOMOR = re.compile(r"^[\W_]*(?:\d{1,4}|[IVXLivxl1]{1,5}|[A-Za-z]|[A-Za-z]?\d{0,2}(?:\.\d{1,3})+)[\W_]*$")
 KODE = re.compile(r"^[A-Z0-9]{1,5}[-.\s]{0,2}[\dOIl]{1,3}(?:[-.\s]{1,2}[\dA-Za-z]{1,4}){0,4}$")
-KELAS = re.compile(r"(?i)^\W*(?:(?:kelas|klas|kls|kl|ruang)\.?\s*)?(?:iii|ii|i|1|2|3|vvip|vip|v\.?i\.?p|utama|super\s*vip|svip|paviliun|pavil?|icu|iccu|hcu|nicu|"
+KELAS = re.compile(r"(?i)^\W*(?:(?:kelas|klas|kls|kl|ruang)\.?\s*[(\[{]?\s*)?(?:iii|ii|i|1|2|3|vvip|vip|v\.?\s?i\.?\s?p|utama|super\s*vip|svip|paviliun|pavil?|icu|iccu|hcu|nicu|"
                    r"picu|isolasi|igd|semua kelas|non\s*kelas|[a-c]|teladan|perinat\w*|rawat jalan|poli\w*)"
-                   r"(?:\s*[ab])?(?:\s*[/,&+\-]?\s*(?:dan\s*)?(?:(?:kelas|klas|kls)\s*)?(?:iii|ii|i|vvip|vip|utama|icu|iccu|hcu|nicu|picu|igd|rawat jalan|poli\w*)(?:\s*[ab])?)*\W*$")
+                   r"(?:\s*[ab])?(?:\s*[/,&+\-]?\s*(?:dan\s*)?(?:(?:kelas|klas|kls)\s*)?(?:iii|ii|i|vvip|vip|utama|icu|iccu|hcu|nicu|picu|igd|rawat jalan|poli\w*|(?<=[,&/ ])[123])(?:\s*[ab])?)*\W*$")
 SATUAN = re.compile(r"(?i)^\W*(?:(?:per|/)\s*)?(?:tindakan|kali|hari|jam|pemeriksaan|paket|orang|lembar|sesi|unit|kunjungan|pasien|expertise|foto|film|item|test|tes|"
                     r"kantong|bag|buah|bulan|tahun|minggu|km|liter|sekali|visit\w*|konsul\w*|gigi|rahang|regio|lokasi|elemen|set|sample|sampel|resep|lbr|org|x|"
                     r"kg|lt|cc|ampul|vial|tabung|botol|alat|mata|sisi|kasus|menit|shift|24 jam|m2?|hr|penggunaan|pemakaian|tindak|rit|pcs)"
@@ -61,9 +61,13 @@ def satukan_lipatan(s):
     if len(bar) != 2:
         return
     a, b = teks_baris(bar[0]).strip(), teks_baris(bar[1]).strip()
+    k0 = bar[0]["b"][0]
+    if len(bar[0]["b"]) == 1 and k0["st"] == "terpotong" and k0.get("m"):
+        a = k0["m"][0].strip()                          # bacaan mentah sebelum dilengkapi nol ("11.349.79", bukan "11.349.790")
     if re.fullmatch(r"(?i)(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})*[.,]\d{0,2}", a) and re.fullmatch(r"\d{1,3}", b) and re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", re.sub(r"(?i)^rp\.?\s*", "", a) + b):
         k = dict(bar[0]["b"][0])
-        k.update(t=re.sub(r"(?i)^rp\.?\s*", "", a) + b, x0=bar[0]["x0"], x1=bar[0]["x1"])
+        k.update(t=re.sub(r"(?i)^rp\.?\s*", "", a) + b, x0=bar[0]["x0"], x1=bar[0]["x1"], m=None if k["st"] == "terpotong" else k.get("m"),
+                 st="sepakat2" if k["st"] == "terpotong" else k["st"])
         s["bar"] = [{**bar[0], "t": k["t"], "b": [k]}]
 
 
@@ -75,6 +79,13 @@ def jenis_sel(s):
     hs = [harga_baris(g) for g in s["bar"]]
     if all(h is not None for h in hs) and any(hs):
         return "harga"
+    # sel tanpa garis baris berisi deretan harga dengan sedikit tarif di bawah 1.000 ("500" / "2,000" / "2,000"): tetap sel harga
+    if len(hs) >= 3 and sum(bool(h) for h in hs) >= 0.5 * len(hs):
+        kecil = [g for g, h in zip(s["bar"], hs) if h is None]
+        if all(len(g["b"]) == 1 and re.fullmatch(r"\W*\d{2,3}\W*", teks_baris(g)) for g in kecil):
+            for g in kecil:
+                g["b"][0]["kecil"] = int(re.sub(r"\D", "", teks_baris(g)))
+            return "harga"
     if all(KOSONG.match(teks_baris(g)) or re.fullmatch(r"(?i)[\W_]*(rp|on[\s-]*faktur|gratis|nihil)?[\W_]*", teks_baris(g)) for g in s["bar"]):
         return "strip"
     return "teks"
@@ -218,6 +229,7 @@ def pilih(d, garis=None):
     h = best[2]
     for v in vs[1:]:
         coba(h, v)
+    best[1]["garis"] = [best[2], best[3]]
     return best[1]
 
 
@@ -264,6 +276,38 @@ KEPALA = re.compile(r"(?i)\b(no|nomor|jenis|uraian|pelayanan|tindakan|pemeriksaa
                     r"komponen|nama|layanan|deskripsi|keterangan|harga|besaran|rp|retribusi|kegiatan|vip|reguler|eksekutif|executive)\b")
 
 
+def bagi_sel_nama(t, P, b_data, px, milik):
+    """Sel nama/nomor yang mencakup beberapa baris harga karena garis di antaranya tak terbaca: bila tiap baris harga punya
+    baris teksnya sendiri di sel itu (dan tidak ada sel teks lain di kanannya), selnya dipecah per baris harga."""
+    blok = sorted({(s["b0"], s["b1"]) for s in P})
+    if not blok:
+        return
+    for s in [s for s in t["sel"] if s["jenis"] == "teks" and id(s) not in milik and s["x1"] <= px + 4 and len(s["bar"]) >= 2 and s["b1"] - s["b0"] >= 2
+              and s["b0"] >= b_data]:
+        # baris harga di dalam rentang sel ini (blok terhalus, tidak tumpang-tindih)
+        dalam = [b for b in blok if b[0] >= s["b0"] and b[1] <= s["b1"]]
+        dalam = [b for b in dalam if not any(c != b and c[0] >= b[0] and c[1] <= b[1] for c in dalam)]
+        if len(dalam) < 2:
+            continue
+        if any(a is not s and a["jenis"] == "teks" and a["x0"] >= s["x1"] - 2 and a["x1"] <= px + 4 and a["b0"] < s["b1"] and a["b1"] > s["b0"]
+               and not NOMOR.match(ST.gabung_teks(a["bar"])) and not SATUAN.match(ST.gabung_teks(a["bar"])) for a in t["sel"]):
+            continue
+        Y = t["Y"]
+        isi = [[g for g in s["bar"] if Y[a] <= g["yc"] < Y[b]] for a, b in dalam]
+        if not all(isi) or sum(map(len, isi)) < len(s["bar"]):
+            continue
+        n_huruf = [len(re.sub(r"[^A-Za-z0-9]", "", "".join(teks_baris(g) for g in v))) for v in isi]
+        if min(n_huruf) < 1:
+            continue
+        # lanjutan kalimat (baris berikut diawali huruf kecil / kurung) menandakan satu nama yang melipat, bukan dua nama
+        if any(re.match(r"^\W*[a-z]{2}", teks_baris(v[0])) and not re.match(r"^\W*[a-z]{2}", teks_baris(isi[0][0])) for v in isi[1:]):
+            continue
+        for (a, b), v in zip(dalam[1:], isi[1:]):
+            t["sel"].append({**s, "b0": a, "b1": b, "y0": Y[a], "y1": Y[b], "bar": v, "jenis": "teks"})
+        a, b = dalam[0]
+        s.update(b0=s["b0"], b1=b, y1=Y[b], bar=isi[0])
+
+
 def baca_tabel(t):
     """Baris tarif satu tabel. Menambah t: kh (kolom harga), b_data (baris data pertama), kepala (teks judul per kolom harga).
     -> list dict(jenis='data'|'judul'|'kepala', y0, y1, no, kode, satuan, nama=[teks kiri ke kanan], kelas, harga={j: (nilai, kotak)},
@@ -298,6 +342,7 @@ def baca_tabel(t):
                 baru["jenis"], s["jenis"] = jenis_sel(baru), jenis_sel(s)
                 # sel sisa bisa memuat beberapa baris nama: biarkan utuh bila hanya satu baris harga di rentangnya
                 t["sel"].append(baru)
+    bagi_sel_nama(t, P, kepala_sampai, px=kh[0]["x0"] if kh else 1e9, milik=milik)
     # label kolom harga dari sel kepala yang menutupi kolomnya, atas ke bawah
     t["kepala"] = []
     for k in kh:
@@ -348,6 +393,12 @@ def baca_tabel(t):
             baris += pecah_baris(t, ps, kiri, milik, pk, Y0, Y1, sudah_judul)
             i = j
             continue
+        sisa = {}
+        for s in sel_b:
+            if s["jenis"] == "teks" and id(s) not in milik and s["x0"] >= px0 - 2:
+                j_ = next((j for j, k in enumerate(kh) if min(s["x1"], k["x1"]) - max(s["x0"], k["x0"]) >= 0.7 * (k["x1"] - k["x0"])), None)
+                if j_ is not None and s["x1"] - s["x0"] <= 1.6 * (kh[j_]["x1"] - kh[j_]["x0"]):
+                    sisa[str(j_)] = ST.gabung_teks(s["bar"])
         harga = {}
         for s in ps:
             hs = [h for g in s["bar"] for h in (harga_baris(g) or [])]
@@ -360,7 +411,7 @@ def baca_tabel(t):
         dasar = dict(jenis="data", y0=Y0, y1=Y1,
                      no=" ".join(ST.gabung_teks(s["bar"]) for s in kiri if pk(s) == "no"),
                      kode=" ".join(ST.gabung_teks(s["bar"]) for s in kiri if pk(s) == "kode"),
-                     satuan=" ".join(ST.gabung_teks(s["bar"]) for s in kiri if pk(s) == "satuan"), ket=ket, harga=harga, tanda=set())
+                     satuan=" ".join(ST.gabung_teks(s["bar"]) for s in kiri if pk(s) == "satuan"), ket=ket, harga=harga, sisa=sisa, tanda=set())
         kelompok_s = [s for s in utuh if s["b1"] - s["b0"] > (r1 - r0) and any(a is not s and a["k0"] >= s["k1"] for a in utuh + halus)]
         for s in kelompok_s:
             if id(s) not in sudah_judul and s["b0"] >= r0 - 0:

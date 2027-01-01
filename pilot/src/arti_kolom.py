@@ -8,7 +8,7 @@ import re
 KOMP = [
     ("jasa sarana", r"sarana|prasarana|\bj\.?\s*r\.?\s*s\b|\bj\.?\s*s\b|\bjasa\s*(rumah\s*sakit|rs|rsud|r\.?s\.?)\b|\brumah\s*sakit\b|\bblud\b|\bhospital\b"),
     ("jasa paramedis", r"paramedi[sk]|keperawatan|perawat\b|bidan|asisten|penata|non\s*medi[sk]|tenaga"),
-    ("jasa medis", r"jasa\s*(medi[sk]|dokter|dr)\b|\bmedi[sk]\b(?!.*paramedi)|operator|opreator"),
+    ("jasa medis", r"\bj\.?\s*m\b|jasa\s*(medi[sk]|dokter|dr)\b|\bmedi[sk]\b(?!.*paramedi)|operator|opreator"),
     ("jasa anestesi", r"anest|anast"),
     ("jasa pelayanan", r"pelayanan|pel\b|layanan|japel|jaspel|\bj\.?\s*p\b|\bjasa\b"),
     ("abodemen", r"abodemen|abonemen"),
@@ -28,7 +28,7 @@ KELAS_RX = [
     ("I A", r"\b(i|1)\s*-?\s*a\b"), ("I B", r"\b(i|1)\s*-?\s*b\b"),
     ("III", r"\b(iii|111|i1i|ii1|1ii|ill|lll|3)\b"), ("II", r"\b(ii|11|i1|1i|il|ll|2)\b"), ("I", r"\b(i|1|l)\b"),
     ("ICU/ICCU", r"\bicu\s*/\s*iccu\b"), ("NICU/PICU", r"\bnicu\s*/?\s*picu\b|\bpicu\s*/?\s*nicu\b"), ("ICCU", r"\biccu\b"), ("NICU", r"\bnicu\b"), ("PICU", r"\bpicu\b"),
-    ("ICU", r"\bicu\b"), ("HCU", r"\bhcu\b"), ("Isolasi", r"\bisolasi\b"), ("Rawat Jalan", r"rawat\s*jalan|\bpoli\w*"), ("IGD", r"\bigd\b|\bugd\b"),
+    ("ICU", r"\bicu\b"), ("HCU", r"\bhcu\b"), ("Isolasi", r"\bisolasi\b"), ("Rawat Jalan", r"rawat\s*jalan|\bpoli\w*|\brj\b|\brajal\b"), ("Rawat Inap", r"\bri\b|\branap\b|\brinap\b"), ("IGD", r"\bigd\b|\bugd\b"),
 ]
 KELAS_RX = [(a, re.compile(b, re.I)) for a, b in KELAS_RX]
 KELAS_KATA = re.compile(r"(?i)\b(kelas|kela8|klas|kls|kl|kelss|klab|ilab|mlas)\b")

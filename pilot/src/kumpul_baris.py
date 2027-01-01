@@ -71,7 +71,16 @@ def proses(a):
         _, G = GH.proses((nama, int(hal), d["rot"], d["miring"]))
         with open(gp, "w", encoding="utf-8") as h:
             json.dump(G, h)
-    H = BT.pilih(d, G)
+    # himpunan garis terpilih disimpan: penyusunan ulang berikutnya tidak perlu mencoba semuanya lagi (hapus folder "pilih"
+    # bila aturan skor tabel berubah)
+    pp = os.path.join(keluar, "pilih", g)
+    if os.path.exists(pp) and "kedua" not in d:
+        h_, v_ = json.load(open(pp, encoding="utf-8"))
+        H = ST.halaman({**d, "h": h_, "v": v_}, ST.kotak(d))
+    else:
+        H = BT.pilih(d, G)
+        with open(pp, "w", encoding="utf-8") as h:
+            json.dump(_rapi(H["garis"]), h)
     out = dict(file=nama, hal=int(hal), rot=d["rot"], miring=d["miring"], w=d["w"], t=d["t"], bagian=[])
     pakai = {}
 
@@ -116,6 +125,7 @@ def proses(a):
 def main(kerja, keluar, procs=4, awalan=None, baru_saja=False):
     os.makedirs(os.path.join(keluar, "garis"), exist_ok=True)
     os.makedirs(os.path.join(keluar, "baris"), exist_ok=True)
+    os.makedirs(os.path.join(keluar, "pilih"), exist_ok=True)
     job = [(kerja, keluar, g) for g in sorted(os.listdir(kerja)) if g.endswith(".json") and (not awalan or g.startswith(tuple(awalan.split(","))))]
     if baru_saja:                                       # lewati halaman yang sudah punya hasil
         job = [j for j in job if not os.path.exists(os.path.join(keluar, "baris", j[2]))]

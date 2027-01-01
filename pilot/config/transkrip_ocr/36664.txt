@@ -1,0 +1,188 @@
+dokumen lengkap
+# Perda Tanjung Jabung Timur No 15 Tahun 2002. Tarif tertulis di dalam Pasal 7 (halaman 4-10), dibaca langsung dari gambar.
+# "?" = nilai janggal dibanding kelas di sebelahnya, tetapi memang begitu tercetak di PDF.
+hal 4
+kategori RAWAT JALAN - Karcis
+judul Karcis Rawat Jalan
+kolom jumlah
+- Harian / Ulangan | 3.000
+- Dengan Rujukan | 4.000
+- Tanpa Rujukan | 5.000
+- UGD | 5.000
+kategori RAWAT JALAN - Surat Keterangan
+judul
+- Keterangan Sehat Untuk Pendidikan / Melamar kerja | 3.000
+- Keterangan Sakit | 2.000
+- Keterangan Kematian | 2.000
+- Keterangan Kelahiran | 2.000
+judul Pengujian Kesehatan terbatas
+- Pria | 160.000
+- Wanita | 180.000
+judul General Check Up
+- Pria | 355.000
+- Wanita | 375.000
+hal 5
+judul Visum Et Revertum
+- Visum Luar | 10.000
+- Visum Mayat | 50.000
+- Otopsi | 150.000
+kategori RAWAT JALAN - Poli Gigi
+judul
+- Pemeriksaan Gigi tanpa tindakan | 5.000
+judul Pencabutan Gigi
+- Ringan / Gigi susu | 8.000
+- Biasa / Gigi tetap | 10.000
+- Sulit / Gigi tetap | 15.000
+judul
+- Perawatan Syaraf Gigi | 10.000
+judul Tumpalan Gigi
+- Amalgam | 15.000
+- Silikat | 15.000
+- Glass Ionomer | 25.000
+judul
+- Pembersihan karang Gigi (per segmen) | 10.000
+- Alveolectomy, In. Abses | 20.000
+- Odontectomy | 50.000
+kategori RAWAT JALAN - Poli Bedah
+judul
+- Ganti Perban / Angkat Jahitan | 2.000
+judul Poli Bedah
+- Tindakan Ringan | 5.000
+- Tindakan Sedang | 20.000
+- Tindakan Berat | 30.000
+- Tindakan Khusus | 10.000
+kategori RAWAT JALAN - Poli KIA / KB
+judul
+- Pemasangan IUD / Implant | 56.000
+- Inspekulo | 16.000
+- Kontrol Post Operasi | 4.000
+hal 6
+kategori RAWAT INAP
+judul
+- Rawat Inap (per hari) @III | 10.000
+- Rawat Inap (per hari) @II | 15.000
+- Rawat Inap (per hari) @I | 25.000
+- Rawat Inap (per hari) @Utama | 60.000
+- Rawat Inap (per hari) @VIP | 100.000
+- Rawat Inap (per hari), Kamar Khusus / setara ICU @Kamar Khusus/ICU | 150.000
+kategori OPERASI
+- Operasi Besar @III | 750.000
+- Operasi Besar @II | 1.500.000
+- Operasi Besar @I | 1.800.000
+- Operasi Besar @Utama | 2.000.000
+- Operasi Besar @VIP | 2.250.000
+- Operasi Sedang @III | 500.000
+- Operasi Sedang @II | 1.000.000
+- Operasi Sedang @I | 1.250.000
+- Operasi Sedang @Utama | 1.350.000
+- Operasi Sedang @VIP | 1.500.000
+- Operasi Kecil | 200.000
+kategori RADIO DIAGNOSA / RONTGEN
+- Radio Diagnosa/Rontgen Sederhana (per film) @III | 30.000
+- Radio Diagnosa/Rontgen Sederhana (per film) @II | 35.000
+- Radio Diagnosa/Rontgen Sederhana (per film) @I | 40.000
+- Radio Diagnosa/Rontgen Sederhana (per film) @Utama | 45.000
+- Radio Diagnosa/Rontgen Sederhana (per film) @VIP | 50.000
+- Radio Diagnosa/Rontgen Sedang (per film) @III | 35.000
+- Radio Diagnosa/Rontgen Sedang (per film) @II | 40.000
+- Radio Diagnosa/Rontgen Sedang (per film) @I | 45.000
+hal 7
+- Radio Diagnosa/Rontgen Sedang (per film) @Utama | 50.000
+- Radio Diagnosa/Rontgen Sedang (per film) @VIP | 55.000
+- Radio Diagnosa/Rontgen Canggih (per film) @III | 40.000
+- Radio Diagnosa/Rontgen Canggih (per film) @II | 45.000
+- Radio Diagnosa/Rontgen Canggih (per film) @I | 50.000
+- Radio Diagnosa/Rontgen Canggih (per film) @Utama | 55.000
+- Radio Diagnosa/Rontgen Canggih (per film) @VIP | 60.000
+- Rontgen Gigi (per film) @III | 15.000
+- Rontgen Gigi (per film) @II | 20.000
+- Rontgen Gigi (per film) @I | 25.000
+- Rontgen Gigi (per film) @Utama | 30.000
+- Rontgen Gigi (per film) @VIP | 35.000
+- USG Tanpa Foto | 25.000
+- USG Dengan Foto | 50.000
+- EKG | 15.000
+kategori LABORATORIUM KLINIK
+- Laboratorium Sederhana: Darah (per item) | 3.000
+- Laboratorium Sederhana: Urine / Faeces (per item) | 4.000
+- Laboratorium Sedang (per item) | 17.500
+- Malaria / BTA / HB. Cyanmenth (per item) | 5.000
+- Gula darah cair / Test kehamilan (per item) | 10.000
+- Laboratorium Canggih (per item) | 35.000
+- Tranfusi Darah | 87.500
+kategori PERSALINAN
+- Persalinan Normal oleh Dokter Umum @III | 62.500
+- Persalinan Normal oleh Dokter Umum @II | 105.000
+- Persalinan Normal oleh Dokter Umum @I | 130.000
+hal 8
+- Persalinan Normal oleh Dokter Umum @Utama | 162.500
+- Persalinan Normal oleh Dokter Umum @VIP | 210.000
+- Persalinan Normal oleh Dokter Ahli @III | 92.500
+- Persalinan Normal oleh Dokter Ahli @II | 145.000
+- Persalinan Normal oleh Dokter Ahli @I | 181.250
+- Persalinan Normal oleh Dokter Ahli @Utama | 217.500
+- Persalinan Sulit oleh Dokter Umum @III | 105.000
+- Persalinan Sulit oleh Dokter Umum @II | 170.000
+- Persalinan Sulit oleh Dokter Umum @I | 212.500
+- Persalinan Sulit oleh Dokter Umum @Utama | 255.000
+- Persalinan Sulit oleh Dokter Umum @VIP | 340.000
+- Persalinan Sulit oleh Dokter Ahli @III | 165.000
+- Persalinan Sulit oleh Dokter Ahli @II | 270.000
+- Persalinan Sulit oleh Dokter Ahli @I | 337.250
+- Persalinan Sulit oleh Dokter Ahli @Utama | 405.500
+- Persalinan Sulit oleh Dokter Ahli @VIP | 540.000
+kategori PELAYANAN JENAZAH
+- Perawatan Jenazah | 30.000
+- Konservasi Jenazah (diluar bahan dan alat Konservasi) | 125.000
+kategori TINDAKAN ASUHAN KEPERAWATAN
+- Tindakan Asuhan Keperawatan @III | 5.000
+- Tindakan Asuhan Keperawatan @II | 7.500
+- Tindakan Asuhan Keperawatan @I | 10.000
+- Tindakan Asuhan Keperawatan @Utama | 12.500
+- Tindakan Asuhan Keperawatan @VIP | 15.000
+hal 9
+kategori TINDAKAN UNIT GAWAT DARURAT
+judul Tindakan Unit Gawat Darurat
+- Ringan | 7.500
+- Khusus Ringan | 20.500
+- Sedang | 15.000
+- Berat | 40.000
+- Khusus Berat | 75.000
+judul
+- Konsul Spesialis | 20.000
+kategori TINDAKAN PENYAKIT DALAM
+- Fungsi Therapiotik @III | 50.000
+- Fungsi Therapiotik @II | 75.000
+- Fungsi Therapiotik @I | 100.000
+- Fungsi Therapiotik @Utama | 5.000?
+- Fungsi Therapiotik @VIP | 150.000
+- Fungsi Diagnostik @III | 25.000
+- Fungsi Diagnostik @II | 37.500
+- Fungsi Diagnostik @I | 50.500
+- Fungsi Diagnostik @Utama | 62.500
+- Fungsi Diagnostik @VIP | 72.000
+kategori REHABILITASI MEDIS
+judul Rehabilitasi Medis
+- Sederhana | 10.000
+- Sedang | 15.000
+- Canggih | 25.000
+kategori PENGGUNAAN AMBULANCE
+judul Penggunaan Ambulance
+- Dalam Kota < 8 Km | 10.000
+- Luar Kota dalam Propinsi (pp), per km | 1.250
+- Luar Propinsi, per km | 1.750
+kategori PENGGUNAAN MOBIL JENAZAH
+judul Penggunaan Mobil Jenazah
+- Dalam Kota < 8 Km | 15.000
+- Ke Pemakaman dalam kota | 20.000
+- Luar kota dalam Propinsi, per km | 2.000
+hal 10
+kategori KONSULTASI GIZI
+judul
+- Konsultasi Gizi Rawat Jalan | 3.000
+- Konsultasi Gizi Rawat Inap | 20.000
+- Konsultasi Gizi Luar kota dalam Propinsi @III | 2.000
+- Konsultasi Gizi Luar kota dalam Propinsi @II | 3.000
+kategori OBAT, ALAT KESEHATAN DAN OKSIGEN
+- Pemakaian Oksigen (O2), 1 (satu) tabung besar | 75.000
+- Pemakaian Oksigen (O2), 1 (satu) tabung kecil | 40.000
