@@ -1,0 +1,992 @@
+# Perbup Bombana No 9 Tahun 2021. Scan 96 dpi; dibaca baris demi baris dari gambar. Kata yang kabur dipastikan dengan Perbup Bombana No 66 Tahun 2021
+# (perubahan kedua peraturan yang sama, daftar layanan dan urutannya sama). Harga dibaca dari scan 9/2021; "?" = digit tidak bisa dipastikan dari gambar.
+# Halaman 15 adalah salinan halaman 14.
+kolom jumlah
+hal 4
+kategori REKAM MEDIS
+judul
+- Loket Rawat Jalan dan IGD Baru | 20.000
+- Loket Rawat Jalan dan IGD Lama | 10.000
+- Loket Rawat Inap Baru Dan Lama | 25.000
+kategori PELAYANAN POLIKLINIK (RAWAT JALAN) - PEMERIKSAAN
+judul
+- Poli Spesialis | 60.000
+- Poli Antar Spesialis | 60.000
+- Poli dokter umum /Gigi | 50.000
+kategori POLI UMUM, BEDAH, OBGYN DAN INTERNA
+judul
+- Tindakan Suntik | 10.000
+judul Ganti Verban
+- Besar | 75.000
+- Sedang | 40.000
+- Kecil | 25.000
+judul Jahitan Luka
+- 1-5 Jahitan | 45.000
+- 6-10 Jahitan | 65.000
+- 11-20 Jahitan | 90.000
+- Penambahan jahitan | 5.000
+judul
+- Aff Hecting | 2.500
+- Rectal Toucher | 50.000
+- Pasang Kateter | 50.000
+- Pembongkaran Gips | 100.000
+- Tindakan Insisi Drainase | 150.000
+- Cirkumsisi | 300.000
+- Pemasangan Maag Slang | 50.000
+- Feeding NGT | 20.000
+kategori POLI INTERNA
+judul
+- ECG | 75.000
+- Nebulizer | 50.000
+- Rectal Toucher | 50.000
+kategori POLI OBGYN
+judul
+- ANC Bidan | 20.000
+- USG | 150.000?
+- USG Obstetrik | 150.000
+- Pemeriksaan Inspekulo | 30.000
+- Vaginal Toucher | 20.000
+- Pengambilan Papsmear | 115.000
+- Biopsi serviks | 100.000
+- Insersi IUD | 300.000
+- Ekstraksi IUD | 100.000
+- Insersi Implant | 150.000
+- Ekstraksi Implant | 100.000
+- Suntik KB | 20.000
+- Versi luar | 100.000
+- Amnioskopi | 120.000
+- Kolposkopi | 120.000?
+- Hidrotubasi | 240.000
+- Pasang pesarium | 50.000
+- pasang tampon | 50.000
+- pasang laminaria | 60.000
+- vaginal toilet | 50.000
+- dopler | 30.000
+kategori POLI GIGI - Pelayanan Tindakan Gigi dan Mulut
+judul
+judul Pencabutan
+- gigi susu | 50.000
+- gigi permanent | 100.000
+- gigi permanen dengan komplikasi | 600.000
+- operasi gigi terpendam/miring (odontektomi) | 600.000?
+judul Penambalan
+- Penambalan dengan amalgam/elemen | 75.000
+- Penambalan dengan Silicate/Fuji IX/elemen | 150.000
+judul Penambalan - Perawatan urat syaraf
+- Pulp cupping/elemen | 30.000
+- Mummifikasi/elemen | 30.000
+- Tambal light Curing | 250.000
+hal 5
+kategori POLI GIGI - Tindakan Operatif
+judul
+- Scalling / regio Rahang atas | 125.000
+- Scalling / regio Rahang bawah | 125.000
+- Operculectomy / gingivectomy | 150.000?
+- Alveolectomy / regio | 150.000
+- Incisi abses (drainage) | 50.000?
+- Eksisi abses | 100.000
+- Perawatan Kista (ekstirpasi) | 50.000?
+- Reposisi TMJ | 100.000
+- Perawatan Fraktur | 50.000
+- Tumpatan Glass Lonomer | 100.000
+- Tumpatan Komposit | 300.000
+kategori POLI GIGI - Endodontik
+judul
+- Perawatan Pulp Capping | 150.000
+judul Pulpektomi Gigi Anterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan Akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 120.000
+- Preparasi Saluran Akar (K-File) | 150.000
+- Preparasi Saluran Akar (Protaper FHU) | 275.000
+- Preparasi Saluran Akar (Protaper Rotary) | 275.000
+- Sterilisasi Saluran Akar | 75.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 150.000
+- Foto Periapikal, Trial Guttap Obturasi | 120.000
+kategori POLI GIGI - Tindakan Spesialis Konservasi Gigi
+judul
+- Tumpatan Glass Lonomer | 100.000
+- Tumpatan Komposit | 300.000
+- Penambahan pin dentin / buah | 500.000
+- Inlay / onlay logam preparasi dan percetakan | 500.000
+judul Inlay / onlay porselain
+- preparasi | 100.000
+- percetakan | 100.000
+judul
+- Veneer Direct | 300.000
+- Veneer Indirect Porcelain (preparasi dan percetakan) | 500.000
+- Veneer Indirect Porcelain (laboratorium) | 1.500.000
+judul Mahkota tuang penuh (preparasi dan percetakan)
+- Pengambilan Guttap | 50.000
+- Preparasi gigi | 50.000
+- Pencetakan | 100.000
+judul
+- Mahkota Akrilik (preparasi dan Percetakan) | 50.000
+- Mahkota All Porcelain (Preparasi dan Pencetakan) | 100.000
+- Mahkota All Porcelain (Laboratorium) | 500.000
+- Core Build- Up Glass ionomer | 75.000
+- Core Build-up Komposit | 120.000
+- Custom Post (2 Silver) | 200.000
+- Prefabricatd post logam / buah | 200.000
+- Fiber post /buah | 300.000
+- Bleaching eksternal RA +RB | 1.500.000
+- Bleaching Internal / Gigi | 1.500.000
+- Kontrol / Polishing | 100.000
+- Insersi restorasi indirect (inlay, onlay, MTP, PFM) bahan Glass Ionomer | 100.000
+- Insersi restorasi indirect (inlay, onlay, MTP, PFM) bahan Resin Cement | 100.000
+kategori POLI GIGI - ENDODONTIK
+judul
+- Perawatan Palp Capping | 150.000
+judul Pulpektomi Gigi Anterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan Akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 120.000
+- Preparasi Saluran Akar (K-File) | 150.000
+- Preparasi Saluran Akar (Protaper FHU) | 275.000
+- Preparasi Saluran Akar (Protaper Rotary) | 275.000
+- Sterilisasi Saluran Akar | 75.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 150.000
+- Foto Periapikal, Trial Guttap Obturasi | 120.000
+judul Pulpektomi Gigi Posterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 150.000
+- Preparasi Saluran Akar (K-File) | 250.000
+- Preparasi Saluran Akar (Protaper FHU) | 375.000
+- Preparasi Saluran Akar (Protaper Rotary) | 375.000
+- Sterilisasi Saluran Akar | 200.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 450.000
+- Foto Periapikal, Trial Guttap Obturasi | 150.000
+hal 6
+judul Perawatan Nekrosis Gigi Anterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 120.000
+- Preparasi Saluran Akar (K-File) | 150.000
+- Preparasi Saluran Akar (Protaper FHU) | 275.000
+- Preparasi Saluran Akar (Protaper Rotary) | 275.000
+- Sterilisasi Saluran Akar | 75.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 150.000
+- Foto Periapikal, Trial Guttap Obturasi | 120.000
+judul Perawatan Nekrosis Gigi Posterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 120.000
+- Preparasi Saluran Akar (K-File) | 150.000
+- Preparasi Saluran Akar (Protaper FHU) | 275.000
+- Preparasi Saluran Akar (Protaper Rotary) | 275.000
+- Sterilisasi Saluran Akar | 75.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 150.000
+- Foto Periapikal, Trial Guttap Obturasi | 120.000
+judul Perawatan Endo Ulang Gigi Anterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 120.000
+- Preparasi Saluran Akar (K-File) | 150.000
+- Preparasi Saluran Akar (Protaper FHU) | 275.000
+- Preparasi Saluran Akar (Protaper Rotary) | 275.000
+- Sterilisasi Saluran Akar | 75.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 150.000
+- Foto Periapikal, Trial Guttap Obturasi | 120.000
+judul Perawatan Endo Ulang Gigi Posterior
+- Foto Periapikal Diagnosa | 150.000
+- Pembukaan akses Pulpa | 150.000
+- Foto Periapikal Panjang Kerja | 150.000
+- Preparasi Saluran Akar (K-File) | 250.000
+- Preparasi Saluran Akar (Protaper FHU) | 375.000
+- Preparasi Saluran Akar (Protaper Rotary) | 375.000
+- Sterilisasi Saluran Akar | 200.000
+- Pengisian Saluran Akar / Obturasi persaluran akar | 450.000
+- Foto Periapikal, Trial Guttap Obturasi | 150.000
+- One Visit Endodontik Tunggal (Manual) | 500.000
+- One Visit Endodontik Tunggal (Rotary) | 500.000
+- One Visit Endodontik Jamak (Manual) | 750.000
+- One Visit Endodontik Jamak (Manual) | 1.000.000
+kategori POLI GIGI - ENDODONTIK BEDAH
+judul
+- Reseksi Apeks / gigi | 750.000
+- Hemiseksi / gigi | 600.000
+- Bikuspidisasi / gigi | 500.000
+- Pengeluaran Alat Patah | 400.000
+- Implant Endo | 15.000.000
+kategori POLI THT
+judul
+- Spuling Telinga | 30.000
+- Ekstraksi Korpus Alineum Telinga | 60.000
+- Ekstraksi Korpus Alineum Hidung | 60.000
+- Eksterpasi Jaringan Granulasi | 60.000
+- Tampon Telinga | 15.000
+- Ekstraksi Serumen | 30.000
+- Tes Garputala | 15.000
+- Tes Keseimbangan | 50.000
+- Ekstraksi Korpus Alineum Tenggorokan | 50.000
+- Tampon Belloq Hidung | 100.000
+- Pengobatan Epistaksis | 75.000
+- Kaustik | 25.000
+- Tampon Efedrin | 25.000
+- Tampon Boor Zalf Hidung | 100.000
+- Audiometri | 70.000
+kategori POLI ANAK
+judul
+- Imunisasi | 30.000
+- Perawatan tali pusat | 25.000
+- Nebulizer | 50.000
+- Pemberian Stesolid | 30.000
+- Tindik telinga | 50.000
+- Tuberculin test | 30.000
+- Skrining gizi | 20.000
+hal 7
+kategori POLI MATA - Pemeriksaan Elektromedik dan Diagnostik
+judul
+- Biometri | 80.000
+judul Funduscopy
+- Direct | 80.000
+- Indirect | 80.000
+judul
+- Genioscopy | 80.000
+- Ketinometry | 80.000
+- Keratometry | 80.000
+- Slit Lamp Examination | 60.000
+- Tonometry | 40.000
+judul USG Mata
+- Tanpa Gambar | 60.000
+- Gambar | 125.000
+judul
+- Refraktometri | 30.000
+judul Foto Fundus
+- Tanpa Gambar | 70.000
+- Gambar | 250.000
+judul
+- Schimer Test | 30.000
+- Visus / Refraksi dr.umum | 20.000
+- Visus / Refraksi dr.ahli | 40.000
+- Pemeriksaan Lapangan Pandang | 50.000
+- Perimetri | 80.000
+- Pemeriksaan Opthalmologis | 30.000
+kategori POLI MATA - Tindakan Medik
+judul
+- Epilepsi Buluh mata | 60.000
+- Ekstraksi Korpus Alineum | 250.000
+- Spooling Bola Mata | 60.000
+- Anel Test / Canaliculi Lacrimalis | 60.000
+- Sondage Canaliculi Lacrimalis | 60.000
+- Aff Hecting | 60.000
+- Infus Mannitol | 250.000
+- Ganti Verban | 30.000
+- Insis Calazion / Hordeulum | 350.000
+- Eksisi Granuloma | 350.000
+- Injeksi Retrobulbar | 250.000
+kategori POLI KULIT DAN KELAMIN
+judul
+- Pemeriksaan Fisik Vaginal tanpa spekulum | 20.000
+- Pemeriksaan Fisik Vaginal dengan spekulum | 25.000
+- Eksisi I (<2 cm) | 250.000
+- Eksisi II (2-5 cm) | 340.000
+- Eksisi III (lebih 5 cm) | 500.000
+- Insisi Abses | 150.000
+- Ekstirpasi Kecil | 340.000
+- Ekstirpasi Besar | 500.000
+- Elektrokauter Kecil | 140.000
+- Elektrokauter Sedang | 200.000
+- Elektrokauter Besar | 250.000
+- Ekstraksi Kuku | 190.000
+- Enukleasi Moloskum Sedikit (1-5 Lesi) | 140.000
+- Enukleasi Moloskum Sedang (5 - 10 Lesi) | 190.000
+- Enukleasi Moloskum Banyak (Lebih 10 lesi) | 250.000
+- Injeksi Keloid Sedikit | 50.000
+- Injeksi Keloid Banyak | 72.000
+- Injeksi Akne Sedikit | 72.000
+- Injeksi Akne Banyak | 150.000?
+- Biopsi jaringan | 120.000
+- Facial Biasa | 200.000
+- Peeling Kimiawi Superficial | 72.000
+- Peeling Kimiawi Dalam | 72.000
+- Punch Biopsi | 100.000
+- Elektrokauter Kondiloma Akuminata I | 140.000
+- Elektrokauter Kondiloma Akuminata II | 250.000
+- Elektrokauter Kondiloma Akuminata III | 340.000
+- Elektrokauter Veruka Vulgaris Sedikit | 140.000
+- Elektrokauter Veruka Vulgaris Banyak | 300.000
+- Enukleasi Milia Sedikit | 140.000
+- Enukleasi Milia Banyak | 300.000
+- Elektrokauter Syringoma Sedikit | 140.000
+- Elektrokauter Syringoma Banyak | 300.000
+- Pemeriksaan Kondiloma (Asam Asetat) | 72.000
+- Pemeriksaan Cairan Prostat (massage Prostat) | 72.000
+- Pemeriksaan Lampu Wood | 72.000
+- Bedah Skalpel I | 1.000.000
+- Bedah Skalpel II | 1.250.000
+- Bedah Skalpel III | 1.500.000
+- Eksisi Granuloma | 200.000
+- Eksisi Granuloma Pyogenikum | 250.000
+- Ekstirpasi Kista Sedikit | 140.000
+- Ekstirpasi Kista Sedang | 200.000
+- Ekstirpasi Kista Banyak | 250.000
+- Eksisi Xanthelasma (Kecil) | 730.000
+- Eksisi Xanthelasma (Sedang) | 1.000.000
+- Eksisi Xanthelasma (Besar) | 1.400.000
+- Perawatan Ulkus (1-5 Lesi) | 150.000
+- Perawatan Ulkus (lebih 5 lesi) | 200.000
+kategori POLI NEURO
+judul
+- Funduscopi | 80.000
+- EEG | 320.000
+- Assesment Nyeri | 50.000
+judul Tes fungsi kortikal
+hal 8
+- Pasien Lama | 125.000
+- Pasien Baru | 235.000
+judul
+- Injeksi lokal saraf | 95.000
+- Vaksinasi rabies | 50.000
+- MMSE | 20.000
+- Tes CDT | 15.000
+- Halminton Depresion Scale | 15.000
+- Assesmen Nyeri (Skor VAS) | 15.000
+- Fungsi luhur | 150.000
+- Pemeriksaan gait | 25.000
+- Halpike Manuver | 15.000
+- Epley/Brand Daroft | 15.000
+- Romberg/Tandem | 15.000
+- Neurorestorasi Vertigo | 60.000
+- Injeksi lokal | 60.000
+- Pemeriksaan Fisik Neurologi (pasien baru) | 25.000
+kategori POLI PARU
+judul
+- Sphirometri | 160.000
+- Terapi Inhalasi | 75.000
+- Uji Jalan 6 Menit | 35.000
+- USG Thorax | 150.000
+- Arus Puncak Aspirasi | 80.000
+kategori PELAYANAN KEGAWAT DARURATAN - Pemeriksaan
+judul Pemeriksaan
+- Dokter Umum/Gigi | 50.000
+- Dokter Spesialis | 60.000
+- Perawat/Bidan | 30.000?
+kategori PELAYANAN KEGAWAT DARURATAN - Tindakan
+judul
+- Vena seksi | 150.000?
+judul Pasang Infus
+- Dewasa | 45.000
+- Anak - Anak | 50.000
+- Bayi | 55.000
+judul Debridemen Luka
+- Debridemen Luka Kecil | 25.000
+- Debridemen Luka Sedang | 45.000
+- Debridemen Luka Besar | 65.000
+judul Jahitan Luka
+- 1- 5 Jahitan | 45.000
+- 6 -10 Jahitan | 65.000
+- 11-20 Jahitan | 90.000
+- Penambahan jahitan | 5.000
+judul
+- Maagh Spuling (Kumbah Lambung) | 75.000
+- Eksterpasi Corpus Alineum Mata | 60.000
+- Eksterpasi Corpus Alineum Telinga | 60.000
+- Resusitasi Cardiopulmonal (RJP) | 100.000
+- Suction ( Bersihkan Jalan Napas) | 25.000
+- O2 Perliter | 300
+- Pasang O2 | 300
+- Observasi IGD | 30.000
+- Pemberian Stesolid | 30.000
+- Nebuliser | 50.000
+- Pemasangan Tampon | 50.000
+- Visum Hidup | 100.000
+- Visum Mayat | 400.000
+- Eksterpasi Kuku | 75.000
+- Penanganan Fraktur Tertutup | 120.000
+- Penanganan Fraktur Terbuka | 150.000
+- Pemasangan Spalak | 140.000
+- Pemberian Dumn Rectal | 35.000?
+judul Cross Insisi
+- Cross insisi Kecil | 75.000
+- Cross Insisi Sedang | 100.000
+- Cross Insisi Besar | 150.000
+judul
+- Suposutoria | 30.000
+- Pemberian Obat pervaginam, Perektal | 20.000
+- Pemberian Obat Oral, Salep Mata, Tetes Telinga, Tetes Mata | 10.000
+- Pemberian Sitostatika | 100.000
+- Aff WSD | 50.000
+- Aff Magg Slang | 10.000
+- Pemberian Intake / Sonde | 15.000
+- Pemberian Nutrisi Parenteral | 25.000
+- Fototherapy | 100.000
+- GV Combutsio | 100.000
+- Ganti Colostomy | 50.000
+- Spooling Colostomy | 50.000
+- Pemeriksaan Inspekulo | 30.000
+- Maggcooling | 75.000
+- Oral Hygiene | 22.000
+- Defibrilasi (DC shock) | 150.000
+- Visum et Repertum Hidup | 100.000
+- Visum et Repertum Mati | 300.000
+hal 9
+kategori PELAYANAN RAWAT INAP
+judul
+- Tarif Kamar @VVIP | 350.000
+- Tarif Kamar @VIP | 250.000
+- Tarif Kamar @I | 180.000
+- Tarif Kamar @II | 130.000
+- Tarif Kamar @III | 80.000
+- Tarif Kamar @ICU/PICU/NICU | 200.000
+- Tarif Kamar @Isolasi | 150.000
+- Tarif Kamar @RPK/HCU | 150.000
+judul
+- Visite Dokter Umum @VVIP | 90.000
+- Visite Dokter Umum @VIP | 80.000
+- Visite Dokter Umum @I | 70.000
+- Visite Dokter Umum @II | 60.000
+- Visite Dokter Umum @III | 50.000
+- Visite Dokter Umum @ICU/PICU/NICU | 70.000
+- Visite Dokter Umum @Isolasi | 60.000
+- Visite Dokter Umum @RPK/HCU | 60.000
+judul
+- Visite Dokter Spesialis @VVIP | 110.000
+- Visite Dokter Spesialis @VIP | 100.000
+- Visite Dokter Spesialis @I | 90.000
+- Visite Dokter Spesialis @II | 80.000
+- Visite Dokter Spesialis @III | 70.000
+- Visite Dokter Spesialis @ICU/PICU/NICU | 90.000
+- Visite Dokter Spesialis @Isolasi | 75.000
+- Visite Dokter Spesialis @RPK/HCU | 75.000
+- Visite Dokter Spesialis @UGD | 35.000
+judul
+- Pelayanan Keperawatan/Kebidanan @VVIP | 50.000
+- Pelayanan Keperawatan/Kebidanan @VIP | 35.000
+- Pelayanan Keperawatan/Kebidanan @I | 25.000
+- Pelayanan Keperawatan/Kebidanan @II | 15.000
+- Pelayanan Keperawatan/Kebidanan @III | 10.000
+- Pelayanan Keperawatan/Kebidanan @ICU/PICU/NICU | 60.000
+- Pelayanan Keperawatan/Kebidanan @Isolasi | 60.000
+- Pelayanan Keperawatan/Kebidanan @RPK/HCU | 60.000
+kategori PELAYANAN MEDIK DAN TERAPI - Tindakan Medik Bedah Umum/Obgyn
+judul Tindakan Medik Bedah Umum/Obgyn
+- Operasi Kecil | 2.000.000
+- Operasi Sedang | 2.500.000
+- Operasi Besar | 4.250.000
+- Operasi Khusus | 4.650.000
+kategori PELAYANAN MEDIK DAN TERAPI - Tindakan Medis Khusus
+judul
+- Punctie Pleura | 300.000
+- Punktie Acites | 300.000
+- Punctie Lumbal | 300.000
+- Punctie Hati | 300.000
+- Pasang WSD | 300.000
+- Vasektomi | 1.200.000
+- Tubektomi | 1.500.000
+- Asplasi Sumsum Tulang | 500.000
+- Transfusi Tukar | 600.000
+- Biopsi Pleura | 300.000
+- Biopsi Jarum Halus | 250.000
+- Pig Tail | 650.000
+- Cabut Selang WSD/ Pig Tail | 100.000
+- Pleura Diasis | 300.000
+- Pleura Diasis Pneumothorax | 350.000
+- Irigasi Pleura | 350.000
+- TTNA (Trans Thoracal Needle Aspirasi) | 350.000
+- Bronkoskopi | 1.000.000
+- Bronkoskopi + Sikatan +Bilasan+ Biopsi | 890.000
+- Bronkoskopi dengan BAL | 890.000
+- Bronkoskopi + Estraksi Benda Asing | 1.300.000
+- Brokoskopi + Toilet | 890.000
+kategori PELAYANAN MEDIK DAN PERAWATAN RUANG BEDAH, INTERNA, ICU, SARAF, MATA DAN THT
+judul
+- Merawat colostomy | 50.000
+- Merawat luka gangren | 75.000
+- Merawat luka biasa | 30.000
+- Merawat luka dekubitus | 50.000
+- Perawatan dan Observasi WSD | 50.000
+- AFF WSD | 50.000
+- Pasang fiksasi jari | 25.000
+- Perawatan skin/Skeletal traksi | 100.000
+- Pasang infus | 40.000
+- Perawatan infus | 5.000
+- Melepas Infus | 10.000
+- Immobilisasi (spalk) | 45.000
+hal 10
+- Pasang kateter | 50.000
+- Perawatan Kateter | 15.000
+- Melepas Kateter | 25.000
+- Pasang skin traksi | 75.000
+- Melepas skin traksi | 50.000?
+- Fiksasi fraktur iga | 200.000
+- Klisma (Huknah) | 10.000
+- Perawatan tracheostomy | 450.000
+- Pasang rangsel perban | 40.000
+- Pasang NGT | 50.000
+- Perawatan NGT | 50.000
+- Melepas NGT | 50.000
+- Cabut Cystotomy | 75.000
+- Memasang Tampon | 20.000
+- Melepas Tampon | 20.000
+- Melakukan transfusi darah | 20.000
+- Penggunaan blood warmer | 25.000
+- Necrotomi | 100.000
+- Skin test | 10.000
+- Ekstraksi corpal pada mata | 250.000
+- Ekstraksi corpal pada THT | 250.000
+- Ekstraksi kuku | 150.000
+- Spooling telinga | 35.000
+- Irigasi mata | 45.000
+- Perawatan luka bakar minor <5% | 100.000
+- Perawatan luka bakar moderat 15% - 25% | 150.000
+- Perawatan luka bakar mayor >25% | 200.000
+- Rawat luka abrasi | 20.000
+- Injeksi IV/IM/SC/IC | 10.000
+- Balance cairan | 25.000
+- Reposisi reduksi sendi dengan GA | 250.000
+- Reposisi reduksi sendi tanpa GA | 150.000
+- Penggunaan matras angin | 10.000
+- AFF Drain | 50.000
+- Perawatan Drain | 40.000
+- Blanket warmer | 30.000
+- Pemasangan epidural | 250.000
+- AFF Epidural | 50.000
+- Pemberian obat supp | 10.000
+- Nebulizer | 50.000
+- Syringe pump | 75.000
+- Infus Pump | 75.000
+judul Pengambilan darah vena
+- Bayi | 40.000?
+- Anak | 30.000
+- Dewasa | 20.000?
+judul
+- Pengambilan darah arteri | 100.000
+- Pemasangan monitor | 25.000
+- AFF Monitor | 10.000
+- Pengambilan benda asing pada telinga dan hidung | 50.000?
+- Pengambilan benda asing pada tenggorokan | 50.000
+- Defibrilasi / Kardioversi (DC Shock) | 150.000
+- RJP ( Resusitasi Jantung Paru) | 100.000
+- Pemasangan CVP | 450.000
+- Perawatan dan observasi CVP | 50.000
+- Slem/Pneumosection | 300.000
+- Pemberian nutrisi via NGT | 15.000
+- Memandikan / washlap | 50.000
+- Oral hygiene | 25.000
+- Pemasangan ventilator | 450.000
+- Perawatan ventilator | 100.000
+- Observasi penggunaan obat-obat khusus (Dopamin, Insulin drip, dan lain-lain) | 100.000?
+- Injeksi obat khusus | 25.000
+- Suction | 25.000
+- Asuhan Keperawatan | 20.000
+- Observasi tanda-tanda vital | 15.000
+- Intubasi | 150.000
+- Ekstubasi | 100.000
+- Fungsi Lumbal | 200.000
+- Tes Perspirasi | 190.000
+- Scherent | 30.000
+- Klisma /lavamen tinggi | 50.000
+- Lavamen Rendah | 40.000
+- Pemberian sltostatika | 100.000
+- Aspirasi Tiroid | 250.000
+kategori PELAYANAN MEDIK DAN PERAWATAN RUANG BAYI DAN ANAK
+judul
+- Observasi pemberian resusitasi bayi baru lahir | 150.000
+- Fototherapi | 190.000
+- RJP Anak/Bayi | 100.000?
+- Memandikan bayi | 20.000
+- Pemasangan CPAP | 200.000
+- Perawatan CPAP | 150.000
+- Incubator tranport | 75.000
+- Perawatan tali pusat | 20.000?
+- Perawatan Incubator | 100.000
+- Perawatan infant warmer | 65.000?
+- Pemasangan NGT/OGT | 50.000
+- Pembuatan dan observasi pembuatan susu | 10.000
+- Massage bayi | 50.000
+- Perawatan BBL (Bayi baru Lahir) | 65.000
+- Perawatan Metode Kangguru | 50.000
+hal 11
+- Kateterisasi Tali Pusat | 100.000
+- IMD (Inisiasi Menyusui Dini) | 75.000
+- Manajemen Laktasi | 30.000
+kategori PELAYANAN MEDIK DAN PERAWATAN RUANG KEBIDANAN DAN GYNECOLOGI
+judul
+- Pasang IUD | 200.000
+- Ekstraksi IUD | 100.000
+- Ekstraksi IUD dengan komplikasi | 300.000
+- Pasang Implant | 150.000
+- Aff Implant | 100.000
+- Kolposkopi | 120.000
+- Kardiotokografi | 125.000
+- Biopsi | 100.000
+- Papsmear | 115.000
+- Persalinan normal | 600.000
+- Persalinan patologis | 900.000
+- Persalinan dengan penyulit khusus | 1.000.000
+- Induksi/Akselerasi persalinan | 100.000
+- Versi dalam | 100.000
+- Manual Plasenta | 250.000
+- Kuret retensi plasenta | 500.000
+- Kuret abortus spontan | 500.000
+- Kuret abortus dengan komplikasi | 700.000
+- Kuret Molahidatidosa | 700.000
+- Kuretase pasca persalinan | 700.000
+- Embriotomi | 500.000
+- Episiotomi/Episiorafi | 60.000
+- Kompresi bimanual interna/Eksterna | 190.000
+- Senam Nifas (Fisioterapi) | 20.000
+- Jahitan ruptur perineum grade 3-4 post | 750.000
+- Jahitan ruptur perineum grade 1 dan Grade 2 | 385.000
+- Ekstraksi corpus alineum vagina | 130.000
+- dye test (tes fistel) | 100.000
+- Tampon intrauteri | 100.000
+- Aspirasi/Punctie dengan tuntunan USG | 250.000
+- Kuldonsintesis | 85.000
+- Perawatan payudara | 20.000
+- Monitor persalinan dengan KTG | 125.000?
+- Asuhan Kebidanan | 20.000?
+- Vulva hygiene | 15.000
+- Suntik KB | 20.000
+- USG oleh SpOG | 150.000
+- Kontrol IUD | 75.000
+- Kauterisasi serviks | 225.000
+- Iva test | 375.000
+- Vaginal packing | 1.125.000
+- himen imperforata ; eksisi/kali | 315.000
+- In Spekulo | 50.000
+- Observasi pre operasi | 75.000
+- Pemeriksaan Obstetri | 225.000
+- Gemeli : Partus spontan | 1.125.000
+- Penjahitan ruptur porsio | 130.000
+- Perawatan luka post SC | 50.000
+- Observasi DJJ | 25.000
+- KJDR Kraniokasi | 525.000
+- KJDR Eviserasi | 450.000
+- KJDR Letak lintang decapitasi | 750.000
+- Observasi kala I | 250.000
+- Observasi kehamilan / 4 jam | 150.000
+- Letak sunsang versi ekstraksi | 750.000
+- drips oksitosin kala III dan prekuretase | 150.000
+- eksplorasi | 150.000
+- bladder training | 150.000
+- pemasangan IUD pasca plasenta | 125.000
+- pemasangan cincin prolaps (pisarium) | 150.000
+- wound dehiscens | 600.000
+- Pasang Mayo | 50.000
+- burst abdomen ; jahit situasi | 400.000
+- Memasukkan obat pervaginam / perrectal | 20.000
+kategori PELAYANAN BEDAH SEHARI
+judul
+- Pelayanan Bedah Sehari (One Day Surgery = ODS) | 350.000?
+kategori RADIOLOGI (FOTO RONTGEN) POLOS
+judul
+- Foto kepala /Lat | 150.000
+- Foto Cervical AP/Lat | 150.000
+- Foto Mandibula AP/Lat | 150.000
+- Foto Sinus paranasalis | 150.000
+- Foto Mastoid AP/Lat | 150.000
+- Foto Thorax | 150.000
+- Foto Thoracolumbal AP/Lat | 150.000
+- Lumbosacra Ap/Lat | 150.000
+- Foto Abdomen | 150.000
+- Foto Abdomen 3 posisi | 275.000
+- Foto Pelvis | 150.000
+hal 12
+- Foto Clavicula | 150.000
+- Foto Scapula | 150.000
+- Foto Shoulder joint | 150.000
+- Foto Humerus AP/Lat | 150.000
+- Foto Elbow joint AP/Lat | 150.000
+- Foto Antebrachii AP/Lat | 150.000
+- Foto Wrist joint AP/Lat | 150.000
+- Foto Manus AP/Lat | 150.000
+- Foto Femur AP/Lat | 150.000
+- Foto Knee Joint AP/Lat | 150.000
+- Foto Patella AP/Lat | 150.000
+- Foto Crusis AP/Lat | 150.000
+- Foto Ankle joint AP/Lat | 150.000
+- Foto Pedis AP/Lat | 150.000
+- Foto Gigi | 150.000
+- Foto Panoramik | 150.000
+kategori RADIOLOGI (FOTO RONTGEN) MEDIA KONTRAS
+judul
+- Fistolografi | 270.000
+- Cystografi | 295.000
+- Urethrografi | 295.000
+- Urethrocystografi | 460.000
+- Intravenousphyelografi (IVP) | 500.000
+- Colon in loop | 450.000
+- Oesofagografi | 210.000
+- Oesofagogaster Maag Duodenografi (OMD/OGD) | 530.000?
+- Histerosalfongografi (HSG) | 370.000
+- Lapografi | 550.000?
+kategori PEMERIKSAAN RADIOLOGI ELECTROMEDIK
+judul
+- USG Whale Abdomen | 200.000
+- USG Upper Abdomen | 150.000
+- USG Lower Abdomen | 150.000
+- USG Obgyn | 150.000
+judul USG Khusus
+- Musculo Sceletal | 150.000
+- Mammae | 150.000
+- Tyroid | 150.000
+- Testis | 150.000
+- Guilding USG | 150.000
+judul
+- Doppler USG | 210.000
+- Usg kepala | 150.000
+- Usg transvaginal | 150.000
+kategori LABORATORIUM - Hematologi
+judul
+- Darah Rutin | 120.000
+- Hitung jenis leukosit | 60.000
+- IT Ratio | 60.000
+- Apusan Darah Tepi (ADT) | 160.000
+- Laju Endap Darah (LED) | 45.000
+- Waktu bekuan | 25.000
+- Waktu perdarahan | 25.000
+- Protrombin time (PT) | 110.000
+- Active Partial Thromboplastin test | 110.000
+- Golongan Darah | 25.000
+- Retikulosit | 35.000?
+kategori LABORATORIUM - Urinalisis
+judul
+- Urine rutin | 35.000?
+- Sedimen urine | 25.000?
+- Plano Test | 25.000
+- Albumin / Protein (Esbach) | 25.000
+kategori LABORATORIUM - Kimia Darah
+judul
+- Gula Darah Sewaktu | 35.000?
+- Gula Darah Puasa | 35.000
+- Gula Darah 2 Jam PP | 35.000
+- Toleransi Glukosa | 90.000
+- Ureum | 40.000
+- Creatinin | 50.000
+- Creatinin Clearence | 50.000
+- Bilirubin Total | 40.000
+- Bilirubin direk/indirek | 40.000
+- Total Protein | 40.000
+- Albumin | 40.000
+- Globulin | 40.000
+- SGOT | 40.000
+- SGOPT | 40.000
+- Alkali Fosfatase | 50.000
+- Gamma GT | 50.000
+- Kolesterol Total | 50.000
+- Trigliserida | 50.000
+- HDL | 70.000
+- LDL | 70.000
+- Asam Urat | 45.000
+- Elektrolit (Na, K, Cl) | 400.000
+- Analisis Gas Darah | 450.000
+- CK | 100.000
+- CKMB | 150.000
+hal 13
+kategori LABORATORIUM - Imunoserologi
+judul
+- HBsAg | 50.000
+- Anti HBs | 100.000
+- Anti HCV | 100.000
+- Hbe Ag | 190.000
+- WIDAL | 70.000
+- Anti Syphilis | 150.000
+- Dengue IgG/IgM | 300.000
+- Dengue NS1 | 300.000
+- Malaria (Rapid) | 170.000
+- Tubex TF | 230.000
+- FT4 | 350.000
+- FT3 | 350.000
+- TsHs | 245.000
+- TSH | 150.000
+- HIV | 200.000
+kategori LABORATORIUM - Cairan Tubuh
+judul
+- Analisis sperma | 200.000
+- Cairan Otak | 150.000
+- Cairan Sendi | 117.000
+- Cairan Pleura | 200.000
+- Cairan Asites | 185.000
+kategori LABORATORIUM - Narkoba
+judul
+- Narkoba 5 parameter | 200.000?
+- Narkoba 6 parameter | 265.000?
+kategori LABORATORIUM - Mikrobiologi dan Parasitologi
+judul
+- DDR | 50.000
+- KOH Jamur | 50.000
+- Pewarnaan gram | 50.000
+- BTA persatu kali pemeriksaan | 30.000?
+- Feces Rutin | 50.000
+kategori LABORATORIUM - Flebotomi
+judul
+- Flebotomi Bayi | 40.000
+- Flebotomi Anak | 30.000?
+- Flebotomi Dewasa | 20.000?
+- Flebcp | 100.000?
+kategori LABORATORIUM - Rapid Tes
+judul
+- Rapid Tes Antibody | 150.000
+- Rapid Tes Antigen | 275.000?
+kategori LABORATORIUM - RT-PCR dan Swab
+judul
+- Real Time Polymerase Chain Reaction (RT-PCR) dan Swab | 900.000?
+kategori PELAYANAN GIZI
+judul
+- Konsultasi Gizi | 10.000?
+- Visite Gizi | 5.000
+judul
+- Gizi @VVIP | 125.000
+- Gizi @VIP | 75.000?
+- Gizi @I | 50.000?
+- Gizi @II | 40.000?
+- Gizi @III | 30.000?
+- Gizi @ICU/PICU/NICU | 50.000
+- Gizi @Isolasi | 30.000
+- Gizi @RPK/HCU | 50.000
+judul
+- Snack @VVIP | 15.000
+- Snack @VIP | 15.000
+- Snack @I | 10.000
+- Snack @II | 10.000
+- Snack @III | 5.000
+- Susu | 21.000
+- Bubur saring | 10.000
+- pengaturan diet | 35.000
+kategori PELAYANAN REHABILITASI MEDIK - Fisioterapi
+judul
+- Konsultasi Fisioterapi | 10.000
+judul Tindakan Ringan
+- Traksi | 60.000
+- Short Wave Diathermy (SWD) | 60.000
+judul Tindakan Sedang
+- Ultra Sound (US) | 50.000
+- Infra Red Rays(IRR) | 50.000
+- Infraphill | 50.000
+- Interferensi | 60.000
+- Stimulasi Elektrik (Tens Faradik Galfanik) | 50.000
+- Parafine Bath | 30.000
+- Treadmill | 25.000
+judul Tindakan Berat
+- Program Latihan Khusus (Rehabilitasi Pasca Stroke) | 70.000
+- Kelumpuhan Anak | 50.000
+- Manual Therapi dan Mobilisasi sendi | 60.000
+hal 14
+kategori PELAYANAN REHABILITASI MEDIK - Penggunaan Alat Bantu
+judul Penggunaan Alat Bantu
+- Walker | 30.000
+- Wheel Chair | 30.000
+- Tripod | 30.000
+- Pararel bar | 30.000
+- Static Bycicle | 30.000
+- Handy Spirometer | 30.000
+- Aerosol terapi | 30.000
+- Nmes | 50.000
+- Laser | 60.000
+- Tapping | 50.000
+kategori PELAYANAN FARMASI
+judul
+judul Jasa Apotik
+- Obat Jadi (per resep) | 1.500
+- Obat Racikan (per bungkus) | 500
+- Obat Racikan (per kapsul) | 750
+- Obat Racikan (per pot) | 5.000
+judul
+- Visite Farmasi | 15.000
+kategori PELAYANAN BANK DARAH (BDRS)
+judul
+- Donor Darah Perkantong | 450.000
+- Crosmach | 100.000
+kategori PELAYANAN PEMULASARAN JENAZAH
+judul
+- Perawatan Jenazah( Mandi + Kain Kafan) | 700.000
+- Pengawetan/Suntikan Formalin | 600.000
+- Penyimpanan jenazah tanpa pendingin | 50.000
+- Penyimpanan jenazah dengan pendingin | 100.000
+kategori PELAYANAN KESEHATAN LAIN
+judul
+- Surat keterangan kematian | 10.000
+- Surat Keterangan Berbadan Sehat | 50.000
+- Surat Keterangan Lahir | 10.000
+- Surat Keterangan Visum et repertum hidup | 40.000
+- Surat Keterangan Visum et repertum mati | 50.000
+- Surat Keterangan Telah Melakukan Penelitian | 15.000
+- Pengesahan | 1.000
+kategori PEMANFAATAN SARANA/PRASARANA
+judul
+- Praktek Klinik Mahasiswa/PKL Mahasiswa | 15.000
+- Praktek Klinik siswa SMK | 5.000
+- Study Banding/Konsultasi | 150.000
+- Pengambilan Data Awal Penelitian | 100.000
+- ID Card | 25.000
+kategori INSTALASI PELAYANAN OKSIGEN
+judul
+- Tabung Besar 2000 Liter | 210.000
+- Tabung kecil 1000 Liter | 110.000
+kategori PELAYANAN LAUNDRY
+judul
+- Pakaian Bayi dan Anak | 2.000
+- Pakaian Dewasa | 3.000
+- Sarung | 5.000
+- Selimut | 10.000
+hal 16
+kategori PELAYANAN AMBULANCE RUJUKAN PASIEN DAN AMBULANCE JENAZAH
+kolom sarana|bbm|jasa pelayanan supir|jasa pelayanan perawat|jumlah
+judul Ambulance Rujukan Pasien/Jenazah - Dalam Daerah, mobil toyota Hiace 2700 cc dan Innova 2500 cc
+- Konawe selatan | 200.000 | 250.000 | 150.000 | 150.000 | 750.000
+- Kendari | 500.000 | 500.000 | 400.000 | 400.000 | 1.800.000
+- Kolaka | 500.000 | 600.000 | 400.000 | 400.000 | 1.300.000
+- Konawe | 550.000 | 600.000 | 450.000 | 450.000 | 2.050.000
+judul Ambulance Rujukan Pasien/Jenazah - Dalam Daerah, susuki Apv 1.300 cc
+- Konawe selatan | 150.000 | 150.000 | 150.000 | 150.000 | 600.000?
+- Kendari | 400.000 | 300.000 | 400.000 | 400.000 | 1.500.000
+- Kolaka | 400.000 | 400.000 | 400.000 | 400.000 | 1.200.000
+- Konawe | 450.000 | 400.000 | 450.000 | 450.000 | 1.350.000
+judul Ambulance Rujukan Pasien/Jenazah - Luar Daerah, mobil toyota Hiace 2700 cc dan Innova 2500 cc
+- Makassar termasuk tiket kapal (Sewa Kapal Rp. 4.000.000/PP) | 2.000.000 | 2.000.000 | 1.000.000 | 1.000.000 | 10.000.000
+judul Ambulance Rujukan Pasien/Jenazah - Luar Daerah, susuki Apv 1.300 cc
+- Makassar termasuk tiket kapal (Sewa Kapal Rp. 4.000.000/PP) | 1.500.000 | 1.500.000 | 1.000.000 | 1.000.000 | 9.000.000
+kategori PELAYANAN TARIF AMBULANCE MENGANTAR PASIEN
+kolom sarana|bbm|jasa pelayanan supir|jumlah
+judul Ambulance Mengantar Pasien, Dalam Daerah, mobil toyota Hiace 2700 cc dan Innova 2.500 cc
+- Rumbia | 50.000 | 50.000 | 50.000 | 150.000?
+- Rumbia Tengah | 50.000 | 50.000 | 50.000 | 150.000
+- Mata Oleo | 120.000 | 200.000 | 100.000 | 420.000
+- Rarowatu utara | 100.000 | 100.000 | 100.000 | 300.000
+- Lantari jaya | 100.000 | 100.000 | 100.000 | 200.000
+- Rarowatu | 100.000 | 100.000 | 100.000 | 300.000
+- Poleang Utara | 125.000 | 150.000 | 100.000 | 375.000
+- Poleang Timur | 125.000 | 200.000 | 200.000 | 525.000
+- Tontonunu | 125.000 | 200.000 | 200.000 | 525.000
+- Poleang Tenggara | 125.000 | 200.000 | 220.000 | 545.000
+- Poleang selatan | 125.000 | 200.000 | 220.000 | 545.000
+- Poleang tengah | 125.000 | 200.000 | 220.000 | 345.000
+- Poleang | 125.000 | 250.000 | 250.000 | 625.000
+- Poleang Barat | 125.000 | 300.000 | 270.000 | 695.000
+- Matausu | 250.000 | 400.000 | 300.000 | 950.000
+- Konawe selatan | 200.000 | 250.000 | 300.000 | 750.000
+- Kendari | 500.000 | 500.000 | 800.000 | 1.800.000
+- Kolaka | 500.000 | 600.000 | 800.000 | 1.300.000
+- Konawe | 550.000 | 600.000 | 800.000 | 1.950.000
+- Kolaka Timur | 400.000 | 400.000 | 800.000 | 1.200.000
+- Kolaka Utara | 600.000 | 1.200.000 | 1.000.000 | 1.600.000
+judul Ambulance Mengantar Pasien, Dalam Daerah, susuki Apv 1.300 cc
+- Rumbia | 50.000 | 50.000 | 50.000 | 150.000
+- Rumbia Tengah | 50.000 | 50.000 | 50.000 | 150.000
+- Mata Oleo | 100.000 | 150.000 | 100.000 | 350.000
+- Rarowatu utara | 75.000 | 50.000 | 100.000 | 225.000
+- Lantari jaya | 75.000 | 100.000 | 100.000 | 275.000
+- Rarowatu | 75.000 | 75.000 | 100.000 | 250.000
+- Poleang Utara | 100.000 | 100.000 | 100.000 | 300.000
+- Poleang Timur | 100.000 | 150.000 | 200.000 | 450.000
+- Tontonunu | 100.000 | 150.000 | 200.000 | 450.000
+- Poleang Tenggara | 100.000 | 150.000 | 220.000 | 470.000
+- Poleang selatan | 100.000 | 150.000 | 220.000 | 470.000
+- Poleang tengah | 100.000 | 175.000 | 220.000 | 495.000
+- Poleang | 100.000 | 200.000 | 250.000 | 550.000
+- Poleang Barat | 100.000 | 250.000 | 270.000 | 620.000
+- Matausu | 150.000 | 300.000 | 300.000 | 750.000
+- Konawe selatan | 175.000 | 150.000 | 300.000 | 475.000
+- Kendari | 400.000 | 300.000 | 800.000 | 1.500.000?
+- Kolaka | 400.000 | 400.000 | 800.000 | 1.200.000
+- Konawe | 400.000 | 400.000 | 800.000 | 1.200.000
+- Kolaka Timur | 300.000 | 300.000 | 800.000 | 1.400.000
+- Kolaka Utara | 400.000 | 800.000 | 1.000.000 | 2.200.000
+kategori PELAYANAN AMBULANCE JENAZAH
+judul
+kolom jumlah
+- Penggunaan Ambulance Jenazah per kilometer, dalam wilayah kabupaten Bombana | 10.000
+- Penggunaan Ambulance Jenazah per kilometer, wilayah luar kabupaten Bombana (dua petugas rumah sakit) | 15.000

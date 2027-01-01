@@ -1,0 +1,471 @@
+# Perda Kabupaten Banyumas No 2 Tahun 2006, dibaca langsung dari gambar halaman 24-28 (satu halaman PDF = dua halaman buku).
+# Halaman 11-12 berisi unit cost (dasar perhitungan), bukan tarif, jadi tidak disalin.
+# '~' = digit tidak pasti dari gambar (5/6 mirip), nilainya dipastikan lewat penjumlahan.
+hal 24
+kategori TARIF RAWAT JALAN
+judul Karcis Harian Poliklinik
+kolom jasa sarana|jasa pelayanan|jumlah
+- Rawat Jalan Tk. I | 4.000 | 4.000 | 8.000
+- Rawat Jalan Tk. II | 4.000 | 5.500 | 9.500
+judul Karcis Harian Instalasi Rawat Darurat
+- Rawat Jalan Tk. I | 10.000 | 5.000 | 15.000
+judul Karcis Poliklinik VIP
+- Rawat Jalan Tk. I | 4.000 | 17.500 | 21.500
+kategori TARIF RAWAT INAP (PERHARI)
+judul
+kelas III|II B|II A|I B|I A|VIP
+= Rawat Inap (per hari) Dokter Umum
+akomodasi | 14.875 | 16.625 | 17.500 | 52.500 | 70.000 | 87.500
+visite | 5.950 | 6.650 | 7.000 | 21.000 | 28.000 | 35.000
+asuhan keperawatan | 2.975 | 3.325 | 3.500 | 10.500 | 14.000 | 17.500
+jumlah | 23.800 | 26.600 | 28.000 | 84.000 | 112.000 | 140.000
+= Rawat Inap (per hari) Dokter Spesialis
+akomodasi | 14.875 | 16.625 | 17.500 | 52.500 | 70.000 | 87.500
+visite | 8.925 | 9.975 | 10.500 | 31.500 | 42.000 | 52.500
+asuhan keperawatan | 4.465 | 4.990 | 5.250 | 15.750 | 21.000 | 26.250
+jumlah | 28.265 | 31.590 | 33.250 | 99.750 | 133.000 | 166.250
+kategori TARIF RAWAT INTENSIF
+kolom jasa sarana|jasa pelayanan|jumlah
+- Rawat Intensif @II A | 76.000 | 19.000 | 95.000
+kategori TARIF RAWAT JENAZAH (PERHARI)
+- Perawatan Jenazah | 15.000 | 45.000 | ~60.000
+- Penyimpanan Mayat | 15.000 | 35.000 | 50.000
+- Konservasi Mayat | 15.000 | 75.000 | 90.000
+- Bedah Mayat | 15.000 | 150.000 | 165.000
+kategori PEMERIKSAAN LABORATORIUM KLINIK
+judul Pemeriksaan Laboratorium Klinik
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 3.500 | 3.500 | 3.500 | 3.500 | 3.500 | 3.500
+jasa pelayanan | 2.800 | 3.150 | 3.500 | 7.000 | 10.500 | 17.500
+jumlah | 6.300 | 6.650 | 7.000 | 10.500 | 14.000 | 21.000
+= Sedang
+jasa sarana | 7.500 | 7.500 | 7.500 | 7.500 | 7.500 | 7.500
+jasa pelayanan | 6.000 | 6.750 | 7.500 | 15.000 | 22.500 | 37.500
+jumlah | 13.500 | 14.250 | 15.000 | 22.500 | 30.000 | 45.000
+= Canggih
+jasa sarana | 16.000 | 16.000 | 16.000 | 16.000 | 16.000 | 16.000
+jasa pelayanan | 12.800 | 14.400 | 16.000 | 32.000 | 48.000 | 80.000
+jumlah | 28.800 | 30.400 | 32.000 | 48.000 | 64.000 | 96.000
+kategori PEMERIKSAAN LABORATORIUM PATOLOGI ANATOMI
+judul Pemeriksaan Laboratorium Patologi Anatomi
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 10.000 | 10.000 | 10.000 | 10.000 | 10.000 | 10.000
+jasa pelayanan | 8.000 | 9.000 | 10.000 | 20.000 | 30.000 | 50.000
+jumlah | 18.000 | 19.000 | 20.000 | 30.000 | 40.000 | 60.000
+= Sedang
+jasa sarana | 15.000 | 15.000 | 15.000 | 15.000 | 15.000 | 15.000
+jasa pelayanan | 12.000 | 13.500 | 15.000 | 30.000 | 45.000 | 75.000
+jumlah | 27.000 | 28.500 | 30.000 | 45.000 | 60.000 | 90.000
+= Canggih
+jasa sarana | 30.000 | 30.000 | 30.000 | 30.000 | 30.000 | 30.000
+jasa pelayanan | 24.000 | 27.000 | 30.000 | 60.000 | 90.000 | 150.000
+jumlah | 54.000 | 57.000 | 60.000 | 90.000 | 120.000 | 180.000
+hal 25
+kategori PEMERIKSAAN LABORATORIUM MIKROBIOLOGI KLINIK
+judul Pemeriksaan Laboratorium Mikrobiologi Klinik
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 3.500 | 3.500 | 3.500 | 3.500 | 3.500 | 3.500
+jasa pelayanan | 2.800 | 3.150 | 3.500 | 7.000 | 10.500 | 17.500
+jumlah | 6.300 | 6.650 | 7.000 | 10.500 | 14.000 | 21.000
+= Sedang
+jasa sarana | 7.500 | 7.500 | 7.500 | 7.500 | 7.500 | 7.500
+jasa pelayanan | 6.000 | 6.750 | 7.500 | 15.000 | 22.500 | 37.500
+jumlah | 13.500 | 14.250 | 15.000 | 22.500 | 30.000 | 45.000
+= Canggih
+jasa sarana | 16.000 | 16.000 | 16.000 | 16.000 | 16.000 | 16.000
+jasa pelayanan | 12.800 | 14.400 | 16.000 | 32.000 | 48.000 | 80.000
+jumlah | 28.800 | 30.400 | 32.000 | 48.000 | 64.000 | 96.000
+kategori RADIO DIAGNOSTIK
+judul Radio Diagnostik
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 10.000 | 10.000 | 10.000 | 10.000 | 10.000 | 10.000
+jasa pelayanan | 8.000 | 9.000 | 10.000 | 20.000 | 30.000 | 50.000
+jumlah | 18.000 | 19.000 | 20.000 | 30.000 | 40.000 | 60.000
+= Sedang
+jasa sarana | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 | 20.000
+jasa pelayanan | 16.000 | 18.000 | 20.000 | 40.000 | 60.000 | 100.000
+jumlah | 36.000 | 38.000 | 40.000 | 60.000 | 80.000 | 120.000
+= Canggih
+jasa sarana | 35.000 | 35.000 | 35.000 | 35.000 | 35.000 | 35.000
+jasa pelayanan | 28.000 | 31.500 | 35.000 | 70.000 | 105.000 | 175.000
+jumlah | 63.000 | 66.500 | 70.000 | 105.000 | 140.000 | 210.000
+# tabel berikut menempel di bawah tabel Radio Diagnostik tanpa judul sendiri di PDF, jadi dianggap bagiannya dan ditandai meragukan
+judul Radio Diagnostik (tabel kedua tanpa judul di PDF)
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 3.500 | 3.500 | 3.500 | 3.500 | 3.500 | 3.500
+jasa pelayanan | 2.800 | 3.150 | 3.500 | 7.000 | 10.500 | 17.500
+jumlah | 6.300? | 6.650? | 7.000? | 10.500? | 14.000? | 21.000?
+= Sedang
+jasa sarana | 25.000 | 25.000 | 25.000 | 25.000 | 25.000 | 25.000
+jasa pelayanan | 20.000 | 22.500 | 25.000 | 50.000 | 75.000 | 125.000
+jumlah | 45.000? | 47.500? | 50.000? | 75.000? | 100.000? | 150.000?
+= Canggih
+jasa sarana | 35.000 | 35.000 | 35.000 | 35.000 | 35.000 | 35.000
+jasa pelayanan | 28.000 | 31.500 | 35.000 | 70.000 | 105.000 | 175.000
+jumlah | 63.000? | 66.500? | 70.000? | 105.000? | 140.000? | 210.000?
+kategori TINDAKAN MEDIK OPERATIK
+judul Tindakan Medik Operatif
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 5.000 | 5.000 | 5.000 | 5.000 | 5.000 | 5.000
+jasa pelayanan | 14.000 | 15.750 | 17.500 | 26.250 | 35.000 | 43.750
+jumlah | 19.000 | 20.750 | 22.500 | 31.250 | 40.000 | 48.750
+= Kecil
+jasa sarana | 20.000 | 20.000 | 20.000 | 20.000 | 20.000 | 20.000
+jasa pelayanan | 56.000 | 63.000 | 70.000 | 105.000 | 140.000 | 175.000
+jasa anasthesi | 28.000 | 31.500 | 35.000 | 52.500 | 70.000 | 87.500
+asuhan perawatan | 14.000 | 15.750 | 17.500 | 26.250 | 35.000 | 43.750
+jumlah | 118.000 | 130.250 | 142.500 | 203.750 | 265.000 | 326.250
+= Sedang
+jasa sarana | 94.500 | 94.500 | 94.500 | 94.500 | 94.500 | 94.500
+jasa pelayanan | 264.600 | 297.675 | 330.750 | 496.125 | 661.500 | 826.875
+jasa anasthesi | 132.300 | 148.838 | 165.375 | 248.063 | 330.750 | 413.438
+asuhan perawatan | 66.150 | 74.419 | 82.688 | 124.031 | 165.375 | 206.719
+jumlah | 557.550 | 615.431 | 673.313 | 962.719 | 1.252.125 | 1.541.531
+= Besar
+jasa sarana | 150.000 | 150.000 | 150.000 | 150.000 | 150.000 | 150.000
+jasa pelayanan | 420.000 | 472.500 | 525.000 | 787.500 | 1.050.000 | 1.312.500
+jasa anasthesi | 210.000 | 236.250 | 262.500 | 393.750 | 525.000 | 656.250
+asuhan perawatan | 105.000 | 118.125 | 131.250 | 196.875 | 262.500 | 328.125
+jumlah | 885.000 | 976.875 | 1.068.750 | 1.528.125 | 1.987.500 | 2.446.875
+= Canggih
+jasa sarana | 200.000 | 200.000 | 200.000 | 200.000 | 200.000 | 200.000
+jasa pelayanan | 560.000 | 630.000 | 700.000 | 1.050.000 | 1.400.000 | 1.750.000
+jasa anasthesi | 280.000 | 315.000 | 350.000 | 525.000 | 700.000 | 875.000
+asuhan perawatan | 140.000 | 157.500 | 175.000 | 262.500 | 350.000 | 437.500
+jumlah | 1.180.000 | 1.302.500 | 1.425.000 | 2.037.500 | 2.650.000 | 3.262.500
+= Khusus
+jasa sarana | 225.000 | 225.000 | 225.000 | 225.000 | 225.000 | 225.000
+jasa pelayanan | 630.000 | 708.750 | 787.500 | 1.181.250 | 1.575.000 | 1.968.750
+jasa anasthesi | 315.000 | 354.375 | 393.750 | 590.625 | 787.500 | 984.375
+asuhan perawatan | 157.500 | 177.188 | 196.875 | 295.313 | 393.750 | 492.188
+jumlah | 1.327.500 | 1.465.313 | 1.603.125 | 2.292.188 | 2.981.250 | 3.670.313
+kategori TINDAKAN MEDIK Non OPERATIK
+judul Tindakan Medik Non Operatif
+kelas III|II B|II A|I B|I A|VIP
+= Sederhana
+jasa sarana | 2.600 | 2.600 | 2.600 | 2.600 | 2.600 | 2.600
+jasa pelayanan | 2.080 | 2.340 | 2.600 | 5.200 | 7.800 | 13.000
+jumlah | 4.680 | 4.940 | 5.200 | 7.800 | 10.400 | 15.600
+= Kecil
+jasa sarana | 10.500 | 10.500 | 10.500 | 10.500 | 10.500 | 10.500
+jasa pelayanan | 8.400 | 9.450 | 10.500 | 21.000 | 31.500 | 52.500
+jumlah | 18.900 | 19.950 | 21.000 | 31.500 | 42.000 | 63.000
+# jumlah untuk Sedang s.d. Khusus tercetak di halaman 26, komponennya di halaman 25
+hal 26
+judul Tindakan Medik Non Operatif
+kelas III|II B|II A|I B|I A|VIP
+= Sedang
+jasa sarana | 50.000 | 50.000 | 50.000 | 50.000 | 50.000 | 50.000
+jasa pelayanan | 40.000 | 45.000 | 50.000 | 100.000 | 150.000 | 250.000
+jumlah | 90.000 | 95.000 | 100.000 | 150.000 | 200.000 | 300.000
+= Besar
+jasa sarana | 79.000 | 79.000 | 79.000 | 79.000 | 79.000 | 79.000
+jasa pelayanan | 63.200 | 71.100 | 79.000 | 158.000 | 237.000 | 395.000
+jumlah | 142.200 | 150.100 | 158.000 | 237.000 | 316.000 | 474.000
+= Canggih
+jasa sarana | 105.000 | 105.000 | 105.000 | 105.000 | 105.000 | 105.000
+jasa pelayanan | 84.000 | 94.500 | 105.000 | 210.000 | 315.000 | 525.000
+jumlah | 189.000 | 199.500 | 210.000 | 315.000 | 420.000 | 630.000
+= Khusus
+jasa sarana | 115.000 | 115.000 | 115.000 | 115.000 | 115.000 | 115.000
+jasa pelayanan | 92.000 | 103.500 | 115.000 | 230.000 | 345.000 | 575.000
+jumlah | 207.000 | 218.500 | 230.000 | 345.000 | 460.000 | 690.000
+kategori LAYANAN REHABILITASI MEDIS
+judul Layanan Rehabilitasi Medis
+kelas III|II B|II A|I B|I A|VIP
+= Diathermi
+jasa sarana | 4.500 | 4.500 | 4.500 | 4.500 | 4.500 | 4.500
+jasa pelayanan | 3.600 | 4.050 | 4.500 | 6.750 | 9.000 | 11.250
+jumlah | 8.100 | 8.550 | 9.000 | 11.250 | 13.500 | 11.500
+= Ultrasonic
+jasa sarana | 8.500 | 8.500 | 8.500 | 8.500 | 8.500 | 8.500
+jasa pelayanan | 6.800 | 7.650 | 8.500 | 12.750 | 17.000 | 21.250
+jumlah | 15.300 | 16.150 | 17.000 | 21.250 | 25.500 | 21.500
+= Traksi
+jasa sarana | 9.500 | 9.500 | 9.500 | 9.500 | 9.500 | 9.500
+jasa pelayanan | 7.600 | 8.550 | 9.500 | 14.250 | 19.000 | 23.750
+jumlah | 17.100 | 18.050 | 19.000 | 23.750 | 28.500 | 24.000
+= Infra red
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 1.200 | 1.350 | 1.500 | 2.250 | 3.000 | 3.750
+jumlah | 2.700 | 2.850 | 3.000 | 3.750 | 4.500 | 4.000
+= Home Slim health tronic
+jasa sarana | 2.500 | 2.500 | 2.500 | 2.500 | 2.500 | 2.500
+jasa pelayanan | 2.000 | 2.250 | 2.500 | 3.750 | 5.000 | 6.250
+jumlah | 4.500 | 4.750 | 5.000 | 6.250 | 7.500 | 7.500
+= EKG
+jasa sarana | 4.000 | 4.000 | 4.000 | 4.000 | 4.000 | 4.000
+jasa pelayanan | 3.200 | 3.600 | 4.000 | 6.000 | 8.000 | 10.000
+jumlah | 7.200 | 7.600 | 8.000 | 10.000 | 12.000 | 14.000
+= Exercise
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 1.200 | 1.350 | 1.500 | 2.250 | 3.000 | 3.750
+jumlah | 2.700 | 2.850 | 3.000 | 3.750 | 4.500 | 7.500
+= Vibrator
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 1.600 | 1.800 | 2.000 | 3.000 | 4.000 | 5.000
+jumlah | 3.600 | 3.800 | 4.000 | 5.000 | 6.000 | 7.000
+# dua baris terakhir tabel gizi tidak diberi label 'Jumlah' di PDF
+kategori LAYANAN KONSULTASI GIZI
+judul Layanan Konsultasi Gizi
+kelas III|II B|II A|I B|I A|VIP
+= Konsultasi Kunjungan I
+jasa sarana | 2.100 | 2.100 | 2.100 | 2.100 | 2.100 | 2.100
+jasa pelayanan | 5.600 | 6.300 | 7.000 | 14.000 | 21.000 | 28.000
+jumlah | 5.600? | 8.200? | 9.100? | 18.200? | 27.300? | 36.400?
+= Konsultasi Kunjungan II
+jasa sarana | - | - | - | - | - | -
+jasa pelayanan | 4.800 | 6.300 | 7.000 | 14.000 | 21.000 | 28.000
+jumlah | 5.600? | 6.300? | 7.000? | 14.000? | 21.000? | 28.000?
+# komponen jasa sarana gigi tercetak di halaman 26, jasa pelayanan dan jumlah di halaman 27
+hal 27
+kategori TINDAKAN PELAYANAN GIGI
+judul Tindakan Pelayanan Gigi
+kelas III|II B|II A|I B|I A|VIP
+= Pemb. Krng Gigi/Semen Manual Scaler
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.000 | 16.000 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 18.800 | 18.800 | 28.000
+= Ultrasonic Scaler
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Tumpatan Sementara
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Tumpatan dg Dentorit
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Tumpatan permanen 1 gigi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Tumpatan dengan putrex
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Preparasi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 2.800 | 4.200 | 4.200 | 5.600 | 5.600 | 8.400
+jumlah | 5.600 | 7.000 | 7.000 | 8.400 | 8.400 | 11.200
+= Tumpatan/Gigi - Preparasi Jaket
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Tumpatan/Gigi - Open Bor
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 2.800 | 4.200 | 4.200 | 5.600 | 5.600 | 8.400
+jumlah | 5.600 | 7.000 | 7.000 | 8.400 | 8.400 | 11.200
+= Tumpatan/Gigi - Buka Tambalan Amalgam
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Pencabutan Gigi - Gigi tetap/gigi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Pencabutan Gigi - Gigi susu/gigi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Eksisi/biopsi absus
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Jahit
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Buka jahitan
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 2.800 | 4.200 | 4.200 | 5.600 | 5.600 | 8.400
+jumlah | 5.600 | 7.000 | 7.000 | 8.400 | 8.400 | 11.200
+= Interdental wiring/rahang
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 80.000 | 100.000 | 100.000 | 120.000 | 120.000 | 160.000
+jumlah | 82.800 | 102.800 | 102.800 | 122.800 | 122.800 | 162.800
+= Inter maxila wiring
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | ~160.000 | 200.000 | 200.000 | 240.000 | 240.000 | 320.000
+jumlah | ~162.800 | 202.800 | 202.800 | 242.800 | 242.800 | 322.800
+= Buka splint
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 20.000 | 30.000 | 30.000 | 40.000 | 40.000 | 60.000
+jumlah | 22.800 | 32.800 | 32.800 | 42.800 | 42.800 | 62.800
+= Frenektomi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 20.000 | 30.000 | 30.000 | 40.000 | 40.000 | 60.000
+jumlah | 22.800 | 32.800 | 32.800 | 42.800 | 42.800 | 62.800
+= Separasi akar gigi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Reposisi gigi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 8.400 | 12.600 | 12.600 | 16.800 | 16.800 | 25.200
+jumlah | 11.200 | 15.400 | 15.400 | 19.600 | 19.600 | 28.000
+= Epulis
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 15.000 | 22.500 | 22.500 | 30.000 | 30.000 | 45.000
+jumlah | 17.800 | 25.300 | 25.300 | 32.800 | 32.800 | 47.800
+= Alveolektomi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 20.000 | 30.000 | 30.000 | 40.000 | 40.000 | 60.000
+jumlah | 22.800 | 32.800 | 32.800 | 42.800 | 42.800 | 62.800
+= Odontektomi/elemen
+jasa sarana | 11.000 | 11.000 | 11.000 | 11.000 | 11.000 | 11.000
+jasa pelayanan | 80.000 | 100.000 | 100.000 | 120.000 | 120.000 | 160.000
+jumlah | 91.000 | 111.000 | 111.000 | 131.000 | 131.000 | 171.000
+= Sequesteroktomi
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 170.000 | 212.500 | 212.500 | 255.000 | 255.000 | 340.000
+jumlah | 172.800 | 215.300 | 215.300 | 257.800 | 257.800 | 342.800
+= Enucleasi Kista
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 170.000 | 212.500 | 212.500 | 255.000 | 255.000 | 340.000
+jumlah | 172.800 | 215.300 | 215.300 | 257.800 | 257.800 | 342.800
+= Perawatan luka jahit
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 13.700 | 21.000 | 21.000 | 27.500 | 27.500 | 41.000
+jumlah | 16.500 | 23.800 | 23.800 | 30.300 | 30.300 | 43.800
+= Exterpasi mucocele/epulis
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 41.600 | 62.500 | 62.500 | 83.000 | 83.000 | 125.000
+jumlah | 44.400 | 65.300 | 65.300 | 85.800 | 85.800 | 127.800
+= Explorasi ranula
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 80.000 | 100.000 | 100.000 | 120.000 | 120.000 | 160.000
+jumlah | 82.800 | 102.800 | 102.800 | 122.800 | 122.800 | 162.800
+= Penambalan dengan sinar
+jasa sarana | 75.000 | 75.000 | 75.000 | 75.000 | 75.000 | 75.000
+jasa pelayanan | 22.500 | 33.750 | 33.750 | 45.000 | 45.000 | 67.500
+jumlah | 97.500 | 108.750 | 108.750 | 120.000 | 120.000 | 142.500
+= Pelepasan gigi palsu
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 22.500 | 33.750 | 33.750 | 45.000 | 45.000 | 67.500
+jumlah | 25.300 | 36.550 | 36.550 | 47.800 | 47.800 | 70.300
+= Kontrol perawatan/kunjungan
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 2.800 | 4.200 | 4.200 | 5.600 | 5.600 | 8.400
+jumlah | 5.600 | 7.000 | 7.000 | 8.400 | 8.400 | 11.200
+= Cleansing
+jasa sarana | 2.800 | 2.800 | 2.800 | 2.800 | 2.800 | 2.800
+jasa pelayanan | 2.800 | 4.200 | 4.200 | 5.600 | 5.600 | 8.400
+jumlah | 5.600 | 7.000 | 7.000 | 8.400 | 8.400 | 11.200
+# komponen jasa sarana psikologi sebagian tercetak di halaman 27, jasa pelayanan dan jumlah di halaman 28
+hal 28
+kategori TARIF TINDAKAN PELAYANAN PSIKOLOGI
+judul Tindakan Pelayanan Psikologi
+kelas III|II B|II A|I B|I A|VIP
+= Konseling
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 3.000 | 6.000 | 6.000 | 9.000 | 9.000 | 15.000
+jumlah | 4.500 | 7.500 | 7.500 | 10.500 | 10.500 | 16.500
+= Test Grafis
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 800 | 1.500 | 1.500 | 2.400 | 2.400 | 4.000
+jumlah | 1.300 | 2.000 | 2.000 | 2.900 | 2.900 | 4.500
+= Tes Wartegg
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 3.200 | 6.400 | 6.400 | 9.600 | 9.600 | 16.000
+jumlah | 5.200 | 8.400 | 8.400 | 11.600 | 11.600 | 18.000
+= Test SPPS (K5)
+jasa sarana | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+jasa pelayanan | 1.600 | 3.200 | 3.200 | 4.800 | 4.800 | 8.000
+jumlah | 2.600 | 4.200 | 4.200 | 5.800 | 5.800 | 9.000
+= Test Kuder (M3)
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 1.500 | 3.000 | 3.000 | 4.500 | 4.500 | 7.500
+jumlah | 3.000 | 4.500 | 4.500 | 6.000 | 6.000 | 9.000
+= Rotwell-MIB
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 4.000 | 6.000 | 6.000 | 8.000 | 8.000 | 12.000
+= Woodworth's Q
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 4.000 | 6.000 | 6.000 | 8.000 | 8.000 | 12.000
+= Eysenck's Q
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 4.000 | 6.000 | 6.000 | 8.000 | 8.000 | 12.000
+= Test SPM
+jasa sarana | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+jasa pelayanan | 3.000 | 6.000 | 6.000 | 9.000 | 9.000 | 15.000
+jumlah | 4.000 | 7.000 | 7.000 | 10.000 | 10.000 | 16.000
+= Test Wals
+jasa sarana | 4.500 | 4.500 | 4.500 | 4.500 | 4.500 | 4.500
+jasa pelayanan | 9.000 | 18.000 | 18.000 | 27.000 | 27.000 | 45.000
+jumlah | 13.500 | 22.500 | 22.500 | 31.500 | 31.500 | 49.500
+= Test Binet
+jasa sarana | 6.000 | 6.000 | 6.000 | 6.000 | 6.000 | 6.000
+jasa pelayanan | 12.000 | 24.000 | 24.000 | 36.000 | 36.000 | 60.000
+jumlah | 18.000 | 30.000 | 30.000 | 42.000 | 42.000 | 66.000
+= Test A 1
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 500 | 1.000 | 1.000 | 1.500 | 1.500 | 2.500
+jumlah | 1.000 | 1.500 | 1.500 | 2.000 | 2.000 | 3.000
+= Test A 3
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 500 | 1.000 | 1.000 | 1.500 | 1.500 | 2.500
+jumlah | 1.000 | 1.500 | 1.500 | 2.000 | 2.000 | 3.000
+= Test A 5
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 500 | 1.000 | 1.000 | 1.500 | 1.500 | 2.500
+jumlah | 1.000 | 1.500 | 1.500 | 2.000 | 2.000 | 3.000
+= Test C 4
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 500 | 1.000 | 1.000 | 1.500 | 1.500 | 2.500
+jumlah | 1.000 | 1.500 | 1.500 | 2.000 | 2.000 | 3.000
+= Test D 2
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 1.500 | 3.000 | 3.000 | 4.500 | 4.500 | 7.500
+jumlah | 3.000 | 4.500 | 4.500 | 6.000 | 6.000 | 9.000
+= Test D 4
+jasa sarana | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+jasa pelayanan | 1.000 | 2.000 | 2.000 | 3.000 | 3.000 | 5.000
+jumlah | 2.000 | 3.000 | 3.000 | 4.000 | 4.000 | 6.000
+= J - P
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 500 | 1.000 | 1.000 | 1.500 | 1.500 | 2.500
+jumlah | 1.000 | 1.500 | 1.500 | 2.000 | 2.000 | 3.000
+= Test Army Alpha
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 1.000 | 2.000 | 2.000 | 3.000 | 3.000 | 5.000
+jumlah | 1.500 | 2.500 | 2.500 | 3.500 | 3.500 | 5.500
+= Test Kraeplin
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 3.000 | 6.000 | 6.000 | 9.000 | 9.000 | 15.000
+jumlah | 5.000 | 8.000 | 8.000 | 11.000 | 11.000 | 17.000
+= SSCT
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 4.000 | 6.000 | 6.000 | 8.000 | 8.000 | 12.000
+= TIU
+jasa sarana | 500 | 500 | 500 | 500 | 500 | 500
+jasa pelayanan | 1.000 | 2.000 | 2.000 | 3.000 | 3.000 | 5.000
+jumlah | 1.500 | 2.500 | 2.500 | 3.500 | 3.500 | 5.500
+= CFIT
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 3.500 | 5.500 | 5.500 | 7.500 | 7.500 | 11.500
+= Test E
+jasa sarana | 1.500 | 1.500 | 1.500 | 1.500 | 1.500 | 1.500
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 6.000 | 6.000 | 10.000
+jumlah | 3.500 | 5.500 | 5.500 | 7.500 | 7.500 | 11.500
+= 16 PF
+jasa sarana | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000
+jasa pelayanan | 3.000 | 6.000 | 6.000 | 9.000 | 9.000 | 15.000
+jumlah | 4.000 | 7.000 | 7.000 | 10.000 | 10.000 | 16.000
+= NSQ
+jasa sarana | 2.000 | 2.000 | 2.000 | 2.000 | 2.000 | 2.000
+jasa pelayanan | 2.000 | 4.000 | 4.000 | 8.000 | 8.000 | 10.000
+jumlah | 4.000 | 6.000 | 6.000 | 10.000 | 10.000 | 12.000

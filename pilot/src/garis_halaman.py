@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-ASLI = os.path.join(ROOT, "bpk_v3", "buku_tarif", "ocr")
+ASLI = os.environ.get("OCR_ASLI") or os.path.join(ROOT, "bpk_v3", "buku_tarif", "ocr")
 DPI = 150
 AMBANG = (0, 30, 70)       # beberapa kepekaan; yang menghasilkan sel paling rapi dipilih di tahap struktur
 

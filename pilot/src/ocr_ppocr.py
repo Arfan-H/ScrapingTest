@@ -30,7 +30,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-ASLI = os.path.join(ROOT, "bpk_v3", "buku_tarif", "ocr")
+ASLI = os.environ.get("OCR_ASLI") or os.path.join(ROOT, "bpk_v3", "buku_tarif", "ocr")
 sys.path.insert(0, HERE)
 _M = {}
 

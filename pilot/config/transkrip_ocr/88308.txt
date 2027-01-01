@@ -1,0 +1,223 @@
+# Perda Kalimantan Tengah No 1 Tahun 2001 (RSUD Palangka Raya), dibaca langsung dari gambar halaman 33-42.
+# "~" di depan angka: sebagian digit pudar di scan; nilainya mengikuti digit yang masih tampak, penjumlahan, dan pola kelas.
+hal 33
+kategori TARIF RAWAT JALAN
+kolom jasa sarana|jasa pelayanan|jasa konsultasi|jumlah
+- Rawat Jalan | 2.500 | 10.000 | 3.000 |
+judul Emergency
+kolom jasa sarana|jasa pelayanan|jumlah
+- Tarif Poli | 4.500 | 12.000 | 16.500
+kolom jumlah
+- Jasa Konsultasi | 5.000
+judul Emergency - Hecting (jahit) luka
+- 1-5 jahitan | 10.000
+- 6-10 jahitan | 15.000
+- 11-15 jahitan | 25.000
+- Seterusnya setiap penambahan 5 jahitan ditambah | 5.000
+judul
+kolom jasa sarana|jasa pelayanan|jumlah
+- Tarif Test Keuring dengan Surat Keterangan (tidak termasuk pemeriksaan penunjang diagnostik) | 2.500 | 10.000 | 12.500
+- General Cek Up Standart Rutin | 70.000 | 130.000 | 200.000
+hal 34
+judul Visum Et Repertum
+- Mati (Pemeriksaan Luar) | 20.000 | 30.000 | 50.000
+- Mati (Bedah Mayat) | 100.000 | 180.000 | 280.000
+- Hidup | 20.000 | 30.000 | 50.000
+judul
+- Mobil Ambulance dalam Kota untuk satu kali pakai | 10.000 | 10.000 | 20.000
+- Mobil Jenazah | 20.000 | 10.000 | 30.000
+kolom jumlah
+- Mobil Ambulance/Jenazah untuk luar kota setiap 1 km tambah (PP) | 1.000
+hal 35
+kategori TARIF RAWAT INAP
+kelas III|II|I|Utama|Paviliun III|Paviliun II|Paviliun I|ICU/ICCU
+= Rawat Inap
+jasa sarana | 12.600 | 25.200 | 50.400 | 63.000 | 90.000 | 115.000 | 140.000 | 140.000
+jasa pelayanan | 3.780 | 12.600 | 25.200 | 31.500 | 90.000 | 115.000 | 140.000 | 140.000
+jumlah | 16.380 | 37.800 | 75.600 | 94.500 | 180.000 | 230.000 | 280.000 | 280.000
+kategori TARIF PEMERIKSAAN PENUNJANG DIAGNOSTIK
+judul Laboratorium
+= Sederhana
+jasa sarana | 1.800 | 3.000 | 3.600 | 4.200 | 4.800 | 5.400 | 6.000 | 6.000
+jasa pelayanan | 600 | 1.000 | 1.200 | 1.400 | 1.600 | 1.800 | 2.000 | 2.000
+jumlah | 2.400 | 4.000 | 4.800 | 5.600 | 6.400 | 7.200 | 8.000 | 8.000
+= Kecil
+jasa sarana | 3.600 | 6.000 | 7.200 | 8.400 | 9.600 | 10.800 | 12.000 | 12.000
+jasa pelayanan | 1.200 | 2.000 | 2.400 | 2.800 | 3.200 | 3.600 | 4.000 | 4.000
+jumlah | 4.800 | 8.000 | 9.600 | 11.200 | 12.800 | 14.400 | 16.000 | 16.000
+= Sedang
+jasa sarana | 9.000 | 15.000 | 18.000 | 21.000 | 24.000 | 27.000 | 30.000 | 30.000
+jasa pelayanan | 1.800 | 3.000 | 3.600 | 4.200 | 4.800 | 5.400 | 6.000 | 6.000
+jumlah | 10.800 | 18.000 | 21.600 | 25.200 | 28.800 | 32.400 | 36.000 | 36.000
+= Besar
+jasa sarana | 18.000 | 30.000 | 36.000 | 42.000 | 48.000 | 54.000 | 60.000 | 60.000
+jasa pelayanan | 3.600 | 6.000 | 7.200 | 8.400 | 9.600 | 10.800 | 12.000 | 12.000
+jumlah | 21.600 | 36.000 | 43.200 | 50.400 | 57.600 | 64.800 | 72.000 | 72.000
+hal 36
+judul Radiodiagnostik
+= Sederhana
+jasa sarana | 8.100 | 13.500 | 16.200 | 18.900 | 21.600 | 24.300 | 27.000 | 27.000
+jasa pelayanan | 2.700 | 4.500 | 5.400 | 6.300 | 7.200 | 8.100 | 9.000 | 9.000
+jumlah | 10.800 | 18.000 | ~21.600 | ~25.200 | 28.800 | 32.400 | 36.000 | 36.000
+= Kecil
+jasa sarana | 16.200 | ~27.000 | ~32.400 | ~37.800 | 43.200 | 48.600 | 54.000 | 54.000
+jasa pelayanan | 5.400 | ~9.000 | ~10.800 | ~12.600 | 14.400 | 16.200 | 18.000 | 18.000
+jumlah | ~21.600 | ~36.000 | ~43.200 | ~50.400 | 57.600 | 64.800 | 72.000 | 72.000
+= Sedang
+jasa sarana | 32.400 | 54.000 | ~64.800 | ~75.600 | 86.400 | 97.200 | 108.000 | 108.000
+jasa pelayanan | 10.800 | 18.000 | 21.600 | 25.200 | 28.800 | 32.400 | 36.000 | 36.000
+jumlah | 43.200 | ~72.000 | ~86.400 | 100.800 | 115.200 | 129.200 | 144.000 | 144.000
+= Besar
+jasa sarana | 40.500 | ~67.500 | ~81.000 | ~94.500 | ~108.000 | 121.500 | 135.000 | 135.000
+jasa pelayanan | 13.500 | ~22.500 | ~27.000 | ~31.500 | ~36.000 | 40.500 | 45.000 | 45.000
+jumlah | 54.000 | ~90.000 | ~108.000 | ~126.000 | 144.000 | 162.000 | 180.000 | 180.000
+= Canggih
+jasa sarana | 63.000 | 105.000 | ~126.000 | ~147.000 | 168.000 | 189.000 | 210.000 | 210.000
+jasa pelayanan | 21.000 | 35.000 | ~42.000 | 49.000 | 56.000 | 63.000 | 70.000 | 70.000
+jumlah | 84.400 | 140.000 | ~168.000 | ~196.000 | 224.400 | 252.000 | 280.000 | 280.000
+= Khusus
+jasa sarana | ~88.200 | ~147.000 | ~176.400 | ~205.800 | ~235.200 | 264.600 | 294.000 | 294.000
+jasa pelayanan | 29.400 | ~49.000 | ~58.800 | ~68.600 | ~78.400 | 88.200 | 98.000 | 98.000
+jumlah | ~117.600 | ~196.000 | ~235.200 | ~274.400 | ~313.600 | 352.800 | ~392.000 | ~392.000
+hal 37
+judul Diagnostik Elektromedik
+= Sederhana
+jasa sarana | 5.850 | 9.750 | 11.700 | 13.650 | 15.600 | 17.550 | 19.500 | 19.500
+jasa pelayanan | 3.900 | 6.500 | 7.800 | 9.100 | 10.400 | 11.700 | 13.000 | 13.000
+jumlah | 9.750 | 16.250 | 19.500 | 22.750 | 26.000 | 29.250 | 32.500 | 32.500
+= Sedang
+jasa sarana | 33.000 | 55.000 | 66.000 | 77.000 | 88.000 | 99.000 | 110.000 | 110.000
+jasa pelayanan | 21.000 | 35.000 | 42.000 | 49.000 | 56.000 | 63.000 | 70.000 | 70.000
+jumlah | 54.000 | 90.000 | 108.000 | 126.000 | 144.000 | 162.000 | 180.000 | 180.000
+= Canggih
+jasa sarana | 72.000 | 120.000 | 144.000 | 168.000 | 192.000 | 216.000 | 240.000 | 240.000
+jasa pelayanan | 48.000 | 80.000 | 96.000 | 112.000 | 128.000 | 144.000 | 160.000 | 160.000
+jumlah | 120.000 | 200.000 | 240.000 | 280.000 | 320.000 | 360.000 | 400.000 | 400.000
+kategori TARIF TINDAKAN MEDIK DAN OPERATIF
+judul Tindakan Medik dan Operatif
+kelas III|II|I|Utama|Paviliun III|Paviliun II|Paviliun I
+= Sederhana
+jasa sarana | 21.000 | 35.000 | 42.000 | 49.000 | 63.000 | 77.000 | 91.000
+jasa pelayanan | 63.000 | 105.000 | 126.000 | 147.000 | 189.000 | 231.000 | 273.000
+jasa anestesi | 0 | 0 | 0 | 0 | 0 | 0 | 0
+jumlah | 84.000 | 140.000 | 168.000 | 196.000 | 252.000 | 308.000 | 364.000
+= Kecil
+jasa sarana | 78.750 | 131.250 | 157.500 | 183.750 | 236.250 | 288.750 | 341.250
+jasa pelayanan | 135.000 | 225.000 | 270.000 | 315.000 | 405.000 | 495.000 | 585.000
+jasa anestesi | 0 | 0 | 0 | 0 | 0 | 0 | 0
+jumlah | 213.750 | 356.250 | 427.000 | 498.750 | 641.250 | 783.750 | 926.250
+hal 38
+= Sedang
+jasa sarana | 315.000 | 525.000 | 630.000 | 735.000 | 945.000 | 1.155.000 | 1.365.000
+jasa pelayanan | 540.000 | 900.000 | 1.080.000 | 1.260.000 | 1.620.000 | 1.980.000 | 2.340.000
+jasa anestesi | 135.000 | 225.000 | 270.000 | 315.000 | 405.000 | 495.000 | 585.000
+jumlah | 990.000 | 1.650.000 | 1.980.000 | 2.310.000 | 2.970.000 | 3.630.000 | 4.290.000
+= Besar
+jasa sarana | 420.000 | 700.000 | 840.000 | 980.000 | 1.260.000 | 1.540.000 | 1.820.000
+jasa pelayanan | 720.000 | 1.200.000 | 1.440.000 | 1.680.000 | 2.160.000 | 2.640.000 | 3.120.000
+jasa anestesi | 240.000 | 400.000 | 480.000 | 560.000 | 720.000 | 880.000 | 1.040.000
+jumlah | 1.380.000 | 2.300.000 | 2.760.000 | 3.220.000 | 4.140.000 | 5.060.000 | 5.980.000
+= Khusus
+jasa sarana | 525.000 | 875.000 | 1.050.000 | 1.225.000 | 1.575.000 | 1.925.000 | 2.275.000
+jasa pelayanan | 900.000 | 1.500.000 | 1.800.000 | 2.100.000 | 2.700.000 | 3.300.000 | 3.900.000
+jasa anestesi | 300.000 | 500.000 | 600.000 | 700.000 | 900.000 | 1.100.000 | 1.300.000
+jumlah | 1.725.000 | 2.875.000 | 3.450.000 | 4.025.000 | 5.175.000 | 6.325.000 | 7.475.000
+kategori TARIF OBS-GYN
+judul
+= Partus
+jasa sarana | 84.000 | 140.000 | 168.000 | 196.000 | 252.000 | 308.000 | 364.000
+jasa pelayanan | 96.000 | 160.000 | 192.000 | 224.000 | 288.000 | 352.000 | 416.000
+jasa anestesi | 0 | 0 | 0 | 0 | 0 | 0 | 0
+jumlah | 180.000 | 300.000 | 360.000 | 420.000 | 540.000 | 660.000 | 780.000
+= Extraksi Vakum/Manual Placenta/Kuretase tanpa GA (Anestesi Umum)
+jasa sarana | 90.000 | 150.000 | 180.000 | 210.000 | 270.000 | 330.000 | 390.000
+jasa pelayanan | 270.000 | 450.000 | 540.000 | 630.000 | 810.000 | 990.000 | 1.170.000
+jasa anestesi | 0 | 0 | 0 | 0 | 0 | 0 | 0
+jumlah | 360.000 | 600.000 | 720.000 | 840.000 | 1.080.000 | 1.320.000 | 1.560.000
+hal 39
+= Kuretase dengan GA (Anestesi Umum)
+jasa sarana | 225.000 | 375.000 | 450.000 | 525.000 | 675.000 | 825.000 | 975.000
+jasa pelayanan | 270.000 | 450.000 | 540.000 | 630.000 | 810.000 | 990.000 | 1.170.000
+jasa anestesi | 90.000 | 150.000 | 180.000 | 210.000 | 270.000 | 330.000 | 390.000
+jumlah | 585.000 | 975.000 | 1.170.000 | 1.365.000 | 1.755.000 | 2.145.000 | 2.535.000
+= Operasi Sesar
+jasa sarana | 420.000 | 700.000 | 840.000 | 980.000 | 1.260.000 | 1.540.000 | 1.820.000
+jasa pelayanan | 720.000 | 1.200.000 | 1.440.000 | 1.680.000 | 2.160.000 | 2.640.000 | 3.120.000
+jasa anestesi | 240.000 | 400.000 | 480.000 | 560.000 | 720.000 | 880.000 | 1.040.000
+jumlah | 1.380.000 | 2.300.000 | 2.760.000 | 3.220.000 | 4.140.000 | 5.060.000 | 5.980.000
+= Histerektomi/Salpingoopporektomi
+jasa sarana | 420.000 | 700.000 | 840.000 | 980.000 | 1.260.000 | 1.540.000 | 1.820.000
+jasa pelayanan | 720.000 | 1.200.000 | 1.440.000 | 1.680.000 | 2.160.000 | 2.640.000 | 3.120.000
+jasa anestesi | 240.000 | 400.000 | 480.000 | 560.000 | 720.000 | 880.000 | 1.040.000
+jumlah | 1.380.000 | 2.300.000 | 2.760.000 | 3.220.000 | 4.140.000 | 5.060.000 | 5.980.000
+kategori TARIF REHABILITASI MEDIK
+judul Rehabilitasi Medik
+kelas III|II|I|Utama|Paviliun III|Paviliun II|Paviliun I|ICU/ICCU
+= Sederhana
+jasa sarana | 5.625 | 9.375 | 11.250 | 13.125 | 15.000 | 16.875 | 18.750 | 18.750
+jasa pelayanan | 1.875 | 3.125 | 3.750 | 4.375 | 5.000 | 5.625 | 6.250 | 6.250
+jumlah | 7.500 | 12.500 | 15.000 | 17.500 | 20.000 | 22.500 | 25.000 | 25.000
+= Sedang
+jasa sarana | 11.250 | 18.750 | 22.500 | 26.250 | 30.000 | 33.750 | 37.500 | 37.550
+jasa pelayanan | 3.750 | 6.250 | 7.500 | 8.750 | 10.000 | 11.250 | 12.500 | 12.500
+jumlah | 15.000 | 25.000 | 30.000 | 35.000 | 40.000 | 45.000 | 50.000 | 50.000
+hal 40
+judul Ortotik/Prostatik
+= Sederhana
+jasa sarana | 32.850 | 54.750 | 65.700 | 76.650 | 87.600 | 98.550 | 109.500 | 109.500
+jasa pelayanan | 10.950 | 18.250 | 21.900 | 25.550 | 29.200 | 32.850 | 36.500 | 36.500
+jumlah | 43.800 | 73.000 | 87.600 | 102.200 | 116.800 | 131.400 | 146.000 | 146.000
+= Sedang
+jasa sarana | 66.600 | 111.000 | 133.200 | 155.400 | 177.600 | 199.800 | 222.000 | 222.000
+jasa pelayanan | 22.200 | 37.000 | 44.400 | 51.800 | 59.200 | 66.600 | 74.000 | 74.000
+jumlah | 88.800 | 148.000 | 177.600 | 207.200 | 236.800 | 266.400 | 296.000 | 296.000
+= Canggih
+jasa sarana | 171.000 | 285.000 | 342.000 | 399.000 | 456.000 | 513.000 | 570.000 | 570.000
+jasa pelayanan | 57.000 | 95.000 | 114.000 | 133.000 | 152.000 | 171.000 | 190.000 | 190.000
+jumlah | 228.000 | 380.000 | 456.000 | 532.000 | 608.000 | 684.000 | 760.000 | 760.000
+kategori PERAWATAN JENAZAH
+judul
+kolom jasa sarana|jasa pelayanan|jumlah
+- Perawatan Jenazah | 90.000 | 72.000 | 162.000
+- Konservasi Jenazah | 270.000 | 150.000 | 420.000
+- Simpan Jenazah | 9.000 | 6.000 | 15.000
+hal 41
+kategori TARIF TINDAKAN MEDIK GIGI DAN MULUT OPERATIF
+judul Tindakan Medik Gigi dan Mulut Operatif
+- Sederhana | 10.000 | 10.000 | 20.000
+- Kecil | 20.000 | 30.000 | 50.000
+- Sedang | 65.000 | 85.000 | 150.000
+- Besar | 125.000 | 150.000 | 275.000
+- Canggih | 250.000 | 250.000 | 500.000
+kategori TARIF TINDAKAN MEDIK GIGI DAN MULUT NON OPERATIF
+judul Tindakan Medik Gigi dan Mulut Non Operatif
+- Sederhana | 6.000 | 4.000 | 10.000
+- Kecil | 9.000 | 11.000 | 20.000
+- Sedang | 12.000 | 13.000 | 25.000
+judul Gigi Tiruan Sebagian
+- Plat Gigi Tiruan + Gigi Pertama | 30.000 | 20.000 | 50.000
+- Gigi berikutnya | 20.000 | 10.000 | 30.000
+judul Gigi Tiruan Penuh
+- Satu rahang (RA/RB) | 200.000 | 175.000 | 375.000
+- Dua rahang (RA/RB) | 400.000 | 350.000 | 750.000
+judul Gigi Tiruan Cekat
+- Mahkota jembatan 1 (satu) elemen full acrylic | 50.000 | 85.000 | 135.000
+hal 42
+- Mahkota jembatan 1 (satu) elemen acrylic backing logam | 50.000 | 100.000 | 150.000
+- Gigi mahkota 1 (satu) elemen full acrylic | 50.000 | 85.000 | 135.000
+- Gigi mahkota 1 (satu) elemen backing logam | 50.000 | 100.000 | 150.000
+judul Reparasi Gigi Tiruan
+- Reparasi plat gigi tiruan sebagian | 20.000 | 25.000 | 45.000
+- Reparasi plat gigi tiruan penuh | 35.000 | 50.000 | 85.000
+- Rebosing/relining | 50.000 | 70.000 | 120.000
+- Tambal 1 (satu) elemen gigi | 20.000 | 10.000 | 30.000
+judul Perawatan Perataan Gigi/Ortho - Alat/Pesawat Lepasan
+- Space Maintener | 40.000 | 50.000 | 90.000
+- Pesawat/Alat Aktif 1 (satu) Rahang | 50.000 | 100.000 | 150.000
+- Pesawat/Alat Aktif 2 (dua) Rahang | 90.000 | 160.000 | 250.000
+- Retensi plat | 50.000 | 100.000 | 150.000
+judul Perawatan Perataan Gigi/Ortho
+- Alat/Pesawat Cekat | 1.250.000 | 1.500.000 | 2.750.000
+judul Perawatan Perataan Gigi/Ortho - Kontroling
+- Pesawat/Alat Lepasan | 10.000 | 15.000 | 25.000
+- Pesawat/Alat Cekat | 20.000 | 30.000 | 50.000
