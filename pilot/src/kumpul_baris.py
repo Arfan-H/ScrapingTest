@@ -52,7 +52,7 @@ def sel_curiga(t, H, d, BT, ST):
 
 
 # halaman yang garis tabelnya rusak: disusun menurut baris teks (awalan file, halaman) -> jumlah kolom harga
-BARIS_TEKS = {("242238", h): 2 for h in (12, 20, 21, 37)}
+BARIS_TEKS = {("242238", h): 2 for h in (12, 13, 20, 21, 24, 37)}
 
 
 def proses(a):

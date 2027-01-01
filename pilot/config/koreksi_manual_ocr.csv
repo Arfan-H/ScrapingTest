@@ -606,6 +606,7 @@ file,halaman,y,nama,kelas,harga,buang
 208449,27,431.0,Pemeriksaan IGD - Dokter Umum,,,
 208449,27,446.0,,,,1
 208449,27,448.0,Pemeriksaan IGD - Dokter Spesialis,,,
+317055,8,751.0,Cl,,,
 327031,22,182.0,,,,1
 327031,32,402.0,,,,1
 327031,32,433.0,,,,1
@@ -617,3 +618,10 @@ file,halaman,y,nama,kelas,harga,buang
 330860,18,63.0,Reduksi Tertutup Fraktur Os Nasal,,,
 330860,33,781.0,Transfer pasien antar Rumah Sakit (tambahan tarif),,,
 330860,61,103.0,"BHP/BBM layanan ambulance, per 10 KM",,,
+349726,10,230.0,,,,1
+349726,10,326.0,,,,1
+349726,14,56.0,Pemasangan Infus,,,
+349726,37,78.0,Observasi Lapangan,,,
+349726,43,162.0,Konsultasi awal penanganan kasus per kasus,,,
+349726,49,56.0,C3 Komplemen,,,
+349726,55,55.0,Foto Pelvis dan Hip Joint,,,

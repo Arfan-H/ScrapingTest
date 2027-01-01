@@ -22,7 +22,9 @@ def harga_dari(t):
     s = re.sub(r"^[|\[\](){}:;,.'\"\-_~=\s]+", "", s)
     m = re.match(r"^(\d{1,3}(?:\s?[.,:;'·]{1,2}\s?\d{3}|\s\d{3})+|\d{4,9})(?:\s?[.,]\s?(?:00|0o|o0|oo)(?!\d)|\s?[.,]?\s?[-–—=]+)?(.*)$", s, re.I)
     if not m:
-        return None, t
+        # tarif di bawah seribu yang ditulis lengkap dengan Rp dan sen: "Rp.300,00/liter/menit"
+        k = re.match(r"(?i)^\W*rp\W*(\d{3})[.,]00(?!\d)(.*)$", t.strip())
+        return (int(k.group(1)), k.group(2).strip(" .,|]})[({'\"-_:;~")) if k else (None, t)
     sisa = m.group(2).strip(" .,|]})[({'\"-_:;~")
     return int(re.sub(r"\D", "", m.group(1))), sisa
 

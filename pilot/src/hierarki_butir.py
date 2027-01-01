@@ -62,7 +62,11 @@ def satu(s, sel=False, judul=False):
     if m and not sel:
         return "-", 0, s[m.end():]
     if judul:
-        m = re.match(r"^\s*(\d{1,2}|[IVX]{1,5}|[A-H])\s+(?=[A-Z]{3})", s)
+        m = re.match(r"^\s*([A-Z]|\d{1,2})(?=(?:PELAYANAN|TARI[FP]|TINDAKAN|PEMERIKSAAN|PERAWATAN|KONSULTASI|RAWAT|INSTALASI|BIAYA|JASA|TANPA|DENGAN)\b|TARIF[A-Z]{4})", s)
+        if m:                                           # "CPELAYANAN NON MEDIS": spasi sesudah hurufnya hilang
+            k = m.group(1)
+            return ("1", int(k), s[m.end():]) if k.isdigit() else ("A", ord(k) - 64, s[m.end():])
+        m = re.match(r"^\s*(\d{1,2}|[IVX]{1,5}|[A-O])\s+(?=[A-Z]{3})", s)
         if m and besar(s[m.end():]) and not re.match(r"(?i)\s*(jam|hari|bulan|tahun|posisi|kali|orang|jari|film|sisi|x\b)", s[m.end():]):
             k = m.group(1)
             return ("1", int(k), s[m.end():]) if k.isdigit() else ("R", ROMAWI[k], s[m.end():]) if k in ROMAWI else ("A", ord(k) - 64, s[m.end():]) if len(k) == 1 else None
@@ -137,6 +141,12 @@ def _urai(R, TK, butir):
             lanjut = [(L, c) for L, c in C if v == c[0] + 1]
             lompat = [(L, c) for L, c in C if c[0] + 1 < v <= c[0] + 6]
             samaH = [(L, c) for L, c in C if c[0] == v and c[1] == beb]
+            if (sama or samaH) and v == 1 and not judul and q == 0:
+                # judul bernomor 1 diikuti baris bernomor 1: satu sel nomor (anaknya juga bernomor 1) atau daftar baru 1, 2, 3 ... ?
+                nx = [TK[k][0][0][:2] for k in range(i + 1, min(i + 6, n)) if R[k]["harga"] and TK[k][0] and TK[k][0][0][2]][:1]
+                pv = i and R[i - 1]["harga"] and TK[i - 1][0] and TK[i - 1][0][0][:2] == tk[0][:2]
+                if not pv and nx and nx[0] == (tk[0][0], 2) and not any(TK[k][0][:1] == tk[:1] and R[k]["harga"] for k in range(i + 1, min(i + 4, n))):
+                    sama, samaH = [], []
             if sama and (not judul or not lanjut) and dari_no and (not judul or q < len(tk) - 1 or S[sama[-1]]["tg"] == tg):
                 lo = sama[-1] + 1                   # sel nomor yang mencakup beberapa baris: masih di dalam judul itu
                 continue
@@ -151,6 +161,8 @@ def _urai(R, TK, butir):
             id_ = None
             if pilih is not None:
                 id_ = akhir[pilih][jn][2]
+                if not judul and S and S[-1]["i"] == i - 1 and S[-1]["jn"] != jn and pilih < len(S):
+                    pilih = len(S)              # penomoran berlanjut melewati judul yang baru saja dibuka (155, "M KULTUR", 156)
             elif v == 1:                            # daftar baru di bawah judul terdalam
                 if beb:
                     buang(lambda s: not s["bebas"])         # tabelnya sudah selesai
@@ -161,8 +173,19 @@ def _urai(R, TK, butir):
                     k = next((k for k in range(len(S) - 1, lo - 1, -1) if S[k]["jn"] == jn and not S[k]["bebas"] and S[k]["tg"] == tg), None)
                     pilih = k if k is not None else pilih
             else:
-                pilih = max((L for L, _ in C), default=len(S))
-                if C:
+                # nomor yang tidak menyambung ke daftar mana pun: tepat di bawah judul -> anak judul itu (penomoran berlanjut
+                # melewati judul huruf); selain itu daftar terdekat yang nomornya lebih kecil
+                maju = [L for L, c in C if c[0] < v and c[1] == beb]
+                if not maju and not (i and not R[i - 1]["harga"] and not judul):
+                    k = next((k for k in range(len(S) - 1, lo - 1, -1) if S[k]["jn"] == jn and S[k]["bebas"] == beb), None)
+                    if k is not None:
+                        potong(k)                       # judul sejenis (saudaranya) tertutup
+                    elif v > 3:                         # bukan anak sub-judul pelaku sebelumnya; v kecil: nomor pertamanya saja yang tak terbaca
+                        buang(lambda s: s["rank"] == 2 and not s["jn"])
+                pilih = max(len(S), lo) if (i and not R[i - 1]["harga"] and not judul) or not maju else max(maju)
+                if pilih > len(S):
+                    pilih = len(S)
+                if jn in akhir[pilih] and akhir[pilih][jn][0] < v:
                     id_ = akhir[pilih][jn][2]
             potong(pilih)
             if id_ is None:
@@ -197,7 +220,7 @@ def _urai(R, TK, butir):
         # "- dr. Spesialis" di bawah "1. Test Alergi 125.000": induknya butir berharga itu
         if r["harga"] and not baru and hb and hb["tg"] == tg and (r.get("pecah") or (tk and tk[-1][0] == "-")) and not any(s["i"] > hb["i"] for s in S):
             jalur.append((hb["teks"], True, False, 3))
-        out.append(dict(jenis=tk[-1][0] if tk else "", nilai=tk[-1][1] if tk else 0, isi=sisa.strip(), jalur=jalur, lipat=lipat))
+        out.append(dict(jenis=tk[-1][0] if tk else "", nilai=tk[-1][1] if tk else 0, isi=sisa.strip(), jalur=jalur, lipat=lipat, induk=next((s["i"] for s in reversed(S) if not s["kls"]), None)))
         if r["harga"]:
             for s_ in S:
                 anak[s_["i"]] += not r.get("pecah")
@@ -213,9 +236,45 @@ def _urai(R, TK, butir):
     return out, D, anak
 
 
+def bagi_nomor(R):
+    """Sel nomor tanpa garis pemisah yang memuat nomor beberapa butir ("11 12" di samping "Pemasangan ETT", a, b, c, "Suctioning",
+    a, b, c): nomornya dibagikan berurutan ke baris yang bukan anak (tanpa "a."/"-" dan bukan pecahan)."""
+    R, n, i = list(R), len(R), 0
+    while i < n:
+        no = re.sub(r"[|_~:;,.]+", " ", str(R[i]["no"] or "")).strip()
+        nm = [int(x) for x in no.split()] if re.fullmatch(r"\d{1,3}(?:\s+\d{1,3})+", no) else []
+        if len(nm) < 2 or any(b != a + 1 for a, b in zip(nm, nm[1:])) or R[i].get("tanpa_no"):
+            i += 1
+            continue
+        sama = lambda k: re.sub(r"[|_~:;,.]+", " ", str(R[k]["no"] or "")).strip() == no  # noqa: E731
+        j = i
+        while j < n and (sama(j) or (not R[j]["no"] and R[j].get("tg") == R[i].get("tg") and any(sama(k) for k in range(j + 1, min(j + 4, n))))):
+            j += 1
+        butir = [k for k in range(i, j) if not satu(R[k]["teks"]) and not R[k].get("pecah")]
+        q, kini = 0, nm[0]
+        for k in range(i, j):
+            if k in butir and q < len(nm):
+                kini, q = nm[q], q + 1
+            R[k] = dict(R[k], no=str(kini))
+        i = j
+    return R
+
+
 def susun_induk(R):
+    R = bagi_nomor(R)
     n = len(R)
     TK = [([], r["teks"]) if r.get("tanpa_no") else token(r["no"], r["teks"], judul=not r["harga"]) for r in R]
+    for i in range(n - 1):
+        m = re.match(r"^\s*(a|1|A)\s+(?=\S)", TK[i][1])
+        if m and (not TK[i][0] or TK[i][0][-1][2]) and R[i]["harga"]:
+            b = TK[i + 1][0][-1:]
+            if b and b[0][1] == 2 and b[0][0].strip(")") == {"a": "a", "1": "1", "A": "A"}[m.group(1)] and not b[0][2]:
+                TK[i] = (TK[i][0] + [(b[0][0], 1, False)], TK[i][1][m.end():])
+    for i in range(n - 1):
+        # nomor baris berikutnya ikut terbaca di sel nomor anak terakhir: "12 | b. Di mata", "12 | Pasang Spalk"
+        a, b = TK[i][0], TK[i + 1][0]
+        if len(a) == 2 and a[0][2] and not a[1][2] and a[1][0] in ("a", "a)") and a[1][1] > 1 and len(b) == 1 and b[0][:2] == a[0][:2] and b[0][2]:
+            TK[i] = (a[1:], TK[i][1])
     butir = [False] * n
     for _ in range(2):
         out, D, anak = _urai(R, TK, butir)
@@ -231,6 +290,8 @@ def susun_induk(R):
         if baru == butir:
             break
         butir = baru
+    for o in out:                                   # jumlah baris berharga di bawah judul terdekatnya
+        o["saudara"] = anak[o["induk"]] if o["induk"] is not None else 0
     return out
 
 

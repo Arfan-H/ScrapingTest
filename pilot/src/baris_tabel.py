@@ -58,6 +58,16 @@ def harga_baris(g):
 def satukan_lipatan(s):
     """Angka yang melipat ke baris berikutnya di selnya: "10.109.88" / "0" -> satu baris "10.109.880"."""
     bar = s["bar"]
+    # satuan yang melipat di bawah harganya: "Rp.15.000,00" / "/hari"; "Rp.36.000,00/" / "kemasan"
+    if 2 <= len(bar) <= 3:
+        h = harga_baris(bar[0])
+        ekor = [teks_baris(g).strip() for g in bar[1:]]
+        if h and len(h) == 1 and all(re.fullmatch(r"(?i)\W*(?:/|per\b)?\s*[a-z][a-z /.()]{1,28}\W*", t) for t in ekor) and (
+                re.match(r"(?i)^\W*(?:/|per\b)", ekor[0]) or re.search(r"[/(]\W*$", teks_baris(bar[0])) or re.search(r"/\s*[A-Za-z]{2,}", teks_baris(bar[0])) or SATUAN.match(ekor[0])):
+            k = h[0][1]
+            k["satuan"] = " ".join(ekor)
+            s["bar"] = [bar[0]]
+            return
     if len(bar) != 2:
         return
     a, b = teks_baris(bar[0]).strip(), teks_baris(bar[1]).strip()
@@ -269,6 +279,9 @@ def peran_kolom(t, kh):
     for g, p in list(out.items()):
         if p == "satuan" and g[0] <= kiri_nama:
             out[g] = "nama"
+        # kolom angka di kanan nama (jarak km, jumlah tempat tidur) bukan kolom nomor
+        if p == "no" and g[0] > kiri_nama and any(q == "nama" for q in out.values()):
+            out[g] = "angka"
     return out
 
 
