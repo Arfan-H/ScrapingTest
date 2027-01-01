@@ -51,6 +51,10 @@ def sel_curiga(t, H, d, BT, ST):
     return out
 
 
+# halaman yang garis tabelnya rusak: disusun menurut baris teks (awalan file, halaman) -> jumlah kolom harga
+BARIS_TEKS = {("242238", h): 2 for h in (12, 20, 21, 37)}
+
+
 def proses(a):
     import cv2
     import baris_tabel as BT
@@ -98,6 +102,12 @@ def proses(a):
             pakai[kb["i"]] = bool(re.search(r"[A-Za-z]{2}", " ".join(b.get("induk", []) + b.get("nama", []))))
         return r
     curiga = []
+    nk = BARIS_TEKS.get((nama.split("_")[0], int(hal)))
+    bt = BT.baca_baris_teks(d, ST.kotak(d), nk) if nk else None
+    if bt:
+        H = dict(H, tabel=[], bebas=[])
+        out["bagian"].append(dict(jenis="tabel", x0=bt["x0"], x1=bt["x1"], y0=bt["y0"], y1=bt["y1"], kh=bt["kh"], kepala=bt["kepala"], kiri=[], X=[], n_baris=len(bt["baris"]),
+                                  baris=[baris_json(b) for b in bt["baris"]]))
     for t in H["tabel"]:
         B = BT.baca_tabel(t)
         curiga += sel_curiga(t, H, d, BT, ST)

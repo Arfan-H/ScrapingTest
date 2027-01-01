@@ -17,7 +17,7 @@ import struktur_tabel as ST
 NOMOR = re.compile(r"^[\W_]*(?:\d{1,4}|[IVXLivxl1]{1,5}|[A-Za-z]|[A-Za-z]?\d{0,2}(?:\.\d{1,3})+)[\W_]*$")
 KODE = re.compile(r"^[A-Z0-9]{1,5}[-.\s]{0,2}[\dOIl]{1,3}(?:[-.\s]{1,2}[\dA-Za-z]{1,4}){0,4}$")
 KELAS = re.compile(r"(?i)^\W*(?:(?:kelas|klas|kls|kl|ruang)\.?\s*[(\[{]?\s*)?(?:iii|ii|i|1|2|3|vvip|vip|v\.?\s?i\.?\s?p|utama|super\s*vip|svip|paviliun|pavil?|icu|iccu|hcu|nicu|"
-                   r"picu|isolasi|igd|semua kelas|non\s*kelas|[a-c]|teladan|perinat\w*|rawat jalan|poli\w*)"
+                   r"picu|isolasi|igd|semua kelas|non\s*kelas|[a-c]|teladan|perinat\w*|peristi|suite room|rawat jalan|poli\w*)"
                    r"(?:\s*[ab])?(?:\s*[/,&+\-]?\s*(?:dan\s*)?(?:(?:kelas|klas|kls)\s*)?(?:iii|ii|i|vvip|vip|utama|icu|iccu|hcu|nicu|picu|igd|rawat jalan|poli\w*|(?<=[,&/ ])[123])(?:\s*[ab])?)*\W*$")
 SATUAN = re.compile(r"(?i)^\W*(?:(?:per|/)\s*)?(?:tindakan|kali|hari|jam|pemeriksaan|paket|orang|lembar|sesi|unit|kunjungan|pasien|expertise|foto|film|item|test|tes|"
                     r"kantong|bag|buah|bulan|tahun|minggu|km|liter|sekali|visit\w*|konsul\w*|gigi|rahang|regio|lokasi|elemen|set|sample|sampel|resep|lbr|org|x|"
@@ -276,12 +276,52 @@ KEPALA = re.compile(r"(?i)\b(no|nomor|jenis|uraian|pelayanan|tindakan|pemeriksaa
                     r"komponen|nama|layanan|deskripsi|keterangan|harga|besaran|rp|retribusi|kegiatan|vip|reguler|eksekutif|executive)\b")
 
 
+def bagi_sel_harga(t):
+    """Sel harga yang memuat beberapa harga karena garis datarnya pudar, padahal kolom lain punya garis di antaranya: dipecah
+    menurut baris kolom lain (tiap harga jatuh di baris yang berbeda)."""
+    Y = t["Y"]
+    for s in [s for s in t["sel"] if s["jenis"] == "harga" and len(s["bar"]) >= 2 and s["b1"] - s["b0"] >= 2]:
+        per = {}
+        for g in s["bar"]:
+            r = next((r for r in range(s["b0"], s["b1"]) if Y[r] <= g["yc"] < Y[r + 1]), None)
+            per.setdefault(r, []).append(g)
+        if None in per or any(len(v) > 1 for v in per.values()):
+            continue
+        t["sel"].remove(s)
+        R = sorted(per)
+        for i, r in enumerate(R):                       # baris kosong di antaranya ikut harga di atasnya
+            b1 = R[i + 1] if i + 1 < len(R) else s["b1"]
+            b0 = s["b0"] if i == 0 else r
+            # baris kosong yang punya teks sendiri di kolom lain tidak ditelan
+            b1 = next((b for b in range(r + 1, b1) if any(a is not s and a["bar"] and a["b0"] == b for a in t["sel"])), b1)
+            b0 = r if i == 0 and any(a is not s and a["bar"] and b0 < a["b0"] <= r for a in t["sel"]) else b0
+            t["sel"].append({**s, "b0": b0, "b1": b1, "y0": Y[b0], "y1": Y[b1], "bar": per[r]})
+
+
 def bagi_sel_nama(t, P, b_data, px, milik):
     """Sel nama/nomor yang mencakup beberapa baris harga karena garis di antaranya tak terbaca: bila tiap baris harga punya
     baris teksnya sendiri di sel itu (dan tidak ada sel teks lain di kanannya), selnya dipecah per baris harga."""
     blok = sorted({(s["b0"], s["b1"]) for s in P})
     if not blok:
         return
+    Y = t["Y"]
+    # sel yang memuat hampir semua baris tabel (garis datar di kolom nama pudar): dipecah mengikuti garis baris kolom harga
+    for s in [s for s in t["sel"] if s["jenis"] == "teks" and id(s) not in milik and s["x0"] < px and s["x1"] <= px + 4 and len(s["bar"]) >= 3 and s["b1"] - s["b0"] >= 3]:
+        per = {}
+        for g in s["bar"]:
+            r = next((r for r in range(s["b0"], s["b1"]) if Y[r] <= g["yc"] < Y[r + 1]), None)
+            if r is not None:
+                per.setdefault(r, []).append(g)
+        n_baris = s["b1"] - s["b0"]
+        hr = [b for b in blok if b[0] >= s["b0"] and b[1] <= s["b1"]]
+        luput = sum(not any(b[0] <= r < b[1] for r in per) for b in hr)
+        if len(per) < 0.5 * n_baris or luput > 0.25 * max(len(hr), 1) or len(hr) < 2:
+            continue
+        t["sel"].remove(s)
+        for r, v in per.items():
+            a = {**s, "b0": r, "b1": r + 1, "y0": Y[r], "y1": Y[r + 1], "bar": v}
+            a["jenis"] = jenis_sel(a) if r < b_data else "teks"
+            t["sel"].append(a)
     for s in [s for s in t["sel"] if s["jenis"] == "teks" and id(s) not in milik and s["x1"] <= px + 4 and len(s["bar"]) >= 2 and s["b1"] - s["b0"] >= 2
               and s["b0"] >= b_data]:
         # baris harga di dalam rentang sel ini (blok terhalus, tidak tumpang-tindih)
@@ -314,6 +354,7 @@ def baca_tabel(t):
        tanda=set)."""
     for s in t["sel"]:
         s["jenis"] = jenis_sel(s)
+    bagi_sel_harga(t)
     kh = kolom_harga(t)
     tarif_kecil(t, kh)
     t["kh"] = [(round(k["x0"], 1), round(k["x1"], 1)) for k in kh]
@@ -519,10 +560,84 @@ def baca_bebas(bs):
             ks.pop()
         t = " ".join(b["t"] for b in ks).strip()
         y0, y1 = g["yc"] - g["h"] / 2, g["yc"] + g["h"] / 2
-        x0 = min(b["x0"] for b in g["b"])
+        x0, x1 = min(b["x0"] for b in g["b"]), max(b["x1"] for b in g["b"])
         if hs and len(re.sub(r"[^A-Za-z]", "", t)) >= 0:
-            out.append(dict(jenis="data", y0=y0, y1=y1, x0=x0, no="", kode="", satuan=" ".join(s for _, _, s in hs if s), nama=[t] if t else [], induk=[], ket=[],
+            out.append(dict(jenis="data", y0=y0, y1=y1, x0=x0, x1=x1, no="", kode="", satuan=" ".join(s for _, _, s in hs if s), nama=[t] if t else [], induk=[], ket=[],
                             harga={j: (h, b) for j, (h, b, _) in enumerate(hs)}, tanda={"bebas"}, kn=ks))
         elif t:
-            out.append(dict(jenis="judul", y0=y0, y1=y1, x0=x0, no="", nama=[t], ket=[], tanda={"bebas"}, kn=ks))
+            out.append(dict(jenis="judul", y0=y0, y1=y1, x0=x0, x1=x1, no="", nama=[t], ket=[], tanda={"bebas"}, kn=ks))
     return out
+
+
+def baca_baris_teks(d, B, nk):
+    """Halaman dengan garis tabel rusak: baris = kotak teks setinggi (kemiringan halaman dikoreksi), kolom harga = nk kelompok
+    kotak harga paling kanan. -> satu bagian 'tabel' seperti keluaran kumpul_baris (nama, nomor, harga per kolom)."""
+    W = d["w"]
+    P = []
+    for b in B:
+        h, sisa = ST.harga_dari(ST.angka_rapi(b["t"]))
+        if h is not None and h >= 100 and b["x0"] > 0.5 * W and len(re.sub(r"[^A-Za-z]", "", sisa)) <= 3 and (h >= 1000 or re.fullmatch(r"\W*\d{3}\W*", b["t"])):
+            P.append((b, h))
+    if len(P) < 3:
+        return None
+    # kolom harga menurut tepi kanan (angka rata kanan)
+    xs = sorted(b["x1"] for b, _ in P)
+    potong = sorted(sorted(((xs[i + 1] - xs[i], (xs[i + 1] + xs[i]) / 2) for i in range(len(xs) - 1)), reverse=True)[:nk - 1], key=lambda a: a[1])
+    batas = [0] + [x for _, x in potong] + [1e9]
+    kolom = lambda b: next(j for j in range(nk) if batas[j] <= b["x1"] < batas[j + 1])  # noqa: E731
+    kh = []
+    for j in range(nk):
+        k = [b for b, _ in P if kolom(b) == j]
+        kh.append((float(np.percentile([b["x0"] for b in k], 5)) - 3, float(np.percentile([b["x1"] for b in k], 95)) + 3))
+    idp = {id(b): (kolom(b), h) for b, h in P}
+    N = [b for b in B if id(b) not in idp]
+    # kemiringan: geser y sebanding x supaya paling banyak harga sejajar dengan teks nama
+    Ny = np.array([[(b["x0"] + b["x1"]) / 2, b["yc"]] for b in N if b["x1"] < kh[0][0] + 10 and len(re.sub(r"[^A-Za-z]", "", b["t"])) >= 3] or [[0, -1e6]])
+    best = (-1, 0.0)
+    for m in np.linspace(-0.04, 0.04, 81):
+        ny = Ny[:, 1] - m * Ny[:, 0]
+        sk = sum(np.exp(-(np.min(np.abs(ny - (b["yc"] - m * (b["x0"] + b["x1"]) / 2))) / 2.0) ** 2) for b, _ in P)
+        if sk > best[0]:
+            best = (sk, m)
+    m = best[1]
+    yy = lambda b: b["yc"] - m * (b["x0"] + b["x1"]) / 2  # noqa: E731
+    baris = []
+    for b in sorted(B, key=yy):
+        if baris and abs(yy(b) - baris[-1]["y"]) < 0.42 * max(b["h"], baris[-1]["h"]) + 0.8:
+            r = baris[-1]
+            r["b"].append(b)
+            r["y"] = float(np.mean([yy(x) for x in r["b"]]))
+        else:
+            baris.append(dict(y=yy(b), h=b["h"], b=[b]))
+    out = []
+    for r in baris:
+        ks = sorted(r["b"], key=lambda b: b["x0"])
+        harga = {}
+        for b in ks:
+            if id(b) in idp:
+                harga.setdefault(idp[id(b)][0], (idp[id(b)][1], b))
+        kiri = [b for b in ks if id(b) not in idp and b["x0"] < kh[0][0]]
+        ket = [b["t"] for b in ks if id(b) not in idp and b["x0"] >= kh[0][0]]
+        t = " ".join(b["t"] for b in kiri).strip()
+        y0, y1 = min(b["y0"] for b in ks), max(b["y1"] for b in ks)
+        if not harga and (len(KEPALA.findall(t + " " + " ".join(ket))) >= 2 and len(t) < 60 or not t):
+            continue
+        no = ""
+        mm = re.match(r"^\s*(\d{1,3}|[A-Z])\s*[.)]?\s+(?=\S)", t)
+        if mm:
+            no, t = mm.group(1), t[mm.end():]
+        elif NOMOR.match(t) and harga:
+            no, t = t, ""
+        out.append(dict(jenis="data" if harga else "judul", y0=y0, y1=y1, no=no, kode="", satuan="", nama=[t] if t else [], induk=[], ket=ket, harga=harga, tanda={"baris_teks"}, kn=kiri))
+    # baris nama tanpa nomor dan tanpa harga tepat di bawah baris berharga = lanjutan nama (huruf kecil / kurung)
+    i = 1
+    while i < len(out):
+        a, b = out[i - 1], out[i]
+        if b["jenis"] == "judul" and not b["no"] and a["jenis"] == "data" and b["nama"] and re.match(r"^\W*[a-z(]", b["nama"][0]) and b["y0"] - a["y1"] < 6:
+            a["nama"] = [" ".join(a["nama"] + b["nama"])]
+            a["kn"] = a["kn"] + b["kn"]
+            del out[i]
+        else:
+            i += 1
+    return dict(x0=min(b["x0"] for b in B), x1=max(b["x1"] for b in B), y0=min(r["y0"] for r in out), y1=max(r["y1"] for r in out), kh=kh, kepala=[[] for _ in kh],
+                kepala_kiri=[], X=[], Y=[0], baris=out)

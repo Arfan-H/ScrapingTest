@@ -1,4 +1,7 @@
 file,halaman,y,nama,kelas,harga,buang
+148304,30,76.0,EKG,,74000;40700;20646;12654,
+148304,71,367.0,a. 5-40 mhs,,,
+148304,71,393.0,b. 41-60 mhs,,,
 148542,7,135.8,Dokter Spesialis,,,
 148542,7,144.8,Penerbitan Surat Keterangan (Sehat dan Lainnya),,,
 148542,7,215.8,Tindakan ekstraksi Corpal Telinga,,,
@@ -577,3 +580,40 @@ file,halaman,y,nama,kelas,harga,buang
 151662,58,195.5,Paket Gizi,III,,
 151662,58,439.4,,,,1
 151662,58,492.3,,,,1
+175979,65,521.0,N2O (per kg),,,
+175979,77,509.0,Yogyakarta,,250000;3650000,
+191283,33,532.0,a. ICU,,,
+191283,34,528.0,a. ICU,,,
+191283,35,524.0,PERAWATAN ISOLASI,,,
+191283,38,528.0,e. ICU,,,
+191283,40,527.0,g. PICU/NICU,,,
+191283,41,526.0,g. PICU/NICU,,,
+191283,42,526.0,i. Peristi,,,
+191283,43,527.0,i. Peristi,,,
+191283,45,526.0,g. PICU/NICU,,,
+191283,46,526.0,f. ICCU,,,
+191283,47,526.0,f. ICCU,,,
+191283,49,527.0,a. Kelas 2,,,
+191283,50,525.0,j. Isolasi,,,
+191283,51,529.0,c. VIP,,,
+191283,53,526.0,a. Kelas 2,,,
+191283,55,526.0,d. VVIP,,,
+191283,61,530.0,- Golongan darah,,,
+191283,65,529.0,Kemoterapi,,,
+191283,72,536.0,c. D4/S1,,,
+191283,73,525.0,a. SLTA,,,
+208449,27,428.0,,,,1
+208449,27,431.0,Pemeriksaan IGD - Dokter Umum,,,
+208449,27,446.0,,,,1
+208449,27,448.0,Pemeriksaan IGD - Dokter Spesialis,,,
+327031,22,182.0,,,,1
+327031,32,402.0,,,,1
+327031,32,433.0,,,,1
+327031,32,465.0,,,,1
+327031,32,492.0,,,,1
+327031,32,519.0,,,,1
+330860,15,70.0,Ekstraksi Benda Asing Hidung dengan Penyulit,,,
+330860,17,60.0,Hecting Laserasi Palatum,,,
+330860,18,63.0,Reduksi Tertutup Fraktur Os Nasal,,,
+330860,33,781.0,Transfer pasien antar Rumah Sakit (tambahan tarif),,,
+330860,61,103.0,"BHP/BBM layanan ambulance, per 10 KM",,,
