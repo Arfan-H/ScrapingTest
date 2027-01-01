@@ -1,0 +1,19 @@
+# Perbup Gianyar No 9 Tahun 2020: tarif yang disebut di dalam pasal (halaman 8-12), di luar tabel lampiran. Angkanya juga tertulis dengan huruf.
+hal 8
+kategori JASA ADMINISTRASI
+judul
+kolom jumlah
+- Jasa administrasi pendaftaran (registrasi) awal | 22.200
+- Peminjaman dokumen rekam medis untuk pendidikan, pelatihan, dan penelitian | 7.400
+hal 9
+kategori LAYANAN INSTALASI GAWAT DARURAT
+- Jasa konsultasi medis spesialis di instalasi gawat darurat, dalam jam kerja | 44.400
+- Jasa konsultasi medis spesialis di instalasi gawat darurat, on site di luar jam kerja | 148.000
+hal 10
+kategori LAYANAN ONE DAY CARE
+- Jasa kunjungan one day care medis spesialis, dalam jam kerja | 62.900
+- Jasa kunjungan one day care medis spesialis, on site di luar jam kerja | 148.000
+hal 12
+kategori LAYANAN RAWAT JALAN
+- Kartu identitas berobat pasien baru | 15.000
+- Kartu identitas berobat pengganti (hilang) | 10.000

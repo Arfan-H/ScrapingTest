@@ -2,10 +2,13 @@
 
 Dipakai untuk halaman yang scannya terlalu kabur bagi mesin OCR atau yang susunannya tidak bisa diurai otomatis.
 Isi berkas:
+  dokumen lengkap          semua tabel dokumen ini ada di transkrip (baris mesin dokumen ini tidak dipakai sama sekali);
+                           tanpa baris ini, yang diganti hanya halaman yang ada di transkrip
   hal N                    halaman PDF
   kategori TEKS            judul kelompok tarif
   judul TEKS               judul induk (ditempel di depan nama); kosong = tanpa induk
   kolom a|b|c              arti kolom untuk baris "- Nama | ..." ("jumlah" = tarif; "kelas X" / "kelas X > jasa sarana" = per kelas)
+  untuk X                  kelas bawaan baris "-" berikutnya (sampai kategori baru); "- Nama @X" = kelas khusus baris itu
   - Nama | nilai | ...     satu layanan per baris
   kelas A|B|C              kelas per kolom untuk blok "="
   = Nama                   satu layanan per blok; baris berikutnya: komponen | nilai per kelas; "jumlah" = tarif
@@ -38,7 +41,7 @@ def nilai(s):
 
 def baca(p):
     """-> [dict(halaman, kategori, judul, nama, kelas, komponen{nama: nilai}, total nilai|None, baris)]"""
-    hal, kat, jud, kolom, kelas, blok, out = None, "", "", ["jumlah"], [], None, []
+    hal, kat, jud, kolom, kelas, blok, out, untuk = None, "", "", ["jumlah"], [], None, [], ""
 
     def tutup():
         nonlocal blok
@@ -51,18 +54,20 @@ def baca(p):
             blok = None
     for n, l in enumerate(open(p, encoding="utf-8"), 1):
         l = l.rstrip("\n")
-        if not l.strip() or l.startswith("#"):
+        if not l.strip() or l.startswith("#") or l.strip() == "dokumen lengkap":
             continue
-        m = re.match(r"(hal|kategori|judul|kolom|kelas)\b\s*(.*)$", l)
+        m = re.match(r"(hal|kategori|judul|kolom|kelas|untuk)\b\s*(.*)$", l)
         if m:
             tutup()
             k, v = m.group(1), m.group(2).strip()
             if k == "hal":
                 hal = int(v)
             elif k == "kategori":
-                kat, jud = v, ""
+                kat, jud, untuk = v, "", ""
             elif k == "judul":
                 jud = v
+            elif k == "untuk":
+                untuk = v
             elif k == "kolom":
                 kolom = [x.strip() for x in v.split("|")]
             else:
@@ -83,7 +88,7 @@ def baca(p):
                 grup.setdefault(kl, {})[km] = x
             nama, kl0 = (q[0].split("@", 1) + [""])[:2]
             for kl, g in grup.items():
-                out.append(dict(halaman=hal, kategori=kat, judul=jud, nama=nama.strip(), kelas=kl or kl0.strip() or "Non-kelas",
+                out.append(dict(halaman=hal, kategori=kat, judul=jud, nama=nama.strip(), kelas=kl or kl0.strip() or untuk or "Non-kelas",
                                 komponen={c: x for c, x in g.items() if c != "jumlah"}, total=g.get("jumlah"), baris=n))
         elif l.startswith("= "):
             tutup()
@@ -98,6 +103,10 @@ def baca(p):
             raise ValueError(f"{os.path.basename(p)}:{n} baris tidak dikenal: {l}")
     tutup()
     return out
+
+
+def lengkap(p):
+    return any(l.strip() == "dokumen lengkap" for l in open(p, encoding="utf-8"))
 
 
 def cek_jumlah(r):

@@ -1,0 +1,629 @@
+dokumen lengkap
+# Perda Kabupaten Magelang No 14 Tahun 2000 (RSUD Muntilan). Tarif tertulis di dalam pasal 14-63, halaman 12-50, dibaca langsung dari gambar.
+# Sebagian besar daftar berlaku untuk klas III-A; klas lain dihitung dengan rumus di peraturan (Pasal 24 ayat 4, Pasal 26), jadi tidak disalin.
+# "?" = angka dan tulisan hurufnya tidak sama di PDF, atau digitnya meragukan.
+hal 12
+kategori RAWAT JALAN
+judul
+kolom jumlah
+- Dokumen rekam medik (penderita baru dan penderita lama yang tidak membawa KIB) | 1.000
+- Pemeriksaan Dokter Umum (Rawat Jalan Tingkat Pertama) | 2.000
+- Pemeriksaan dokter di Instalasi Gawat Darurat | 5.000
+- Pemeriksaan Dokter Spesialis (Rawat Jalan Tingkat Lanjutan) | 4.000
+- Konsul Therapi Dokter Spesialis di dalam jam dinas | 4.000
+- Konsul Therapi Dokter Spesialis di luar jam dinas, datang di IGD | 6.000
+- Konsul Therapi Dokter Spesialis, datang di Bangsal @III A | 4.000
+- Konsul Therapi Dokter Spesialis, datang di Bangsal @II | 6.000
+- Konsul Therapi Dokter Spesialis, datang di Bangsal @I | 8.000
+- Konsul Therapi Dokter Spesialis, datang di Bangsal @Teladan I/II | 10.000
+- Konsul Therapi Dokter Spesialis, datang di Bangsal @Paviliun | 15.000
+hal 13
+- Konsultasi lewat telpon (penderita mondok di Paviliun) @Paviliun | 15.000
+- Konsultasi Klinik Gizi | 3.000
+- Perawatan/konsultasi pada Dokter ahli Gizi | 4.000
+- Pemeriksaan untuk tindakan Rehabilitasi Medik | 1.000
+kategori KEUR PEMERIKSAAN KESEHATAN
+- Keur pemeriksaan kesehatan untuk Siswa & Umum | 3.000
+- Keur pemeriksaan kesehatan untuk Pegawai Negeri/Pensiunan | 4.000
+hal 14
+kategori RAWAT INAP
+- Biaya administrasi rawat inap @III A | 2.000
+- Biaya administrasi rawat inap @II | 4.000
+- Biaya administrasi rawat inap @I | 5.000
+- Biaya administrasi rawat inap @Teladan | 8.000
+- Biaya administrasi rawat inap @Paviliun/ICU | 10.000
+hal 15
+- Biaya cucian per hari @III A/III B | 500
+- Biaya cucian per hari @II | 1.000
+- Biaya cucian per hari @I | 1.500
+- Biaya cucian per hari @Teladan | 3.000
+- Biaya cucian per hari @Paviliun | 5.000
+- Biaya cucian per hari @Perinatal/ICU/PICU | 6.000
+- Biaya Perawatan rawat inap @III B | 3.000
+- Biaya Perawatan rawat inap @III A | 5.000
+- Biaya Perawatan rawat inap @II | 10.000
+- Biaya Perawatan rawat inap @I | 15.000
+- Biaya Perawatan rawat inap @Teladan I | 35.000
+- Biaya Perawatan rawat inap @Teladan II | 25.000
+- Biaya Perawatan rawat inap @Teladan Bersalin | 45.000
+- Biaya Perawatan rawat inap @Teladan Bedah | 45.000
+- Biaya Perawatan rawat inap @Paviliun | 60.000
+hal 16
+- Visite Dokter Spesialis @III A | 3.000
+- Visite Dokter Spesialis @II | 5.000
+- Visite Dokter Spesialis @I | 10.000
+- Visite Dokter Spesialis @Teladan I | 20.000
+- Visite Dokter Spesialis @Teladan II | 15.000
+- Visite Dokter Spesialis @Teladan Bersalin | 25.000
+- Visite Dokter Spesialis @Teladan Bedah | 25.000
+- Visite Dokter Spesialis @Paviliun | 25.000?
+- Asuhan keperawatan @III A | 2.000
+- Asuhan keperawatan @II | 2.500
+- Asuhan keperawatan @I | 3.500
+- Asuhan keperawatan @Teladan I | 5.000
+hal 17
+- Asuhan keperawatan @Teladan II | 5.000
+- Asuhan keperawatan @Teladan Bersalin | 5.000
+- Asuhan keperawatan @Teladan Bedah | 5.000
+- Asuhan keperawatan @Paviliun | 7.500
+- Penunggu penderita rawat inap tanpa fasilitas tempat tidur, per orang per hari @III A/III B | 300
+- Penunggu penderita rawat inap tanpa fasilitas tempat tidur, per orang per hari @II | 750
+- Penunggu penderita rawat inap tanpa fasilitas tempat tidur, per orang per hari @I | 1.000
+- Penunggu penderita rawat inap tanpa fasilitas tempat tidur, per orang per hari @Teladan II | 1.000
+- Penunggu penderita rawat inap tanpa fasilitas tempat tidur, per orang per hari @Teladan I | 1.500
+- Penunggu dengan fasilitas tempat tidur, per hari @Teladan I | 5.000
+hal 18
+- Konsultasi gizi penderita rawat inap (kelas III-B tidak dipungut) | 3.000
+kategori UNIT FUNGSIONAL BEDAH - TINDAKAN MEDIK NON OPERATIP
+untuk III A
+- Pemasangan Infus | 4.000
+- Pemasangan Pipa lambung mag spoelling | 10.000
+- Pemasangan sonde hidung | 10.000
+- Pemasangan Pipa rektum | 4.000
+- Pemasangan kateter | 6.000
+- Perawatan perlukaan | 4.000
+- Perawatan luka bakar | 4.000
+- Perawatan wound toilet | 4.000
+- Perawatan observasi ileus obstruksi | 4.000
+- Perawatan observasi comotio cerebri | 4.000
+- Perawatan observasi peritonitis difus | 4.000
+- Perawatan observasi contosio cerebri | 4.000
+- Pemasangan Pipa endotrakheal | 17.500
+- Anaeskopi | 4.000
+- Colon reldum | 4.000
+- Reposisi manuil haemoroid, prolaps rekti | 4.000
+- Businasi anus | 4.000
+- Pemasangan bidai kayu | 4.000
+- Insisi abses superfisial | 4.000
+hal 19
+- Akstraksi benda asing ditelinga, hidung | 4.000
+- Fungsi kandung kemih, abdomen thoraks | 17.500
+- Suntikan intra koloid | 4.000
+- Perawatan Pra Bedah | 4.000
+- Perawatan Pasca Bedah | 4.000
+- Perawatan penderita dgn traksi ortopedik | 4.000
+- Perawatan observasi tetanus | 4.000
+- Perawatan observasi dehidrasi berat | 4.000
+hal 20
+kategori UNIT FUNGSIONAL BEDAH - TINDAKAN MEDIK OPERATIP MINOR/KECIL
+untuk III A
+- Businasi uretra, katerisasi logam | 40.000
+- Eksterpasi tumor dangkal, biopsi dangkal | 40.000
+- Insisi abses dalam | 40.000
+- Plastik/rekonstruksi ringan | 40.000
+- Venaseksi, ekstraksi kuku, ekstraksi korpal sukutis | 40.000
+- Menjahit perlukaan | 40.000
+- Sirkumsisi meatotomi | 40.000
+- Biopsi sedang, eksterpasi tumor sedang, epulis | 40.000
+- Trakheostomi, Vasektomi, Skin grafting sedang | 40.000
+- Amputasi Digiti, skuesterektomi sedang | 40.000
+- Reposisi dan pemasangan gips anggota gerak | 40.000
+- Pemasangan traksi (skin / skeletal) | 40.000
+kategori UNIT FUNGSIONAL BEDAH - TINDAKAN MEDIK OPERATIP SEDANG
+untuk III A
+- Ekstirpasi tumor dalam, biopasi tumor dalam | 60.000
+- Struma sedang | 60.000
+- Plastik rekonstruksi sedang, skin grafting luas | 60.000
+- Labioplasty simpel /inkomplit | 60.000
+- Skuesterektomi besar, amputasi anterbrachii, cruris | 60.000
+- Hydrocele, herniatomi, orchidectomi, varicocelectomi | 60.000
+- Appendisitis khronis, tumor jinak mame | 60.000
+- Atresia ani rendah, kolostomi simpel | 60.000
+- Haemorhoidectomi, operasi prolap rekti | 60.000
+- Uretrotomi anterior, Visikolitektomi | 60.000
+- Retrograde katerisasi, Sistoskopi, laparoskopi | 60.000
+- Pemasangan gips besar (corsert, haf, bed, aeroplasne) | 60.000
+- Thorak drainase (WSD) | 60.000
+hal 21
+kategori UNIT FUNGSIONAL BEDAH - TINDAKAN MEDIK OPERATIP MAYOR/BESAR
+untuk III A
+- Plastik rekonstruksi besar, flapping | 100.000
+- Labioplasty completa, fistula perincalis | 100.000
+- Struma besar, tumor thypoid, mamma, parotis | 100.000
+- Semua tumor ganas, semua trauma yang tak masuk kelompok kecil/ sedang | 100.000
+- Amputasi femur, aksartikulasi humeri | 100.000
+- Appendisitas akut, perforasi, infritraf | 100.000
+- Hernia Inkarserata, Atresiani tinggi, kriptoskismus | 100.000
+- Reposisi patah tulang terbuka dengan fiksasi dalam /eksternal | 100.000
+- Peritonitis, difus, ileus obstruksi | 100.000
+- Prostatektektomi, struma permagna, uretrolitektomi tengah | 100.000
+- Kelainan bawaan tulang muka, palatoplast | 100.000
+- Libioplasty bilateral, pedikel flaping | 100.000
+- Eksartikulasi coxae, thoractomi | 100.000
+- Nephrektomi, nepro lithectomi, uretro litekomi Proksimal / distal | 100.000
+- Splenektomi, khole sistektomi | 100.000
+- Total Cystectomi, radical nephrectomi | 100.000
+- Radical mastektomi, radical neck diseton | 100.000
+- Multiple fractur dengan komplikasi operasi vaskuler | 100.000
+- Transeption aesophagus, reseksi hepar / colon /ileum | 100.000
+- Reparasi fistel dan tuba | 100.000
+- Maxlectomi, craniotomi, koreksi impres fraktur | 100.000
+- Transplantasi / rekontruksi syaraf perifer | 100.000
+hal 22
+kategori TINDAKAN MEDIK OPERATIP/OPERASI (SELAIN KLAS III-A)
+judul
+kelas II|I|Teladan II|Teladan I|Teladan Bersalin|Teladan Bedah|Paviliun
+= Operatip Minor
+jasa medis | 50.000 | 60.000 | 70.000 | 80.000 | 85.000 | 85.000 | 100.000
+= Operatip Sedang
+jasa medis | 80.000 | 150.000 | 200.000 | 250.000 | 300.000 | 300.000 | 350.000
+= Operatip Besar
+jasa medis | 200.000 | 300.000 | 325.000 | 325.000 | 325.000 | 325.000 | 400.000
+hal 23
+kategori UNIT FUNGSIONAL KEBIDANAN DAN PENYAKIT KANDUNGAN - PERSALINAN FISIOLOGI
+untuk III A
+- Persalinan fisiologi, pertolongan oleh Dokter Spesialis Kebidanan | 75.000
+- Persalinan fisiologi, pertolongan oleh Dokter Umum | 50.000
+- Persalinan fisiologi, pertolongan oleh Bidan | 40.000
+hal 24
+kelas II|I|Teladan II|Teladan I|Teladan Bersalin
+= Persalinan fisiologi, pertolongan oleh Dokter Spesialis Kebidanan
+jasa medis | 100.000 | 125.000 | 150.000 | 175.000 | 250.000
+= Persalinan fisiologi, pertolongan oleh Dokter Umum
+jasa medis | 75.000 | 90.000 | 100.000 | 110.000 | 150.000
+= Persalinan fisiologi, pertolongan oleh Bidan
+jasa medis | 50.000 | 70.000 | 80.000 | 80.000 | 100.000
+kategori UNIT FUNGSIONAL KEBIDANAN DAN PENYAKIT KANDUNGAN - PERSALINAN PATHOLOGIS
+kelas III A|II|Teladan II|Teladan I|Teladan Bersalin|Paviliun
+= Persalinan Pathologis, pertolongan oleh Dokter Spesialis
+jasa medis | 100.000 | 125.000 | 150.000 | 175.000 | 200.000 | 250.000
+= Persalinan Pathologis, pertolongan oleh Dokter Umum
+jasa medis | 75.000 | 100.000 | 125.000 | 150.000 | 175.000 | 175.000
+= Persalinan Pathologis, pertolongan oleh Bidan
+jasa medis | 50.000 | 60.000 | 75.000 | 90.000 | 100.000 | 100.000
+hal 25
+kategori KEBIDANAN DAN PENYAKIT KANDUNGAN - TINDAKAN MEDIK OPERATIF MINOR/KECIL
+untuk III A
+- Pathologis | 40.000
+- Hecting total ruptur perineum | 40.000
+kategori KEBIDANAN DAN PENYAKIT KANDUNGAN - TINDAKAN MEDIK OPERATIF SEDANG
+untuk III A
+- Operasi Tubectomi | 60.000
+- Operasi Vasectomi | 60.000
+kategori KEBIDANAN DAN PENYAKIT KANDUNGAN - TINDAKAN MEDIK OPERATIF BESAR
+untuk III A
+- Operasi pada Adnexa | 100.000
+- Operasi graviditas extra uterina | 100.000
+- Sectio caesarea / uterrus ruptur | 100.000
+- Operasi myoma | 100.000
+- Operasi fistula recto vaginale | 100.000
+- Operasi fistula vasiko vaginale | 100.000
+- Operasi prolapsus uteri / vaginale | 100.000
+kategori KEBIDANAN DAN PENYAKIT KANDUNGAN - ABORTUS
+untuk III A
+- Abortus dengan tindakan Digital, oleh Dokter Spesialis | 40.000
+- Abortus dengan tindakan Digital, oleh Dokter Umum | 25.000
+- Abortus dengan tindakan Digital, oleh Bidan | 15.000
+- Abortus dengan tindakan Curetage, oleh Dokter Spesialis | 60.000
+- Abortus dengan tindakan Curetage, oleh Dokter Umum | 40.000
+- Abortus dengan tindakan Curetage, oleh Bidan | 25.000
+- Abortus dengan tindakan Vacum extractif, oleh Dokter Spesialis | 80.000
+- Abortus dengan tindakan Vacum extractif, oleh Dokter Umum | 60.000
+- Abortus dengan tindakan Vacum extractif, oleh Bidan | 40.000
+hal 26
+kelas II|I|Teladan II|Teladan I|Teladan Bersalin|Paviliun
+= Abortus dengan tindakan Digital, oleh Dokter Spesialis
+jumlah | 50.000 | 60.000 | 70.000 | 90.000 | 120.000 | 150.000
+= Abortus dengan tindakan Digital, oleh Dokter Umum
+jumlah | 30.000 | 40.000 | 50.000 | 60.000 | 80.000 | 100.000
+= Abortus dengan tindakan Digital, oleh Bidan
+jumlah | 20.000 | 25.000 | 35.000 | 45.000 | 60.000 | 30.000?
+= Abortus dengan tindakan Curetage, oleh Dokter Spesialis
+jumlah | 80.000 | 100.000 | 120.000 | 150.000 | 175.000 | 250.000
+= Abortus dengan tindakan Curetage, oleh Dokter Umum
+jumlah | 90.000 | 120.000 | 150.000 | 175.000 | 200.000 | 225.000
+= Abortus dengan tindakan Curetage, oleh Bidan
+jumlah | 40.000 | 60.000 | 100.000 | 125.000 | 150.000 | 175.000
+= Abortus dengan tindakan Vacum extractif, oleh Dokter Spesialis
+jumlah | 120.000 | 160.000 | 200.000 | 240.000 | 275.000 | 350.000
+= Abortus dengan tindakan Vacum extractif, oleh Dokter Umum
+jumlah | 90.000 | 120.000 | 150.000 | 175.000 | 200.000 | 225.000
+= Abortus dengan tindakan Vacum extractif, oleh Bidan
+jumlah | 40.000 | 60.000 | 100.000 | 125.000 | 150.000 | 175.000
+hal 27
+kategori KEBIDANAN DAN PENYAKIT KANDUNGAN - TINDAKAN MEDIK NON OPERATIP
+- Versi Luar | 4.000
+- Catheterisasi pada Retensio Urine | 5.000
+- Anstepen portio | 5.000
+- Reposisi prolaps | 5.000
+- Rectal toecher | 5.000
+- Pengambilan Tampon wanita | 5.000
+- Pemasangan Tampon Wanita | 5.000
+- Pengambilan Spiral | 10.000
+- Pemasangan IUD | 10.000
+- Pengangkatan jahitan abdomen/perinium | 5.000
+- Pemasangan Pesarium | 10.000
+- Pengambilan benda asing di vagina | 5.000
+- Pemasangan dan perawatan infus | 4.000
+- Pemasangan implant | 30.000
+- Pengambilan implant | 40.000
+- Pemeriksaan Inspiculo | 4.000
+hal 28
+kategori PERTOLONGAN RESUSITASI BAYI LAHIR
+untuk III A
+- Pertolongan resusitasi bayi lahir asfiksia oleh dokter spesialis anak | 25.000
+- Pertolongan resusitasi bayi lahir asfiksia oleh dokter umum | 15.000
+- Pertolongan resusitasi bayi lahir asfiksia oleh perawat perinatal | 10.000
+hal 29
+kategori INSTALASI GAWAT DARURAT
+- Visite dokter jaga pada hari libur dan hari besar | 3.000
+- Biaya dokumen rekam medik gawat darurat | 1.000
+- Biaya pemeriksaan dokter gawat darurat | 5.000
+kategori INSTALASI GAWAT DARURAT - TINDAKAN MEDIK
+judul Perawatan luka baru
+- Perawatan permukaan / kulit | 2.000
+- Perawatan dalam / jaringan | 4.000
+hal 30
+judul Perawatan luka lama
+- Gangren | 4.000
+- Perawatan Infus | 2.000
+- Perawatan dengan tranfusi darah | 4.000
+- Tindakan suntikan | 3.000
+- Rumple reed | 2.000
+judul Perawatan luka bakar
+- Ringan | 4.000
+- Sedang | 5.000
+- Berat | 10.000
+judul Reposisi spalk / gips spalk
+- Fraktur tertutup | 4.000
+- Luksasio | 20.000
+- Prolap recti | 4.000
+- Prolap uteri | 4.000
+judul
+- Kateter foley nelaton | 4.000
+- Kateter metal | 10.000
+judul Jahitan
+- kulit 1 - 5 | 10.000
+- Kulit 6 - 10 | 20.000
+- Kulit 11 - 15 | 30.000
+- Kulit lebih 15 | 30.000
+- Jahitan luka sampai otot/subcutan/facsi termasuk kulit | 20.000
+- Jahitan luka sampai tendo termasuk otot | 30.000
+judul
+- Insisi abses superfisial | 4.000
+- Bougie | 4.000
+judul Exterpasi
+- Corpus aleneum di jaringan | 20.000
+- kuku | 20.000
+judul
+- Amputasi digiti | 40.000
+- Circumsisi | 40.000
+- Vena seksi / umbilikal kateterisasi | 20.000
+- Resusitasi | 20.000
+- Tindakan isap lendir | 4.000
+- Angkat corpus alineum hidung | 4.000
+- Angkat corpus alineum telinga | 4.000
+- Angkat corpus alineum tenggorokan | 4.000
+hal 31
+- Angkat cerumen | 5.000
+- Tamponade / ganti verban | 4.000
+- Tindakan maag slang / sonde | 2.000
+- Schoorsten / lavement | 2.000
+- Pasang endotracheol tube | 20.000
+- Pasang CVP | 20.000
+- Pasang O2 | 2.000
+- Punksi ascites | 20.000
+- Punksi pleura | 20.000
+- Punksi lumbal | 20.000
+- Defibrilator | 30.000
+- Bilas lambung | 15.000
+- Punksi kandung kemih | 15.000
+- Tindakan anti keracunan | 7.000
+- Cross incision | 5.000
+- Rumple Leed test | 2.000
+- Partus Precipitatus | 25.000
+kategori INSTALASI GAWAT DARURAT - PENUNJANG DIAGNOSTIK
+- Pemeriksaan EKG | 10.000
+- Pemeriksaan haemoglobin | 12.000
+- Pemeriksaan glucostik | 4.000
+- Pemeriksaan golongan darah | 2.000
+hal 32
+kategori INTENSIF CARE UNIT / PERINATAL INTENSIF CARE UNIT
+- Perawatan di ICU / PICU @III B | 3.000
+- Perawatan di ICU / PICU @III A | 18.000
+- Perawatan di ICU / PICU @II | 25.000
+- Perawatan di ICU / PICU @I | 30.000
+- Perawatan di ICU / PICU @Teladan I | 50.000
+- Perawatan di ICU / PICU @Teladan II | 65.000
+- Perawatan di ICU / PICU @Paviliun | 75.000
+- Biaya kamar penderita masuk langsung ICU / PICU, per hari | 30.000
+hal 33
+kategori PENYAKIT HIDUNG, TELINGA DAN TENGGOROKAN - TINDAKAN MEDIK NON OPERATIP
+judul Tindakan Telinga
+untuk III A
+- Aspirasi Othematon | 10.000
+- Perawatan Post operasi | 10.000
+- Extraksi benda asing / serumen | 10.000
+- Pembersihan sekret | 10.000
+- Tampon telinga | 10.000
+- Insisi absen / para sintese | 10.000
+judul Tindakan Hidung
+- Extraksi benda asing | 10.000
+- Penanganan epistaksis anterior | 10.000
+- Pembersihan sekret | 10.000
+- Diaphanoskopi, pemeriksaan penghidu, kaustik | 10.000
+judul Tindakan Tenggorokan
+- Laringoskopi inderek | 20.000
+- Kaustik | 20.000
+hal 34
+kategori PENYAKIT HIDUNG, TELINGA DAN TENGGOROKAN - TINDAKAN MEDIK OPERATIP BIUS LOKAL
+untuk III A
+- Insisi abces | 40.000
+- Ekspertasi tumor | 40.000
+- Biopsi | 40.000
+- Laringoskopi direk | 40.000
+- Pungsi sinus | 40.000
+- Tampon posterior | 40.000
+- Ekstraksi benda asing | 40.000
+kategori PENYAKIT HIDUNG, TELINGA DAN TENGGOROKAN - TINDAKAN MEDIK OPERATIP BIUS UMUM
+judul Operasi Kecil THT (bius umum)
+untuk III A
+- Biopsi | 40.000
+- Pengambilan korpal | 40.000
+judul
+- Polipektomi | 60.000
+- Antrostomi sinus maksilaris | 60.000
+- Atrmoidektomi | 60.000
+- Esofagoskopi, laringoskopi, bronkhoskopi | 60.000
+- Tonsiloadenoidektomi | 100.000
+- Septeum reseksi | 100.000
+hal 35
+- Mastoidektomi | 100.000
+- Timpanoplasti, palatoplasti, rinoplasti | 100.000
+- Operasi calwell luc | 100.000
+kategori UNIT FUNGSIONAL GIGI DAN MULUT - TINDAKAN MEDIK KECIL
+kolom jasa medik
+- Pembersihan karang Gigi tiap permukaan | 5.000
+- Radang Gusi | 6.000
+- Pengobatan abses | 6.000
+- Pengobatan Gigivitis | 6.000
+- Tumpatan amalgan kecil (satu permukaan) | 6.000
+- Tumpatan amalgan sedang | 8.000
+- Tumpatan amalgan besar (lebih satu permukaan) | 10.000
+- Tumpatan silikat kecil | 6.000
+- Tumpatan silikat besar (lebih satu permukaan) | 12.000
+- Perawatan syaraf perkunjungan | 6.000
+- Pencabutan gigi permanent | 7.500
+- Pencabutan gigi sulung | 6.000
+- Pertolongan kecil | 6.000
+- Tambahan composif com | 12.000
+- Perawatan syaraf dgn exterpasi per kunjungan | 12.000
+hal 36
+kategori UNIT FUNGSIONAL GIGI DAN MULUT - TINDAKAN MEDIK SEDANG
+- Insisi abces | 10.000
+- Exterpative dengan komplikasi | 10.000
+- Gingivectomi | 10.000
+- Alveolectomi | 10.000
+- Jahitan 1 s/d 10 | 10.000
+kategori UNIT FUNGSIONAL GIGI DAN MULUT - TINDAKAN MEDIK BESAR
+- Pencabutan Gigi Impected/ tindakan odontectomi | 20.000
+- Apicoextomi | 20.000
+- Exterpative cyste, eculis, mucocelle | 20.000
+- Fixasi luxasio dentis satu gigi | 20.000
+- Fixasi fraktur rahang (satu rahang) dengan ligatur wiring | 175.000
+- Fixasi fraktur rahang dengan acrylic speint | 60.000
+- Pencabutan Gigi Empected dengan komplikasi | 40.000
+hal 37
+kategori UNIT FUNGSIONAL ANAK - TINDAKAN MEDIK NON OPERATIP
+kolom jumlah
+untuk III A
+- Perawatan observasi dengan infus | 4.000
+- Pemasangan maagslang | 4.000
+- Resusitasi jantung paru | 10.000
+- Scoorsteen | 4.000
+- Katerterisasi | 4.000
+- Perawatan observasi dengan tranfusi | 4.000
+- Lavemment | 4.000
+- Perawatan luka | 4.000
+- Perawatan empyema | 4.000
+- Perawatan meningitis/encephalitis | 4.000
+- Pemasangan endotracheal tube | 30.000
+- Perawatan observasi convuli | 4.000
+- Perawatan observasi dehydrasi berat | 4.000
+- Perawatan observasi tetanus | 4.000
+- Perawatan observasi status astmathus | 4.000
+- Foto therapy | 30.000
+- Sonde hidung | 4.000
+- Perawatan tali pusat | 4.000
+- Tindakan suntik | 4.000
+- Tindik | 4.000
+- Rumple loede | 4.000
+- Perawatan observasi illius obstruksi | 4.000
+- Perawatan observasi peritonitis difus | 4.000
+- Perawatan observasi commotio cerebri | 4.000
+- Colon rectum (rectal) | 4.000
+- Insisi abses supervicial | 4.000
+- Perawatan pra bedah | 4.000
+- Perawatan pasca bedah | 4.000
+- Tindakan isap lendir | 4.000
+- Tamponade / ganti verban | 4.000
+- Pasang CVP | 20.000
+- Pasang O2 | 4.000
+kategori UNIT FUNGSIONAL ANAK - TINDAKAN MEDIK OPERATIP
+untuk III A
+- Punctie lumbal | 30.000
+- Punctie sumsu tulang | 30.000
+- Punctie pluera, abdoman | 30.000
+hal 38
+- Umbilical keterisasi | 30.000
+- Vena seksi | 30.000
+kategori UNIT FUNGSIONAL MATA - OPERASI MINOR (TIDAK MONDOK)
+untuk III A
+- Ekstraksi korpus alienum | 40.000
+- Ekstraksi korpu alienum kornea | 40.000
+- Eksterpasi granulona | 40.000
+- Operasi chalazion, hordeoulun | 40.000
+- Operasi pterygium | 40.000
+- Tarsotomi, Tarsoraphi | 40.000
+- Sondasi canalis Lacrimalis | 40.000
+- Eksterpasi nevus | 40.000
+- Biopsi | 40.000
+- Tatoase lekoma kornea | 40.000
+kategori UNIT FUNGSIONAL MATA - OPERASI SEDANG (MONDOK)
+untuk III A
+- Exsenterasi | 60.000
+- Eviscerasi, Enucleasi bulbi | 60.000
+- Paracentese | 60.000
+- Iridektomi perifer | 60.000
+hal 39
+- Trabekulektomi | 60.000
+- Rekanalisasi | 60.000
+- Flap konjungtiva | 60.000
+kategori UNIT FUNGSIONAL MATA - OPERASI MAYOR (BESAR)
+untuk III A
+- Kataran : E K E K | 100.000
+- Ablasio Retina | 100.000
+- Dacryocystorhinostomi | 100.000
+- Keratoplasti | 100.000
+- Blepharoplaste / Plastie rekontruksi | 100.000
+- Koreksi strabismus | 100.000
+- Katark dengan pemasangan lensa | 150.000
+kategori UNIT FUNGSIONAL PENYAKIT DALAM - TINDAKAN MEDIK
+untuk III A
+- Perawatan observasi | 4.000
+- Pemasangan maag slang | 10.000
+- Resusitasi jangtung paru | 5.000
+- Schoorsteen | 4.000
+- Perawatan observasi dengan transfusi | 10.000
+- Debridement / parawatan luka | 20.000
+- Perawatan empyema | 5.000
+- Pemasangan endotracheal tube | 17.500
+- Perawatan observasi dehydrasi berat | 4.000
+hal 40
+- Perawatan observasi tetanus | 4.000
+- Perawatan observasi status astmatihus | 4.000
+- Nose Sondefoeding | 4.000
+- Tindakan suntik | 4.000
+- Perawatan coma hepaticum | 4.000
+- Pengawasan coma hypoglycemic | 4.000
+- Pengawasan coma hyperglycemic | 4.000
+- Pengawasan tiap kali sliding scele | 4.000
+- Pengawasan hematemesis / melena | 4.000
+- Pengawasan tubercolosis dengan heamophthoe | 4.000
+kategori UNIT FUNGSIONAL PENYAKIT DALAM - PENGAWASAN DIAGNOSTIK RAWAT INAP
+untuk III A
+- Pemeriksaan sistim saraf otonon | 10.000
+- Pemeriksaan spirometri | 3.000
+- Pemeriksaan endoskopi | 40.000
+- Acolonoskopi | 60.000
+- Tindakan medis aspirasi sumsum tulang (BPN) | 25.000
+- Asprasi cairan pleura | 20.000
+- WSD (Water Seal Discharge) untuk pneumo thorax | 20.000
+- Aspirasi cairan ascites | 20.000
+- Asprasi cairan pleura dengan guiding USG | 30.000
+- Terapi inhalasi | 10.000
+hal 41
+kategori UNIT FUNGSIONAL KULIT DAN KELAMIN
+untuk III A
+- Elektrofulgurasi | 10.000
+- Ekschochleasi | 8.000
+- Ekstraksi komedo | 4.000
+- Tutul Tri Chlor Acibo Acis (TCAA) | 10.000
+- Tutul Tenetuna Pedafilli | 10.000
+- Suntikan keloid nitralesi | 10.000
+- Pemeriksaan mispeecendo | 5.000
+- Tindakan suntikan | 2.000
+- Tes tempel per item | 3.000
+- Pemeriksaan jamus dengan KOH | 3.000
+- Perawatan luka | 5.000
+hal 43
+kategori UNIT FUNGSIONAL SYARAF - TINDAKAN NON OPERATIP RAWAT JALAN
+untuk III A
+- Suntikan lokal ketegangan atau pada sindroma fibrositis | 7.500
+- Suntikan lokal pada sendi atau sekitar sendi untuk penyakit artritis atau artropis | 7.500
+- Suntikan lokal perineural pada neuritis akibat jepitan/ jebakan syaraf tepi | 7.500
+- Tindakan TEUS | 7.500
+- Perawatan meningitis / eencephalitis | 4.000
+- Perawatan Observasi Convulsi | 4.000
+- Pengawasan Coma / Stroke | 4.000
+- Pengawasan epilepsi | 4.000
+hal 44
+kategori UNIT FUNGSIONAL SYARAF - TINDAKAN MEDIK OPERATIP
+kelas III A|II|I|Teladan II|Teladan I|Paviliun|Teladan Bersalin|Teladan Bedah
+= Suntikan Epidural pada HNP (Hernia Nuklues Polposus)
+jumlah | 20.000 | 30.000 | 50.000 | 60.000 | 60.000 | 80.000 | 70.000 | 70.000
+= Pungsi Lumbal
+jumlah | 20.000 | 30.000 | 50.000 | 60.000 | 70.000 | 80.000 | 70.000 | 70.000
+kategori UNIT FUNGSIONAL SYARAF - PEMERIKSAAN
+untuk III A
+- Pemeriksaan EEG (Electro Encepphalo Graphy) | 40.000
+- Pemeriksaan ENMG (Electro Neuro Myography) | 40.000
+hal 45
+kategori UNIT FUNGSIONAL REHABILITASI MEDIK
+kelas III A|III B|II|I|Teladan II|Teladan I|Teladan Bersalin/Bedah|Paviliun
+= Encercise
+jumlah | 2.000 | 2.000 | 3.000 | 4.000 | 6.000 | 8.000 | 10.000 | 18.000
+= Infra Red
+jumlah | 2.000 | 2.000 | 3.000 | 4.000 | 6.000 | 8.000 | 10.000 | 18.000
+= Fibrator
+jumlah | 2.000 | 2.000 | 3.000 | 4.000 | 6.000 | 8.000 | 10.000 | 20.000
+= Tens
+jumlah | 5.000 | 5.000 | 7.000 | 10.000 | 5.000? | 20.000 | 25.000 | 40.000
+= Elektrik stimulasi
+jumlah | 3.000 | 3.000 | 5.000 | 6.000 | 6.000 | 12.000 | 15.000 | 20.000
+= Diatermi
+jumlah | 3.000 | 3.000 | 4.500 | 6.000 | 6.000 | 12.000 | 15.000 | 20.000
+= Traksi
+jumlah | 3.000 | 3.000 | 4.500 | 6.000 | 6.000 | 12.000 | 15.000 | 20.000
+= Swd
+jumlah | 3.000 | 3.000 | 4.500 | 6.000 | 9.000 | 12.000 | 15.000 | 20.000
+hal 46
+kategori INSTALASI GIZI
+kelas III A|III B|II|I|Teladan II|Teladan I|Teladan Bersalin|Teladan Bedah|Paviliun
+= Konsultasi Gizi oleh Ahli Gizi
+jumlah | 3.000 | 3.000 | 3.000 | 4.000 | 6.000 | 8.000 | 8.000 | 8.000 | 10.000
+= Konsultasi Gizi oleh Dokter Ahli Gizi
+jumlah | 4.000 | 4.000 | 5.000 | 6.000 | 9.000 | 10.000 | 12.000 | 12.000 | 15.000
+hal 47
+kategori INSTALASI FARMASI
+kolom jumlah
+- Jasa medik pelayanan Farmasi, per lembar resep | 200
+hal 48
+kategori VISUM ET REPARTUM
+judul Visum Et Repartum
+kolom jasa pemeriksaan|bahan|jasa rs|jumlah
+- Pengusutan | 10.000 | 22.500 | 2.500 | 15.000
+- Jasa Raharja | 10.000 | 2.500 | 2.500 | 15.000
+- Asuransi | 10.000 | 2.500 | 2.500 | 15.000
+- Pemeriksaan Jenazah | 15.000 | 5.000 | 5.000 | 25.000
+judul
+kolom jumlah
+- Pemeriksaan otopsi jenazah | 125.000
+hal 49
+kategori MOBIL AMBULANCE / MOBIL JENAZAH
+- Mobil ambulance, lima kilometer pertama, siang hari (06.00 s/d 18.00) | 4.000
+- Mobil ambulance, lima kilometer pertama, malam hari (18.00 s/d 06.00) | 5.000
+- Mobil ambulance jenazah, lima kilometer pertama, siang hari | 6.000
+- Mobil ambulance jenazah, lima kilometer pertama, malam hari | 7.500
+- Tarip tunggu ambulance per jam, Daerah Jawa Tengah dan DIY | 1.000
+- Tarip tunggu ambulance per jam, luar Jawa Tengah dan DIY | 5.000
+hal 50
+kategori INSTALASI KAMAR JENAZAH
+- Pemakaian Kamar Jenazah per jam, siang (06.00 - 18.00), jenazah dari RSU Muntilan | 1.500
+- Pemakaian Kamar Jenazah per jam, malam (18.00 - 06.00), jenazah dari RSU Muntilan | 2.000
+- Jasa Pelayanan Kamar Jenazah per hari, jenazah dari RSU Muntilan | 2.000
+- Pemakaian Kamar Jenazah per jam, siang (06.00 - 18.00), jenazah dari luar RSU Muntilan | 3.000
+- Pemakaian Kamar Jenazah per jam, malam (18.00 - 06.00), jenazah dari luar RSU Muntilan | 4.000
+- Jasa Pelayanan Kamar Jenazah per hari, jenazah dari luar RSU Muntilan | 2.500
+- Pemandian jenazah yang meninggal karena sakit | 15.000
+- Pemandian jenazah yang meninggal karena kecelakaan | 25.000

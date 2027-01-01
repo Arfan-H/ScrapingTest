@@ -1,0 +1,377 @@
+dokumen lengkap
+# Perda Sumatera Selatan No 13 Tahun 2008, RS Dr. Ernaldi Bahar. Dibaca langsung dari gambar halaman 11-17.
+# Kompresi scan ini menukar bentuk digit 5/6/8 (mis. tercetak 8.500 + 8.500 = 15.000), jadi tiap angka dikunci lewat penjumlahan komponen.
+# "~" = baris terpotong di sambungan gambar; nilainya dari sisa digit dan penjumlahan.
+kolom jasa sarana|jasa pelayanan|jumlah
+hal 11
+kategori TARIF RAWAT JALAN
+judul Poliklinik Kesehatan Jiwa
+- Biaya Pelayanan Pasien Baru | 10.000 | 5.000 | 15.000
+- Biaya Pelayanan Pasien Lama | 2.000 | 5.000 | 7.000
+- Konsultasi Dokter Umum |  | 12.500 | 12.500
+- Konsultasi Spesialis |  | 25.000 | 25.000
+- Penggantian Kartu Hilang | 5.000 |  | 5.000
+judul Poliklinik Umum
+- Biaya Pelayanan Pasien Baru | 10.000 | 5.000 | 15.000
+- Biaya Pelayanan Pasien Lama | 2.000 | 5.000 | 7.000
+- Konsultasi Dokter Umum |  | 12.500 | 12.500
+- Konsultasi Spesialis |  | 25.000 | 25.000
+- Penggantian Kartu Hilang | 5.000 |  | 5.000
+kategori TARIF PELAYANAN KELUARGA BERENCANA
+judul
+- Pil / Kondom | 3.000 | 4.000 | 7.000
+- Suntik KB (keluarga berencana) | 3.500 | 6.500 | 10.000
+judul IUD (Intra Uterin Divice)
+- Pasang | 22.000 | 24.000 | 46.000
+- Kontrol | 10.000 | 5.000 | 15.000
+- Cabut | 20.000 | 20.000 | 40.000
+judul Implant
+- Pasang | 4.000 | 46.000 | 50.000
+- Cabut | 4.000 | 46.000 | 50.000
+kategori TARIF PELAYANAN PENYALAHGUNAAN NARKOBA
+judul Pelayanan Penyalahgunaan Narkoba
+- Biaya Pelayanan Pasien Baru | 10.000 | 4.000 | 14.000
+- Biaya Pelayanan Pasien Lama | 2.000 | 4.000 | 6.000
+- Konsultasi Dokter Umum |  | 12.500 | 12.500
+- Konsultasi Spesialis |  | 25.000 | 25.000
+- Penggantian Kartu Hilang | 2.000 |  | 2.000
+- Penggantian Buku Status | 2.000 |  | 2.000
+kategori TARIF PELAYANAN PENYAKIT HIV / AIDS
+judul
+- Voluntary Counselling testing | 5.000 | 20.000 | 25.000
+- Care Support Therapy | 5.000 | 40.000 | 45.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Penyakit Dalam
+judul
+- WSD (Water Soluble Drainage) | 21.500 | 61.000 | 82.500
+- Vital Sign (tekanan darah, nadi, respirasi) | 1.000 | 3.000 | 4.000
+- Pasang NGT (Naso Gastrik Tube) | 7.500 | 27.500 | 35.000
+- Plural Fungsi | 7.000 | 13.000 | 20.000
+- Nebulizer Inhalation | 5.000 | 25.000 | 30.000
+- Resusitasi | 54.000 | 96.000 | 150.000
+- USG (Ultrasonographi) | 19.000 | 31.000 | 50.000
+- Pemakaian O2 / jam | 5.000 | 10.000 | 15.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Anak
+judul
+- Mantoux test | 5.000 | 35.000 | 40.000
+- EKG (Elektro Kardio Graphi) | 10.000 | 15.000 | 25.000
+- Pemakaian O2 | 6.000 | 24.000 | 30.000
+- Resusitasi Bayi / Anak | 51.000 | 99.000 | 150.000
+hal 12
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Bedah
+judul
+- Ekstirpasi tumor jinak | 31.000 | 99.000 | 130.000
+- Eksplorasi tusuk paku | 6.000 | 24.000 | 30.000
+- Eksplorasi luka tusuk | 14.000 | 46.000 | 60.000
+- Debridement luka kecil s/d luas | 6.000 | 24.000 | 30.000
+- Debridement digigit binatang | 11.000 | 39.000 | 50.000
+- Incisi abses | 6.000 | 24.000 | 30.000
+- Ganti verban | 6.500 | 3.500 | 10.000
+- pasang chateter/Dower chateter | 11.000 | 39.000 | 50.000
+- Anuscopy | 4.000 | 21.000 | 25.000
+- Rectal / Vagina toucher | 4.000 | 11.000 | 15.000
+- Circumcisie anak | 24.000 | 76.000 | 100.000
+- Circumcisie dewasa | 39.000 | 111.000 | 150.000
+- Supra pubic punctie | 21.000 | 39.000 | 60.000
+- Luka bakar 1-9 % | 7.000 | 18.000 | 25.000
+- Luka bakar 10-16 % | 9.000 | 26.000 | 35.000
+- Luka bakar >20 % | 14.000 | 61.000 | 75.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Mata
+judul
+- Ekstraksi Corpus Alienum | 14.000 | 76.000 | 90.000
+- Jahit luka kecil | 24.000 | 76.000 | 100.000
+- Incisi abses palpebra | 21.000 | 59.000 | 80.000
+- Incisi hordeolum/ Kalazion | 24.000 | 76.000 | 100.000
+- Ekstraksi granuloma | 24.000 | 76.000 | 100.000
+- Ekstirpasi litiasis/ moluscum | 24.000 | 76.000 | 100.000
+- Pterigium | 44.000 | 1.000 | 45.000
+- Tonometri | 44.000 | 156.000 | 200.000
+- Funduscopy | 44.000 | 156.000 | 200.000
+- Refraksi | 2.000 | 13.000 | 15.000
+- Spooling bola mata/ Irigasi mata | 3.000 | 17.000 | 20.000
+- Slit lamp | 3.000 | 17.000 | 20.000
+- Anel test | 8.000 | 22.000 | 30.000
+- Probing ductus nasolacrimalis | 16.000 | 64.000 | 80.000
+- Epilasi bulu mata | 5.000 | 25.000 | 30.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Kulit dan Kelamin
+judul
+- Eksplorasi luka kecil | 3.000 | 12.000 | 15.000
+- Debridement luka kecil sampai luas | 8.000 | 22.000 | 30.000
+- Aspirasi pseudo kista | 5.000 | 25.000 | 30.000
+- Bedah sayat biopsi kelenjar | 9.000 | 56.000 | 65.000
+- Bedah sayat eksisi | 12.000 | 63.000 | 75.000
+- Tutul fenol 30 % | 4.000 | 31.000 | 35.000
+- Tutul fenol tinctura | 4.000 | 31.000 | 35.000
+- Tutul tinctura podophylin | 4.000 | 31.000 | 35.000
+- Bedah listrik lokasi sedikit | 9.000 | 61.000 | 70.000
+- Bedah listrik lokasi banyak | 19.000 | 81.000 | 100.000
+- Bedah listrik cuting sedikit | 9.000 | 61.000 | 70.000
+- Bedah listrik cuting banyak | 14.000 | 86.000 | 100.000
+- Flap graf kecil | 9.000 | 56.000 | 65.000
+- Flap graf luas | 9.000 | 66.000 | 75.000
+- Injeksi intralesi keloid sedikit | 4.000 | 26.000 | 30.000
+- Injeksi intralesi keloid banyak | 7.000 | 33.000 | 40.000
+- Ekstraksi kuku | 7.000 | 28.000 | 35.000
+- Bedah sayat enukleasi | 7.000 | 15.000 | 22.000
+- Operasi keloid cuping telinga | 12.000 | 48.000 | 60.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik THT
+judul
+- Ekstraksi cerumen | 4.000 | 26.000 | 30.000
+- Corpus alienum | 12.000 | 48.000 | 60.000
+- Extractie jarum gram telinga | 16.000 | 64.000 | 80.000
+- Punctie sinus lokal | 26.000 | 99.000 | 125.000
+- Incisi abses peritonsil/ septum | 9.000 | 71.000 | 80.000
+hal 13
+- Incisi abses retro aurikuler | 9.000 | 71.000 | 80.000
+- Parasentesis lokal/ myringotomi | 9.000 | 71.000 | 80.000
+- Biopsi | 9.000 | 51.000 | 60.000
+- Spooling cerumen/ corpus alienum | 9.000 | 51.000 | 60.000
+- Tampon anterior | 11.000 | 59.000 | 70.000
+- Kaustik astri klorasetri | 9.000 | 51.000 | 60.000
+- Tampon belloque | 9.000 | 71.000 | 80.000
+- Irigasi sinus lokal | 16.000 | 84.000 | 100.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Penyakit Syaraf
+judul
+- Elektro ensefalografi | 4.000 | 31.000 | 35.000
+- Elektro myelografi | 4.000 | 31.000 | 35.000
+- Angiografi | 4.000 | 31.000 | 35.000
+kategori TARIF PELAYANAN POLIKLINIK KHUSUS - Poliklinik Kebidanan & Kandungan
+judul
+- Periksa dalam | 5.000 | 20.000 | 25.000
+- Biopsi serviks | 25.000 | 40.000 | 65.000
+- Kauterisasi | 35.000 | 90.000 | 125.000
+- Cryo Surgry | 35.000 | 90.000 | 125.000
+- Exterpasi | 25.000 | 50.000 | 75.000
+- Hysteroscopy | 60.000 | 190.000 | 250.000
+- Hydrotubasi | 60.000 | 65.000 | 125.000
+- Insisi Bartolini | 25.000 | 50.000 | 75.000
+kategori TARIF UNIT GAWAT DARURAT
+judul Biaya Pelayanan Unit Gawat Darurat
+- Pasien Baru, Umum | 15.000 | 5.000 | 20.000
+- Pasien Baru, Jiwa | 15.000 | 10.000 | 25.000
+- Pasien Lama | 4.000 | 6.000 | 10.000
+- Konsultasi Spesialis |  | 25.000 | 25.000
+kategori TARIF TINDAKAN UNIT GAWAT DARURAT
+judul
+- Perawatan Luka | 6.500 | 8.500 | 15.000
+- Eksplorasi | 6.500 | 8.500 | 15.000
+- Ganti Verband | 6.500 | 3.500 | 10.000
+- Angkat Jahitan | 6.500 | 3.500 | 10.000
+- Biaya Hecting | 17.000 | 11.000 | 28.000
+- Insisi abses/ Ekstraksi kuku | 18.000 | 12.000 | 30.000
+- Circumsisi | 24.000 | 76.000 | 100.000
+- Pemakaian O2/Jam | 9.000 | 6.000 | 15.000
+- Pemakaian Nebulizer | 19.000 | 11.000 | 30.000
+- Pemasangan Bidai | 19.000 | 11.000 | 30.000
+- Tindik (per 2 lobang) | 7.500 | 7.500 | 15.000
+judul Tarif Sewa Ambulans (UGD)
+- Dalam Kota, jasa sarana ditambah 3.000/km | 30.000 | 25.000 | 
+- Luar Kota, jasa sarana ditambah 3.500/km, jasa pelayanan per hari | 50.000 | 100.000 | 
+judul
+- Penjemputan Pasien dalam kota (UGD), jasa sarana ditambah 3.000/km | 30.000 | 250.000 | 
+kategori TARIF RAWAT INAP
+judul
+- Rawat Inap @VIP | 60.000 | 70.000 | 130.000
+- Rawat Inap @I | 27.000 | 28.000 | 55.000
+- Rawat Inap @II | 22.000 | 18.000 | 40.000
+- Rawat Inap @III | 10.000 | 10.000 | 20.000
+- Konsultasi dokter Spesialis / hari @VIP |  | 50.000 | 50.000
+- Konsultasi dokter Spesialis / hari @I |  | 40.000 | 40.000
+- Konsultasi dokter Spesialis / hari @II |  | 30.000 | 30.000
+- Konsultasi dokter Spesialis / hari @III |  | 25.000 | 25.000
+hal 14
+- Konsultasi dokter umum / hari @VIP |  | 25.000 | 25.000
+- Konsultasi dokter umum / hari @I |  | 20.000 | 20.000
+- Konsultasi dokter umum / hari @II |  | 15.000 | 15.000
+- Konsultasi dokter umum / hari @III |  | 12.500 | 12.500
+kategori TARIF PEMERIKSAAN PSIKOLOGI - Tes Industri
+judul Seleksi/Penempatan Calon Pegawai
+- Pelaksana | 35.000 | 65.000 | 100.000
+- Koordinator | 40.000 | 75.000 | 115.000
+- Manager | 40.000 | 100.000 | 140.000
+judul Tes Industri
+- Promosi | 40.000 | 100.000 | 140.000
+- Bimbingan Karier | 40.000 | 75.000 | 115.000
+judul Uji Kelayakan (Fit & Propper Test)
+- Psikologi | 40.000 | 100.000 | 140.000
+- MMPI | 40.000 | 110.000 | 150.000
+kategori TARIF PEMERIKSAAN PSIKOLOGI - Tes Perkembangan
+judul Tes Perkembangan
+- Tumbuh Kembang Anak | 27.000 | 43.000 | 70.000
+- Tumbuh Kembang Remaja | 27.000 | 43.000 | 70.000
+kategori TARIF PEMERIKSAAN PSIKOLOGI - Tes Pendidikan
+judul Tes Pendidikan
+- Persiapan Masuk Sekolah Anak | 27.000 | 43.000 | 70.000
+- Kesulitan Belajar Anak | 27.000 | 43.000 | 70.000
+- Bimbingan Studi/Penjurusan/ Minat Bakat | 45.000 | 60.000 | 105.000
+- Pendidikan Spesialisasi | 40.000 | 75.000 | 115.000
+kategori TARIF PEMERIKSAAN PSIKOLOGI - Tes Klinis
+judul Tes Klinis
+- Penunjang Diagnosa (Rawat Jalan dan Rawat Inap) @Rawat Jalan-VIP-I-II | 30.000 | 45.000 | 75.000
+- Penunjang Diagnosa (Rawat Jalan dan Rawat Inap) @III | 30.000 | 25.000 | 55.000
+- Penunjang Pemeriksaan Keswa | 30.000 | 45.000 | ~75.000
+- Pemeriksaan Kesehatan Jiwa Calon Pejabat Legislatif/ Judikatif (tanpa MMPI) | 40.000 | 110.000 | 150.000
+- Pemeriksaan Kesehatan Jiwa Calon Pejabat Eksekutif (tanpa MMPI) | 40.000 | 160.000 | 200.000
+judul Tes Kesehatan Jiwa (MMPI)
+- Siswa/ Melamar Pekerjaan | 54.000 | 96.000 | 150.000
+- Melanjutkan Pasca Sarjana | 54.000 | 121.000 | 175.000
+- Promosi Jabatan | 64.000 | 161.000 | 225.000
+- Calon Pejabat | 74.000 | 176.000 | 250.000
+kategori TARIF PEMERIKSAAN PSIKOLOGI
+judul
+- Konseling | 12.000 | 23.000 | 35.000
+kategori TARIF PEMERIKSAAN PSIKOLOGI - Tindakan Keperawatan
+judul
+- Pelaksanaan strategi tindakan keperawatan (SP) perinteraksi |  | 5.500 | 5.500
+- Terapi Aktifitas Kelompok Sosial dan Terapi aktifitas kelompok stimulasi persepsi | 3.000 | 6.500 | 9.500
+- Kunjungan Rumah/ Home Visit | 10.000 | 15.000 | 25.000
+hal 15
+kolom kelas VIP-I-II > jasa sarana|kelas VIP-I-II > jasa pelayanan|kelas VIP-I-II|kelas III > jasa sarana|kelas III > jasa pelayanan|kelas III
+kategori TARIF PELAYANAN GIGI DAN MULUT
+judul
+- Pemeriksaan Gigi | 2.000 | 6.000 | 8.000 | 2.000 | 4.000 | 6.000
+- Cabut Gigi | 8.000 | 17.000 | 25.000 | 8.000 | 12.000 | 20.000
+- Scalling (Pembersih Karang Gigi) | 26.000 | 24.000 | 50.000 | 26.000 | 14.000 | 40.000
+- Tambal Gigi Sementara | 8.000 | 17.000 | 25.000 | 6.000 | 9.000 | 15.000
+- Tambal Gigi Tetap | 16.000 | 19.000 | 35.000 | 11.000 | 14.000 | 25.000
+- Insisi Abses | 6.000 | 14.000 | 20.000 | 6.000 | 9.000 | 15.000
+kategori TARIF ELEKTROMEDIK
+judul
+- Pemeriksaan Elektro Kardio Graph (EKG) | 11.000 | 9.000 | 20.000 | 11.000 | 9.000 | 20.000
+- Pemeriksaan Electro Encephalo Graph (EEG) | 24.000 | 26.000 | 50.000 | 24.000 | 26.000 | 50.000
+- Pemeriksaan Electro Encephalo Graph + Brain Mapping | 42.000 | 74.000 | 116.000 | 42.000 | 54.000 | 96.000
+- Electro Convulsive Therapy (ECT) | 7.000 | 13.000 | 20.000 | 7.000 | 9.000 | 16.000
+- Elektro Therapy | 14.000 | 36.000 | 50.000 | 13.000 | 27.000 | 40.000
+judul Fisioterapi
+- Diatermi | 5.000 | 10.000 | 15.000 | 5.000 | 7.500 | 12.500
+- Elektrostimulasi | 5.000 | 10.000 | 15.000 | 5.000 | 7.500 | 12.500
+- Traksi Lumbal Servikal | 5.000 | 5.000 | 10.000 | 5.000 | 7.500 | 12.500
+- Magnetoterapi | 5.000 | 10.000 | 15.000 | 5.000 | 7.500 | 12.500
+- Infra Red | 5.000 | 10.000 | 15.000 | 5.000 | 7.500 | 12.500
+- Exercise Therapy | 3.000 | 9.000 | 12.000 | 3.000 | 7.000 | 10.000
+- Terapi Manipulasi | 3.000 | 9.000 | 12.000 | 3.000 | 7.000 | 10.000
+- Postural Drainage | 3.000 | 9.000 | 12.000 | 3.000 | 7.000 | 10.000
+- Postural Drainage | 3.000 | 9.000 | 12.000 | 3.000 | 7.000 | 10.000
+judul CT Scan
+- Kepala | 150.000 | 250.000 | 400.000 |  |  | 400.000
+- Thorax | 250.000 | 450.000 | 700.000 |  |  | 400.000
+- Abdoment | 250.000 | 450.000 | 700.000 |  |  | 400.000
+judul
+- Ultrasound Fisiotherapi (USF) | 7.000 | 13.000 | 20.000 | 7.000 | 10.000 | 17.000
+- Laser | 7.000 | 18.000 | 25.000 | 7.000 | 13.000 | 20.000
+kategori TARIF RADIOLOGI
+judul
+- Thorax Postero Anterior (PA) | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Thorax Lateral | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Blass Nier Oversich (BNO) | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Top Foto Lordotic | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Clavicula | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Pelvic Antero Posterior (AP) | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Pelvic Lateral | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Columna Vertebralis Thoracal Antero Posterior | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Columna Vertebralis Thoracal Lateral | 54.000 | 46.000 | 100.000 | 46.000 | 24.000 | 70.000
+- Columna Vertebralis Thoracal Oblique | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Columna Vertebralis Lumbal | 27.000 | 23.000 | 50.000 | 27.000 | 13.000 | 40.000
+- Cranium Antero Posterior | 37.000 | 33.000 | 70.000 | 37.000 | 23.000 | 60.000
+- Cranium Lateral | 18.000 | 12.000 | 30.000 | 15.000 | 10.000 | 25.000
+- Towne's | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Manus | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+hal 16
+- Pedis | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Cruris | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Antebrachii | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Shoulder Joint | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Temporo-Mandibular Joint | 64.000 | 26.000 | 90.000 | 64.000 | 16.000 | 80.000
+- Columna Vertebralis Cervical Antero Posterior/Lateral | 37.000 | 23.000 | 60.000 | 37.000 | 13.000 | 50.000
+- Columna Vertebralis Cervical Oblique | 19.000 | 21.000 | 40.000 | 19.000 | 11.000 | 30.000
+kategori TARIF LABORATORIUM - Hematologi
+judul
+- Darah Rutin (Hb, leukosit, LED, Diffcount) | 11.500 | 13.500 | 25.000 | 11.500 | 11.000 | 22.500
+- Darah Lengkap (HB, Leuko, LED, DIFFCOUNT, Trombosit, Hematokrit, Eritrosit) | 21.500 | 13.500 | 35.000 | 21.500 | 11.000 | 32.500
+- Retikulosit | 3.500 | 3.000 | 6.500 | 1.500 | 2.500 | 4.000
+- Waktu Perdarahan | 3.500 | 2.500 | 6.000 | 3.500 | 1.500 | 5.000
+- Golongan Darah | 3.500 | 3.000 | 6.500 | 3.500 | 1.500 | 5.000
+- MCV / MCH / MCHC (gas darah) | 20.500 | 9.500 | 30.000 | 20.500 | 4.500 | 25.000
+kategori TARIF LABORATORIUM - Urinalisa
+judul
+- Urine Lengkap | 10.500 | 9.500 | 20.000 | 10.500 | 7.500 | 18.000
+kategori TARIF LABORATORIUM - Imunologis/Serologis
+judul
+- Widal | 14.500 | 10.500 | 25.000 | 14.500 | 8.500 | 23.000
+- Tes Kehamilan | 9.500 | 10.500 | 20.000 | 9.500 | 8.500 | 18.000
+- HBsAg (Rapid Test) | 14.500 | 10.500 | 25.000 | 14.500 | 8.500 | 23.000
+- Anti HBs (Rapid Test) | 14.500 | 10.500 | 25.000 | 14.500 | 8.500 | 23.000
+kategori TARIF LABORATORIUM - Mikrobiologi
+judul
+- Faeces Rutin | 3.000 | 7.000 | 10.000 | 3.000 | 5.000 | 8.000
+- Jamur | 3.000 | 7.000 | 10.000 | 3.000 | 5.000 | 8.000
+- Malaria | 3.000 | 7.000 | 10.000 | 3.000 | 5.000 | 8.000
+kategori TARIF LABORATORIUM - Napza Kualitatif
+judul
+- Cocaine (COC) | 16.000 | 9.000 | 25.000 | 16.000 | 6.500 | 22.500
+- Canabinoide (THC) | 16.000 | 9.000 | 25.000 | 16.000 | 6.500 | 22.500
+- Opiates | 16.000 | 9.000 | 25.000 | 16.000 | 6.500 | 22.500
+- Metamphetamine | 16.000 | 9.000 | 25.000 | 16.000 | 6.500 | 22.500
+- Benzodiazepine | 16.000 | 9.000 | 25.000 | 16.000 | 6.500 | 22.500
+kategori TARIF LABORATORIUM - Kimia Klinik
+judul
+- Glukosa | 7.000 | 6.000 | ~13.000 | 7.000 | 4.000 | ~11.000
+- Trigliserida | 14.000 | 6.000 | 20.000 | 14.000 | 4.000 | 18.000
+- Cholesterol Total | 12.000 | 6.000 | 18.000 | 12.000 | 4.000 | 16.000
+- Cholesterol High Density Lipid (HDL) | 14.000 | 6.000 | 20.000 | 14.000 | 4.000 | 18.000
+- Cholesterol Low Density Lipid (LDL) | 5.000 | 6.000 | 11.000 | 5.000 | 4.000 | 9.000
+- Uric Acid | 10.000 | 6.000 | 16.000 | 10.000 | 4.000 | 14.000
+- Ureum | 6.000 | 6.000 | 12.000 | 6.000 | 4.000 | 10.000
+- Creatinin | 9.000 | 6.000 | 15.000 | 9.000 | 4.000 | 13.000
+- SGOT / SGPT | 9.000 | 6.000 | 15.000 | 9.000 | 4.000 | 13.000
+- Bilirubin | 9.000 | 6.000 | 15.000 | 9.000 | 4.000 | 13.000
+kategori TARIF UNIT REHABILITASI
+judul
+- Seleksi | 5.000 | 10.000 | 15.000 | 5.000 | 4.000 | 9.000
+- Terapi Kerja | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Terapi Gerak | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Terapi Musik | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Terapi Rekreasi | 6.500 | 7.000 | 13.500 | 6.500 | 5.000 | 11.500
+- Terapi Kelompok | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Terapi Religius | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Terapi Stimulasi / Terapi Bermain | 3.000 | 6.500 | 9.500 | 3.000 | 4.500 | 7.500
+- Day Care / Perawatan Siang | 6.000 | 6.500 | 12.500 |  |  | 
+- Night Care / Perawatan Malam (ditambah tarif kelas rawat inap) | 4.500 | 6.500 | 11.000 |  |  | 
+- Konseling Pra Pemulangan | 1.500 | 16.000 | 17.500 | 1.500 | 6.000 | 7.500
+kategori KONSULTASI GIZI
+judul
+- Konsultasi Gizi | 7.000 | 10.000 | 17.000 | 7.000 | 6.000 | 13.000
+kategori BIAYA OBAT-OBATAN
+judul
+- Biaya Obat-obatan (per resep, ditambah biaya obat) | 1.000 | 2.000 | 3.000 | 1.000 | 1.000 | 2.000
+hal 17
+kolom jasa sarana|jasa pelayanan|jumlah
+kategori TARIF PELAYANAN PEMAKAIAN AMBULANCE
+judul Sewa Ambulance
+- Dalam Kota, jasa sarana ditambah 3.000/km | 50.000 | 25.000 | 
+- Luar Kota, jasa sarana ditambah 3.000/km, jasa pelayanan per hari | 50.000 | 100.000 | 
+judul
+- Penjemputan Pasien dalam kota, jasa sarana ditambah 3.000/km | 30.000 | 250.000 | 
+kategori TARIF PERAWATAN JENAZAH
+judul
+- Pengawetan Jenazah | 425.000 | 210.000 | 635.000
+- Sewa Kamar Mayat | 200.000 | 25.000 | 225.000
+- Perawatan Jenazah | 187.000 | 100.000 | 287.000
+- Penguburan | 750.000 | 600.000 | 1.350.000
+judul Sewa Kereta Jenazah
+- Dalam kota, jasa sarana ditambah 3.000/km | 200.000 | 150.000 | 
+- Luar kota, jasa sarana ditambah 3.000/km | 200.000 | 250.000 | 
+kategori TARIF LAIN-LAIN
+judul
+- Visum Et Repertum Psikiatrik @VIP-I-II |  | 800.000 | 800.000
+- Visum Et Repertum Psikiatrik @III |  | 345.000 | 345.000
+- Penerbitan Visum et Repertum fisik |  | 50.000 | 
+- Surat Keterangan Kesehatan Jiwa |  | 55.000 | 
+- Surat Keterangan Bebas Narkoba |  | 55.000 | 
+judul Sewa Gedung Serba Guna
+- Pemakaian 1 hari | 250.000 | 150.000 | 400.000
+- Pemakaian 3 kali per minggu (satu bulan) | 200.000 | 150.000 | 350.000
+judul Sewa Sarana Olahraga
+- Lapangan Tenis (pemakaian 3 kali) | 150.000 | 150.000 | 300.000
+judul Sewa Kendaraan
+- Bus (pemakaian per hari) | 250.000 | 150.000 | 400.000
+- Tangki Air | 50.000 | 20.000 | 70.000
