@@ -11,8 +11,14 @@ Garis tabel di gambar scan (garis_tabel.py) adalah bukti langsung batas baris da
    - Dua mesin sepakat pada angka lain: harga dibetulkan (diperbaiki_sel, baca_sel = dibetulkan), juga untuk baris yang
      tadinya terverifikasi. Kecuali harga hasil penjumlahan komponen (selnya sel komponen) dan bacaan sel yang hanya
      kehilangan digit depan; baris itu baca_sel = lain, harga_sel menyimpan angka sel.
+   - Bila sel tidak terkurung atau dua mesin tidak sepakat di sel: potongan rapat di sekitar kata harga (digabung kotak
+     RapidOCR) dibaca dengan cara yang sama. Sepakat dengan harga tersimpan: potongan_sepakat. Sepakat pada angka lain:
+     harga dibetulkan hanya bila nama dan harga terbukti satu sel (halaman bergaris); selain itu hanya saran
+     (potongan_lain, harga_sel). Potongan yang sekadar kehilangan digit bukan bantahan.
    Cache: pilot/out/bpk_ocr/baca_sel.json.gz.
-3. Nama dari isi sel (hanya untuk nama yang tidak terbaca). Kotak teks RapidOCR yang satu sel baris dengan harga, di kiri
+3. Baris "bertumpuk" dibantah bila nama dan harga satu sel, isi sel (RapidOCR) bernama sama (mirip >= 0,8), dan harga sel
+   terbaca sama oleh dua mesin.
+4. Nama dari isi sel (hanya untuk nama yang tidak terbaca). Kotak teks RapidOCR yang satu sel baris dengan harga, di kiri
    angka, dan "milik" angka harga itu (angka terdekat di kolom harga). Dipakai bila nama sel terbaca, mirip nama lama
    (>= 0,35), tidak bertentangan dengan kata yang terbaca di nama lama, dan didukung bacaan RapidOCR 300 dpi di garis
    tengah pita (mirip >= 0,6). Selain itu nama sel hanya disimpan sebagai saran_nama_sel.
@@ -27,6 +33,7 @@ import tempfile
 
 import garis_tabel
 import baca_ulang_ocr as BU
+import kolom_banyak
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -86,6 +93,16 @@ def kotak_sel_harga(g, p):
     x0 = max(kiri) + 1.5 if kiri and p[0] - max(kiri) < 120 else p[0] - 12
     x1 = min(kanan) - 1.5 if kanan and min(kanan) - p[1] < 120 else p[1] + 12
     return x0, bb[0] + 1.5, x1, bb[1] - 1.5
+
+
+def kotak_kata_harga(pg, p):
+    """Potongan rapat di sekitar kata harga: kotak Tesseract disatukan dengan kotak RapidOCR yang bertumpang (supaya digit
+    depan yang terlewat Tesseract ikut), +-8 pt ke samping dan +-3 pt ke atas/bawah. Dipakai bila sel tidak terkurung."""
+    x0, x1, y0, y1 = p[0], p[1], p[2], p[3]
+    for b in pg.get("rapid") or []:
+        if min(b[3], x1) - max(b[2], x0) > 0.3 * min(b[3] - b[2], x1 - x0) and min(b[5], y1) - max(b[4], y0) > 0.3 * (y1 - y0):
+            x0, x1, y0, y1 = min(x0, b[2]), max(x1, b[3]), min(y0, b[4]), max(y1, b[5])
+    return x0 - 8, y0 - 3, x1 + 8, y1 + 3
 
 
 def _baca_sel(args):
@@ -173,14 +190,17 @@ def terapkan(T, kos, pita_of):
             f = os.path.join(OCR_DIR, "kotak", r.file + ".json.gz")
             kot[r.file] = json.load(gzip.open(f, "rt", encoding="utf-8")) if os.path.exists(f) else {}
         pg, g = kot[r.file].get(str(int(r.halaman))), GT.get(f"{r.file}|{int(r.halaman)}")
-        if not pg or not g or len(g["h"]) < 3:
-            info.append(("tanpa_garis", None, None, None))
+        if not pg:
+            info.append(("-", None, None, None))
             continue
         pk = pita_kata(pg, int(r.harga_ocr_awal), r.baris_mentah)
         if not pk:
             info.append(("tanpa_pita", None, None, None))
             continue
         ws, p = pk
+        if not g or len(g["h"]) < 3:
+            info.append(("tanpa_garis", (pg, None, p, ws), None, None))
+            continue
         nw = [w for w in ws if w[1] <= p[0] and len(re.findall(r"[A-Za-z]", w[4])) >= 3]
         st = "tanpa_kata_nama" if not nw else ("beda_sel" if garis_tabel.memotong(g, _pusat(nw[-1]), _pusat(p)) else "satu_sel")
         info.append((st, (pg, g, p, ws), kotak_sel_harga(g, p), None))
@@ -188,7 +208,8 @@ def terapkan(T, kos, pita_of):
     cache = json.load(gzip.open(CACHE_SEL, "rt", encoding="utf-8")) if os.path.exists(CACHE_SEL) else {}
     kunci = []
     jobs = {}
-    for r, (st, _, k, _x) in zip(T.itertuples(), info):
+    kunci2 = []
+    for r, (st, ctx, k, _x) in zip(T.itertuples(), info):
         if k and st != "beda_sel":
             key = f"{r.file}|{int(r.halaman)}|{k[0]:.1f}|{k[1]:.1f}|{k[2]:.1f}|{k[3]:.1f}"
             kunci.append(key)
@@ -196,7 +217,9 @@ def terapkan(T, kos, pita_of):
                 jobs[key] = (r.file, int(r.halaman), *k)
         else:
             kunci.append(None)
-    if jobs:
+    def jalankan(jobs):
+        if not jobs:
+            return
         with mp.Pool(4) as pool:
             for j, (key, res) in enumerate(pool.imap_unordered(_baca_sel, list(jobs.values()), chunksize=8), 1):
                 cache[key] = res
@@ -207,16 +230,31 @@ def terapkan(T, kos, pita_of):
         with gzip.open(tmp, "wt", encoding="utf-8") as h:
             json.dump(cache, h)
         os.replace(tmp, CACHE_SEL)
+    jalankan(jobs)
+    # potongan kata harga: cadangan hanya untuk baris yang punya pita tetapi tanpa bacaan sel yang sepakat
+    jobs = {}
+    for r, (st, ctx, k, _x), key in zip(T.itertuples(), info, kunci):
+        sepakat = bool(key and key in cache and _satu_angka(cache[key]["tess"]) is not None
+                       and _satu_angka(cache[key]["tess"]) == _satu_angka(cache[key]["rapid"]))
+        if ctx and st != "beda_sel" and not sepakat:
+            k2 = kotak_kata_harga(ctx[0], ctx[2])
+            key2 = f"{r.file}|{int(r.halaman)}|{k2[0]:.1f}|{k2[1]:.1f}|{k2[2]:.1f}|{k2[3]:.1f}"
+            kunci2.append(key2)
+            if key2 not in cache:
+                jobs[key2] = (r.file, int(r.halaman), *k2)
+        else:
+            kunci2.append(None)
+    jalankan(jobs)
     # bacaan ketiga (RapidOCR 300 dpi garis tengah) untuk dukungan nama sel
     c3 = json.load(gzip.open(BU.CACHE, "rt", encoding="utf-8")) if os.path.exists(BU.CACHE) else {}
     pita = [pita_of(r) for r in T.assign(harga=T.harga_ocr_awal).itertuples()]
     ver, harga, nama = T.verifikasi_ocr.to_list(), T.harga.to_list(), T.nama_asli.astype(object).to_list()
     catat = T.catatan_baca_ulang.astype(object).to_list()
-    st_col, bs_col, hs_col, saran = [], [], [], []
+    st_col, bs_col, hs_col, saran, kk_col = [], [], [], [], []
 
     def tambah(i, s):
         catat[i] = ((catat[i] + "; ") if isinstance(catat[i], str) else "") + s
-    for i, (r, (st, ctx, k, _x), key, pp) in enumerate(zip(T.itertuples(), info, kunci, pita)):
+    for i, (r, (st, ctx, k, _x), key, key2, pp) in enumerate(zip(T.itertuples(), info, kunci, kunci2, pita)):
         st_col.append(st)
         bs, hs, sn = "-", None, None
         if key and key in cache and pd.notna(r.harga):
@@ -241,8 +279,38 @@ def terapkan(T, kos, pita_of):
                         harga[i], ver[i], bs = ta, "diperbaiki_sel", "dibetulkan"
             else:
                 bs = "tak_sepakat"
-        # nama dari sel, hanya untuk nama tak terbaca
-        if ctx and not BU.nama_terbaca(nama[i], kos):
+        # potongan kata harga (sel tak terkurung, atau dua mesin tak sepakat di sel): hanya konfirmasi atau saran. Harga
+        # tidak diganti: tanpa garis tabel, pasangan nama-harga tidak bisa dipastikan (audit: "Teladan I" mendapat angka
+        # baris "Teladan II"), dan satu "baris" ternyata tanggal dokumen.
+        if bs in ("-", "tak_sepakat") and key2 and key2 in cache and pd.notna(r.harga):
+            h = int(harga[i])
+            ta, tr = _satu_angka(cache[key2]["tess"]), _satu_angka(cache[key2]["rapid"])
+            if ta is not None and ta == tr:
+                sh, st2 = str(h), str(ta)
+                hilang_digit = len(st2) < len(sh) and (sh.startswith(st2) or sh.endswith(st2))
+                if ta == h:
+                    hs, bs = ta, "potongan_sepakat"
+                    if ver[i] == "belum_terverifikasi":
+                        ver[i] = "potongan_sepakat"
+                elif hilang_digit:
+                    bs = "tak_sepakat"          # potongan kehilangan digit ("1.576.000" terbaca "1.576"): bukan bantahan
+                else:
+                    hs, bs = ta, "potongan_lain"
+                    # di halaman bergaris dengan nama dan harga satu sel, pasangan nama-harga terbukti: harga dibetulkan
+                    if st == "satu_sel" and ver[i] not in ("diperbaiki_jumlah_cocok", "komponen_ganda"):
+                        tambah(i, f"harga dibetulkan {h:,} -> {ta:,} (potongan kata harga 400 dpi: Tesseract dan RapidOCR "
+                                  f"sepakat; verifikasi sebelumnya {ver[i]})".replace(",", "."))
+                        harga[i], ver[i], bs = ta, "diperbaiki_potongan", "potongan_dibetulkan"
+        # baris "bertumpuk" (RapidOCR melihat dua angka bertumpuk di pita): dibantah bila garis tabel menunjukkan nama dan
+        # harga satu sel (st == satu_sel), isi sel itu bernama sama (mirip >= 0,8), dan harga sel terbaca sama
+        if (ctx and st == "satu_sel" and isinstance(catat[i], str) and "bertumpuk" in catat[i]
+                and bs in ("sepakat", "dibetulkan")):
+            pg, g, p, ws = ctx
+            n = nama_dari_sel(pg, g, p, ws)
+            if n and BU._mirip(n, nama[i]) >= 0.8:
+                tambah(i, "bertumpuk dibantah garis tabel: nama dan harga satu sel, isi sel sama")
+        # nama dari sel, hanya untuk nama tak terbaca (butuh garis tabel)
+        if ctx and ctx[1] is not None and not BU.nama_terbaca(nama[i], kos):
             pg, g, p, ws = ctx
             n = nama_dari_sel(pg, g, p, ws)
             if n and BU.nama_terbaca(n, kos) and BU._mirip(n, nama[i]) >= 0.35:
@@ -258,7 +326,15 @@ def terapkan(T, kos, pita_of):
         bs_col.append(bs)
         hs_col.append(hs)
         saran.append(sn)
+        # tabel berkolom kelas: hanya satu kolom tercatat sebagai Non-kelas (kolom_banyak.py)
+        kk = False
+        if (r.kelas == "Non-kelas" and r.komponen == "total" and pd.notna(harga[i])
+                and ver[i] not in ("jumlah_cocok", "diperbaiki_jumlah_cocok", "komponen_ganda")):
+            kk = kolom_banyak.berkolom_kelas_baris(ctx[0] if ctx else None, ctx[3] if ctx else None, r.baris_mentah,
+                                                   int(r.harga_ocr_awal))
+        kk_col.append(kk)
     T["verifikasi_ocr"], T["harga"], T["nama_asli"], T["catatan_baca_ulang"] = ver, harga, nama, catat
     T["sel_tabel"], T["baca_sel"], T["harga_sel"], T["saran_nama_sel"] = st_col, bs_col, hs_col, saran
+    T["kolom_kelas"] = kk_col
     T["harga_sel"] = T.harga_sel.astype("Int64")
     return T

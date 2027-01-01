@@ -109,7 +109,9 @@ def nums_ketat(t):
 GENERIK = {"tindakan", "pertindakan", "dengan", "per", "dan", "atau", "pada", "tanpa", "untuk", "yang", "dari", "dalam",
            "lain", "lainnya", "setiap", "non", "kelas", "hari", "kali", "jam", "tarif", "total", "jumlah", "biaya", "jasa",
            "pelayanan", "pemeriksaan", "sedang", "kecil", "besar", "ringan", "berat", "sederhana", "khusus", "umum", "paket",
-           "sub"}
+           "sub",
+           # kata judul tabel: nama yang hanya berisi judul ("TARIF NON EXECUTIVE EXECUTIVE") bukan nama layanan
+           "executive", "eksekutif", "uraian", "jenis", "layanan", "rincian", "retribusi", "satuan", "keterangan", "nomor"}
 
 
 def nama_terbaca(n, kos):

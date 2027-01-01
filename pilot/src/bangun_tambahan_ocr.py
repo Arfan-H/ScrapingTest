@@ -39,7 +39,8 @@ sys.path.insert(0, HERE)
 from bangun_dataset import load_wilayah, norm_daerah, parse_peraturan, resolve_wilayah, rs_from_judul, slug  # noqa: E402
 from turunkan_komponen import angka, rinci  # noqa: E402
 import baca_ulang_ocr
-import sel_tabel  # noqa: E402
+import sel_tabel
+import judul_kelas_ocr  # noqa: E402
 
 OCR_DIR = os.path.join(ROOT, "pilot", "out", "bpk", "ocr_penuh")
 KERJA = os.path.join(ROOT, "pilot", "out", "bpk_ocr")
@@ -115,12 +116,17 @@ def verifikasi(T):
     return hasil
 
 
+BULAN = "januari|februari|pebruari|maret|april|mei|juni|juli|agustus|september|oktober|nopember|november|desember"
+BUKAN_TARIF = (rf"(?i)\b(?:nomor|no\.?)\s*:?\s*\d+\s*tahun\s*(?:19|20)\d\d|\btanggal\b.*\b(?:{BULAN})\b"
+               rf"|\b(?:{BULAN})\s+(?:19|20)\d\d\b|\btahun\s+(?:19|20)\d\d\b")
 LABEL_VER = {"dua_mesin_sepakat": "dua mesin OCR sepakat di baris yang sama", "jumlah_cocok": "jumlah komponen cocok",
              "bacaan_ulang_sepakat": "bacaan ulang RapidOCR 300 dpi sepakat dengan harga tersimpan",
              "diperbaiki_jumlah_cocok": "harga dibetulkan: komponen berjumlah persis total",
              "diperbaiki_dua_bacaan": "harga dibetulkan: RapidOCR dan bacaan ulang Tesseract sepakat",
              "sel_sepakat": "sel tabel 400 dpi: Tesseract dan RapidOCR sepakat dengan harga tersimpan",
              "diperbaiki_sel": "harga dibetulkan: sel tabel 400 dpi, Tesseract dan RapidOCR sepakat",
+             "potongan_sepakat": "potongan kata harga 400 dpi: Tesseract dan RapidOCR sepakat dengan harga tersimpan",
+             "diperbaiki_potongan": "harga dibetulkan: potongan kata harga 400 dpi, dua mesin sepakat, nama-harga satu sel",
              "angka_lain_di_kanan": "dua mesin sepakat, tetapi ada angka lain di kanan harga (mungkin komponen)",
              "komponen_ganda": "komponen dari baris yang totalnya sudah tercatat",
              "belum_terverifikasi": "belum terverifikasi"}
@@ -226,6 +232,20 @@ def main():
     T = baca_ulang_ocr.perbaiki(T.reset_index(drop=True), kos0, pita_baris())
     T = baca_ulang_ocr.konfirmasi(T, kos0, pita_baris())          # bacaan ketiga untuk semua baris
     T = sel_tabel.terapkan(T, kos0, pita_baris())                 # putaran kedua: garis tabel dan baca sel
+    # putaran ketiga: label kelas dari judul kolom tabel (hanya bila dua sumber sepakat / dokumen lolos uji)
+    _kot = {}
+
+    def kot_of(f):
+        if f not in _kot:
+            p = os.path.join(OCR_DIR, "kotak", f + ".json.gz")
+            _kot[f] = json.load(gzip.open(p, "rt", encoding="utf-8")) if os.path.exists(p) else {}
+        return _kot[f]
+    T, lolos_judul, stat_judul = judul_kelas_ocr.terapkan(T, kot_of, sel_tabel.pita_kata)
+    berubah = T.kelas.astype(str) != T.kelas_ocr_awal.astype(str)
+    T.loc[berubah, "catatan_baca_ulang"] = [
+        ((c + "; ") if isinstance(c, str) else "") + f'kelas dari judul kolom tabel: "{a}" -> "{b}"'
+        for c, a, b in zip(T.loc[berubah, "catatan_baca_ulang"], T.loc[berubah, "kelas_ocr_awal"], T.loc[berubah, "kelas"])]
+    T.loc[berubah, "kolom_kelas"] = False
     ubah = T.nama_asli.astype(str) != T.nama_ocr_awal.astype(str)
     T.loc[ubah, "nama_norm"] = T.loc[ubah, "nama_asli"].astype(str).map(norm_name)
     T.loc[ubah, "kategori_std"] = [std_category(k if isinstance(k, str) else "", n) for k, n in
@@ -246,10 +266,10 @@ def main():
     pf = pita_baris()
     sim_pita = [baca_ulang_ocr._mirip(p[0], r.baris_mentah) if p else None
                 for r, p in ((r, pf(r)) for r in T.assign(harga=T.harga_ocr_awal).itertuples())]
-    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn, sp, stl, bsl in zip(
+    for v, m, ada, kel, kom, h, raw, nm, cb, kh, kn, sp, stl, bsl, kk in zip(
             T.verifikasi_ocr, T.mutu_nama, T.dokumen_id.map(dict(zip(D.dokumen_id, D.dokumen_sudah_ada))), T.kelas, T.komponen,
             T.harga, T.baris_mentah.astype(str), T.nama_asli, T.catatan_baca_ulang, T.konfirmasi_harga, T.konfirmasi_nama,
-            sim_pita, T.sel_tabel, T.baca_sel):
+            sim_pita, T.sel_tabel, T.baca_sel, T.kolom_kelas):
         a = []
         n = angka(raw)
         # total tanpa kolom kelas mestinya angka terakhir di baris; ada angka lebih besar sesudahnya = mungkin komponen
@@ -267,14 +287,25 @@ def main():
             a.append("ada angka lain di kanan harga (mungkin komponen, bukan total)")
         elif v == "komponen_ganda":
             a.append("komponen dari baris yang totalnya sudah tercatat")
-        if kh == "konflik" and v not in ("sel_sepakat", "diperbaiki_sel"):
+        if kh == "konflik" and v not in ("sel_sepakat", "diperbaiki_sel", "potongan_sepakat", "diperbaiki_potongan"):
             a.append("mesin OCR kedua membaca angka lain di baris ini")
         # putaran kedua (sel_tabel.py): garis tabel memisahkan nama dan harga; atau sel harga dibaca lain oleh dua mesin
         if stl == "beda_sel":
             a.append("nama dan harga dipisah garis tabel (bisa beda baris)")
         if bsl == "lain" and v != "diperbaiki_jumlah_cocok":
             a.append("sel harga terbaca lain oleh dua mesin (lihat harga_sel)")
-        if isinstance(cb, str) and "bertumpuk" in cb:
+        if bsl == "potongan_lain" and v not in ("diperbaiki_jumlah_cocok", "komponen_ganda"):
+            a.append("potongan harga terbaca lain oleh dua mesin (lihat harga_sel)")
+        if kk:
+            a.append("tabel berkolom kelas: hanya satu kolom tercatat, kelasnya tidak diketahui")
+        # siap pakai butuh sedikitnya satu konfirmasi di luar verifikasi awal: bacaan ketiga, baca sel, atau potongan
+        # (audit: baris tanpa konfirmasi tambahan masih bisa salah, mis. "Hot Pack" 30.000 terbaca 90.000)
+        if not (kh == "ya" or bsl in ("sepakat", "dibetulkan", "potongan_sepakat", "potongan_dibetulkan")):
+            a.append("belum ada konfirmasi tambahan (bacaan ketiga, sel, atau potongan)")
+        # bukan baris tarif: nomor/tanggal peraturan yang terbaca sebagai baris
+        if re.search(BUKAN_TARIF, raw) or re.search(BUKAN_TARIF, str(nm)):
+            a.append("bukan baris tarif (nomor/tanggal peraturan)")
+        if isinstance(cb, str) and "bertumpuk" in cb and "bertumpuk dibantah garis tabel" not in cb:
             a.append("dua baris tabel terbaca bertumpuk (nama/harga bisa tertukar)")
         if isinstance(cb, str) and "total di depan" in cb:
             a.append("total di depan, harga tersimpan mungkin komponen")
@@ -310,7 +341,8 @@ def main():
             "nama_norm", "kategori_std", "kelas", "varian", "komponen", "harga", "termasuk_bhp", "sumber_bhp", "n_kolom_harga",
             "sumber_harga", "metode_ekstraksi", "flag_qc", "qc_masalah", "verifikasi_harga", "verifikasi_ocr",
             "mutu_nama", "kelompok", "alasan_dicek", "konfirmasi_harga", "konfirmasi_nama", "sel_tabel", "baca_sel", "harga_sel",
-            "saran_nama_sel", "harga_ocr_awal", "nama_ocr_awal", "catatan_baca_ulang",
+            "saran_nama_sel", "kolom_kelas", "kelas_judul", "kelas_ocr_awal", "harga_ocr_awal", "nama_ocr_awal",
+            "catatan_baca_ulang",
             "dokumen_sudah_ada", "baris_mentah"]
     T[cols].to_csv(os.path.join(OUT, "tarif_tambahan.csv.gz"), index=False)
 
@@ -318,7 +350,8 @@ def main():
                                     n_terverifikasi=("verifikasi_ocr", lambda s: int(s.isin(["jumlah_cocok", "dua_mesin_sepakat",
                                                                                                "bacaan_ulang_sepakat", "diperbaiki_jumlah_cocok",
                                                                                                "diperbaiki_dua_bacaan", "sel_sepakat",
-                                                                                               "diperbaiki_sel"]).sum())),
+                                                                                               "diperbaiki_sel", "potongan_sepakat",
+                                                                                               "diperbaiki_potongan"]).sum())),
                                     n_siap_pakai=("kelompok", lambda s: int((s == "siap_pakai").sum())))
     D = D.join(q, on="dokumen_id")
     D["n_baris"] = D.n_baris.fillna(0).astype(int)
@@ -427,6 +460,39 @@ memotong segmen di antara keduanya; garis yang miring diikuti kemiringannya.
 - Sampel akhir putaran kedua, 24 baris siap_pakai satu per dokumen (12 acak, 12 dari baris yang TIDAK terkonfirmasi sel):
   24/24 harga cocok dengan scan. Nama: sebagian masih tanpa konteks judul tabel ("MINGGU", "Pada Keracunan") atau berisi
   sisa angka; satu nama berisi judul tabel, bukan layanannya.
+
+## Putaran ketiga: menuntaskan keraguan (1 Januari 2027)
+- Bertumpuk dibantah garis tabel: {int(T.catatan_baca_ulang.fillna('').str.contains('bertumpuk dibantah').sum()):,} baris (nama dan harga satu sel, isi sel
+  bernama sama, harga sel terbaca sama).
+- Potongan rapat di sekitar kata harga (untuk baris tanpa sel terkurung atau bacaan sel tak sepakat):
+  {int((T.baca_sel == 'potongan_sepakat').sum()):,} sepakat dengan harga tersimpan; {int((T.verifikasi_ocr == 'diperbaiki_potongan').sum()):,} harga dibetulkan (hanya bila nama-harga
+  terbukti satu sel); {int((T.baca_sel == 'potongan_lain').sum()):,} hanya jadi saran di harga_sel (halaman tanpa garis: pasangan nama-harga
+  tidak bisa dipastikan). Potongan yang sekadar kehilangan digit bukan bantahan.
+- Siap pakai kini wajib punya sedikitnya satu konfirmasi di luar verifikasi awal (bacaan ketiga, sel, atau potongan).
+  Audit baris tanpa konfirmasi tambahan menemukan salah baca yang lolos ("Hot Pack" 30.000 terbaca 90.000).
+- Tabel berkolom kelas (kolom_banyak.py): parser mencatat satu kolom sebagai Non-kelas bila judul kolom tidak dikenali.
+  {int(T.kolom_kelas.fillna(False).astype(bool).sum()):,} baris ditandai (angka baris disepakati dua mesin >= 3 angka, atau teks mentah bersih
+  >= 4 angka; tanpa hubungan jumlah; berurutan). Deteksi ini hati-hati: versi yang lebih longgar salah tandai sekitar
+  separuh (tabel komponen yang satu komponennya salah baca). Pola yang sama ada di dataset utama: sekitar 5,5% baris
+  Non-kelas (sampel 60.000).
+- Label kelas dari judul kolom (judul_kelas_ocr.py): {int((T.kelas.astype(str) != T.kelas_ocr_awal.astype(str)).sum()):,} baris Gresik (judul "TARIF NON EXECUTIVE | TARIF
+  EXECUTIVE") diberi label dari posisi kolom, hanya bila urutan angka dan posisi-x sepakat; kelas awal di kelas_ocr_awal.
+  Dokumen lain belum lolos uji (judul kolom sering hanya di halaman awal tabel, atau posisi-x tidak tegas).
+- Pelajaran dari audit: di halaman miring tanpa garis, angka sebuah baris bisa lebih tinggi/rendah daripada teksnya.
+  Potongan kecil bisa menyesatkan pemeriksa (termasuk saya): beberapa "salah baris" di Gresik ternyata benar setelah
+  halaman penuh dilihat. Pemeriksaan "angka terdekat" salah tandai di halaman seperti ini, jadi tidak dipakai.
+- Sampel akhir (acak, satu per dokumen): 16/16 harga siap_pakai cocok dengan scan; 12/12 label Executive/Non Executive
+  benar setelah aturan diperketat.
+
+## Yang masih perlu pemeriksaan manusia
+Semua baris perlu_dicek punya alasan di alasan_dicek, halaman PDF di halaman, dan saran (harga_sel, saran_nama_sel) bila
+ada. Yang tidak bisa dipastikan otomatis:
+- {int((T.alasan_dicek == 'nama layanan rusak atau tak dikenal').sum()):,} baris hanya karena nama: harganya terverifikasi, tetapi nama layanannya rusak di scan.
+- Komponen atau total: baris dengan angka lain di baris yang bukan pola komponen = total yang jelas.
+- Tabel berkolom kelas: kelas kolom harga tidak diketahui; perlu judul kolom tabel.
+- Harga belum terverifikasi: dua mesin tidak sepakat, atau sel tidak terkurung garis.
+- Di siap_pakai: label "kolom k/n (judul tak terbaca)" berarti urutan kolomnya diketahui tetapi nama kelasnya tidak;
+  sebagian nama tidak lengkap (tanpa judul kelompok); sebagian kecil baris tabel kelas mungkin masih tercatat Non-kelas.
 
 ## Cek manual ke gambar scan (30 Desember 2026)
 Baris diambil acak, satu per dokumen, lalu dicocokkan dengan potongan gambar scan di posisi barisnya.
