@@ -733,6 +733,15 @@ file,halaman,y,nama,kelas,harga,buang
 154498,37,234.0,MINIMUM CARE PER HARI VVIP,VVIP,,
 154498,59,290.0,PEMAKAIAN O2 CENTRAL PER LITER,,6;;6,
 154498,75,197.8,D III,,,
+154498,76,141.0,,,,1
+154498,76,234.0,KH WAHAB HASBULLAN - Tambahan Pemakaian per Jam,,,
+154498,76,249.0,KH WAHAB HASBULLAN - Tambahan Sewa per 1 Kursi,,,
+154498,76,281.0,,,,1
+154498,76,369.0,BUNG HATTA - Tambahan Pemakaian per Jam,,,
+154498,76,385.0,BUNG HATTA - Tambahan Sewa per 1 Kursi,,,
+154498,76,417.0,,,,1
+154498,76,496.0,AHMAD DAHLAN - Tambahan Pemakaian per Jam,,,
+154498,76,511.0,AHMAD DAHLAN - Tambahan Sewa per 1 Kursi,,,
 175979,39,659.0,,,,1
 175979,61,671.0,"CV Thoracolumbal AP dan lateral, OBL Ka dan Ki",,,
 175979,61,683.0,"CV Thoracolumbal AP dan lateral, OBL Ka atau Ki",,,
@@ -975,6 +984,10 @@ file,halaman,y,nama,kelas,harga,buang
 246578,79,439.0,Ambulans/Jenazah – Jemput Antar Dalam Kota 0-10 km,,,
 317055,8,751.0,Cl,,,
 317055,18,862.1,USG 2 Dimensi kandungan,,,
+317055,25,190.0,Instalasi Bedah Central (Ok),D.,,judul
+317055,41,470.2,254. Debridement + gip Emergency,,,
+317055,42,160.0,,,,1
+317055,52,175.0,Rawat Inap,D.,,judul
 317055,58,349.8,Pulse Oksimetri (Saturasi O2),,,
 327031,22,182.0,,,,1
 327031,25,520.6,HBA 1C (Gilkolisis),,,
@@ -1012,6 +1025,12 @@ file,halaman,y,nama,kelas,harga,buang
 334701,27,552.0,Biaya Gizi Bayi Baru Lahir / Hari,VIP,,
 334701,27,562.0,"Tarif Perawatan Per Hari Bayi Baru Lahir (Tanpa Tindakan), Total Termasuk Gizi",VIP,,
 334701,41,552.8,,,,1
+334701,46,274.0,a. Jasa Parkir Mobil - Jam Pertama,,,
+334701,46,287.0,b. Jasa Parkir Mobil - Parkir / Jam,,,
+334701,46,299.0,c. Jasa Parkir Mobil - Parkir > 10 Jam,,,
+334701,46,324.0,a. Jasa Parkir Motor - Jam Pertama,,,
+334701,46,336.0,b. Jasa Parkir Motor - Parkir / Jam,,,
+334701,46,349.0,c. Jasa Parkir Motor - Parkir > 10 Jam,,,
 336053,24,319.8,,,,1
 336053,27,226.3,- berat,,,
 336053,31,495.0,Pemakaian Oksigen Per Liter,,50,
@@ -1055,11 +1074,48 @@ file,halaman,y,nama,kelas,harga,buang
 34802,35,213.8,Kelas I,,,
 349726,10,230.0,,,,1
 349726,10,326.0,,,,1
+349726,13,332.0,Kamar Jenazah,11,,
+349726,13,819.0,Tindakan Keperawatan,1,,
 349726,14,56.0,Pemasangan Infus,,,
+349726,14,522.0,Tindakan Gawat Darurat dan Anesthesi Non Bedah,2,,
+349726,15,58.0,,,,1
+349726,21,508.0,Tindakan Medik Kebidanan dan Penyakit Kandungan,X,,
 349726,23,54.0,Khusus,,,
+349726,23,283.0,Ruang Anak,1,,
+349726,27,204.0,Tindakan Penyakit Dalam,XIV,,
 349726,27,644.4,Nebulizer / Pemakaian,,,
+349726,28,370.0,Prosedur Pemasangan/Penyisipan Tube pada Dada,7,,
+349726,30,55.0,,,,1
+349726,30,559.0,PROSEDUR LAIN-LAIN PADA SISTEM SALURAN PERNAFASAN,13,,
+349726,30,812.0,Tindakan Penyakit Mata,XVI,,
+349726,32,352.0,Tindakan Bedah Syaraf,XVII,,
 349726,37,78.0,Observasi Lapangan,,,
+349726,37,120.0,,,,1
+349726,37,121.0,1) Tes Inteligensi,,,judul
+349726,38,522.0,Psikotes Kepribadian,4,,
+349726,39,750.0,Tindakan Medik dan Diagnostik,XXII,,
+349726,40,225.0,Hemodialisa,XXIII,,
+349726,40,372.0,Pengujian Kesehatan,XXIV,,
+349726,43,55.9,,,,1
+349726,43,76.8,,,,1
+349726,43,97.8,,,,1
+349726,43,118.9,Tindakan Medik Spesialistik/Subspesialistik Kesehatan Kerja (Okupasi),XXV,,
 349726,43,162.0,Konsultasi awal penanganan kasus per kasus,,,
+349726,45,286.0,Audiometri kedokteran okupasi dalam interpretasi pemeriksaan penunjang (per kasus),,,
+349726,45,390.7,39. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): logam berat,,,
+349726,45,454.0,40. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): pelarut organik,,,
+349726,45,517.0,41. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): fiber,,,
+349726,45,581.0,42. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): debu,,,
+349726,45,644.0,43. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): Biomonitoring lainnya,,,
+349726,45,707.0,44. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): Stress kerja,,,
+349726,45,770.0,45. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan penunjang (per kasus): Skrining Gangguan Jiwa,,,
+349726,46,55.4,46. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan biomonitoring (per kasus): logam berat,,,
+349726,46,117.7,47. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan biomonitoring (per kasus): pelarut organik,,,
+349726,46,180.0,48. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan biomonitoring (per kasus): fiber,,,
+349726,46,244.0,49. Pemeriksaan lain yang sesuai dalam interpretasi pemeriksaan biomonitoring (per kasus): debu,,,
+349726,46,432.0,Kesehatan Jiwa,XXVI,,
+349726,46,580.0,Rehabilitasi Psikiatrik (Rawat Inap),4,,
+349726,47,547.0,Tarif Laboratorium,XXVII,,
 349726,49,56.0,C3 Komplemen,,,
 349726,53,285.1,Trombocyt Concentrate (TC),,,
 349726,54,55.6,"Biakan aerob, identifikasi+uji resistensi specimen sputum, urine, jaringan, swab dan specimen lain",,,
@@ -1067,10 +1123,18 @@ file,halaman,y,nama,kelas,harga,buang
 349726,54,159.5,"Biakan Neisseria gonorrhoea, Neisseria sp. (Swab endocervix, swab urethra)",,,
 349726,54,200.8,"Biakan jamur, identifikasi dan uji resistensi",,,
 349726,55,55.0,Foto Pelvis dan Hip Joint,,,
+349726,56,352.0,Pemeriksaan Sistema bilier,3.,,judul
+349726,56,361.4,a) Cholecystography,,,
+349726,56,425.2,c) Fistulography,,,
+349726,56,450.0,Pemeriksaan Imejing (Ultrasono Graphy),C,,judul
+349726,57,606.0,25. CT Scan Dental,,,
+349726,57,640.0,Pelayanan Penunjang Medik,XXIX,,judul
 356331,6,666.2,Cardio Ankle Vascular Index,,,
 356331,7,635.2,"Pengambilan Sediaan Mukosa (Pap's Smear, Dll)",,,
 356331,10,72.5,Injeksi Botulinum Toksin A (Tiap Titik),,,
 356331,14,359.2,Pemeriksaan Electroencephalography (Eeg),,,
+356331,17,210.0,,,,1
+356331,17,211.0,C. Tindakan Besar,,,judul
 356331,31,565.2,"Kecil (Supportive, Behaviour, Play Therapy, Modifikasi Perilaku, Psychodynamic, Pfa)",,,
 356331,36,428.8,Latihan Ketahanan Kardiopulmonal (Ergocycle),,,
 356331,38,268.1,Perawatan Combustio (5% S.D. 10%),,,
