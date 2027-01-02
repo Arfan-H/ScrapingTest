@@ -26,7 +26,32 @@ file,halaman,y,nama,kelas,harga,buang
 148304,31,524.5,,,,1
 148304,38,409.2,,,,1
 148304,46,325.0,Partus Abnormal (cyto),,,
+148304,49,406.0,=Tarif Layanan Komplementer (Akupuntur) - KECIL (TENS),,,
+148304,49,439.0,=Tarif Layanan Komplementer (Akupuntur) - SEDANG (Jarum),,,
+148304,55,140.0,e. Oklusai Adjusment,,,isi
+148304,56,100.0,+ endodontic pada gigi yang avulsi,,,isi
+148304,56,140.0,c. Officebleaching (vital bleaching/rahang),,,isi
+148304,56,180.0,d. Perawatan Saluran akar ganda bengkok menggunakan protaper,,,isi
+148304,56,250.0,e. Pengisian saluran akar ganda dengan gutap point bengkok/lurus,,,isi
+148304,56,320.0,f. Penambahan retensi pin pada tumpatan,,,isi
+148304,56,380.0,g. Non vital bleaching,,,isi
+148304,57,120.0,d. Kontrol pada post operasi/luka jahitan,,,isi
+148304,57,180.0,e. Buka jahitan,,,isi
+148304,57,200.0,f. Pengeluaran benda asing tanpa incisi,,,isi
+148304,58,120.0,b. Odontectomy (partial impacted),,,isi
+148304,58,165.0,c. jahit luka 2 lokasi/1 lokasi dengan diamter > 2cm,,,isi
+148304,58,220.0,d. Frenectomi labial/lingual,,,isi
+148304,58,250.0,e. Mengeluarkan benda asing dengan incisi,,,isi
+148304,58,290.0,f. Excisi lokal dengan couter,,,isi
+148304,58,320.0,g. Melepas fixasi external,,,isi
+148304,58,350.0,h. Splinting/dental wiring < 8 gigi dalam satu rahang,,,isi
+148304,58,410.0,i. Excisi/exteasi lesi dengan diameter > 1cm,,,isi
+148304,58,455.0,j. Curattage > 3 gigi,,,isi
+148304,58,485.0,k. Fixatie xx dengan fiber < 3 gigi Ginggivektomy 1 sectan,,,isi
+148304,59,120.0,f. Section Fixed,,,isi
 148304,65,228.8,Golongan darah A B O,,,
+148304,66,133.0,Layanan Patologi Klinik,III.,,bab
+148304,66,573.0,Layanan Patologi Klinik,VI.,,bab
 148304,71,367.0,a. 5-40 mhs,,,
 148304,71,393.0,b. 41-60 mhs,,,
 148542,7,81.0,1. Rawat Jalan,,,
@@ -788,6 +813,7 @@ file,halaman,y,nama,kelas,harga,buang
 208449,27,448.0,Pemeriksaan IGD - Dokter Spesialis,,,
 208449,28,416.0,2. PELAYANAN GIZI,,,
 208449,28,692.0,=PELAYANAN GIZI - PERAWATAN ISOLASI,Isolasi,,
+208449,31,166.0,EKSEKUTIF/MCU IV (Calon Bupati dan Cawabup),V,,judul
 208449,32,391.0,V. PELAYANAN KESEHATAN PSIKOLOGI,,,
 208449,32,634.0,VI. HEMODIALISA (HD),,,
 208449,34,668.0,III. BESAR,III,,
@@ -821,7 +847,11 @@ file,halaman,y,nama,kelas,harga,buang
 229636,16,336.1,,,120000;80000;200000,
 229636,17,30.0,IV. TARIF PELAYANAN MEDIS RAWAT INAP,,,
 229636,39,60.0,Persalinan,D,,judul
+229636,52,27.8,,,,1
+229636,52,41.0,"hormon (FT3, FT4, TSH)",,,
 242238,10,308.0,Angkat Jahitan,D,,
+242238,10,674.9,Keloid injeksi 5-10 cm,5,75000;125000,baris
+242238,10,686.7,Keloid injeksi > 10 cm,6,75000;125000,baris
 242238,11,147.3,Broncoscopy + Extraksi korpus Alienum,,,
 242238,12,10.0,Fiber Optic Laryngoscopy (FOL),,800000;1000000,
 242238,12,22.0,Angkat Jahitan,,34000;58000,
@@ -995,7 +1025,8 @@ file,halaman,y,nama,kelas,harga,buang
 246578,20,198.2,"Injeksi Lokal Kasus Neurologi (seperti CTS, fasiliti Plantasis, dll)",,,
 246578,25,237.9,"Ekstirpasi Tumor Jinak Kulit Ø < 3 Cm (Lipoma, Atheroma, dll)",,,
 246578,26,424.0,,,3937500,
-246578,52,56.4,Tindakan Non-Operatif Ruang ICU/HCU,k.,,bab
+246578,52,56.4,Tindakan Non-Operatif Ruang ICU/HCU,d.,,bab
+246578,53,468.0,e. Tindakan Non Operatif Ruang NICU/PICU,,,
 246578,79,439.0,Ambulans/Jenazah – Jemput Antar Dalam Kota 0-10 km,,,
 317055,8,751.0,Cl,,,
 317055,18,862.1,USG 2 Dimensi kandungan,,,
@@ -1009,8 +1040,11 @@ file,halaman,y,nama,kelas,harga,buang
 317055,52,175.0,Rawat Inap,D.,,judul
 317055,58,349.8,Pulse Oksimetri (Saturasi O2),,,
 317055,59,428.0,,,45000;45000;45000;45000;45000,
+327031,21,596.0,=Luka jahit > 3 jahitan + 1 jahitan,,,
 327031,22,182.0,,,,1
 327031,25,520.6,HBA 1C (Gilkolisis),,,
+327031,28,501.7,Pelayanan di Ruangan ICU / NICU,,,
+327031,28,516.2,,,,1
 327031,32,402.0,=Ambulance - Luar Kota - Pasien dari RSU (tambahan per km),,,
 327031,32,433.0,=Ambulance - Luar Kota - Pasien Luar RSU (tambahan per km),,,
 327031,32,452.7,=Ambulance - Mayat Baru dari RSU,,,
@@ -1028,6 +1062,7 @@ file,halaman,y,nama,kelas,harga,buang
 330860,61,103.0,"BHP/BBM layanan ambulance, per 10 KM",,,
 330860,66,512.2,,,10000;20000;50000;80000,
 330860,83,252.5,"TARIF PELAYANAN KAMAR JENAZAH, MOBIL AMBULANCE, DAN MOBIL JENAZAH",XXXII.,,bab
+330860,83,269.0,,,,1
 330860,84,259.0,=Sterilisasi Autoclave CSSD - Instrumen Logam,,,
 330860,84,278.5,=Sterilisasi Autoclave CSSD - Linen,,,
 330860,84,297.3,=Sterilisasi Autoclave CSSD - Pembedahan,,,
@@ -1090,8 +1125,11 @@ file,halaman,y,nama,kelas,harga,buang
 336053,24,319.8,,,,1
 336053,27,226.3,- berat,,,
 336053,31,495.0,Pemakaian Oksigen Per Liter,,50,
+336263,41,104.0,Tarif Pemeriksaan Radio Diagnostik,II,,judul
 341579,8,803.9,CT Scan Esofagus-Gaster,,,
+342284,12,82.0,=Tarif rawat Inap,HCU-Intermediate-Isolasi,,
 342284,12,202.8,Tarif konsul dokter ahli atau konsul antar bagian berdasarkan kelas perawatan,2).,,bab
+342284,12,381.6,=Tarif konsul dokter ahli atau konsul antar bagian berdasarkan kelas perawatan,HCU-Intermediate-Isolasi,,
 342284,21,100.0,Tarif Pelayanan / Tindakan Bedah Sehari (One Day Care) Yang Tidak Menggunakan Anastesiolog,c.,,judul
 342284,21,197.0,,,,1
 342284,21,211.0,,,,1
@@ -1108,6 +1146,8 @@ file,halaman,y,nama,kelas,harga,buang
 343742,37,628.9,=Tes Kepribadian/minat/bakat,,,
 343742,37,669.8,=Tes persiapan sekolah,,,
 343742,38,81.0,Assesment/Tindakan Dokter Spesialis KFR RAWAT INAP,XIII,,judul
+343742,40,119.8,,,,1
+343742,40,120.0,PAVILIUN,,,judul
 343742,43,95.0,"MOU, KLINIK, FASILITAS KESEHATAN LAINNYA",XVII,,judul
 343742,43,282.0,INSTALASI RAWAT INAP,b),,
 343742,43,335.2,,,,1
@@ -1133,14 +1173,18 @@ file,halaman,y,nama,kelas,harga,buang
 343742,63,708.4,t. Puskesmas Kampung Melayu,,,
 343742,64,220.0,PELAYANAN KESEHATAN TRADISIONAL,,,judul
 343742,64,228.0,Akupuntur,,,
+34802,12,70.5,=Tindakan Preventif Scaling Per-regio,,,
+34802,32,70.0,,,,1
+34802,32,70.1,LAIN - LAIN,O.,,judul
+34802,32,615.4,"APPENDICOGRAM, UGI, OESOPHAGOGRAM",3,,
+34802,32,640.4,,,,1
+34802,32,740.9,"FISTULOGRAFY, URETROGRAM/CYSTO",4,,
+34802,32,766.0,,,,1
 34802,35,213.8,Kelas I,,,
-34802_,12,70.5,=Tindakan Preventif Scaling Per-regio,,,
-34802_,32,70.0,,,,1
-34802_,32,70.1,LAIN - LAIN,O.,,judul
-34802_,32,615.4,"APPENDICOGRAM, UGI, OESOPHAGOGRAM",3,,
-34802_,32,640.4,,,,1
-34802_,32,740.9,"FISTULOGRAFY, URETROGRAM/CYSTO",4,,
-34802_,32,766.0,,,,1
+34802,35,351.0,=Surat Keterangan Sehat - Masuk Sekolah / Pelajar / Mahasiswa,,,
+34802,35,371.0,=Surat Keterangan Sehat - Melamar Pekerjaan / Keterangan Sehat,,,
+34802,35,391.0,=Surat Keterangan Sehat - Calon Penganten,,,
+34802,35,396.0,PELAYANAN LAIN-LAIN,2.,,judul
 349726,10,230.0,,,,1
 349726,10,326.0,,,,1
 349726,13,332.0,Kamar Jenazah,11,,
@@ -1206,9 +1250,18 @@ file,halaman,y,nama,kelas,harga,buang
 356331,14,359.2,Pemeriksaan Electroencephalography (Eeg),,,
 356331,17,210.0,,,,1
 356331,17,211.0,C. Tindakan Besar,,,judul
+356331,18,568.0,Fixed Apliance Standart Metal (2 Rahang),,,
+356331,18,610.0,Fixed Appliance Self Ligate (2 Rahang),,,
+356331,28,204.0,Tatalaksana Gangguan Proses Bicara/ Proses Berbahasa Tidak Spesifik/ Dislexia,,,
 356331,31,565.2,"Kecil (Supportive, Behaviour, Play Therapy, Modifikasi Perilaku, Psychodynamic, Pfa)",,,
 356331,32,518.8,=Angkat Jahit,,,
 356331,36,428.8,Latihan Ketahanan Kardiopulmonal (Ergocycle),,,
 356331,38,268.1,Perawatan Combustio (5% S.D. 10%),,,
 356331,39,648.1,Partus Spontan/Normal (Dokter Spesialis) / Partus Dengan Intrauterine Fetal Death (Iufd),,,
+356331,47,507.0,Ekstraksi Katarak Ekstrakapsular/ Intrakapsular Icce/Ecce (Tidak Termasuk Iol) (Ace),,,
 356331,53,327.5,Recurrent Shoulder Disclocation Repair Tubs And Ambri,,,
+356331,56,549.0,Fraktur Sederhana Os Nassal + Narkose Umum,,,
+356331,63,418.0,Debridement Ulang Vaskuler /Debridement Dengan Amputasi Mayor,,,
+356331,78,429.0,Arteriografi Dengan Tindakan Intervensi,,,
+356331,84,302.0,Bronkoskopi Untuk Pemasangan Stent Tracheo Bronchial,,,
+356331,98,338.0,Ptca + Stent 1 Stent Biasa + Ballon,,,

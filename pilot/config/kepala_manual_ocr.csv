@@ -30,7 +30,7 @@ file;hal_awal;hal_akhir;n_kolom;kiri;label;catatan;y_awal;y_akhir
 317055;9;9;2;;TARIF|TARIF;dua tabel yang letak kolomnya sedikit bergeser;;
 317055;4;64;1;;TARIF;;;
 327031;21;21;3;(?i)kelas;=Rawat Inap - Ruangan|=Rawat Inap - Dokter Spesialis|=Rawat Inap - Dokter Umum;tabel kelas x layanan;;
-327031;21;23;3;;TARIF Dokter Spesialis|TARIF Dokter Umum|TARIF Petugas Perawat;;;
+327031;21;23;3;;TARIF Dokter Spesialis|TARIF Dokter Umum|TARIF Perawat;;;
 327031;21;23;2;;TARIF Dokter Spesialis|TARIF Dokter Umum;;;
 327031;32;32;3;(?i)angkutan;SARANA|JASA SUPIR|JASA PERAWAT;;;
 327031;32;32;4;(?i)angkutan;SARANA|JASA SUPIR|JASA PERAWAT|BAHAN OKSIGEN;;;
@@ -41,9 +41,9 @@ file;hal_awal;hal_akhir;n_kolom;kiri;label;catatan;y_awal;y_akhir
 343742;39;39;4;;=Operasi Sedang - {baris}|=Operasi Besar - {baris}|=Operasi Khusus - {baris}|TARIF;KAMAR OPERASI per kelas;592;900
 343742;38;39;4;;KELAS II DAN KELAS III|KELAS I|VIP|VVIP;dibaca dari gambar hal 38;;
 343742;40;40;3;;=Operasi Sedang - {baris}|=Operasi Besar - {baris}|=Operasi Khusus - {baris};KAMAR OPERASI per kelas;0;217
-343742;40;40;3;;TARIF BIASA|TARIF CYTO|TARIF GABUNGAN;Tindakan Operasi Mata;217;900
-343742;41;41;3;;TARIF BIASA|TARIF CYTO|TARIF GABUNGAN;Tindakan Operasi Mata;;
-343742;42;42;4;;TARIF BIASA|TARIF CYTO|TARIF GABUNGAN|TARIF;Tindakan Operasi Mata;0;147
+343742;40;40;3;;!TARIF BIASA|!TARIF CYTO|!TARIF GABUNGAN;Tindakan Operasi Mata (kolom keterangan: memakai tarif operasi non kelas);217;900
+343742;41;41;3;;!TARIF BIASA|!TARIF CYTO|!TARIF GABUNGAN;Tindakan Operasi Mata;;
+343742;42;42;4;;!TARIF BIASA|!TARIF CYTO|!TARIF GABUNGAN|TARIF;Tindakan Operasi Mata;0;147
 343742;42;42;4;;KELAS III|KELAS II|KELAS I|PAVILIUN;dibaca dari gambar hal 42;147;900
 343742;43;43;5;;TARIF|TARIF|TARIF|TARIF|TARIF;MOU klinik: hanya kolom pertama terisi;0;281
 343742;43;49;5;;KELAS III|KELAS II|KELAS I DAN NON KELAS|PAVILIUN|VIP;judul di hal 43;;

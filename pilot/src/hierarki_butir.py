@@ -246,6 +246,7 @@ def _urai(R, TK, butir):
                     lanjut, lompat = [], dlm
             if lanjut:
                 X = [x for x in lanjut if x[1][1] == beb] or lanjut
+                X = [x for x in X if x[1][5] == tg] or X            # daftar di tabel yang sama lebih dulu daripada sisa daftar tabel lain
                 X = [x for x in X if x[1][3] == judul] or X         # judul lebih dulu melanjutkan daftar yang butir terakhirnya juga judul
                 pilih = max(X, key=lambda x: x[0])[0]
             elif samaH and dari_no and not judul:
@@ -292,7 +293,7 @@ def _urai(R, TK, butir):
             if id_ is None:
                 D.append([])
                 id_ = len(D) - 1
-            akhir[pilih][jn] = (v, beb, id_, judul, xt)
+            akhir[pilih][jn] = (v, beb, id_, judul, xt, tg)
             D[id_].append([i, r["harga"]])
             milik[i] = id_
             lo, baru = pilih, True
