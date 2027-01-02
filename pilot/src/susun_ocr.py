@@ -20,11 +20,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from arti_kolom import arti, kelas_dari  # noqa: E402
 from baris_tabel import KELAS, KODE, SATUAN  # noqa: E402
-from hierarki_butir import UNIT, besar, satu, susun_induk  # noqa: E402
+from hierarki_butir import UNIT, besar, daftar_tanpa_harga, isi_kelompok, satu, susun_induk  # noqa: E402
 from to_standard import COMP_NAME, FRAGMENT, clean_name, std_kelas  # noqa: E402
 
 BUKAN_TARIF = re.compile(r"(?i)^\W*(?:tanggal|nomor|tahun|no\.?\s*:|lampiran|peraturan|ditetapkan|diundangkan|pada tanggal|berita daerah|lembaran daerah|nip)\b(?!.*\b(?:tarif|rp)\b)")
-NOMOR_DEPAN = re.compile(r"^\s*(?:\(?\d{1,4}\s*[.)]\s*|\(?(?:([a-z])\1{1,2})\s*[.)]\s*|\(?[A-Za-z]\s*[.)]\s+|\(?[ivxIVX]{1,5}\s*[.)]\s*|\d{1,3}(?:\.\d{1,3})+\.?\s+|[-–•*·+]\s*)")
+NOMOR_DEPAN = re.compile(r"^\s*(?:\(?\d{1,4}\s*[.)}\]]\s*|\(?(?:([A-Za-z])\1{1,2})\s*[.)]\s*|\(?[A-Za-z]\s*[.)]\s+|\(?[a-z]\s*[.)]\s*(?=[A-Z0-9(<>≤≥])|\(?[ivxIVX]{1,7}\s*[.)]\s*|[IVX]{1,5}\s+[IVX]{1,3}\s+(?=[A-Z]{4})|[A-Z]\s+[IVX]{1,5}\s+(?=[A-Z]{4})|\d{1,3}(?:\.\d{1,3})+\.?\s+|[-–•*·+]\s*)")
 FRAG2 = re.compile(r"(?i)^(ringan|sedang|berat|kecil|besar|khusus|sederhana|canggih|minor|mayor|mudah|sulit|umum|spesialis|sub\s*spesialis|dokter umum|dokter spesialis|"
                    r"(dengan|tanpa|non)[\s-]*(kontras|penyulit|komplikasi|operasi|anestesi|narkose|narcose|bius)|pagi|siang|sore|malam|dewasa|anak(-anak)?|bayi|cito|elektif|"
                    r"baru|lama|pasien (baru|lama)|i{1,3}|iv|[a-d]|\d{1,2})(\s+([a-d1-4]|i{1,3}))?$")
@@ -37,21 +37,43 @@ PECAHAN = re.compile(r"(?i)^\W*(?:(?:dengan|dgn|tanpa|oleh|untuk|pada|per|dan|at
                      r"(?:luas|ukuran|diameter|panjang|berat)\s*[<>≤≥]?\s*\d.*|(?:derajat|grade|tingkat|tk|golongan|gol|tipe|type|kategori|kelompok|stadium|tahap|level)\.?\s*(?:[ivx]{1,4}|\d|[a-d]|khusus)\b.*|"
                      r"(?:ap|pa|lat|lateral|oblique|ap\s*[/+&-]\s*lat(?:eral)?|dekstra|sinistra|kanan|kiri|bilateral|unilateral)|"
                      r"(?:s\s?[-.]?\s?[123]|d\s?[-.]?\s?(?:i{1,3}|iv|[1-4])|diploma\s*(?:[1il|]{1,3}v?|iv|[1-4])|strata\s*\S{1,3}|sma|smk|smu|slta|sltp|smp)\b.{0,25}|"
-                     r"(?:minimal|partial|parsial|total|intermediate|self|full)\s*care|(?:bayi\s+)?(?:fisiologis?|patologis?|normal)|"
-                     r"(?:laki[\s-]*laki|pria|wanita|perempuan)|(?:dalam|luar)\s+(?:kota|daerah|provinsi|propinsi|wilayah|negeri|pulau|jam\s+(?:kerja|dinas))\b.*|(?:tarif|tarip|biaya|cyto|cito|gabungan(?:/bersama)?|biasa|elektif|reguler)|"
+                     r"(?:minimal|partial|parsial|total|intermediate|self|full)\s*care|(?:perawatan|rawat|ruang)\s*(?:reguler|intensi[fv]|isolasi|biasa|khusus|gabung)|(?:bayi\s+)?(?:fisiologis?|patologis?|normal)|"
+                     r"(?:laki[\s-]*laki|pria|wanita|perempuan)|zona\s*(?:[ivx]{1,4}|\d)\b.*|(?:sub\s*|grand\s*)?(?:total|jumlah)(?:\s+(?:total|biaya|tarif|paket|harga|keseluruhan))?|(?:dalam|luar)\s+(?:kota|daerah|provinsi|propinsi|wilayah|negeri|pulau|jam\s+(?:kerja|dinas))\b.*|(?:tarif|tarip|biaya|cyto|cito|gabungan(?:/bersama)?|biasa|elektif|reguler)|"
                      r"(?:pasang|pemasangan|cabut|pencabutan|lepas|aff|kontrol|perawatan|baru|lama|hamil|otomatis|manual)|(?:perawat|bidan|dokter|dokter (?:umum|spesialis|sub\s*spesialis|gigi|jaga|ahli))|"
-                     r"(?:sangat\s+)?(?:ringan|sedang|berat|kecil|besar|khusus|sederhana|canggih|luas|sulit|mudah|pendek|panjang|dalam|lengkap|rutin)(?:\s*(?:i{1,3}|[1-4a-d]))?)\W*$")
+                     r"(?:sangat\s+)?(?:ringan|sedang|berat|kecil|besar|khusus|sederhana|canggih|luas|sulit|mudah|pendek|panjang|dalam|lengkap|rutin)(?:\s*(?:i{1,3}|[1-4a-d]))?(?:\s*(?:\([^)]{1,60}\)|[<>≤≥]\s*\d.{0,20}))?)\W*$")
 
 
 GENERIK = re.compile(r"(?i)^\W*(?:(?:jenis|macam|daftar)\s+)?(?:tindakan|pemeriksaan|pelayanan|layanan|lain[\s-]*lain(?:nya)?|uraian|umum|tarif|tarip|biaya|okupasi terapi|terapi (?:okupasi|wicara)|psikologi)\W*$")
 GENERIK2 = re.compile(r"(?i)^\W*(?:(?:jenis|macam|daftar)\s+)?(?:tindakan|pemeriksaan|pelayanan|layanan|lain[\s-]*lain(?:nya)?|uraian|umum|tarif|tarip|biaya)\W*$")
 # judul kolom yang terbaca sebagai baris, dan judul dokumen: bukan judul kelompok layanan
-JUDUL_KOLOM = re.compile(r"(?i)^\W*(?:(?:no|nomor)\b\W*)?(?:(?:jenis|nama|uraian|kat[ae]gori|macam|rincian)\b\W*)(?:(?:pelayanan|layanan|tindakan|pemeriksaan|operasi|kegiatan|jasa|medis|kesehatan|dan|penerimaan)\b\W*)*"
-                         r"(?:(?:kode|satuan|tarif|tarip|jumlah|kelas|ket\w*|besar\w*|non|executive|jasa|rumah|sakit|sarana)\b\W*)*$|^\W*(?:no|nomor)\W*$|"
+JUDUL_KOLOM = re.compile(r"(?i)^\W*(?:tarif|tarip|harga|biaya)\W*(?:rupiah|rp)\W*$|^\W*(?:kelas|klas|kls)\W*$|^\W*(?:(?:no|nomor)\b\W*)?(?:(?:jenis|nama|uraian|kat[ae]gori|macam|rincian)\b\W*)(?:(?:pelayanan|layanan|tindakan|pemeriksaan|operasi|kegiatan|jasa|medis|kesehatan|dan|penerimaan)\b\W*)*"
+                         r"(?:(?:kode|satuan|tarif|tarip|jumlah|kelas|ket\w*|besar\w*|non|executive|jasa|rumah|sakit|sarana|perawatan|medi[sk]|layanan|pelayanan|vv?ip|utama|i{1,3})\b\W*)*$|^\W*(?:no|nomor)\W*$|"
                          r"^\W*(?:kelas|klas|kls)\s+(?:perawatan|rawat\w*|ruang\w*)\W*$")
 JUDUL_DOK = re.compile(r"(?i)^\W*(?:[IVX]{0,4}\W*)(?:pola\s*tarif|struktur\s*dan\s*besar\w*|penyesuaian\s*tarif|lampiran|peraturan\s*(?:daerah|bupati|gubernur|wali)|jenis\s*penerimaan\s*negara|badan\s*layanan\s*umum|rumah\s*sakit\s*umum\s*daerah|"
-                       r"(?:provinsi|kabupaten|kota|nomor|tahun|tentang)\b|tarif\s*(?:retribusi\s*)?(?:pelayanan|layanan)(?:\s*kesehatan)?(?:\s*(?:pada\s*)?(?:badan|blud|rsud|rumah\s*sakit|kelas\s*iii).*)?$|(?:daftar\s*)?tarif\W*$)")
+                       r"(?:provinsi|kabupaten|kota|nomor|tahun|tentang)\b|tentang\s*tari[fp]|tarif\s*(?:retribusi\s*)?(?:pelayanan|layanan)(?:\s*kesehatan)?(?:\s*(?:pada\s*)?(?:badan|blud|rsud|rumah\s*sakit|kelas\s*iii).*)?$|(?:daftar\s*)?tarif\W*$)")
 UKURAN = re.compile(r"(?i)\b(ringan|sedang|berat|kecil|besar|khusus|sederhana|canggih)\b")
+
+
+KATA_KOLOM = ("no nomor jenis nama uraian kategori katagori macam pelayanan layanan tindakan pemeriksaan jasa sarana prasarana rumah sakit tarif tarip jumlah total bhp bahan habis pakai satuan "
+              "kode keterangan ket biaya rp rupiah kegiatan lama medis medik paramedis non executive kelas tujuan besaran volume harga operasional komponen vip vvip utama ruang perawatan jrs japel klp hari pe pak").split()
+KOLOM_KUAT = {"no", "nomor", "jumlah", "total", "satuan", "bhp", "keterangan", "ket"}
+
+
+def kepala_kolom(t):
+    """Judul kolom yang terbaca sebagai satu baris teks: "JASA JASA No KATAGORI PELAYANAN TARIF RUMAH SAKIT PELAYANAN"."""
+    from difflib import SequenceMatcher
+    if re.match(r"(?i)^\W*jenis\s+\w+\s+bahan\s+bakar\b", t):
+        return True
+    k = re.findall(r"[A-Za-z]{2,}", t.lower())
+    if len(k) < 3:
+        return False
+    kena = sum(any(w == v or (len(w) > 4 and SequenceMatcher(None, w, v).ratio() >= 0.8) for v in KATA_KOLOM) or w == "jenispelayanan" for w in k)
+    inti = [w for w in k if w in KOLOM_KUAT or w in ("jasa", "sarana", "tarif", "tarip", "biaya", "rp", "uraian", "bahan", "harga")]
+    return kena >= 0.85 * len(k) and (len(inti) >= 4 or (len(inti) >= 2 and any(w in KOLOM_KUAT for w in inti)))
+
+
+# baris jumlah paket: namanya judul paketnya, bukan butir di atasnya
+JUMLAH = re.compile(r"(?i)^\W*(?:[a-z0-9]{1,2}\s*[.)]\s*)?(?:sub\s*|grand\s*)?(?:total|jumlah)\b")
 
 
 def mirip_kata(a, b):
@@ -107,7 +129,7 @@ def rangkai(nama, jalur, lipat="", bulir=False):
     while pecahan(out.split(" - ")[0]) and J:
         t0 = J.pop()[0]
         t = bersih_nama(t0)
-        if not huruf(t) or hanya_kelas(t) or (GENERIK2.match(t) and J):
+        if not huruf(t) or hanya_kelas(t) or (GENERIK2.match(t) and J) or re.match(r"(?i)^\W*tentang\b", t):
             continue
         if huruf(t) in huruf(out):
             if not pecahan(t):
@@ -116,6 +138,18 @@ def rangkai(nama, jalur, lipat="", bulir=False):
         out, asal = f"{t} - {out}", "judul"
         pakai.append(t0)
     return out, asal, pakai
+
+
+KATA_PARAF = re.compile(r"(?i)^(?:perancang\w*|[rp]eraturan|per|uu|undang\w*|kabag|kasu?b?bag|kabid|hukum|asis\w*|en|sekretaris\w*|sekda|setda|daerah|kota|kabupaten|paraf\w*|koordinasi|hierarki|kepala|bagian|sub|staf|wakil|"
+                        r"bupati|walikota|gubernur|direktur|dir|rsud|telah|diperiksa|tanggal|jabatan|pejabat|pengelola|pemrakarsa|skpd|opd|dinas|kesehatan|dan|[ivx]{1,3}|\d+)$")
+
+
+def paraf(t):
+    """Kotak paraf di kaki halaman ("Perancang Peraturan Per UU | Kabag Hukum | Asisten 1 | Sekretaris Daerah")."""
+    k = re.findall(r"[A-Za-z0-9]+", t)
+    if not k or not re.search(r"(?i)kabag|kasu?b?bag|perancang|sekretaris|sekda|asisten|paraf|pemrakarsa", t):
+        return False
+    return len(k) <= 18 and (sum(bool(KATA_PARAF.match(w)) for w in k) >= 0.7 * len(k) or (bool(re.search(r"(?i)\bka(?:su?b?)?bag\b", t)) and len(k) <= 6))
 
 
 def nomor_rapi(no):
@@ -135,7 +169,7 @@ def bersih_nama(t):
         s = s2
     s = re.sub(r"(?i)[\s,;:]*(?:yang\s+)?terdiri\s+(?:dari|atas)(?:\s+tindakan)?(?:\s+antara\s+lain)?\W*$", "", s) or s
     s = re.sub(r"\s*\*{1,3}\)?\s*$", "", s) or s
-    return s.strip(" :;,|_~")
+    return s.strip(" :;,|_~").lstrip(". ")
 
 
 def kode_rapi(k, nama=""):
@@ -166,10 +200,56 @@ def rapi_kelas(t):
     return re.sub(r"\s+([,/])", r"\1", s)
 
 
+TAMBAHAN_KELAS = re.compile(r"(?i)\s*(?:\([^()]*\b(?:tempat tidur|tt|bed|orang|pasien|biasa|menengah|utama|standar\w*|deluxe|ac)\b[^()]*\)|\b(?:suite(?:\s*room)?|biasa|menengah|deluxe|standard?|junior|superior|executive|eksekutif)\b)\s*$")
+
+
+def inti_kelas(t):
+    """"VVIP SUITE ROOM" -> ("VVIP", "SUITE ROOM"); "VIP A (Biasa)" -> ("VIP A", "Biasa"); "Kls I-A (1 tempat tidur)" -> (..., "1 tempat tidur")."""
+    s, tambah = t, []
+    while True:
+        m = TAMBAHAN_KELAS.search(s)
+        if not m or not re.search(r"(?i)\b(?:kelas|klas|kls|vv?ip|utama|i{1,3})\b", s[:m.start()]):
+            return s.strip(), " ".join(tambah)
+        tambah.insert(0, m.group(0).strip(" ()"))
+        s = s[:m.start()]
+
+
+_K = r"(?:VVIP|VIP(?:\s+Utama)?|Utama|I{1,3}|Poli(?:klinik)?|ICU|ICCU|HCU|NICU|PICU|IGD|Isolasi|Rawat\s+Jalan)"
+EKOR_KELAS = re.compile(rf"^(?P<n>.{{3,}}?[A-Za-z)])[\s,]+(?:(?:kelas|kls|klas)\.?\s*)?(?P<k>(?:VVIP|VIP(?:\s+Utama)?|Utama|I{{1,3}})(?:\s*(?:,|/|&|-|\bdan\b|\band\b)\s*(?:(?:kelas|kls|klas)\.?\s*)?{_K})+)\s*$", re.I)
+DALAM_KELAS = re.compile(r"(?i)[\s\-–(]*\b(?:kelas|kls|klas)\.?\s*(VVIP|VIP|Utama|III|II|I|[123])\b(?!\s*[-/&,]\s*(?:I|V|\d))\)?")
+# "klas I" pada tindakan gigi adalah klasifikasi kavitas/impaksi, bukan kelas kamar
+KELAS_GIGI = re.compile(r"(?i)odont|[tn]ambal|komposit|karies|caries|kavitas|\bgic?\b|glass|inlay|onlay|maloklusi|impak|amalgam|ortodon|angle|fissur|gigi|\bLC\b")
+
+
+def kelas_di_nama(nama):
+    """Kelas kamar yang tertulis di nama layanan -> (nama tanpa kelas, label kelas) | None."""
+    if re.search(r"(?i)\bkelasi\b", nama):           # kelasi besi
+        return None
+    m = EKOR_KELAS.match(nama)
+    # "Tk I & II", "Grade I - II", "Diploma I, II, III" bukan kelas: ekor harus memuat kata kelas atau VIP/poliklinik/ICU
+    if m and re.search(r"(?i)vip|poli|icu|hcu|igd|isolasi|utama|rawat|kelas|kls|klas", nama[len(m.group("n")):]):
+        k = [x for x in re.split(r"(?i)\s*(?:,|/|&|-|\bdan\b|\band\b)\s*(?:(?:kelas|kls|klas)\.?\s*)?", m.group("k")) if x]
+        return m.group("n").strip(" ,-"), "-".join(x.upper() if re.fullmatch(r"(?i)[ivp]+|n?h?p?i?c+u|igd", x) else x.title() for x in k)
+    if KELAS_GIGI.search(nama):
+        return None
+    m = DALAM_KELAS.search(nama)
+    if m and len(DALAM_KELAS.findall(nama)) == 1:
+        n = re.sub(r"\s+", " ", nama[:m.start()] + " " + nama[m.end():]).strip(" ,-")
+        if len(re.sub(r"[^A-Za-z]", "", n)) >= 3:
+            return n, label_kelas(m.group(1))
+    return None
+
+
 def hanya_kelas(t):
     """'a) Kelas III', 'VIP', 'Kls I, VIP' -> True; 'III' telanjang juga (kolom kelas)."""
-    s = bersih_nama(rapi_kelas(t))
-    return bool(KELAS.match(s)) and bool(re.search(r"(?i)kelas|klas|kls|vip|utama|iii|ii|\bi\b|pav|icu|hcu|isolasi|teladan|[123]", s))
+    s = bersih_nama(rapi_kelas(inti_kelas(t)[0]))
+    s = re.sub(r"(?i)^((?:(?:kelas|kls|klas)\.?\s*)?(?:vv?ip|utama|i{1,3}|[123]))\s*[-.]\s*[A-D]$", r"\1", s)            # "Kls I-B"
+    return bool(KELAS.match(s)) and bool(re.search(r"(?i)kelas|klas|kls|vip|utama|iii|ii|\bi\b|pav|icu|iccu|hcu|isolasi|teladan|peristi|perinat|[123]", s))
+
+
+def judul_kelas(t):
+    """Judul yang isinya hanya kelas. "14. RUANG PERINATOLOGI" adalah judul unit, bukan kelas."""
+    return hanya_kelas(t) and (bool(re.search(r"(?i)kelas|klas|kls|vip|utama", t)) or not re.search(r"(?i)\bruang(?:an)?\b", t))
 
 
 SUB_KELAS = re.compile(r"(?i)^\W*(?:(?:kelas|kls|klas)\.?\s*)?(?:vv?ip|utama|i{1,3}|[123])\s*[-. ]?\s*([A-D])\b\W*(?:\(.*\))?\W*$")
@@ -181,13 +261,23 @@ DERET_KELAS = re.compile(r"(?i)^\W*(?:(?:kelas(?:\s+perawatan)?|klas|kls|non|vv?
 
 def sub_kelas(t):
     """"VVIP A" -> "A"; "Kls I-B (2 tempat tidur)" -> "B"; selain itu ""."""
-    m = SUB_KELAS.match(rapi_kelas(t or ""))
-    return m.group(1).upper() if m else ""
+    a, b = inti_kelas(t or "")
+    m = SUB_KELAS.match(rapi_kelas(a))
+    return " ".join(x for x in (m.group(1).upper() if m else "", b) if x)
 
 
 def label_kelas(t):
-    s = bersih_nama(rapi_kelas(t))
+    s = bersih_nama(rapi_kelas(inti_kelas(t)[0]))
+    s = re.sub(r"(?i)^((?:(?:kelas|kls|klas)\.?\s*)?(?:vv?ip|utama|i{1,3}|[123]))\s*[-. ]?\s*[A-D]$", r"\1", s)      # "VIP A", "Kls I-B": A/B menjadi varian
     k = std_kelas(s)
+    if re.search(r"(?i)[a-z]\s*(?:-|,|/|&|\bdan\b)\s*(?:v|i|kelas|kls)", s):          # "VIP-VVIP", "Kelas I-III"
+        k = kelas_dari("Kelas " + re.sub(r"(?i)\b(?:kelas|kls|klas)\b\.?", " ", s)) or k
+    if re.fullmatch(r"(?i)non\s*-?\s*kelas", s):
+        return "Non-kelas"
+    if re.fullmatch(r"(?i)(?:ruang\w*\s*)?perinat\w*", s):
+        return "Perinatologi"
+    if re.fullmatch(r"(?i)peristi|isolasi", s):
+        return s.title()
     if k == s.strip() or not k:
         k2 = kelas_dari(s if re.search(r"(?i)kelas|klas|kls", s) else "Kelas " + s)
         k = k2 or s
@@ -534,6 +624,15 @@ def susun(file, halaman, manual=None):
                 for b in g["baris"]:
                     b["isi_tabel"] = sum(abs(y - b["y0"]) < 45 for y in yb) >= 2
         rapikan_bebas(d)
+    # batang tubuh peraturan (sebelum halaman tabel tarif pertama) dan blok tanda tangan bukan judul
+    mulai = next((d["hal"] for d in halaman if sum(b["jenis"] == "data" and bool(b.get("harga")) for g in d["bagian"] if g["jenis"] == "tabel" for b in g["baris"]) >= 3), 0)
+    for d in halaman:
+        bb = [b for g in d["bagian"] if g["jenis"] == "bebas" for b in g["baris"] if b["jenis"] == "judul"]
+        tb = max([g["y1"] for g in d["bagian"] if g["jenis"] == "tabel" and g["kh"]] or [0])
+        ttd = min([b["y0"] for b in bb if b["y0"] >= tb - 5 and re.match(r"(?i)^\W*(?:bupati|wali\s*kota|gubernur|direktur|sekretaris\s+daerah)\b(?!.*\d)", " ".join(b["nama"]))] or [1e9])
+        for b in bb:
+            if d["hal"] < mulai or b["y0"] >= ttd - 1:
+                b["jenis"] = "catatan"
     # kepala halaman yang berulang di tinggi yang sama pada >= 3 halaman: hanya kemunculan pertama yang dipakai
     ulang = {}
     for d in halaman:
@@ -547,6 +646,7 @@ def susun(file, halaman, manual=None):
             for _, b in V[1:]:
                 b["jenis"] = "catatan"
     data, teks_parser, urut = [], [], []       # urut: semua baris (judul dan data) untuk susunan induk-anak
+    ekor = None              # layanan terakhir yang kelasnya menempel di namanya
     tg = 0                   # nomor kelompok tabel: naik tiap tabel berjudul kolom sendiri atau yang didahului judul bebas
     bebas_baru = False
     kelas_judul = ""         # kelas dari baris judul yang hanya berisi kelas ("KELAS III")
@@ -567,6 +667,8 @@ def susun(file, halaman, manual=None):
                     art = komponen_tersembunyi(art, g["baris"])
                 g["art"], g["cara"] = art, cara
                 acara.append((g["y0"], "kepala", g, None))
+            cbg = [b for b in g["baris"] if b["jenis"] == "data" and re.match(r"^\W*[A-Z01]-?[\dOIl]{1,2}-?[\dOIl]{2}-?[\dOIl|]", re.sub(r"\s+", "", str(b.get("kode") or "")))]
+            g["cbg"] = len(cbg) >= 8 and len(cbg) >= 0.6 * sum(b["jenis"] == "data" for b in g["baris"])
             for b in g["baris"]:
                 acara.append((b["y0"], "baris", g, b))
         acara.sort(key=lambda e: e[0])
@@ -580,33 +682,44 @@ def susun(file, halaman, manual=None):
                 continue
             if b["jenis"] == "catatan":
                 continue
-            bagian = [x for x in b.get("induk", []) + b.get("nama", []) if x.strip()]
-            while len(bagian) >= 2 and re.fullmatch(r"\W*(?:\d{1,3}\s?[a-z]{0,2}|[A-Za-z]|[ivx]{2,4})(?:\W+(?:\d{1,3}|[A-Za-z]))?\W*", bagian[0]) and re.search(r"[A-Za-z]{2}", " ".join(bagian[1:])) and not hanya_kelas(bagian[0]):
+            bagian = [re.sub(r"^(\W*(?:\d{1,3}|[A-Za-z]))\s*[}\]](?=\s|[A-Z])", r"\1)", x) for x in b.get("induk", []) + b.get("nama", []) if x.strip()]
+            while len(bagian) >= 2 and re.fullmatch(r"\W*(?:\d{1,3}\s?[a-z]{0,2}|[A-Za-z]|[ivx]{2,4})(?:\W+(?:\d{1,3}|[A-Za-z]))?\W*", bagian[0]) and re.search(r"[A-Za-z]{2}|[A-Za-z]\d", " ".join(bagian[1:])) and (
+                    not hanya_kelas(bagian[0]) or re.fullmatch(r"\W*\d{1,3}\W*", bagian[0])):
                 b["no"] = f"{b.get('no', '')} {bagian[0]}".strip()
                 bagian = bagian[1:]
+            while len(bagian) >= 2 and re.fullmatch(r"\W*(?:[A-Za-z]{1,2}\s*[.)]\s*){2,}\W*", bagian[0]):
+                bagian = bagian[1:]                     # sisa kolom huruf daftar yang bergabung ("n. o.")
             while len(bagian) >= 2 and re.fullmatch(r"\W*[IVX]{1,6}(?:\s*[IVX]{1,4})?\W*", bagian[0]) and not re.fullmatch(r"\W*I{1,3}\W*", bagian[0]):
                 bagian = bagian[1:]
             no = nomor_rapi(b.get("no", "").split()[-1] if b.get("no", "").split() else "")
             if g["jenis"] == "bebas" and bukan_judul_bebas(b, d):
                 continue
+            if b["jenis"] == "judul" and g.get("cbg") and not re.match(r"^\W*(?:[IVX]{1,5}|[A-Z])\s*[.)]", " ".join(bagian)):
+                continue                                # tabel INA-CBG: kode yang tidak diberi tarif, bukan judul
             if b["jenis"] == "judul":
+                if g["jenis"] == "tabel" and len(bagian) >= 2 and re.fullmatch(r"(?i)\W*per\s*(?:tindakan|kali|hari|pemeriksaan|orang|kunjungan|jam)\W*", bagian[-1]):
+                    bagian = bagian[:-1]                # isi kolom satuan di baris judul: "Tindakan Paru" | "Per Tindakan"
                 t = " ".join(bagian).strip()
+                if re.search(r"[A-Za-z]{3}", b.get("no", "")) and not re.fullmatch(r"\W*[IVXivx]+\W*", b["no"]) and not JUDUL_KOLOM.match(b["no"]):
+                    # judul selebar baris yang terpotong garis kolom nomor: "ODC" | "One Day Care)"
+                    t = f"{b['no'].strip()} {'(' if t.count(')') > t.count('(') else ''}{t}"
+                    b["no"] = ""
                 if g["jenis"] == "tabel" and CATATAN.match(t):   # catatan di dalam kotak tabel; judul berikutnya kadang ikut di ujungnya
                     m = re.search(r"(?:\b\d{1,2}\s*\.?\s+)?\bTARI[FP]\s+[A-Z /,&-]{10,}$", t)
                     if not m:
                         continue
                     t = m.group(0).strip()
-                if len(re.sub(r"[^A-Za-z0-9]", "", t)) < 2:
-                    continue
+                if len(re.sub(r"[^A-Za-z0-9]", "", t)) < 2 or paraf(t) or kepala_kolom(t) or re.fullmatch(r"\W*(?:[A-Za-z]{1,2}\s*[.)]\s*)+\W*", t):
+                    continue                            # kotak paraf; sisa kolom huruf daftar ("n. o.")
                 baris_p.append(("judul", f"{no} {t}", None))
                 if (DERET_KELAS.match(t) and not hanya_kelas(t)) or (g["jenis"] == "tabel" and KALIMAT.search(t) and len(t) > 60 and not besar(t)):
                     continue
                 if not BUKAN_TARIF.match(t) and len(re.sub(r"[^A-Za-z]", "", t)) >= 2 and not JUDUL_KOLOM.match(t):
                     bebas_baru = bebas_baru or g["jenis"] == "bebas"
-                    urut.append((dict(hal=d["hal"], no=b.get("no", ""), teks=t, harga=False, kelas=hanya_kelas(t), tg=tg + (g["jenis"] == "bebas"), bebas=g["jenis"] == "bebas" and not b.get("isi_tabel"),
+                    urut.append((dict(hal=d["hal"], no=b.get("no", ""), teks=t, harga=False, kelas=judul_kelas(t), tg=tg + (g["jenis"] == "bebas"), bebas=g["jenis"] == "bebas" and not b.get("isi_tabel"), x=b.get("x"), xn=b.get("xn"),
                                       pecah=pecahan(bersih_nama(t)), pelaku=bool(PELAKU.match(t))), None))
-                kelas_judul = label_kelas(t) if hanya_kelas(t) else "" if re.search(r"[A-Za-z]{2}", t) else kelas_judul
-                if re.search(r"[A-Za-z]{2}", t) and not hanya_kelas(t) and not re.search(r"(?i)^(catatan|keterangan|ket\b|page|halaman|bupati|walikota|gubernur|lampiran|nomor|tentang|tanggal)", t):
+                kelas_judul = label_kelas(t) if judul_kelas(t) else "" if re.search(r"[A-Za-z]{2}", t) else kelas_judul
+                if re.search(r"[A-Za-z]{2}", t) and not judul_kelas(t) and not re.search(r"(?i)^(catatan|keterangan|ket\b|page|halaman|bupati|walikota|gubernur|lampiran|nomor|tentang|tanggal)", t):
                     judul_akhir = bersih_nama(t)
                 continue
             # baris data
@@ -619,7 +732,8 @@ def susun(file, halaman, manual=None):
                 art_y = arti_baris(kep.manual, d["hal"], (b["y0"] + b["y1"]) / 2, len(g["kh"]))
                 if art_y:
                     art, cara = art_y, "judul dibaca manual"
-            harga = {j: h for j, h in harga.items() if h["v"] > 0}      # "000.000" di PDF: tidak ada tarif
+            # "000.000" di PDF: tidak ada tarif; "125 %": persentase, bukan harga
+            harga = {j: h for j, h in harga.items() if h["v"] > 0 and not (h["v"] < 1000 and "%" in " ".join([str(h["t"])] + [str(h[x][0]) for x in ("m", "l", "s") if h.get(x)]))}
             if g["jenis"] == "tabel":                   # bukti digit depan terpotong: kotak angkanya menempel garis kiri sel
                 for j, h in harga.items():
                     h["tepi"] = h["st"] == "terpotong" or (j < len(g["kh"]) and 0 < h["x0"] < g["kh"][j][0] + 2.5)
@@ -640,20 +754,36 @@ def susun(file, halaman, manual=None):
                 kelas_sel, nama_sel, dari_judul, bg = label_kelas(t_) if hanya_kelas(t_) else t_.title(), judul_akhir, True, []
             if kelas_sel and not dari_judul and re.fullmatch(r"\W*[A-Za-z0-9]{0,2}\W*", nama_sel) and judul_akhir:
                 nama_sel, dari_judul = judul_akhir, True
-            if len(bg) == 1 and hanya_kelas(nama_sel) and judul_akhir:
+            if len(bg) == 1 and hanya_kelas(nama_sel) and ekor and ekor[0] == tg and not b.get("no"):
+                # "ENDOSKOPI ATAS (EGD) II, III, Poliklinik" lalu "I, VIP": baris kelas milik layanan di atasnya
+                kelas_sel, nama_sel, bg = label_kelas(nama_sel), ekor[1], [ekor[1]]
+            elif len(bg) == 1 and hanya_kelas(nama_sel) and judul_akhir:
                 kelas_sel, nama_sel, dari_judul = label_kelas(nama_sel), judul_akhir, True
+            elif g["jenis"] == "tabel" and nama_sel and not kelas_sel and not b.get("kelas_manual"):
+                k_ = kelas_di_nama(nama_sel)
+                if k_:
+                    nama_sel, kelas_sel = k_
+                ekor = (tg, nama_sel) if k_ and "-" in kelas_sel else None
+            else:
+                ekor = None
             i = len(data) + 1
-            urut.append((dict(hal=d["hal"], no=b.get("no", ""), teks=" ".join(bagian), harga=True, kelas=hanya_kelas(" ".join(bagian)), tg=tg, tanpa_no=g["jenis"] == "tabel" and tabel_kelas(g),
-                               pecah=pecahan(bersih_nama(" ".join(bagian)))), i))
+            urut.append((dict(hal=d["hal"], no=b.get("no", ""), teks=" ".join(bagian), harga=True, kelas=hanya_kelas(" ".join(bagian)), tg=tg, x=b.get("x") if g["jenis"] == "tabel" else None, xn=b.get("xn") if g["jenis"] == "tabel" else None, tanpa_no=g["jenis"] == "tabel" and tabel_kelas(g),
+                               pecah=pecahan(bersih_nama(" ".join(bagian))) and not JUMLAH.match(" ".join(bagian))), i))
             if nama_sel:
                 tulis = nama_sel if (dari_judul or kelas_sel) else " - ".join(bg)
                 baris_p.append(("data", f"{no} {tulis}", i))
             data.append(dict(file=file, halaman=d["hal"], tabel=round(g["y0"]), y=b["y0"], no=no, kode=b.get("kode", ""), satuan=b.get("satuan", ""),
-                             sel=bagian, nama_sel=nama_sel, kelas_sel=kelas_sel, sub=sub, tujuan=g["jenis"] == "tabel" and tabel_tujuan(g), dari_judul=dari_judul, judul=judul_akhir, kelas_judul=kelas_judul, harga=harga, art=art, cara=cara,
+                             sel=bagian, sel_kelas=len(bg) != len(bagian) or dari_judul, nama_sel=nama_sel, kelas_sel=kelas_sel, sub=sub, tujuan=g["jenis"] == "tabel" and tabel_tujuan(g), dari_judul=dari_judul, judul=judul_akhir, kelas_judul=kelas_judul, harga=harga, art=art, cara=cara,
                              sisa=b.get("sisa", {}), tg=tg, tanda=b.get("tanda", []), rinci=b.get("rinci", []), ket=b.get("ket", []), id=i,
                              nama_st=b.get("nama_st", ""), nama_skor=b.get("nama_skor", 0), nama_i=b.get("nama_i", [])))
         teks_parser.append((d["hal"], baris_p))
     per, _ = PB.jalankan(teks_parser, file)
+    isi, lepas = isi_kelompok([u for u, _ in urut])
+    for k, v in isi.items():                            # tindakan yang tercakup satu harga kelompok
+        data[urut[k][1] - 1]["rinci"] = list(data[urut[k][1] - 1]["rinci"]) + v
+    urut = [u for k, u in enumerate(urut) if k not in lepas]
+    lepas = daftar_tanpa_harga([u for u, _ in urut])
+    urut = [u for k, u in enumerate(urut) if k not in lepas]
     hir = {i: h for (_, i), h in zip(urut, susun_induk([u for u, _ in urut])) if i}
     keluar = []
     for r in data:
@@ -791,12 +921,17 @@ def nama_dan_kelas(r, p):
             return clean_name(nama) or nama, "judul", kelas, kategori_dari(h, pakai + [J[-1][0]])
         return clean_name(r["judul"]) or r["judul"], "judul", kelas, kategori_dari(h, [])
     ns = clean_name(r["nama_sel"]) or r["nama_sel"]
-    if r["tujuan"]:                                 # tabel ambulans: kolom namanya tujuan, layanannya judul di atas tabel
-        J = [t for t, b, k, rk in jalur if not k and not JUDUL_DOK.match(t) and not GENERIK.match(t)]
+    if h.get("utuh") and not r["sel_kelas"]:        # "D. Dimer", "V. Cervikal": hurufnya bagian nama, bukan penomoran
+        ns = re.sub(r"\s+", " ", h["utuh"]).strip(" :;,|_~")
+    J = [t for t, b, k, rk in jalur if not k and not JUDUL_DOK.match(t) and not GENERIK.match(t)]
+    # daftar kota di bawah judul ambulans ("TARIF AMBULANCE/JENAZAH ANTAR KOTA" > "Bandung") walau kolomnya tidak berjudul "tujuan"
+    if r["tujuan"] or (J and re.search(r"(?i)ambul|mobil\s*jenazah|kereta\s*jenazah", J[-1]) and re.search(r"(?i)antar\s*(?:kota|daerah)|luar\s*(?:kota|daerah|propinsi|provinsi)|tujuan", J[-1]) and len(ns) < 45
+                       and not re.search(r"(?i)ambul|jenazah|mobil|transport|so?upir|sopir|driver|perawat|dokter|pendamping|oksigen|petugas|paramed|\bkm\b|tambah|bbm|jasa|per\b", ns)):
+        # tabel ambulans: kolom namanya tujuan, layanannya judul di atas tabel
         if J:
             return f"{bersih_nama(J[-1])} - {ns}", "judul", kelas, kategori_dari(h, [J[-1]])
     nama, asal, pakai = rangkai(ns, jalur, clean_name(h["lipat"]) if h["lipat"] else "", bulir=h["jenis"] == "-" and 0 < h["saudara"] <= 12)
-    if not kelas and p and p["kelas"] != "Non-kelas" and re.search(r"(?i)\b(kelas|klas|kls|vip|icu|iccu|nicu|picu|hcu|pavil\w*|utama)\b", " ".join(r["sel"])):
+    if not kelas and p and p["kelas"] != "Non-kelas" and not KELAS_GIGI.search(" ".join(r["sel"])) and re.search(r"(?i)\b(kelas|klas|kls|vip|icu|iccu|nicu|picu|hcu|pavil\w*|utama)\b", " ".join(r["sel"])):
         kelas = p["kelas"]                          # kelas tertulis di nama barisnya sendiri
     return nama, asal, kelas, kategori_dari(h, pakai + ([h["lipat"]] if h["lipat"] else []))
 
@@ -804,16 +939,19 @@ def nama_dan_kelas(r, p):
 def kategori_dari(h, pakai):
     """Judul kelompok terdekat yang tidak ikut menjadi nama (bukan kelas, pelaku, judul generik, atau judul dokumen); sub-judul
     ukuran ("KECIL") yang tidak ikut menjadi nama disambung di belakangnya."""
-    K = [t for t, b, k, rk in h["jalur"] if not k and rk != 3 and not PELAKU.match(t) and t not in pakai]
+    J = [t for t, b, k, rk in h["jalur"] if not k and rk != 3 and not PELAKU.match(t)]
+    K = [t for t in J if t not in pakai]
     U = [t for t in K if not pecahan(bersih_nama(t))]
-    t = next((t for t in reversed(U) if not GENERIK.match(t) and not JUDUL_DOK.match(t)), next((t for t in reversed(U) if not GENERIK.match(t)), ""))
+    t = next((t for t in reversed(U) if not GENERIK2.match(t) and not JUDUL_DOK.match(t)), "")
     if t and re.match(r"(?i)^\W*(?:tindakan|operasi|kategori|katagori|golongan|kelompok|paket|pelayanan)\s+(?:(?:medi[sk]|operatif|non)\s+)*(?:kecil|sedang|besar|khusus|ringan|berat|sederhana|canggih|[ivx]{1,4}|\d)\b.{0,12}$", bersih_nama(t)):
         # "Tindakan Kecil": tidak berarti tanpa kelompok di atasnya
         atas = [x for x in U[:U.index(t)] if not GENERIK.match(x) and not JUDUL_DOK.match(x)]
         t = f"{bersih_nama(atas[-1])} - {bersih_nama(t)}" if atas else t
     if K and pecahan(bersih_nama(K[-1])) and K[-1] != t and not hanya_kelas(K[-1]):
         t = f"{t} - {bersih_nama(K[-1])}" if t else bersih_nama(K[-1])
-    return bersih_nama(t) or t
+    if not t:                                       # satu-satunya judul sudah menjadi bagian nama: tetap itu kelompoknya
+        t = next((x for x in reversed(J) if not GENERIK2.match(x) and not JUDUL_DOK.match(x) and not pecahan(bersih_nama(x))), "")
+    return re.sub(r"^\d{1,2}\s+(?=[A-Z])", "", bersih_nama(t) or t)
 
 
 def saudara_judul(r, nama):
@@ -850,11 +988,11 @@ def jadikan(r, p):
     saudara_judul(r, nama)
     kelas_p = kelas_atas or "Non-kelas"
     dasar = dict(file=r["file"], halaman=r["halaman"], tabel=r["tabel"], y=r["y"], id_baris=r["id"], no=r["no"], kode_pdf=kode_rapi(r["kode"], r["nama_sel"]), satuan_pdf=r["satuan"],
-                 kategori_asli=kat or (p["kategori_asli"] if p else ""), kategori_parser=p["kategori_asli"] if p else "",
+                 kategori_asli=kat or (p["kategori_asli"] if p and not r["hir"]["jalur"] else ""), kategori_parser=p["kategori_asli"] if p else "",
                  judul_induk=" > ".join(t for t, _, _, _ in r["hir"]["jalur"]), kelas_parser=p["kelas"] if p else "", nama_parser=p["nama_asli"] if p else "", nama_asli=nama, nama_sel=r["nama_sel"], asal_nama=asal,
                  nama_st=r["nama_st"], nama_skor=r["nama_skor"], nama_i=r["nama_i"], cara_kolom=r["cara"], flags="|".join(sorted(set((p["_flags"] if p else []) and [f for f in p["_flags"] if f.startswith("nama_dari")]) | set(r["tanda"]))),
                  n_kolom_harga=len(H), komponen_parser=p["komponen"] if p else "total", termasuk_bhp=p.get("termasuk_bhp", "tidak_jelas") if p else "tidak_jelas",
-                 sumber_bhp=p.get("sumber_bhp", "") if p else "", rinci="; ".join(r["rinci"])[:400], ket="; ".join(r["ket"])[:200],
+                 sumber_bhp=p.get("sumber_bhp", "") if p else "", rinci="; ".join(r["rinci"])[:2500], ket="; ".join(r["ket"])[:200],
                  baris_mentah=" ".join([r["no"]] + r["sel"] + [r["kode"], r["satuan"]] + [h["t"] for _, h in sorted(H.items())]).strip())
     jt = [j for j in H if A[j]["total"]]
     jk = [j for j in sorted(H) if not A[j]["total"]]

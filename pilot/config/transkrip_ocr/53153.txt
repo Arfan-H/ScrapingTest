@@ -1,0 +1,24 @@
+# Perda Muaro Jambi No 33 Tahun 2009, halaman 19: tarif laundry per lembar (harga di bawah 1.000, tidak dikenali mesin sebagai harga).
+hal 19
+kategori PELAYANAN JASA LAUNDRY
+kolom BHP|jasa sarana|jasa pelayanan|jumlah
+judul Pelayanan Cucian (Per Lembar)
+- Celana Pasien | 150 | 150 | 200 | 500
+- Baju Pasien/Baju Petugas OK | 150 | 150 | 200 | 500
+- Handuk Besar | 100 | 100 | 200 | 400
+- Handuk Kecil | 100 | 100 | 100 | 300
+- Laken | 200 | 150 | 400 | 750
+- Selimut Woll | 300 | 200 | 500 | 1.000
+- Selimut Biasa | 200 | 150 | 400 | 750
+- Kain Duk Besar | 100 | 100 | 200 | 400
+- Kain Duk Kecil/Alas Meja/Alas Perlak | 100 | 100 | 100 | 300
+judul Pelayanan Setrika
+- Celana Pasien | 150 | 150 | 200 | 500
+- Baju Pasien/Baju Petugas OK | 150 | 150 | 200 | 500
+- Handuk Besar | 100 | 100 | 200 | 400
+- Handuk Kecil | 100 | 100 | 100 | 300
+- Laken | 200 | 150 | 400 | 750
+- Selimut Woll | 300 | 200 | 500 | 1.000
+- Selimut Biasa | 200 | 150 | 400 | 750
+- Kain Duk Besar | 100 | 100 | 200 | 400
+- Kain Duk Kecil/Alas Meja/Alas Perlak | 100 | 100 | 100 | 300

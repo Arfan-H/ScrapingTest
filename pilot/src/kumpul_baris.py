@@ -51,6 +51,8 @@ def sel_curiga(t, H, d, BT, ST):
     return out
 
 
+# dokumen yang angka di selnya terpotong tepi kanan (Kutai Kartanegara 22/2018, Gianyar 9/2020)
+POTONG_KANAN = ("108282", "148304")
 # halaman yang garis tabelnya rusak: disusun menurut baris teks (awalan file, halaman) -> jumlah kolom harga
 BARIS_TEKS = {("242238", h): 2 for h in (12, 13, 20, 21, 24, 37)}
 
@@ -65,6 +67,7 @@ def proses(a):
     f60, hal = g[:-5].rsplit("|", 1)
     nama = next(f for f in os.listdir(GH.ASLI) if f[:60] == f60)
     d = json.load(open(os.path.join(kerja, g), encoding="utf-8"))
+    d["potong"] = nama.startswith(POTONG_KANAN)
     kp = os.path.join(keluar, "kedua", g)
     if os.path.exists(kp):                              # bacaan kedua khusus angka (baca_ulang_angka.py)
         d["kedua"] = json.load(open(kp, encoding="utf-8"))
@@ -88,8 +91,12 @@ def proses(a):
     out = dict(file=nama, hal=int(hal), rot=d["rot"], miring=d["miring"], w=d["w"], t=d["t"], bagian=[])
     pakai = {}
 
-    def baris_json(b):
-        r = {k: v for k, v in b.items() if k not in ("harga", "kn")}
+    def baris_json(b, x0=0.0):
+        r = {k: v for k, v in b.items() if k not in ("harga", "kn", "kno")}
+        # letak kiri tulisan baris ini terhadap tepi kiri tabel (indentasi): pembeda bab "B. Bedah Anak" dan butir "B. Herniotomi"
+        for kol, ks in (("xn", b.get("kno", [])), ("x", b.get("kn", []))):
+            kiri = [k["x0"] for k in ks if re.search(r"[A-Za-z0-9]", k["t"])]
+            r[kol] = round(min(kiri) - x0, 1) if kiri else None
         # bukti bacaan nama: indeks kotak, status terburuk, skor mesin terendah
         kn = b.get("kn", [])
         r["nama_i"] = [k["i"] for k in kn]
@@ -107,12 +114,12 @@ def proses(a):
     if bt:
         H = dict(H, tabel=[], bebas=[])
         out["bagian"].append(dict(jenis="tabel", x0=bt["x0"], x1=bt["x1"], y0=bt["y0"], y1=bt["y1"], kh=bt["kh"], kepala=bt["kepala"], kiri=[], X=[], n_baris=len(bt["baris"]),
-                                  baris=[baris_json(b) for b in bt["baris"]]))
+                                  baris=[baris_json(b, bt["x0"]) for b in bt["baris"]]))
     for t in H["tabel"]:
         B = BT.baca_tabel(t)
         curiga += sel_curiga(t, H, d, BT, ST)
         out["bagian"].append(dict(jenis="tabel", x0=t["x0"], x1=t["x1"], y0=t["y0"], y1=t["y1"], kh=t["kh"], kepala=t["kepala"],
-                                  kiri=t["kepala_kiri"], X=t["X"], n_baris=len(t["Y"]) - 1, baris=[baris_json(b) for b in B]))
+                                  kiri=t["kepala_kiri"], X=t["X"], n_baris=len(t["Y"]) - 1, baris=[baris_json(b, t["x0"]) for b in B]))
     if H["bebas"]:
         out["bagian"].append(dict(jenis="bebas", y0=min(b["y0"] for b in H["bebas"]), baris=[baris_json(b) for b in BT.baca_bebas(H["bebas"])]))
     # cakupan: kotak yang jelas berupa harga (pemisah ribuan) vs yang masuk baris

@@ -14,15 +14,36 @@ import numpy as np
 KOSAKATA = None
 
 
+def ribuan_utuh(s):
+    """Pemisah ribuan yang tidak tercetak atau tidak terbaca: "7.500000" -> "7.500.000", "1600.000" -> "1.600.000", "1000 000"."""
+    m = re.match(r"^\d[\d.,:;'· ]*\d(?!\d)", s)
+    if not m:
+        return s
+    a = re.sub(r"[.,]\s?00$", "", m.group(0)) if re.search(r"\d{3}[.,]\s?00$", m.group(0)) else m.group(0)
+    g = re.split(r"[^\d]+", a)
+    if len(g) < 2 or any(len(x) not in (3, 6) for x in g[1:]) or len(g[0]) > 4:
+        return s
+    if len(g[0]) == 4 and not (len(g) == 2 and (g[1] == "000" or re.match(r"^\d{4}\s?[.,]", a))):
+        return s
+    if len(g[0]) < 4 and all(len(x) == 3 for x in g[1:]):
+        return s
+    return f"{int(''.join(g)):,}".replace(",", ".") + s[len(a):]
+
+
 def harga_dari(t):
     """Harga rupiah dari satu teks kotak: "Rp.2.250.000,00", "70,000", "25.000,-", "4 500", "2800", "Rp. 50.000/film".
     -> (nilai int, sisa teks) atau (None, teks)."""
     s = t.strip()
-    s = re.sub(r"(?i)^\W*(?:r\s*p|rp|bp|kp|ro)\s*[.,:;]?\s*(?=[\dOoIl|])", "", s)
+    s = re.sub(r"(?i)^\W*(?:r\s*\.?\s*p|rp|bp|kp|ro)\s*[.,:;]?\s*(?=[\dOoIl|])", "", s)
     s = re.sub(r"^[|\[\](){}:;,.'\"\-_~=\s]+", "", s)
-    m = re.match(r"^(\d{1,3}(?:\s?[.,:;'·]{1,2}\s?\d{3}|\s\d{3})+|\d{4,9})(?:\s?[.,]\s?(?:00|0o|o0|oo)(?!\d)|\s?[.,]?\s?[-–—=]+)?(.*)$", s, re.I)
+    s = ribuan_utuh(s)
+    m = re.match(r"^(\d{1,3}(?:\s?[.,:;'·]{1,2}\s?\d{3}|\s\d{3})+|\d{4,9})(?:\s?[.,]\s?(?:00|0o|o0|oo)(?!\d)|,0(?!\d)|\s?[.,]?\s?[-–—=]+)?(.*)$", s, re.I)
     if not m:
         # tarif di bawah seribu yang ditulis lengkap dengan Rp dan sen: "Rp.300,00/liter/menit"
+        # "Rp.540.00,00": PDF salah ketik, satu nol kurang (540.000)
+        k = re.match(r"(?i)^\W*rp\W*(\d{1,3})\.00,00(?!\d)(.*)$", t.strip())
+        if k:
+            return int(k.group(1)) * 1000, k.group(2).strip(" .,|]})[({'\"-_:;~")
         k = re.match(r"(?i)^\W*rp\W*(\d{3})[.,]00(?!\d)(.*)$", t.strip())
         return (int(k.group(1)), k.group(2).strip(" .,|]})[({'\"-_:;~")) if k else (None, t)
     sisa = m.group(2).strip(" .,|]})[({'\"-_:;~")
@@ -170,7 +191,9 @@ def kotak(d):
         x0, x1 = float(min(q[0][0], q[3][0])), float(max(q[1][0], q[2][0]))
         h = float((np.linalg.norm(q[3] - q[0]) + np.linalg.norm(q[2] - q[1])) / 2)
         yc = float(q[:, 1].mean())
-        lp = lengkapi_potong(t)
+        # hanya dokumen yang digit akhirnya memang terpotong tepi sel (d["potong"]); di dokumen lain dua digit terakhir adalah sen
+        # ("Rp.22,500,00" = 22.500 rupiah)
+        lp = lengkapi_potong(t) if d.get("potong") else None
         if lp:
             t, st = lp, "terpotong"
         b = dict(x0=x0, x1=x1, y0=yc - h / 2, y1=yc + h / 2, yc=yc, h=h, t=t, st=st, i=i, m=k[1], l=k[2], s=k[3], pos=k[4], pc=k[5])

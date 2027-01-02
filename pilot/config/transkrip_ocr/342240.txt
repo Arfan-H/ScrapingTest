@@ -1,0 +1,291 @@
+# Perda Luwu Utara No 4 Tahun 2003 (RSU Andi Djemma Masamba), lampiran II-VII, halaman 22-33. Tabelnya tanpa garis antar baris.
+dokumen lengkap
+hal 22
+kategori TARIF PELAYANAN POLIKLINIK
+judul Poliklinik
+kolom jasa RS|jasa pelayanan|jumlah
+- Umum | 2.500 | 5.000 | 7.500
+- Gigi | 2.500 | 5.000 | 7.500
+- SP / Ahli | 2.500 | 7.500 | 10.000
+kategori TARIF PEMERIKSAAN KEPERLUAN SURAT KETERANGAN SEHAT DAN SURAT KETERANGAN LAINNYA
+judul Surat Keterangan
+- Anak Sekolah | 500 | 2.000 | 2.500
+- Masyarakat Umum | 2.000 | 3.000 | 5.000
+- Tenaga Kerja | 2.000 | 3.000 | 5.000
+- Keterangan Lahir | 1.000 | 1.500 | 2.500
+kategori TARIF PELAYANAN UGD
+judul
+- Tindakan Umum | 2.500 | 7.500 | 10.000
+kategori TARIF TINDAKAN MEDIK DAN TERAPI PADA UNIT GAWAT DARURAT
+- Jahit Luka Dengan Luka Ringan | 5.000 | 5.000 | 10.000
+- Jahit Luka Dengan Luka Sedang | 15.000 | 10.000 | 25.000
+- Jahit Luka Dengan Luka Berat | 30.000 | 25.000 | 55.000
+- Kumba Lambung Pada Keracunan | 15.000 | 10.000 | 25.000
+- Vena Seksi | 10.000 | 15.000 | 25.000
+- Ekplorasi Benda Asing | 10.000 | 10.000 | 20.000
+- Pencucian Luka Bakar Kurang dari 30 % | 5.000 | 5.000 | 10.000
+hal 23
+- Pencucian Luka Bakar Lebih dari 30 % | 10.000 | 8.000 | 18.000
+- Reposisi Temporo Mandibula Joint (TMJ) | 4.000 | 6.000 | 10.000
+- Fiksasi Ekstrna dengan Spalk + Tampon Luka | 10.000 | 5.000 | 15.000
+judul Ganti Verband
+- Luka Ringan | 2.000 | 1.500 | 3.500
+- Luka Sedang | 5.000 | 5.000 | 10.000
+- Luka Berat | 10.000 | 7.500 | 17.500
+judul
+- Resusita Kovded Pulmonar (RKP) | 50.000 | 50.000 | 100.000
+- Penggunaan O2 perliter/Menit | 350 | 150 | 500
+- Tindakan Khusus (Pemasangan ETT, Observasi Ketat lebih dari 15 menit) | 12.500 | 10.000 | 22.500
+- Pemakaian Alat Monitor Untuk Keperluan Diagnostik | 5.000 | 5.000 | 10.000
+- Pemakaian Alat Monitor Untuk EKG | 10.000 | 5.000 | 15.000
+kategori POLIKLINIK BEDAH
+- Insisi | 5.000 | 5.000 | 10.000
+- Exterpasi | 5.000 | 5.000 | 10.000
+- Sikumsisi | 12.500 | 12.500 | 25.000
+- Biopsi | 10.000 | 10.000 | 20.000
+# tercetak "5000,000"; 2.500 + 2.500 = 5.000
+- Cuci Luka | 2.500 | 2.500 | 5.000
+- Ganti Verband | 5.000 | 5.000 | 10.000
+hal 24
+kategori TARIF TINDAKAN MEDIK DAN TERAPI PADA POLIKLINIK KEBIDANAN DAN KANDUNGAN
+- Vagina Toilet | 6.000 | 9.000 | 15.000
+- Biopsi / Papsmer | 10.000 | 15.000 | 25.000
+- Perawatan Luka Operasi | 4.000 | 6.000 | 10.000
+- Pemasangan IUD | 20.000 | 30.000 | 50.000
+- Pencabutan IUD | 16.000 | 24.000 | 40.000
+- Pemasangan Implan | 20.000 | 30.000 | 50.000
+- Pencabutan Implan | 20.000 | 30.000 | 50.000
+- Suntik KB | 2.000 | 3.000 | 5.000
+- Pasang Batang Laminaria | 20.000 | 30.000 | 50.000
+- Hidro tubasi | 32.000 | 48.000 | 80.000
+- Aminioskop | 6.000 | 9.000 | 15.000
+kategori TARIF TINDAKAN MEDIK DAN TERAPI PADA POLI BAGIAN PENYAKIT DALAM, ANAK DAN SARAF
+- Lumbal Punksi | 20.000 | 15.000 | 35.000
+- Pleural Punksi | 20.000 | 15.000 | 35.000
+- Ascites Punksi | 20.000 | 15.000 | 35.000
+- Bone Marrow | 30.000 | 20.000 | 50.000
+- Biopsi Hepar / Ginjal | 32.500 | 17.500 | 50.000
+- Punksi Abse Hati | 32.500 | 17.500 | 50.000
+- Pemeriksaan EEG | 70.000 | 50.000 | 120.000
+- Pemeriksaan EKG | 10.000 | 5.000 | 15.000
+hal 25
+kategori TARIF TINDAKAN MEDIK DAN TERAPI POLIKLINIK GIGI DAN MULUT
+kolom jasa RS|jasa tindakan|jumlah
+- Pencabutan Gigi Tiap Elemen | 5.000 | 5.000 | 10.000
+- Pencabutan Gigi Dengan Komplikasi | 10.000 | 15.000 | 25.000
+- Tambalan Permanen Tiap Elemen (Tidak termasuk Material) | 11.000 | 4.000 | 15.000
+- Tambahan Sementara Permanen Elemen Gigi (tidak termasuk Material) | 3.000 | 2.000 | 5.000
+- Pencabutan Gigi Terbenam (Implikasi) | 15.000 | 25.000 | 40.000
+- Exterpasi, Kista Eksisi Tiap Elemen | 7.500 | 4.000 | 11.500
+- Pulpektomi | 6.000 | 4.000 | 10.000
+- Ginggipektomi Tiap Kuadran | 6.000 | 4.500 | 10.500
+- Alveolektomi Tiap Daerah | 6.000 | 4.000 | 10.000
+- Insisi Abses | 3.500 | 2.500 | 6.000
+- Pinting (Perawatan patah Tulang) | 10.000 | 6.000 | 16.000
+judul Pembuatan Gigi Palsu
+- Gigi I | 70.000 | 30.000 | 100.000
+- Gigi II | 40.000 | 15.000 | 55.000
+- Gigi III | 25.000 | 10.000 | 35.000
+- Gigi Tirauan Rahang Bawah atau Rahang Atas Penuh | 250.000 | 100.000 | 350.000
+judul
+- Punksi Sinus Maksilaris | 15.000 | 10.000 | 25.000
+- Scalling Ra/RB regio | 2.500 | 5.000 | 7.500
+- Scalling Ra/RB | 10.000 | 20.000 | 30.000
+- Amputasi Penetrasi Akar Tiap Alemen | 2.500 | 5.000 | 7.500
+kategori TARIF PELAYANAN TINDAKAN MEDIK DAN TERAPI POLIKLINIK THT
+kolom jasa RS|jasa pelayanan|jasa anastesi|jumlah
+- Spulling serumen | 5.000 | 5.000 | 0 | 10.000
+- Tamponade telinga | 4.000 | 3.000 | 0 | 7.000
+- Para Sentese/myringotomi | 15.000 | 10.000 | 0 | 25.000
+- Insisi purungkel | 12.500 | 10.000 | 0 | 22.500
+- Extirpasi granulomo | 15.000 | 10.000 | 0 | 25.000
+- Spuling hidung/telinga | 5.000 | 5.000 | 0 | 10.000
+- Tamponade hidung sementara | 7.500 | 7.500 | 0 | 15.000
+- Tamponade hidung tetap | 20.000 | 20.000 | 0 | 40.000
+- Kateterisasi Tuba Eustachi | 15.000 | 10.000 | 0 | 25.000
+- Incisi Abces Peritonsiler | 15.000 | 10.000 | 5.000 | 30.000
+- Punksi Sinus maksillaris | 15.000 | 10.000 | 7.500 | 32.500
+- Profokasi sinus ethmoidalis | 15.000 | 15.000 | 7.500 | 37.500
+- Ekstraksi korpus alineum dari telinga, hidung & tenggorokan | 10.000 | 10.000 | 0 | 20.000
+- Ekstraksi Korpus alineum dari tenggorokan dengan general Anestesi | 35.000 | 25.000 | 10.000 | 70.000
+hal 26
+kategori POLIKLINIK MATA
+kolom jasa RS|jasa pelayanan|jumlah
+- Epilasi | 3.000 | 2.000 | 5.000
+- Spulling Korpus Alienum | 3.000 | 2.000 | 5.000
+- Spulling Trauma Bahan Kimia | 3.000 | 2.000 | 5.000
+- Hecting Palpebra | 6.000 | 6.000 | 12.000
+- Visus/Refraksi | 6.000 | 4.000 | 10.000
+- Slit Lamp Gramita Sion | 6.000 | 4.000 | 10.000
+- Tono Metri | 6.000 | 4.000 | 10.000
+- Schimer Test | 6.000 | 4.000 | 10.000
+- Keratometer | 15.000 | 10.000 | 25.000
+- Peri Metri | 15.000 | 10.000 | 25.000
+- Chalation | 35.000 | 35.000 | 70.000
+- Hardiolum | 35.000 | 35.000 | 70.000
+kategori TARIF TINDAKAN MEDIK DAN TERAPI POLIKLINIK KULIT DAN KELAMIN
+- Biopsi Kelenjar/Eksisi | 20.000 | 20.000 | 40.000
+- Dermabration | 25.000 | 25.000 | 50.000
+- Rekonstruksi kulit | 35.000 | 30.000 | 65.000
+hal 27
+kategori TARIF RAWAT INAP
+- Kartu Medikal Record (KMR) | | | 5.000
+kategori TARIF MASING-MASING KELAS PERAWATAN UMUM
+kolom jasa RS|jasa pelayanan/visite|jumlah
+- Perawatan Umum @VIP Utama | 100.000 | 50.000 | 150.000
+- Perawatan Umum @VIP | 65.000 | 25.000 | 90.000
+- Perawatan Umum @I | 35.000 | 15.000 | 50.000
+- Perawatan Umum @II | 25.000 | 10.000 | 35.000
+- Perawatan Umum @III | 12.500 | 7.500 | 20.000
+kategori TARIF MASING-MASING KELAS PERAWATAN UNTUK PESERTA ASKES
+- Perawatan Peserta Askes @VIP Utama | 100.000 | 50.000 | 150.000
+- Perawatan Peserta Askes @VIP | 70.000 | 30.000 | 100.000
+- Perawatan Peserta Askes @I | 45.000 | 25.000 | 70.000
+- Perawatan Peserta Askes @II | 30.000 | 20.000 | 50.000
+- Perawatan Peserta Askes @III | 20.000 | 15.000 | 35.000
+kategori TARIF RAWAT INAP
+kolom jasa RS|jasa pelayanan|visite Dr.Sp|jumlah
+- Perawatan ICU / ICCU @ICU-ICCU | 60.000 | 60.000 | 20.000 | 140.000
+kategori TARIF KONSUL DOKTER AHLI ATAU KONSUL ANTARA BAGIAN BERDASARKAN KELAS PERAWATAN
+kolom jumlah
+- Konsul Dokter Ahli atau Konsul Antara Bagian @VIP Utama | 35.000
+- Konsul Dokter Ahli atau Konsul Antara Bagian @VIP | 30.000
+- Konsul Dokter Ahli atau Konsul Antara Bagian @I | 10.000
+- Konsul Dokter Ahli atau Konsul Antara Bagian @II | 7.500
+- Konsul Dokter Ahli atau Konsul Antara Bagian @III | 5.000
+- Konsul Dokter Ahli atau Konsul Antara Bagian @ICU-ICCU | 25.000
+hal 28
+kategori TARIF PEMERIKSAAN RADIOLOGI - Sederhana
+kolom jasa RS|jasa pelayanan|jumlah
+- Cranium (Kepala) | 27.000 | 8.000 | 35.000
+- Dental | 22.000 | 8.000 | 30.000
+- Mandibula | 22.000 | 8.000 | 30.000
+- Mastoid | 22.000 | 8.000 | 30.000
+- Cervikal | 27.000 | 8.000 | 35.000
+- Clavicula | 22.000 | 8.000 | 30.000
+- Scapula | 24.000 | 8.000 | 32.000
+- Shoulder joint/Sendi Bahu | 24.000 | 8.000 | 32.000
+- Humerus | 24.000 | 8.000 | 32.000
+- Elbow joint/Sendi Siku | 24.000 | 8.000 | 32.000
+- Anterbrachi | 24.000 | 8.000 | 32.000
+- Wrist joint/Pergelangan tangan | 24.000 | 8.000 | 32.000
+- Manus | 24.000 | 8.000 | 32.000
+- Thorax | 24.000 | 8.000 | 32.000
+- Vertebra Thoracal | 24.000 | 8.000 | 32.000
+- Vertebra Lumbal | 27.000 | 8.000 | 35.000
+- Abdomen/BNO | 27.000 | 8.000 | 35.000
+- Pelvis | 27.000 | 8.000 | 35.000
+- Sacrum | 27.000 | 8.000 | 35.000
+- Hib Joint/Sendi paha | 27.000 | 8.000 | 35.000
+- Femur | 27.000 | 8.000 | 35.000
+- Knee Joint/Sendi Lutut | 24.000 | 8.000 | 32.000
+- Cruris | 27.000 | 8.000 | 35.000
+- Ankle joint | 24.000 | 8.000 | 32.000
+- Pedis | 24.000 | 8.000 | 32.000
+kategori TARIF PEMERIKSAAN RADIOLOGI - Sedang
+- Ultra Sonografi (USG) | 30.000 | 10.000 | 40.000
+- Bone Survey | 350.000 | 100.000 | 450.000
+kategori TARIF PEMERIKSAAN RADIOLOGI - Canggih
+- IVP | 200.000 | 60.000 | 260.000
+- Colon In Loop | 160.000 | 60.000 | 220.000
+- OMD | 160.000 | 60.000 | 220.000
+- Coranalisa | 150.000 | 35.000 | 185.000
+- Cystogram | 160.000 | 60.000 | 220.000
+- Uretrocystogram | 160.000 | 60.000 | 220.000
+- Fistulografi | 150.000 | 35.000 | 185.000
+hal 29
+# tarif di bagian ini berlaku untuk kelas III; kelas II ditambah 35%, kelas I 50%, kelas VIP 75%
+kategori TARIF TINDAKAN MEDIK DAN TERAPI PERSALINAN PADA BAGIAN KEBIDANAN DAN KANDUNGAN
+untuk III
+# tercetak 108.000 di kolom total (72.000 + 108.000 = 180.000)
+- Persalinan Biasa | 72.000 | 108.000 | 108.000
+- Persalinan Patologi | 100.000 | 150.000 | 250.000
+- Induksi Persalinan | 40.000 | 60.000 | 100.000
+judul Tindakan Kebidanan dan Kandungan
+- Kecil | 12.000 | 18.000 | 30.000
+- Sedang | 40.000 | 60.000 | 100.000
+- Besar | 100.000 | 150.000 | 250.000
+hal 30
+kategori TARIF TINDAKAN MEDIK OPERASI TERENCANA (ELEKTIF) RAWAT INAP
+judul Operasi Terencana (Elektif)
+kolom jasa RS|jasa tindakan|jasa anastesi|jumlah
+- Kecil @VIP | 312.000 | 315.000 | 126.000 | 753.000
+- Sedang @VIP | 487.500 | 487.500 | 195.000 | 1.090.500
+- Besar @VIP | 550.000 | 550.000 | 220.000 | 1.270.500
+- Khusus @VIP | 552.000 | 600.000 | 240.000 | 1.392.000
+- Kecil @I | 200.000 | 270.000 | 108.000 | 578.000
+- Sedang @I | 285.000 | 352.000 | 140.000 | 777.000
+- Besar @I | 323.000 | 435.000 | 174.000 | 932.000
+- Khusus @I | 360.000 | 550.000 | 220.000 | 1.130.000
+- Kecil @II | 125.000 | 215.000 | 86.000 | 426.000
+- Sedang @II | 190.000 | 303.000 | 121.200 | 614.200
+- Besar @II | 250.000 | 400.000 | 160.000 | 810.000
+- Khusus @II | 300.000 | 500.000 | 200.000 | 1.000.000
+- Kecil @III | 75.000 | 137.500 | 55.000 | 267.500
+- Sedang @III | 115.000 | 197.500 | 79.000 | 391.500
+- Besar @III | 125.000 | 257.500 | 103.000 | 485.500
+- Khusus @III | 155.000 | 317.500 | 127.000 | 599.500
+kategori TARIF TINDAKAN RESUSITASI BAYI
+kolom jumlah
+- Resusitasi Bayi @VIP | 220.000
+- Resusitasi Bayi @I | 174.000
+- Resusitasi Bayi @II | 160.000
+- Resusitasi Bayi @III | 103.000
+hal 31
+kategori TARIF BIAYA PEMERIKSAAN LABORATORIUM
+kolom jasa RS|jasa pelayanan|jumlah
+- Darah Lengkap | 11.000 | 10.000 | 21.000
+- BBS | 1.300 | 1.300 | 2.500
+- Hematokrit | 2.000 | 2.000 | 4.000
+- Trombosit | 2.000 | 2.000 | 4.000
+- Different count | 2.000 | 2.000 | 4.000
+- Eritrosit | 1.300 | 1.200 | 2.000
+- Hemoglobin | 2.000 | 1.500 | 3.500
+- Leukosit | 1.300 | 1.200 | 2.500
+- CT/BT | 2.300 | 1.700 | 4.000
+- Protein Urine | 1.300 | 2.200 | 3.500
+- Urine rutin | 11.500 | 7.000 | 18.500
+- Sedimen urine | 2.000 | 2.000 | 4.000
+- DDR | 2.300 | 3.700 | 6.000
+- Reduksi | 1.500 | 1.500 | 3.000
+- SGPT | 8.500 | 7.000 | 15.500
+- SGOT | 8.500 | 7.000 | 15.500
+- Kolesterol | 8.500 | 7.000 | 15.500
+- Asam Urat | 8.500 | 7.000 | 15.500
+- GDS | 10.000 | 7.000 | 17.000
+- Ureum | 8.000 | 7.000 | 15.000
+- Kreatinin | 10.000 | 7.000 | 17.000
+- Bilirubin total | 8.000 | 7.000 | 15.000
+- Bilirubin direct | 8.000 | 7.000 | 15.000
+- Cairan Otak | 5.000 | 10.000 | 15.000
+- Golongan Darah | 2.300 | 3.700 | 6.000
+- Feces | 2.000 | 3.000 | 5.000
+- BTA | 3.000 | 7.000 | 10.000
+- Plano test | 9.000 | 7.000 | 16.000
+- Darah tepi | 6.000 | 14.000 | 20.000
+- Trigliserida | 9.800 | 15.200 | 25.000
+- Alkali Phosphatase | 10.000 | 7.000 | 17.000
+- Protein total | 8.000 | 7.000 | 15.000
+- Albumin | 8.000 | 7.000 | 15.000
+- Hbs Ag | 26.000 | 9.500 | 35.500
+- TIBC | 10.400 | 15.000 | 25.000
+- Fe Serum | 13.000 | 12.000 | 25.000
+hal 32
+# catatan di PDF: pembayaran untuk 3 (tiga) kali tindakan / pelayanan
+kategori TARIF PELAYANAN REHABILITASI MEDIK
+- Exercise ringan | 1.500 | 1.500 | 3.000
+- Traksi | 5.000 | 5.000 | 10.000
+- Diatermy therapi | 6.000 | 4.000 | 10.000
+- Manual Exerzise | 2.000 | 3.000 | 5.000
+- Ultra Sound therapi | 7.500 | 5.000 | 12.500
+- Faradisasi | 6.000 | 4.000 | 10.000
+- Infra Red | 3.000 | 2.000 | 5.000
+hal 33
+kategori TARIF PERAWATAN JENAZAH
+- Perawatan Jenazah/memandikan | 45.000 | 45.000 | 90.000
+- Konfertasi Jenazah diluar | 50.000 | | 130.000
+- Material jenazah | 75.000 | 75.000 | 150.000
+- Bedah mayat/visum | 60.000 | 150.000 | 210.000
+- Penyimpangan jenazah (maks 3 hari) | 12.500 | 12.500 | 25.000
+- Penyimpangan jenazah dari luar rumah sakit (maksimal 3 hari) | 50.000 | 12.500 | 62.000
+- Pemeriksaan diluar jenazah | 37.500 | 40.000 | 77.500

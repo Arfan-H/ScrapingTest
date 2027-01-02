@@ -1,0 +1,43 @@
+# Perbup Rejang Lebong No 1 Tahun 2019: halaman yang tidak terurai mesin.
+# hlm. 42 (XXI. Diklat): satu baris tabel memuat beberapa lama kegiatan; "300.00" untuk D3 4 minggu = 300.000 (salah ketik di PDF, 4 x 75.000).
+hal 42
+kategori DIKLAT
+judul Program S1 Keperawatan, SKM (PKK)
+kolom jumlah
+- 1 Minggu | 100.000
+- 2 Minggu | 200.000
+- 3 Minggu | 300.000
+- 4 Minggu | 400.000
+- Tanda Pengenal Praktek | 10.000
+judul Praktik Klinik Program D3
+- 1 Minggu | 75.000
+- 2 Minggu | 150.000
+- 3 Minggu | 225.000
+- 4 Minggu | 300.000
+- Tanda Pengenal Praktek | 10.000
+judul
+- Praktek Klinik Program SMK 1 Minggu | 30.000
+- Biaya Tanda Pengenal Praktek (Praktek Klinik Program SMK) | 10.000
+- Uji Kompetensi Praktek Klinik (Praktek Klinik Program SMK) | 15.000
+judul Penelitian
+- 1 Minggu | 50.000
+- 2 Minggu | 100.000
+- 3 Minggu | 150.000
+- 4 Minggu | 200.000
+judul Pengambilan Data
+- 1 Minggu | 50.000
+- 2 Minggu | 100.000
+- 3 Minggu | 150.000
+- 4 Minggu | 200.000
+judul
+- Uji Kompetensi Praktik Klinik 1 Kali | 35.000
+- Sewa Aula 1 Kali | 250.000
+- Studi Banding per Peserta 1 Kali | 200.000
+# hlm. 43 (XXII. Pemusnahan Sampah): kolom BHP berisi perkalian "5 x 15.000/Ltr".
+hal 43
+kategori PEMUSNAHAN SAMPAH
+judul Pemusnahan Sampah
+kolom jasa sarana|jasa pelayanan|BHP|jumlah
+- Paket I, Kemasan 1 s/d 5 Kg | 15.000 | 17.500 | 75.000 | 107.500
+- Paket II, Kemasan 6 s/d 10 Kg | 30.000 | 35.000 | 150.000 | 215.000
+- Paket III, Kemasan > 10 Kg | 45.000 | 52.000 | 225.000 | 322.000
