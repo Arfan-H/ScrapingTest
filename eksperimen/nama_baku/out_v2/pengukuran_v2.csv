@@ -1,4 +1,4 @@
 acuan,baris_lingkup,baris_tertaut,id_unik,cakupan_baris,median_per_rs,tabrakan_2nama,tabrakan_3nama,tabrakan_dgn_harga,pct_beda_harga
-nama baku v1,479733,479672,161016,49.9,52.7,0.2,0.0,592,89.0
-nama baku v1.2 (lepas + gabung),479733,479672,143841,55.5,58.9,1.8,0.2,4616,77.3
-nama baku v1.3 (+ batas ukuran dipisah),479733,479672,144011,55.5,58.9,1.8,0.2,4574,77.2
+nama baku v1,479733,479672,161016,49.9,52.7,0.2,0.0,585,89.1
+tanpa pemisahan batas ukuran,479733,479446,143151,55.8,59.0,1.7,0.1,4334,76.9
+"nama baku v1.4 (+ batas ukuran, kode item)",479733,479446,143321,55.7,59.0,1.7,0.1,4293,76.9

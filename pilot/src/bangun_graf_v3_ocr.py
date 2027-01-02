@@ -1,4 +1,6 @@
-"""Lapisan OCR untuk knowledge graph v3: baris SIAP PAKAI dataset tambahan OCR (41 buku tarif scan) dimasukkan ke graf.
+"""Lapisan tambahan untuk knowledge graph v3: baris SIAP PAKAI dari dataset tambahan OCR (41 buku tarif scan) dan nama pemeriksaan
+pendek dari PDF teks (T3, T4, CA 125, ...; ambil_nama_pendek.py) dimasukkan ke graf. Asal tiap relasi ada di props sumber:
+"ocr_penuh" atau "nama_pendek".
 
 Graf v3 tidak diubah. Lapisan ini hanya berisi node dan relasi TAMBAHAN; muat_graf_v3_ocr() menggabungkan graf v3 dan
 lapisan ini menjadi satu graf NetworkX.
@@ -59,6 +61,9 @@ TAM = os.path.join(ROOT, "pilot", "out", "dataset_tambahan_ocr")
 NBO = os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3_ocr")
 SUMBER = "ocr_penuh"
+PENDEK = "nama_pendek"
+BAGIAN_TETAP = {"Laboratorium": "laboratorium", "Rehab Medik": "rehabilitasi medik", "Kebidanan": "kebidanan"}
+TANPA_KONTEKS = {"vt", "gv", "p300", "16pf"}        # artinya sama di tabel mana pun
 PEMISAH_JUDUL = " > "
 
 
@@ -157,7 +162,8 @@ def kunci_konsep(T):
     # nama < 3 huruf ("T4", "CA 19-9", "CD 4"): tidak ada di dataset utama karena parser PDF teks membuangnya; di buku scan dibaca
     # utuh, jadi diberi kunci rapat berkonteks ("t4 | laboratorium")
     rapat = T.nama_asli.fillna("").astype(str).str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
-    T.loc[~ok, "kunci"] = np.where(rapat.str.contains("[a-z]"), rapat + " | " + pd.Series(ctx, index=T.index), "")[~ok]
+    ctx = pd.Series(ctx, index=T.index).mask(rapat.isin(TANPA_KONTEKS), "umum")
+    T.loc[~ok, "kunci"] = np.where(rapat.str.contains("[a-z]"), rapat + " | " + ctx, "")[~ok]
     return T
 
 
@@ -371,22 +377,29 @@ def main():
     KON = dict(zip(A.kunci, A.konsep_id_v2))
     KB = pd.read_csv(os.path.join(NBO, "konsep_v2.csv.gz"), usecols=["konsep_id_v2", "nama_tampil", "nama_baku", "kategori", "n_rs"])
 
-    T, pasti = pengecualian(kunci_konsep(perkaya(T)))
+    P = pd.read_csv(os.path.join(ROOT, "pilot", "out", "nama_pendek", "tarif_nama_pendek.csv.gz"), low_memory=False)
+    T = pd.concat([T.assign(lapis=SUMBER), P[[c for c in P.columns if c in T.columns]].assign(lapis=PENDEK)], ignore_index=True)
+    T = perkaya(T)
+    tetap = T.kategori_std.map(BAGIAN_TETAP)
+    T["bagian_kanonik"] = T.bagian_kanonik.mask((T.lapis == PENDEK) & tetap.notna(), tetap)      # tabelnya sudah dipastikan saat disaring
+    pendek = (T.lapis == PENDEK) & (T.nama_norm.str.count(r"[a-z]{2,}") <= 2)
+    T.loc[pendek, "layanan_kunci"] = T.nama_norm[pendek] + " | " + T.bagian_kanonik.where(T.bagian_kanonik != "", T.kategori_std.astype(str).str.lower())[pendek]
+    T, pasti = pengecualian(kunci_konsep(T))
     S = T[T.kelompok == "siap_pakai"].copy()
     S["konsep_id_v2"], S["cara_konsep"] = petakan_konsep(S, A, KON, pasti)
     T = T.merge(S[["tarif_id", "konsep_id_v2", "cara_konsep"]], on="tarif_id", how="left")
     latar = mp.Pool(1)                       # paket dihitung bersamaan dengan node dan relasi lain
-    paket_latar = latar.apply_async(paket_scan, (S, KB))
+    paket_latar = latar.apply_async(paket_scan, (S[S.lapis == SUMBER], KB))
 
     nodes, edges = [], []
 
-    def node(i, lab, nama, **p):
+    def node(i, lab, nama, sumber_lapis=SUMBER, **p):
         if i not in ada_node:
             ada_node.add(i)
-            nodes.append((i, lab, nama, js({**p, "sumber": SUMBER})))
+            nodes.append((i, lab, nama, js({**p, "sumber": sumber_lapis})))
 
-    def edge(a, b, rel, **p):
-        edges.append((a, b, rel, js({**p, "sumber": SUMBER})))
+    def edge(a, b, rel, sumber_lapis=SUMBER, **p):
+        edges.append((a, b, rel, js({**p, "sumber": sumber_lapis})))
 
     # dokumen, RS, wilayah
     D = D[D.dokumen_id.isin(S.dokumen_id)].drop_duplicates("dokumen_id")
@@ -419,7 +432,7 @@ def main():
         lid = f"lay:{lk}"
         if lid not in ada_node:
             r0 = per.loc[lk]
-            node(lid, "Layanan", str(r0.nama_asli), nama_norm=r0.nama_norm, n_rs=int(g.n_rs), n_baris=int(g.n_baris))
+            node(lid, "Layanan", str(r0.nama_asli), sumber_lapis=r0.lapis, nama_norm=r0.nama_norm, n_rs=int(g.n_rs), n_baris=int(g.n_baris))
             if isinstance(r0.kategori_std, str) and r0.kategori_std:
                 edge(lid, f"kat:{r0.kategori_std}", "KATEGORI")
             if r0.bagian_kanonik:
@@ -436,16 +449,16 @@ def main():
             kat = KATEGORI_BAGIAN.get(g.bagian_kanonik.mode().iat[0], kat)
         node(f"konsep:{kid}", "Konsep", tampil, nama_baku=g.kunci.mode().iat[0].split(" | ")[0], kategori=kat,
              n_rs=int(g.rs_id.nunique()), n_kunci=int(g.kunci.nunique()), n_baris=len(g),
-             versi="konsep baru dari OCR (otomatis, belum divalidasi)")
+             sumber_lapis=SUMBER if (g.lapis == SUMBER).any() else PENDEK, versi="konsep baru dari buku scan atau nama pendek (otomatis, belum divalidasi)")
         if isinstance(kat, str) and kat:
             edge(f"konsep:{kid}", f"kat:{kat}", "KATEGORI")
 
     # satu relasi per angka tarif
     for r in S.itertuples():
-        edge(f"dok:{r.dokumen_id}", f"lay:{r.layanan_kunci}", "MENETAPKAN_TARIF", tarif_id=r.tarif_id, kelas=r.kelas,
+        edge(f"dok:{r.dokumen_id}", f"lay:{r.layanan_kunci}", "MENETAPKAN_TARIF", sumber_lapis=r.lapis, tarif_id=r.tarif_id, kelas=r.kelas,
              varian=r.varian if isinstance(r.varian, str) and r.varian else None, komponen=r.komponen,
              satuan=r.satuan or None, jenis_rawat=r.jenis_rawat or None, harga=int(r.harga), termasuk_bhp=r.termasuk_bhp,
-             halaman=int(r.halaman), qc_masalah=False, verifikasi_ocr=r.verifikasi_ocr, bukti_harga=teks(r.bukti_harga),
+             halaman=int(r.halaman), qc_masalah=False, verifikasi_ocr=teks(r.verifikasi_ocr), bukti_harga=teks(r.bukti_harga),
              rincian=json.loads(r.rincian_komponen) if teks(r.rincian_komponen) else None, isi_kelompok=teks(r.isi_kelompok),
              kode_pdf=teks(r.kode_pdf), konsep_id=r.konsep_id_v2, cara_konsep=r.cara_konsep or None)
 
@@ -458,9 +471,9 @@ def main():
 
     # RS menarifkan konsep (komponen total, tanpa penanda varian)
     M = K[(K.komponen == "total") & (K.penanda_varian == "")]
-    for g in M.groupby(["rs_id", "konsep_id_v2"]).agg(n=("harga", "size"), d=("dokumen_id", "nunique"), lo=("harga", "min"),
+    for g in M.groupby(["lapis", "rs_id", "konsep_id_v2"]).agg(n=("harga", "size"), d=("dokumen_id", "nunique"), lo=("harga", "min"),
                                                       md=("harga", "median"), hi=("harga", "max")).reset_index().itertuples():
-        edge(f"rs:{g.rs_id}", f"konsep:{g.konsep_id_v2}", "MENARIFKAN", n_baris=int(g.n), n_dokumen=int(g.d),
+        edge(f"rs:{g.rs_id}", f"konsep:{g.konsep_id_v2}", "MENARIFKAN", sumber_lapis=g.lapis, n_baris=int(g.n), n_dokumen=int(g.d),
              harga_min=int(g.lo), harga_median=float(g.md), harga_maks=int(g.hi))
 
     # paket lab: harga gabungan
@@ -480,7 +493,7 @@ def main():
     NN.to_csv(os.path.join(OUT, "nodes.csv.gz"), index=False)
     EE.to_csv(os.path.join(OUT, "edges.csv.gz"), index=False)
     cols = ["tarif_id", "dokumen_id", "rs_id", "nama_asli", "nama_norm", "kategori_std", "judul_bagian", "bagian_kanonik",
-            "layanan_kunci", "kunci", "penanda_varian", "konsep_id_v2", "cara_konsep", "kelas", "komponen", "harga", "kelompok"]
+            "layanan_kunci", "kunci", "penanda_varian", "konsep_id_v2", "cara_konsep", "kelas", "komponen", "harga", "kelompok", "lapis"]
     T[cols].to_csv(os.path.join(OUT, "tarif_ocr_ke_graf.csv.gz"), index=False)
 
     # ringkasan
@@ -495,17 +508,18 @@ def main():
     dapat = S.konsep_id_v2.notna()  # noqa: F841
     md = f"""# Lapisan OCR untuk graf v3 (pilot/src/bangun_graf_v3_ocr.py)
 
-Baris siap_pakai dataset tambahan OCR dimasukkan ke graf sebagai lapisan TAMBAHAN; graf v3 tidak diubah. Gabungkan dengan
-`muat_graf_v3_ocr()` di pilot/src/bangun_graf_v3_ocr.py. Semua node dan relasi lapisan ini ber-props sumber = "{SUMBER}".
+Baris siap_pakai dataset tambahan OCR dan nama pemeriksaan pendek dari PDF teks (`pilot/out/nama_pendek/`) dimasukkan ke graf sebagai
+lapisan TAMBAHAN. Gabungkan dengan `muat_graf_v3_ocr()` di pilot/src/bangun_graf_v3_ocr.py. Props sumber: "{SUMBER}" atau "{PENDEK}".
 
-- Baris masuk graf: {len(S):,} (siap_pakai) dari {len(T):,} baris OCR; {int((T.kelompok == 'perlu_dicek').sum()):,} baris perlu_dicek TIDAK masuk.
+- Nama pendek: {int((S.lapis == PENDEK).sum()):,} baris, {S[S.lapis == PENDEK].dokumen_id.nunique()} peraturan, {S[S.lapis == PENDEK].rs_id.nunique()} RS, {S[S.lapis == PENDEK].konsep_id_v2.nunique()} konsep.
+- Baris masuk graf: {len(S):,} (siap_pakai) dari {len(T):,} baris kedua sumber; {int((T.kelompok == 'perlu_dicek').sum()):,} baris perlu_dicek TIDAK masuk.
 - Peraturan: {S.dokumen_id.nunique()}; RS: {S.rs_id.nunique()} ({int(NN.label.eq('RS').sum())} RS baru di graf).
 - Node baru: {', '.join(f'{k} {v:,}' for k, v in nb.items())}.
 - Relasi baru: {', '.join(f'{k} {v:,}' for k, v in er.items())}.
 - Layanan: {S.layanan_kunci.nunique():,} layanan_kunci; {int(S.layanan_kunci.map(lambda k: f'lay:{k}' in id_v3).sum()):,} baris jatuh ke layanan yang
   sudah ada di graf v3 (nama sama dengan PDF teks).
 - Konsep: {', '.join(f'{k} {v:,} baris' for k, v in S.cara_konsep.replace('', 'tanpa konsep').value_counts().items())}.
-  - "kunci sama": kunci konsep nama baku v1.3 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
+  - "kunci sama": kunci konsep nama baku v1.4 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
     teks).
   - "pasangan ejaan": beda ejaan/spasi/vokal menurut aturan gabung_ejaan.sama (dengan penjaga). Angka, angka Romawi,
     batas ukuran (< dan >), serta kata "tidak/tanpa" harus sama ("1 posisi" tidak disatukan dengan "2 posisi"); hanya satu konsep
@@ -514,7 +528,7 @@ Baris siap_pakai dataset tambahan OCR dimasukkan ke graf sebagai lapisan TAMBAHA
     ejaan (KOCR*, otomatis, belum divalidasi).
 - Paket lab (aturan `pilot/src/paket.py`): {sum(r[2] == "HARGA_PAKET" for r in pk_rel):,} harga gabungan, {len({r[0] for r in pk_rel if r[2] == "HARGA_PAKET" and r[3]["dokumen_id"] in set(S.dokumen_id)})} RS scan;
   {len(pk_node)} susunan paket baru dari buku scan ({"; ".join(n[2] for n in pk_node)}).
-- Konsep yang kini punya harga dari RS OCR DAN RS PDF teks: {len(dua):,}. Terbanyak: {", ".join(f"{nm3.get(k, k)} ({int(r.ocr)} RS OCR + {int(r.teks)} RS PDF teks)" for k, r in dua.head(6).iterrows())}.
+- Konsep yang punya harga dari lapisan ini DAN dari graf v3: {len(dua):,}. Terbanyak: {", ".join(f"{nm3.get(k, k)} ({int(r.ocr)} RS lapisan ini + {int(r.teks)} RS graf v3)" for k, r in dua.head(6).iterrows())}.
 - MENARIFKAN dari OCR dipisah dari MENARIFKAN graf v3 (peraturan berbeda); bedakan dengan props sumber.
 - Catatan: props ringkasan node lama (n_rs, n_baris pada Konsep/Layanan graf v3) tidak dihitung ulang.
 """

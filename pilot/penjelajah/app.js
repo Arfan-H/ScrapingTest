@@ -39,7 +39,7 @@
     { bit: 512, nama: 'batas ukuran dipisah', bobot: 0, arti: 'Dulu satu konsep dengan layanan yang batas ukurannya lain, misalnya < 10 dengan > 10, atau > 1 jari dengan 1 jari.', cek: 'Pasangannya tertulis di bawah nama konsep dan di graf (Batas lain).' },
   ];
   const WARN = 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128;
-  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan', 'ejaan di buku scan': 'ejaan dari buku scan' };
+  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan', 'nama pendek': 'nama pendek di PDF teks', 'ejaan di buku scan': 'ejaan dari buku scan' };
   /* bukti harga baris scan: urutan sama dengan BUKTI di pilot/src/buat_data_penjelajah.py (kode 1 dan seterusnya) */
   const BUKTI = ['', 'dibaca sama oleh mesin lain', 'komponennya berjumlah sama dengan total', 'dibaca langsung dari gambar', 'nisbah antar-kelasnya tetap (INA-CBG)',
     'di PDF komponen dan totalnya tidak berjumlah; angkanya dicocokkan dengan gambar', 'dibetulkan dari jumlah komponennya'];
@@ -224,6 +224,7 @@
       + stat('Konsep dalam penjelajah', nf(c.konsep), nf(c.konsep_2rs) + ' di antaranya ada di 2 RS atau lebih')
       + stat('Konsep di PDF scan', nf(sc.konsep), nf(sc.konsep_juga_teks) + ' di antaranya juga ada di PDF teks');
     $('cakupan').insertAdjacentHTML('beforeend', '<p>Dari PDF scan, yang tampil hanya baris yang angkanya yakin: ' + nf(sc.baris) + ' baris dari ' + nf(sc.rs) + ' RS' + (dua ? ' (' + nf(dua) + ' di antaranya juga punya PDF teks)' : '') + ', masing-masing dengan bukti kedua yang tertulis di tab Baris tarif. ' + nf(sc.perlu_dicek) + ' baris yang masih perlu dicek tidak dimuat.</p>'
+      + '<p>Pemeriksaan bernama pendek (T3, T4, FT4, CD4, CA 125, LH, dan sejenisnya) yang dulu terlewat di PDF teks sekarang ikut: ' + nf(sc.nama_pendek.baris) + ' baris dari ' + nf(sc.nama_pendek.rs) + ' RS. Kode item buku tarif ("PPMPK90", "LAB 12") dilepas dari nama, dan baris yang isinya kode saja tidak dimuat.</p>'
       + '<p>Isi penjelajah: ' + nf(c.baris) + ' baris tarif dari ' + nf(c.dokumen) + ' dokumen. ' + nf(c.kunci_gold_dikeluarkan) + ' nama yang muncul di lembar gold pasangan disembunyikan' + (sc.nama_gold ? ', termasuk ' + nf(sc.nama_gold) + ' baris scan' : '') + '. Data dibuat ' + esc(m.dibuat) + ' dari ' + esc(m.versi_konsep) + '.</p>');
     renderDaftarScan();
     renderPecah(false);

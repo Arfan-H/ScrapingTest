@@ -1,0 +1,6 @@
+# Awalan penomoran item di buku tarif ("PPMPK90 Kreatinin", "LAB 12 G6PD", "OKl.06 APPENDECTOMI"): huruf + nomor di awal nama.
+# Dipakai gabung_ejaan.buang_kode. Masuk daftar bila di satu dokumen dipakai >= 5 nomor berbeda dan bukan bagian nama layanan
+# ("Paket 1", "Zona 2", "MCU 3", "CD 4", dan "Level 1" bukan kode).
+akp bd cdc em en gm hd igd igo irm kk kks lab nobdh nogml nojw nokkk noklk nopk noppr noptar nosar notht noumu obg ok okl oks
+ombdh ombds ombonk omgml omkkk ommta omtht pa pdekb pdemb pdrdb pem ppmpa ppmpk puari pucssd pudik puhde pukf pumaj pumlg pupjz
+purmd purmo rad rao rf rj rm ro sp tht tk tm tsd um

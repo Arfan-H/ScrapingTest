@@ -1,11 +1,11 @@
-"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.3 (hasil awal).
+"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.4 (hasil awal).
 
 Masukan (hanya dibaca): pilot/out/graf_v2/{nodes,edges}.csv.gz, pilot/out/dataset_v2/tarif_v2.csv.gz,
 eksperimen/nama_baku/out_v2/{konsep_v2,varian_v2,anggota_v2}.csv.gz, eksperimen/nama_baku/out/tautan_kode.csv.gz.
 Keluaran: pilot/out/graf_v3/ (graf v2 tidak diubah).
 
 Tambahan terhadap v2:
-- node `Konsep` (konsep nama baku v1.3): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris, dan batas bila
+- node `Konsep` (konsep nama baku v1.4): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris, dan batas bila
   namanya memuat batas ukuran ("<10"). "Angkat jahitan < 10" dan "> 10" adalah dua konsep.
 - `ANGGOTA_KONSEP`  Layanan -> Konsep : baris tarif layanan itu yang masuk konsep (n_baris, penanda varian).
 - `MENARIFKAN`      RS -> Konsep      : ringkasan per RS (n_baris, n_dokumen, harga min/median/maks untuk
@@ -15,7 +15,8 @@ Tambahan terhadap v2:
                                         yang dipisah karena batas ukurannya mewarisi tautan konsep asalnya (diwarisi = true).
 - `KATEGORI`        Konsep -> KategoriStd.
 - node `Layanan` yang tandanya hilang di parser dipisah: "Perawatan Jenazah (Usia ≤ 12 Tahun)" dan "(Usia ≥ 12 Tahun)" dulu satu
-  node "perawatan jenazah usia 12 tahun"; kini "... usia < 12 tahun" dan "... usia > 12 tahun" (pulihkan_layanan).
+  node "perawatan jenazah usia 12 tahun"; kini "... usia < 12 tahun" dan "... usia > 12 tahun". Kode item
+  di nama dilepas ("ppmpk90 kreatinin" -> "kreatinin"), dan baris yang isinya kode saja ("NOJW04") tidak masuk graf (perbarui_layanan).
 - Lapisan turunan (pilot/src/lapisan_turunan.py) diterapkan pada salinan baris sebelum relasi dibuat:
   - label kolom: "kolom k/n (judul tak terbaca)" diganti label dari judul kolom PDF;
   - kelas dari nama: kelas kamar yang nyasar ke nama layanan dipindah ke kolom kelas, dan barisnya masuk ke konsep
@@ -43,6 +44,7 @@ ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 import lapisan_turunan  # noqa: E402
 import paket as paket_mod  # noqa: E402
+from gabung_ejaan import bersihkan_tampil, hanya_kode, tanpa_kode, tarif_diganti  # noqa: E402
 from batas_ukuran import kode_batas, tanda_baku  # noqa: E402  (eksperimen/nama_baku, lewat paket)
 from normalize import norm_name  # noqa: E402
 
@@ -51,7 +53,7 @@ DS2 = os.path.join(ROOT, "pilot", "out", "dataset_v2")
 NB = os.path.join(ROOT, "eksperimen", "nama_baku")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3")
 RANK = {"exact": 3, "broader": 2, "related": 1}
-VERSI = "nama baku v1.3 (awal, belum divalidasi)"
+VERSI = "nama baku v1.4 (awal, belum divalidasi)"
 
 
 def js(d):
@@ -71,31 +73,44 @@ def tautan_konsep(A, TK):
     return X.sort_values(["rank", "skor"], ascending=False).drop_duplicates(["konsep_v2", "kode_sistem", "kode"])
 
 
-def pulihkan_layanan(N, E, T):
-    """Parser membuang ≤ ≥ ˂ ˃ dari nama_norm, jadi "jahit luka ≤ 5 cm" dan "≥ 5 cm" menjadi satu node Layanan. Relasi tarif baris itu
-    dipindah ke node dengan tandanya ("jahit luka < 5 cm"); kategori, bagian, dan usulan kodenya disalin dari node lama. Node lama
-    yang tidak punya tarif lagi dibuang bersama relasinya. T.layanan_kunci ikut diganti. -> (N, E, T, ringkasan)"""
+def perbarui_layanan(N, E, T):
+    """Node Layanan diberi nama yang benar: tanda ≤ ≥ yang dibuang parser dipulihkan ("jahit luka < 5 cm"), dan kode item dilepas
+    ("ppmpk90 kreatinin" -> "kreatinin | laboratorium"). Relasi tarifnya dipindah ke node itu (yang sudah ada, atau node baru dengan
+    kategori, bagian, dan usulan kode dari node lama). Baris yang isinya kode saja dibuang dari graf. Node lama yang kosong dibuang
+    bersama relasinya. T.layanan_kunci ikut diganti (kosong untuk kode saja). -> (N, E, T, ringkasan)"""
     T = T.copy()
-    u = [n for n in T.nama_asli.dropna().unique() if tanda_baku(n) != n and kode_batas(n)]
-    m = T.nama_asli.isin(u)
-    lama = T.layanan_kunci[m]
-    assert all(k.startswith(n) for k, n in zip(lama, T.nama_norm[m]))
-    baru = pd.Series([norm_name(tanda_baku(a)) + k[len(n):] for a, n, k in zip(T.nama_asli[m], T.nama_norm[m], lama)], index=lama.index)
+    u = T.nama_asli.dropna().unique()
+    diganti = T.tarif_id.isin(tarif_diganti())                  # namanya keliru; baris yang benar ada di lapisan nama pendek
+    saja = T.nama_asli.isin({n for n in u if hanya_kode(n)}) | diganti
+    tanda = T.nama_asli.isin({n for n in u if tanda_baku(n) != n and kode_batas(n)})
+    nn = T.nama_norm.fillna("").astype(str)
+    b = nn.copy()
+    b[tanda] = [norm_name(tanda_baku(a)) for a in T.nama_asli[tanda]]
+    b = b.map({x: tanpa_kode(x) for x in b.unique()})
+    m = (b != nn) & ~saja & b.str.contains(r"[a-z].*[a-z]|\b[a-z]\d")
+    konteks = T.bagian_kanonik.fillna("").where(lambda s: s != "", T.kategori_std.astype(str).str.lower())
+    kunci = lambda x, k: x.where(x.str.count(r"[a-z]{2,}") > 2, x + " | " + k)  # noqa: E731
+    cek = (~m) & T.layanan_kunci.notna()
+    assert (kunci(nn[cek], konteks[cek]) == T.layanan_kunci[cek]).all(), "aturan layanan_kunci berbeda dari dataset v2"
+    lama = T.layanan_kunci[m | saja].astype(str)
+    baru = kunci(b[m], konteks[m])
+    T["layanan_kunci"] = T.layanan_kunci.mask(saja)
     T.loc[m, "layanan_kunci"] = baru
-    asal = dict(zip(baru, lama))
-    ke = dict(zip(T.tarif_id[m], "lay:" + baru))
+    asal = dict(zip(baru, lama[m[m | saja]]))
+    ke = dict(zip(T.tarif_id[m], "lay:" + baru)) | dict.fromkeys(T.tarif_id[saja], "")
     i = E.index[(E.relasi == "MENETAPKAN_TARIF") & E.target.isin(set("lay:" + lama))]
     E = E.copy()
     E.loc[i, "target"] = [ke.get(json.loads(p)["tarif_id"], t) for p, t in zip(E.props[i], E.target[i])]
+    E = E[E.target != ""]
     hit = T[T.layanan_kunci.isin(set(baru) | set(lama))].groupby("layanan_kunci").agg(n_rs=("rs_id", "nunique"), n_baris=("tarif_id", "size"))
     prop = N[N.id.isin(set("lay:" + hit.index) | set("lay:" + lama))].set_index("id")
-    nama = T[m].groupby("layanan_kunci").nama_asli.agg(lambda s: s.mode().iat[0])
+    nama = T[m].groupby("layanan_kunci").nama_asli.agg(lambda s: bersihkan_tampil(s.mode().iat[0]))
     node = []
     for k in sorted(set(baru) - {x[4:] for x in prop.index}):
         p = json.loads(prop.at["lay:" + asal[k], "props"])
         node.append((f"lay:{k}", "Layanan", nama[k], js({**p, "nama_norm": k.split(" | ")[0]})))
     buang = set("lay:" + lama) - set("lay:" + hit.index)
-    sal = E[E.sumber.isin(set("lay:" + lama)) & E.relasi.isin(["KATEGORI", "DI_BAGIAN", "USULAN_KODE"])]
+    sal = E[E.sumber.isin({"lay:" + asal[n[0][4:]] for n in node}) & E.relasi.isin(["KATEGORI", "DI_BAGIAN", "USULAN_KODE"])]
     per = {k: g for k, g in sal.groupby("sumber")}
     tambah = [per["lay:" + asal[n[0][4:]]].assign(sumber=n[0]) for n in node if "lay:" + asal[n[0][4:]] in per]
     E = pd.concat([E[~E.sumber.isin(buang) & ~E.target.isin(buang)]] + tambah, ignore_index=True)
@@ -103,7 +118,7 @@ def pulihkan_layanan(N, E, T):
     j = N.index[N.id.isin(set("lay:" + hit.index))]
     N.loc[j, "props"] = [js({**json.loads(p), "n_rs": int(hit.at[x[4:], "n_rs"]), "n_baris": int(hit.at[x[4:], "n_baris"])})
                          for x, p in zip(N.id[j], N.props[j])]
-    return N, E, T, dict(baris=int(m.sum()), lama=len(set(lama)), baru=len(node), dibuang=len(buang))
+    return N, E, T, dict(baris=int(m.sum()), kode_saja=int((saja & ~diganti).sum()), diganti=int(diganti.sum()), lama=len(set(lama)), baru=len(node), dibuang=len(buang))
 
 
 def hitung_paket(C):
@@ -121,11 +136,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     N2 = pd.read_csv(os.path.join(G2, "nodes.csv.gz"), keep_default_na=False)
     E2 = pd.read_csv(os.path.join(G2, "edges.csv.gz"), keep_default_na=False)
-    T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "rs_id", "layanan_kunci", "nama_asli", "nama_norm"],
-                    low_memory=False)
+    T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "rs_id", "layanan_kunci", "nama_asli", "nama_norm", "bagian_kanonik", "kategori_std"])
     n_tarif = int((E2.relasi == "MENETAPKAN_TARIF").sum())
-    N2, E2, T, tanda = pulihkan_layanan(N2, E2, T)
-    assert int((E2.relasi == "MENETAPKAN_TARIF").sum()) == n_tarif
+    N2, E2, T, tanda = perbarui_layanan(N2, E2, T)
+    assert int((E2.relasi == "MENETAPKAN_TARIF").sum()) >= n_tarif - tanda["kode_saja"] - tanda["diganti"]
     V = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kelas", "komponen", "varian", "penanda_varian", "harga"])
     V = lapisan_turunan.terapkan(V)
@@ -247,7 +262,7 @@ def main():
     md = f"""# Knowledge graph v3 (semua peraturan + lapisan konsep nama baku)
 
 Dibuat oleh `pilot/src/bangun_graf_v3.py`: graf v2 (`pilot/out/graf_v2/`, tidak diubah) ditambah lapisan **Konsep**
-dari nama baku v1.3 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
+dari nama baku v1.4 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
 (menunggu `gold_pasangan_v1.xlsx` dan gold set kode).
 
 | | jumlah |
@@ -270,8 +285,10 @@ Relasi per jenis: {E.relasi.value_counts().to_dict()}
   batas ukurannya mewarisi tautan konsep asalnya ({int(TK.diwarisi.sum()):,} relasi, `diwarisi` = true).
 - Batas ukuran: {len(batas):,} konsep namanya memuat batas (props `batas`, misalnya "<10"). {pecah.konsep_v12.nunique():,} konsep yang dulu mencampur
   batas dipisah menjadi {pecah.konsep_id_v2.nunique():,} konsep, jadi "Angkat jahitan < 10" tidak lagi bersama "> 10".
-- Node Layanan yang tandanya (≤ ≥ ˂ ˃) hilang di parser: {tanda["baris"]:,} baris dari {tanda["lama"]:,} node dipindah ke node dengan tandanya
-  ({tanda["baru"]:,} node baru, {tanda["dibuang"]:,} node lama yang kosong dibuang).
+- Nama node Layanan dibetulkan untuk {tanda["baris"]:,} baris (tanda ≤ ≥ dipulihkan, kode item dan penomoran dilepas): {tanda["lama"]:,} node lama
+  menjadi {tanda["baru"]:,} node baru atau bergabung ke node yang sudah ada; {tanda["dibuang"]:,} node lama yang kosong dibuang.
+- {tanda["kode_saja"]:,} baris yang isinya kode item saja tidak masuk graf (`eksperimen/nama_baku/out_v2/kode_item_dibuang.csv`).
+- {tanda["diganti"]:,} baris yang namanya tertukar judul di atasnya digantikan baris di lapisan nama pendek (`pilot/out/nama_pendek/`).
 
 {tks.to_markdown()}
 

@@ -7,7 +7,7 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
 - **graf lingkungan** (node dan relasi): konsep di tengah, nama anggota (node Layanan) di cincin dalam, RS yang
   menarifkan di cincin luar menurut nama yang dipakai, kode di kiri. Di kanan ada **Batas lain** (layanan yang sama dengan
   batas ukuran lain) dan konsep mirip yang tidak digabung. Node bisa diklik untuk menyaring baris tarif atau membuka konsep lain;
-- **batas ukuran dipisah**: di halaman ringkasan ada tabel 66 pasangan "di bawah batas" dan "di atas batas" yang sampai nama baku
+- **batas ukuran dipisah**: di halaman ringkasan ada tabel pasangan "di bawah batas" dan "di atas batas" yang sampai nama baku
   v1.2 tercampur dalam satu konsep, dengan jumlah RS dan median harganya. Di kartu konsep, pasangannya tertulis di bawah nama;
 - **sidik harga**, yaitu harga tiap RS per nama anggota pada satu sumbu logaritmik;
 - tabel RS dan harga, baris tarif dengan teks baris PDF dan tautan ke halaman PDF BPK, tautan kode ICD-9-CM/LOINC, dan pasangan mirip yang tidak digabung;
@@ -40,8 +40,13 @@ Buku tarif yang berupa scan (dataset tambahan OCR, `pilot/out/dataset_tambahan_o
   Kotak centang "Ada harga dari PDF scan" menyaring daftar konsep.
 - Harga scan yang jauh dari RS lain (pencilan) sudah dicocokkan satu per satu dengan gambar dan diberi label "sesuai
   gambar". Daftarnya `pilot/config/pencilan_scan_dicek.csv`. Pencilan baru yang belum ada di daftar itu dicetak saat data dibuat.
-- Nama scan yang belum ada di nama baku menjadi konsep baru (id `KOCR...`), otomatis dan belum divalidasi. Nama sangat pendek
-  (T4, FT4, CA 125, CD4) hanya punya harga dari scan, karena parser PDF teks membuang nama yang hurufnya kurang dari tiga.
+- Nama scan yang belum ada di nama baku menjadi konsep baru (id `KOCR...`), otomatis dan belum divalidasi.
+
+## Nama pemeriksaan pendek dan kode item
+- Parser PDF teks membuang nama yang hurufnya kurang dari tiga, jadi T3, T4, FT4, CD4, CA 125, LH, dan sejenisnya dulu hilang. Sekarang
+  diambil kembali (`pilot/src/ambil_nama_pendek.py` -> `pilot/out/nama_pendek/`) dengan daftar putih dan syarat tabel. Hanya harga yang
+  pasti yang dimuat. Jenjang pendidikan (S1-S3, D3) dan singkatan yang artinya tidak pasti tidak ikut.
+- Kode item buku tarif dilepas dari nama, dan baris yang isinya kode saja tidak dimuat (`eksperimen/nama_baku/README.md`, v1.4).
 
 ## Cakupan (sengaja dibatasi)
 - Dari PDF teks hanya **dokumen pengembangan** (`pilot/eval/gold/dokumen_dikecualikan.csv`): 185 dokumen, 149 RS, 321.953
@@ -62,7 +67,7 @@ Tanda dihitung skrip, bukan orang, dan hanya menunjukkan tempat yang perlu dicek
 - kode bukan edisi 2010;
 - gabung ejaan;
 - dilepas penjaga;
-- batas ukuran dipisah (informasi: 249 konsep yang dulu tercampur dengan batas lain).
+- batas ukuran dipisah (informasi).
 
 Tanda "tabrakan" (dua nama dari satu dokumen dalam satu konsep) tidak dipakai, karena model bintang sudah
 melarangnya, sehingga nilainya selalu nol.
@@ -78,7 +83,8 @@ melarangnya, sehingga nilainya selalu nol.
 ```bash
 python -I eksperimen/nama_baku/gabung_ejaan.py     # konsep nama baku, bila aturannya berubah (lalu dua baris berikut)
 python -I pilot/src/turunkan_kelas_dari_nama.py && python -I pilot/src/bangun_graf_v3.py
-python -I pilot/src/bangun_graf_v3_ocr.py          # lapisan scan, bila datasetnya atau graf v3 berubah
+python -I pilot/src/ambil_nama_pendek.py            # nama pendek (tambah --ekstrak untuk membaca ulang 514 PDF, sekitar 15 menit)
+python -I pilot/src/bangun_graf_v3_ocr.py          # lapisan scan dan nama pendek, bila datasetnya atau graf v3 berubah
 python -I pilot/src/buat_data_penjelajah.py        # menulis pilot/penjelajah/data/ (sekitar 67 MB, tidak di-commit)
 cd pilot/penjelajah && python -m http.server 8000  # lalu buka http://localhost:8000/
 ```

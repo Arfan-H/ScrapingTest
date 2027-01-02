@@ -30,7 +30,7 @@ from sklearn.preprocessing import normalize as l2
 
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "eksperimen", "nama_baku"))
-from gabung_ejaan import inti  # noqa: E402  nama inti (tanpa pengisi, awalan kategori, kepanjangan singkatan)
+from gabung_ejaan import inti, tanpa_awalan_kode  # noqa: E402  nama inti (tanpa pengisi, awalan kategori, kepanjangan singkatan)
 from batas_ukuran import teks_batas  # noqa: E402
 from bangun_graf_v3 import VERSI, tautan_konsep  # noqa: E402
 
@@ -95,7 +95,8 @@ def rincian_scan(r):
 def muat_scan(nama_gold, keluar):
     """Baris buku tarif scan yang masuk graf (kelompok siap_pakai, punya konsep), berkolom sama dengan V. -> (baris, hitungan)."""
     G = pd.read_csv(os.path.join(GRAF_SCAN, "tarif_ocr_ke_graf.csv.gz"), low_memory=False,
-                    usecols=["tarif_id", "kelompok", "konsep_id_v2", "kunci", "penanda_varian", "judul_bagian"])
+                    usecols=["tarif_id", "kelompok", "konsep_id_v2", "kunci", "penanda_varian", "judul_bagian", "lapis"])
+    G = G[G.lapis == "ocr_penuh"].drop(columns="lapis")
     T = pd.read_csv(os.path.join(SCAN, "tarif_tambahan.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "dokumen_id", "rs_id", "nama_asli", "kelas", "komponen", "varian", "satuan", "harga", "halaman",
                              "baris_mentah", "verifikasi_harga", "qc_masalah", "verifikasi_ocr", "rincian_komponen", "isi_kelompok"])
@@ -115,6 +116,18 @@ def muat_scan(nama_gold, keluar):
     X["dilihat"] = pd.MultiIndex.from_frame(X[["tarif_id", "harga"]]).isin(pd.MultiIndex.from_frame(PD[["tarif_id", "harga"]]))
     n["baris"] = len(X)
     return X.drop(columns=["kelompok", "verifikasi_ocr", "rincian_komponen", "isi_kelompok"]), n
+
+
+def muat_pendek(nama_gold, keluar, dev):
+    """Nama pemeriksaan pendek dari PDF teks (T3, T4, CA 125, ...; ambil_nama_pendek.py), dokumen pengembangan saja."""
+    G = pd.read_csv(os.path.join(GRAF_SCAN, "tarif_ocr_ke_graf.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "kelompok", "konsep_id_v2", "kunci", "penanda_varian", "judul_bagian", "lapis"])
+    P = pd.read_csv(os.path.join(ROOT, "pilot", "out", "nama_pendek", "tarif_nama_pendek.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "dokumen_id", "rs_id", "nama_asli", "kelas", "komponen", "varian", "harga", "halaman", "baris_mentah"])
+    X = G[(G.lapis == "nama_pendek") & (G.kelompok == "siap_pakai") & G.konsep_id_v2.notna()].merge(P, on="tarif_id", validate="one_to_one")
+    X = X[X.dokumen_id.isin(dev) & ~X.nama_asli.isin(nama_gold) & ~X.kunci.isin(keluar)]
+    return X.drop(columns=["kelompok", "lapis"]).assign(verifikasi_harga="cocok_langsung", qc_masalah=False, scan=False, bukti=0, dilihat=False,
+                                                        pindah_konsep=False)
 
 
 def batas_dipisah(V, rsmed, nama, nrs):
@@ -168,8 +181,12 @@ def main():
     if "--tanpa-scan" in sys.argv:         # untuk membuktikan data PDF teks tidak berubah
         X = X.iloc[:0]
     V["scan"], V["bukti"], V["rinci_scan"], V["dilihat"] = False, 0, None, False
-    V = pd.concat([V, X], ignore_index=True)
+    Q = muat_pendek(set(G.nama_a) | set(G.nama_b), keluar, dev)
+    if "--tanpa-scan" in sys.argv:
+        Q = Q.iloc[:0]
+    V = pd.concat([V, X, Q], ignore_index=True)
     A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"))
+    V["scan"] = V.scan.astype(bool)
     # anggota baru untuk baris yang dipindah ke konsep layanannya (kelas dari nama)
     baru = V[V.pindah_konsep][["konsep_id_v2", "kunci"]].drop_duplicates()
     A = pd.concat([A, baru.assign(konsep_id=baru.konsep_id_v2 + "-KN", konsep_id_v1=baru.konsep_id_v2)], ignore_index=True)
@@ -180,7 +197,7 @@ def main():
     pr = KS.props.map(json.loads)
     C = pd.concat([C, pd.DataFrame(dict(konsep_id_v2=KS.id.str.split(":", n=1).str[1], nama_tampil=KS.nama, nama_baku=pr.map(lambda p: p["nama_baku"]),
                                         kategori=pr.map(lambda p: p["kategori"]), n_konsep_v1=1))], ignore_index=True)
-    XA = X.groupby(["konsep_id_v2", "kunci"]).size().reset_index(name="n").sort_values(["konsep_id_v2", "n", "kunci"], ascending=[True, False, True])
+    XA = pd.concat([X, Q]).groupby(["konsep_id_v2", "kunci"]).size().reset_index(name="n").sort_values(["konsep_id_v2", "n", "kunci"], ascending=[True, False, True])
     XA = XA[~pd.MultiIndex.from_frame(XA[["konsep_id_v2", "kunci"]]).isin(pd.MultiIndex.from_frame(A[["konsep_id_v2", "kunci"]]))]
     pusat_baru = XA.konsep_id_v2.str.startswith("KOCR") & ~XA.duplicated("konsep_id_v2")
     XA["konsep_id"] = XA.konsep_id_v2 + np.where(pusat_baru, "", "-SC")
@@ -235,6 +252,8 @@ def main():
                            A.skor_tempel.notna()], ["pusat", "dilepas penjaga", "gabung ejaan", "ditempel"], "pusat konsep v1")
     A.loc[A.konsep_id.str.endswith("-KN"), "asal"] = "kelas dari nama"
     A.loc[A.konsep_id.str.endswith("-SC"), "asal"] = "ejaan di buku scan"
+    teks_saja = pd.MultiIndex.from_frame(A[["konsep_id_v2", "kunci"]]).isin(pd.MultiIndex.from_frame(Q[["konsep_id_v2", "kunci"]]))
+    A.loc[A.konsep_id.str.endswith("-SC") & teks_saja, "asal"] = "nama pendek"
     # kemiripan huruf dihitung pada nama INTI, supaya "laboratorium sgpt alt" tidak dianggap jauh dari "sgpt alt"
     ik = A.kunci.map(lambda x: " ".join(inti(x)) or x)
     ip = A.pusat.map(lambda x: (" ".join(inti(x)) or x) if isinstance(x, str) else x)
@@ -321,7 +340,8 @@ def main():
         else:
             tunggal.append([k, tampil, kat_i.get(kat, -1), int(nk), int(nb), int(td), shard_of(k)] + [1] * bool(ns))
     baku_of = dict(zip(Cd.index, Cd.nama_baku))
-    kunci_tab = [[kk, k2] for kk, k2 in zip(A.kunci, A.konsep_id_v2) if k2 in baku_of and kk.split(" | ")[0] != baku_of[k2]]
+    A["tampil_kunci"] = A.kunci.map(tanpa_awalan_kode)          # kode item tidak ditampilkan, termasuk pada kunci yang kodenya ditahan
+    kunci_tab = [[kk, k2] for kk, k2 in zip(A.tampil_kunci, A.konsep_id_v2) if k2 in baku_of and kk.split(" | ")[0] != baku_of[k2]]
 
     # ---- detail per konsep, dikelompokkan per shard (string diinternir per shard) ----
     nrs_of = dict(zip(Cd.index, Cd.n_rs))
@@ -352,7 +372,7 @@ def main():
     # anggota dan kode per konsep sebagai daftar polos (jauh lebih cepat daripada memotong DataFrame per konsep)
     kosong = lambda s: s.astype(object).where(s.notna(), None).tolist()  # noqa: E731
     Ag2 = {}
-    for k, *r in zip(A.konsep_id_v2, A.kunci, kosong(A.contoh), A.n_rs_dev, A.n_baris_dev, A.asal, kosong(A.skor_tempel), kosong(A.mirip),
+    for k, *r in zip(A.konsep_id_v2, A.tampil_kunci, kosong(A.contoh), A.n_rs_dev, A.n_baris_dev, A.asal, kosong(A.skor_tempel), kosong(A.mirip),
                      A.pembeda, kosong(A.penanda)):
         Ag2.setdefault(k, []).append(r)
     TK["exact"] = TK.relasi == "exact"
@@ -458,7 +478,7 @@ def main():
                              konsep_2rs=len(multi), dokumen_semua=n_dok_teks, rs_semua=n_rs_teks,
                              scan=dict(n_scan, dokumen=len(DS), rs=int(X.rs_id.nunique()), konsep=int((Cd.n_rs_scan > 0).sum()),
                                        daftar=[[dok_i[d], int(n)] for d, n in X.groupby("dokumen_id").size().items()],
-                                       rs_baru=len(set(X.rs_id) - set(V.rs_id[~V.scan])), konsep_juga_teks=int(((Cd.n_rs_scan > 0) & ~Cd.semua_scan).sum())),
+                                       nama_pendek=dict(baris=len(Q), rs=int(Q.rs_id.nunique()), konsep=int(Q.konsep_id_v2.nunique())), rs_baru=len(set(X.rs_id) - set(V.rs_id[~V.scan])), konsep_juga_teks=int(((Cd.n_rs_scan > 0) & ~Cd.semua_scan).sum())),
                              kunci_gold_dikeluarkan=len(keluar)),
                 jumlah_tanda=[int(((Cd.tanda & (1 << i)) > 0).sum()) for i in range(N_TANDA)],
                 jumlah_tanda_2rs=[int(((Cd.tanda[Cd.n_rs >= 2] & (1 << i)) > 0).sum()) for i in range(N_TANDA)],

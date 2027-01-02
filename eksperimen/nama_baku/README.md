@@ -132,3 +132,15 @@ yang ikut pecah, atau bila masih ada konsep yang mencampur batas.
 
 Pemeriksaan harga: di dokumen, RS, dan kelas yang sama (158 perbandingan), ukuran di atas batas lebih mahal pada 143, sama pada
 13, dan lebih murah pada 2. Keduanya memang tercetak begitu di PDF.
+
+## v1.4: kode item dibuang, pemeriksaan bernama pendek disatukan (2027-01-02)
+- **Kode item dilepas dari nama.** Beberapa buku tarif menulis nomor item di kolom nama ("PPMPK90 Kreatinin", "LAB 12 G6PD", "OKl.06
+  APPENDECTOMI"). Awalannya didaftar di `pilot/config/awalan_kode_item.txt`: dipakai >= 5 nomor di satu dokumen dan bukan bagian nama
+  layanan ("Paket 1", "Zona 2", "CD 4", dan "Level 1" bukan kode). Kode dan penomoran dilepas dari kunci, jadi barisnya masuk ke konsep
+  layanannya. Satu angka atau huruf di depan ("2 sisi", "H. Pylori") dan rentang ("1-30 kuisioner") dibiarkan.
+- **Baris yang isinya kode saja tidak punya konsep** (216 baris: "NOJW04 200.000", "P-8-07-II"). Di PDF-nya memang tidak ada nama.
+  Daftarnya `out_v2/kode_item_dibuang.csv`.
+- Bila dua nama berkode di satu halaman menjadi sama padahal harganya berbeda, kodenya dipertahankan (309 baris).
+- **Pemeriksaan bernama pendek satu kunci**: "T4 Tindakan", "LAB 97 T4", dan "Pemeriksaan T4" menjadi "t4 | laboratorium", sama dengan "T4"
+  dari `pilot/out/nama_pendek/` dan dari buku scan.
+- nama_asli, harga, dan dataset v2 tidak diubah.
