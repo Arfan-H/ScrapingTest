@@ -357,7 +357,7 @@ file,halaman,y,nama,kelas,harga,buang
 151662,14,274.0,POLIKLINIK UMUM,,,
 151662,15,185.0,INSTALASI GAWAT DARURAT,II,,
 151662,15,241.1,Konsul dr Spesialis,,,
-151662,15,255.0,- Jam kerja,,,
+151662,15,255.0,=Konsul dr Spesialis - Jam kerja,,,
 151662,15,269.0,- Di luar jam kerja (cito),,,
 151662,15,466.0,1. Perawatan luka / Persatuan luka,,,
 151662,15,479.7,Perawatan luka bakar tiap 10%,,,
@@ -855,6 +855,7 @@ file,halaman,y,nama,kelas,harga,buang
 229636,52,27.8,,,,1
 229636,52,41.0,"hormon (FT3, FT4, TSH)",,,
 242238,10,308.0,Angkat Jahitan,D,,
+242238,10,465.9,=Tindakan Heatching - Dalam dan luar > 15 hecht,,,
 242238,10,674.9,Keloid injeksi 5-10 cm,5,75000;125000,baris
 242238,10,686.7,Keloid injeksi > 10 cm,6,75000;125000,baris
 242238,11,147.3,Broncoscopy + Extraksi korpus Alienum,,,
@@ -882,6 +883,7 @@ file,halaman,y,nama,kelas,harga,buang
 242238,14,79.8,Sedang,,,
 242238,14,91.4,Besar,,,
 242238,14,114.4,Kecil (1 - 6),,,
+242238,14,126.1,=Angkat Jahitan - Sedang (7 - 12),,,
 242238,14,138.0,Tindakan Heatching,c,,
 242238,14,149.2,Kecil,,,
 242238,14,160.6,Sedang,,,
@@ -1031,6 +1033,9 @@ file,halaman,y,nama,kelas,harga,buang
 246578,20,198.2,"Injeksi Lokal Kasus Neurologi (seperti CTS, fasiliti Plantasis, dll)",,,
 246578,25,237.9,"Ekstirpasi Tumor Jinak Kulit Ø < 3 Cm (Lipoma, Atheroma, dll)",,,
 246578,26,424.0,,,3937500,
+246578,47,123.3,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Mikro - Plexus Brakhialis/Lumbalis Sacralis,,,
+246578,47,140.9,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Mikro - N. Cranialis/Spinalis Perifer,,,
+246578,47,158.0,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Konvensional,,,
 246578,52,56.4,Tindakan Non-Operatif Ruang ICU/HCU,d.,,bab
 246578,53,468.0,e. Tindakan Non Operatif Ruang NICU/PICU,,,
 246578,79,439.0,Ambulans/Jenazah – Jemput Antar Dalam Kota 0-10 km,,,
@@ -1121,6 +1126,14 @@ file,halaman,y,nama,kelas,harga,buang
 334701,40,492.2,=Widal,,,
 334701,40,502.8,=Tes Kehamilan,,,
 334701,41,242.0,,,,1
+334701,41,299.4,=PANEL LIQUOR - Nonne,,,
+334701,41,311.3,=PANEL LIQUOR - Pandy,,,
+334701,41,323.2,=PANEL LIQUOR - Hitung Sel,,,
+334701,41,335.1,=PANEL LIQUOR - Hitung Jenis Sel,,,
+334701,41,346.9,=PANEL LIQUOR - Protein,,,
+334701,41,358.8,=PANEL LIQUOR - Glukosa,,,
+334701,41,382.4,=PANEL TES PENDARAHAN - W. Bekuan,,,
+334701,41,394.3,=PANEL TES PENDARAHAN - W. Pendarahan,,,
 334701,41,552.8,,,,1
 334701,41,568.7,=Filaria,,,
 334701,41,584.5,=TPHA,,,
@@ -1188,7 +1201,13 @@ file,halaman,y,nama,kelas,harga,buang
 343742,56,402.5,Antar jemput luar kota (lebih 15 km) - JASA PERAWAT/ORANG P,,,
 343742,56,429.9,Antar jemput luar kota (lebih 15 km) - JASA SARANA P,,,
 343742,60,725.7,Widal,,,
+343742,61,847.2,=Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan - Puskesmas Perumnas - RS Assalam,,,
 343742,62,60.0,Tarif Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan,5.,,judul
+343742,62,382.7,g. Puskesmas Curup Timur,,,
+343742,62,538.2,i. Puskesmas Sambirejo,,,
+343742,62,615.3,j. Puskesmas Sumber Urip,,,
+343742,62,785.8,l. Puskesmas Sindang Jati,,,
+343742,62,850.6,=Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan - Puskesmas Sindang Jati - RS AR Bunda Lubuklinggau,,,
 343742,63,60.0,Tarif Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan,5.,,judul
 343742,63,600.1,4) RS AR Bunda Lubuklinggau,,,
 343742,63,630.0,s. Puskesmas Bermani Ulu,,,judul
@@ -1196,6 +1215,10 @@ file,halaman,y,nama,kelas,harga,buang
 343742,64,220.0,PELAYANAN KESEHATAN TRADISIONAL,,,judul
 343742,64,228.0,Akupuntur,,,
 34802,12,70.5,=Tindakan Preventif Scaling Per-regio,,,
+34802,27,367.9,"=Na, K, Cl",I-II-III,,
+34802,27,418.4,"=Na, K, Cl",Utama,,
+34802,27,443.4,"=Na, K, Cl",VIP,,
+34802,28,361.8,=Anti HBs ( ELISA),Utama,,
 34802,32,70.0,,,,1
 34802,32,70.1,LAIN - LAIN,O.,,judul
 34802,32,615.4,"APPENDICOGRAM, UGI, OESOPHAGOGRAM",3,,

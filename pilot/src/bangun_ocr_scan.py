@@ -34,6 +34,7 @@ import cbg_ocr  # noqa: E402
 import susun_ocr as SO  # noqa: E402
 import transkrip_ocr as TR  # noqa: E402
 from normalize import norm_name, std_category  # noqa: E402
+import judul_ocr  # noqa: E402
 from rapikan_nama import Ejaan  # noqa: E402
 
 BARIS = os.path.join(ROOT, "pilot", "out", "bpk", "ocr_ppocr_baris")
@@ -179,7 +180,7 @@ def main():
     GANDA = [(r["file"], int(r["hal_awal"]), int(r["hal_akhir"])) for r in konfig("halaman_ganda_ocr.csv")]
     ganda = pd.Series([any(f.startswith(a) and h0 <= h <= h1 for a, h0, h1 in GANDA) for f, h in zip(T.file, T.halaman)], index=T.index)
     n_ganda = int(ganda.sum())
-    T = ejaan(T[~ganda].reset_index(drop=True))
+    T = judul_ocr.terapkan(ejaan(T[~ganda].reset_index(drop=True)))
 
     D = pd.read_csv(os.path.join(OUT, "dokumen_tambahan.csv"))
     per = D.drop_duplicates("file").set_index("file")

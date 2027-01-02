@@ -7,12 +7,13 @@ Masukan (hanya dibaca): pilot/out/graf_v3/{nodes,edges}.csv.gz, pilot/out/datase
 {tarif_tambahan.csv.gz, dokumen_tambahan.csv, rumah_sakit_tambahan.csv}, eksperimen/nama_baku/out_v2/anggota_v2.csv.gz.
 Keluaran: pilot/out/graf_v3_ocr/{nodes.csv.gz, edges.csv.gz, tarif_ocr_ke_graf.csv.gz, RINGKASAN_graf_v3_ocr.md}.
 
-Hanya baris kelompok = siap_pakai (harga terverifikasi, dikonfirmasi bacaan tambahan, nama terbaca, tanpa tanda masalah).
-Baris perlu_dicek TIDAK masuk graf.
+Datasetnya dibuat bangun_ocr_scan.py (baca ulang per sel tabel). Hanya baris kelompok = siap_pakai yang masuk graf; baris
+perlu_dicek (digit harga pudar, atau peraturannya sudah ada di dataset utama) tidak.
 
 Aturan yang sama dengan dataset utama, memakai fungsi yang sama:
-- judul bagian, bagian kanonik, satuan, jenis rawat, dan layanan_kunci: pilot/src/perkaya_dataset.py
-  (layanan_kunci = nama pendek <= 2 kata digabung konteks bagian);
+- bagian kanonik, satuan, jenis rawat, dan layanan_kunci: pilot/src/perkaya_dataset.py (layanan_kunci = nama pendek <= 2 kata
+  digabung konteks bagian). Bedanya, bagian dicari di rantai judul baris itu sendiri (kategori_asli, lalu judul_induk dari yang
+  terdalam), tidak diteruskan dari baris sebelumnya, dan satuan diambil dulu dari kolom satuan;
 - kunci konsep nama baku v1.2: eksperimen/nama_baku/bangun_nama_baku.py (normalisasi berkonteks SC/DC, lepas penanda varian,
   awalan modalitas, nama generik digabung konteks), lalu konsep dari anggota_v2 (kunci -> konsep_id_v2). Kunci yang
   belum ada di nama baku tidak diberi konsep (layanan tetap masuk graf lewat MENETAPKAN_TARIF).
@@ -21,8 +22,8 @@ Node tambahan: Dokumen (peraturan OCR), RS baru, KabKota/Provinsi yang belum ada
 props sumber = "ocr_penuh".
 Relasi tambahan (props sumber = "ocr_penuh"):
 - BERLAKU_UNTUK Dokumen -> RS; DI_WILAYAH RS -> KabKota; BAGIAN_DARI KabKota -> Provinsi (bila baru)
-- MENETAPKAN_TARIF Dokumen -> Layanan (satu per baris; props seperti graf v2 ditambah verifikasi_ocr, baca_sel,
-  konfirmasi_harga, catatan_baca_ulang)
+- MENETAPKAN_TARIF Dokumen -> Layanan (satu per baris; props seperti graf v2 ditambah verifikasi_ocr, bukti_harga, rincian
+  (komponen tarif), isi_kelompok, kode_pdf)
 - KATEGORI / DI_BAGIAN untuk Layanan baru
 - ANGGOTA_KONSEP Layanan -> Konsep (pasangan yang belum ada di graf v3)
 - MENARIFKAN RS -> Konsep dari baris OCR (komponen total, tanpa penanda varian); terpisah dari MENARIFKAN graf v3
@@ -30,6 +31,7 @@ Relasi tambahan (props sumber = "ocr_penuh"):
 Pemakaian: python -I pilot/src/bangun_graf_v3_ocr.py
 """
 import json
+import multiprocessing as mp
 import os
 import re
 import sys
@@ -51,6 +53,12 @@ TAM = os.path.join(ROOT, "pilot", "out", "dataset_tambahan_ocr")
 NBO = os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3_ocr")
 SUMBER = "ocr_penuh"
+PEMISAH_JUDUL = " > "
+
+
+def teks(v):
+    """Teks sel, atau None bila kosong."""
+    return v if isinstance(v, str) and v else None
 
 
 def js(d):
@@ -58,34 +66,55 @@ def js(d):
                       default=lambda o: o.item() if hasattr(o, "item") else str(o))
 
 
+def peta(f, seri):
+    """seri.map(f) dengan satu hitungan per nilai unik."""
+    return seri.map({u: f(u) for u in seri.unique()})
+
+
+RUANG = re.compile(r"^(?:(?:super |v)?vip|utama|i{1,3}|paviliun|teladan|isolasi|icu|iccu|nicu|picu|hcu|ohdu|peristi|perinatologi)\b", re.I)
+
+
+def bagian_baris(kategori, induk):
+    """Bagian kanonik dari judul baris itu sendiri: kategori_asli, lalu judul_induk dari yang terdalam ke yang terluar.
+    Judul yang menyebut tiga bagian atau lebih ("RUANG BEDAH, INTERNA, ICU, SARAF, MATA DAN THT") tidak menunjuk satu bagian."""
+    for j in [kategori] + str(induk).split(PEMISAH_JUDUL)[::-1]:
+        b = PK.bagian_dari(j)
+        if b and sum(bool(rx.search(PK.norm(j))) for _, rx in PK.BAGIAN_RX) < 3:
+            return b
+    return ""
+
+
+def satuan_baris(satuan, nama, judul):
+    """Kolom satuan dulu ("Per Tindakan", "/kali", "Kali"), lalu nama, lalu judul; istilah di luar daftar baku dibiarkan."""
+    s = re.sub(r"\b(?:1|satu|sekali)\s+", "", str(satuan).strip().lower())
+    if s and not re.search(r"\d+\s*(?:jam|hari|menit)", s):
+        return PK.satuan_dari(("satuan", s), ("satuan", "/" + s))[0] or "per " + re.sub(r"^(?:per\b|/)\s*/?\s*", "", s)
+    if s:
+        return s
+    return PK.satuan_dari(("nama", nama), ("judul", judul))[0]
+
+
 def perkaya(T):
-    """Kolom dataset v2 untuk baris OCR (semua baris dokumen dipakai untuk meneruskan judul; aturan perkaya_dataset)."""
+    """Kolom dataset v2 untuk baris OCR (aturan perkaya_dataset; judulnya judul baris itu sendiri)."""
     T = T.copy()
-    T["_urut"] = T.tarif_id.str.extract(r"(\d+)$")[0].astype(int)
-    T = T.sort_values(["dokumen_id", "_urut"]).reset_index(drop=True)
-    T["nama_norm"] = T.nama_norm.fillna("").astype(str)
-    ok = T.kategori_asli.map(PK.judul_bermakna)
-    T["judul_bersih"] = np.where(ok, T.kategori_asli.astype(str).str.strip(), "")
-    carry = pd.Series(np.where(ok, T.kategori_asli.astype(str).str.strip(), np.nan), index=T.index).groupby(T.dokumen_id).ffill()
-    T["judul_bagian"] = carry.fillna("")
-    lab_row = T.judul_bersih.map(PK.bagian_dari)
-    lab_carry = pd.Series(np.where(ok, lab_row, np.nan), index=T.index).groupby(T.dokumen_id).ffill().fillna("")
-    lab_nama = T.nama_norm.map(PK.bagian_dari)
-    T["bagian_kanonik"] = np.where(lab_carry != "", lab_carry, lab_nama)
+    for c in ("nama_norm", "nama_asli", "kategori_asli", "judul_induk", "satuan"):
+        T[c] = T[c].fillna("").astype(str)
+    T["judul_bersih"] = T["judul_bagian"] = T.kategori_asli.str.strip()
+    lab = {k: bagian_baris(*k) for k in set(zip(T.kategori_asli, T.judul_induk))}
+    lab_judul = pd.Series([lab[k] for k in zip(T.kategori_asli, T.judul_induk)], index=T.index)
+    T["bagian_kanonik"] = np.where(lab_judul != "", lab_judul, peta(PK.bagian_dari, T.nama_norm))
     nn = T.nama_norm
     jr_nama = pd.Series("", index=T.index)
-    for lab, rx in PK.RAWAT_NAMA[::-1]:
-        jr_nama = jr_nama.mask(nn.str.contains(rx), lab)
+    for lab_, rx in PK.RAWAT_NAMA[::-1]:
+        jr_nama = jr_nama.mask(nn.str.contains(rx), lab_)
     jr_judul = T.bagian_kanonik.map(PK.RAWAT).fillna("")
-    jr_kelas = np.where(T.kelas.isin(PK.KELAS_INAP), "rawat_inap", "")
+    jr_kelas = np.where(T.kelas.map(lambda k: all(RUANG.search(x) for x in str(k).split("-"))), "rawat_inap", "")
     T["jenis_rawat"] = np.where(jr_nama != "", jr_nama, np.where(jr_judul != "", jr_judul, jr_kelas))
-    sat = [PK.satuan_dari(("nama", a), ("baris", b), ("judul", c))
-           for a, b, c in zip(T.nama_asli.fillna(""), T.baris_mentah.fillna(""), T.judul_bersih.fillna(""))]
-    T["satuan"] = [s[0] for s in sat]
+    T["satuan"] = [satuan_baris(*x) for x in zip(T.satuan, T.nama_asli, T.judul_bersih)]
     nkata = nn.str.count(r"[a-z]{2,}")
     konteks = np.where(T.bagian_kanonik != "", T.bagian_kanonik, T.kategori_std.astype(str).str.lower())
     T["layanan_kunci"] = np.where(nkata <= 2, nn + " | " + konteks, nn)
-    return T.drop(columns="_urut")
+    return T
 
 
 def kunci_konsep(T):
@@ -101,14 +130,14 @@ def kunci_konsep(T):
     T["kategori_std_v2"] = T.kategori_std
     T.loc[ch, "kategori_std_v2"] = [std_category(k if isinstance(k, str) else "", n)
                                     for k, n in zip(T.loc[ch, "kategori_asli"], T.loc[ch, "nama_norm_v2"])]
-    lv = T.nama_norm_v2.map(NB.lepas_varian)
+    lv = peta(NB.lepas_varian, T.nama_norm_v2)
     T["nama_konsep"], T["penanda_varian"] = [x[0] for x in lv], [x[1] for x in lv]
     bag = T.bagian_kanonik.fillna("")
     nomod = ~T.nama_konsep.str.contains(NB.RX_MODAL)
     for b, pref in NB.MODALITAS.items():
         mm = (bag == b) & nomod
         T.loc[mm, "nama_konsep"] = pref + " " + T.loc[mm, "nama_konsep"]
-    gen = T.nama_konsep.map(NB.generik)
+    gen = peta(NB.generik, T.nama_konsep)
     ctx = np.where(bag != "", bag, T.kategori_std_v2.astype(str).str.lower())
     ok = T.nama_konsep.str.replace(r"[^a-z]", "", regex=True).str.len() >= 3
     T["kunci"] = np.where(gen, T.nama_konsep + " | " + ctx, T.nama_konsep)
@@ -151,6 +180,10 @@ def _kunci_blok(k):
     return {"b:" + " ".join(sorted(fa)), "r:" + "".join(fa), "s:" + " ".join(sorted(GE.skelet(w) for w in fa))}
 
 
+def _blok_bersih(k):
+    return _kunci_blok(bersih_pencocokan(k))
+
+
 def petakan_konsep(S, A, KON):
     """Konsep untuk kunci OCR: 1) sama persis dengan kunci nama baku; 2) pasangan ejaan (gabung_ejaan.sama, hanya kunci
     non-generik, satu-satunya konsep kandidat, tidak bentrok di halaman yang sama); 3) selain itu konsep baru KOCR (kunci
@@ -160,10 +193,14 @@ def petakan_konsep(S, A, KON):
     cara[kon.notna()] = "kunci sama"
     # indeks blok kunci nama baku (non-generik)
     idx = {}
-    for k, kid in zip(A.kunci, A.konsep_id_v2):
-        if isinstance(k, str) and k and " | " not in k:
-            for b in _kunci_blok(k):
-                idx.setdefault(b, {}).setdefault(kid, k)
+    acuan = [(k, kid) for k, kid in zip(A.kunci, A.konsep_id_v2) if isinstance(k, str) and k and " | " not in k]
+    belum = [k for k in S.loc[kon.isna() & (S.kunci != ""), "kunci"].unique() if " | " not in bersih_pencocokan(k)]
+    with mp.Pool(4) as pool:
+        blok_acuan = pool.map(_kunci_blok, [k for k, _ in acuan], chunksize=2000)
+        BLOK = dict(zip(belum, pool.map(_blok_bersih, belum, chunksize=500)))
+    for (k, kid), bs in zip(acuan, blok_acuan):
+        for b in bs:
+            idx.setdefault(b, {}).setdefault(kid, k)
     cocok = {}
     for k in S.loc[kon.isna() & (S.kunci != ""), "kunci"].unique():
         kb = bersih_pencocokan(k)
@@ -173,7 +210,7 @@ def petakan_konsep(S, A, KON):
         if " | " in kb:
             continue
         kand = {}
-        for b in _kunci_blok(kb):
+        for b in BLOK[k]:
             for kid, k2 in idx.get(b, {}).items():
                 if kid not in kand and GE.sama(kb, k2):
                     kand[kid] = k2
@@ -206,7 +243,7 @@ def petakan_konsep(S, A, KON):
         if " | " in kb:
             blok.setdefault("g:" + kb, []).append(k)
             continue
-        for b in _kunci_blok(kb):
+        for b in BLOK[k]:
             blok.setdefault(b, []).append(k)
     for ks in blok.values():
         for a, b in zip(ks, ks[1:]):
@@ -274,11 +311,13 @@ def main():
                         edge(f"rs:{rs}", kid, "DI_WILAYAH")
 
     # layanan baru + kategori/bagian
-    for lk, g in S.groupby("layanan_kunci"):
+    per = S.drop_duplicates("layanan_kunci").set_index("layanan_kunci")
+    jml = S.groupby("layanan_kunci").agg(n_rs=("rs_id", "nunique"), n_baris=("rs_id", "size"))
+    for lk, g in jml.iterrows():
         lid = f"lay:{lk}"
         if lid not in ada_node:
-            r0 = g.iloc[0]
-            node(lid, "Layanan", str(r0.nama_asli), nama_norm=r0.nama_norm, n_rs=int(g.rs_id.nunique()), n_baris=len(g))
+            r0 = per.loc[lk]
+            node(lid, "Layanan", str(r0.nama_asli), nama_norm=r0.nama_norm, n_rs=int(g.n_rs), n_baris=int(g.n_baris))
             if isinstance(r0.kategori_std, str) and r0.kategori_std:
                 edge(lid, f"kat:{r0.kategori_std}", "KATEGORI")
             if r0.bagian_kanonik:
@@ -302,24 +341,23 @@ def main():
         edge(f"dok:{r.dokumen_id}", f"lay:{r.layanan_kunci}", "MENETAPKAN_TARIF", tarif_id=r.tarif_id, kelas=r.kelas,
              varian=r.varian if isinstance(r.varian, str) and r.varian else None, komponen=r.komponen,
              satuan=r.satuan or None, jenis_rawat=r.jenis_rawat or None, harga=int(r.harga), termasuk_bhp=r.termasuk_bhp,
-             halaman=int(r.halaman), qc_masalah=False, verifikasi_ocr=r.verifikasi_ocr, baca_sel=r.baca_sel,
-             konfirmasi_harga=r.konfirmasi_harga, harga_ocr_awal=int(r.harga_ocr_awal), konsep_id=r.konsep_id_v2,
-            cara_konsep=r.cara_konsep or None,
-             catatan_baca_ulang=r.catatan_baca_ulang if isinstance(r.catatan_baca_ulang, str) else None)
+             halaman=int(r.halaman), qc_masalah=False, verifikasi_ocr=r.verifikasi_ocr, bukti_harga=teks(r.bukti_harga),
+             rincian=json.loads(r.rincian_komponen) if teks(r.rincian_komponen) else None, isi_kelompok=teks(r.isi_kelompok),
+             kode_pdf=teks(r.kode_pdf), konsep_id=r.konsep_id_v2, cara_konsep=r.cara_konsep or None)
 
     # anggota konsep (pasangan baru)
     K = S[S.konsep_id_v2.notna()]
-    for (lk, kid), g in K.groupby(["layanan_kunci", "konsep_id_v2"]):
+    for (lk, kid), pv in K.groupby(["layanan_kunci", "konsep_id_v2"]).penanda_varian.agg(list).items():
         pasangan = (f"lay:{lk}", f"konsep:{kid}")
         if pasangan not in ada_anggota:
-            pv = ";".join(sorted({p for p in g.penanda_varian if p}))
-            edge(*pasangan, "ANGGOTA_KONSEP", n_baris=len(g), penanda_varian=pv or None)
+            edge(*pasangan, "ANGGOTA_KONSEP", n_baris=len(pv), penanda_varian=";".join(sorted({p for p in pv if p})) or None)
 
     # RS menarifkan konsep (komponen total, tanpa penanda varian)
     M = K[(K.komponen == "total") & (K.penanda_varian == "")]
-    for (rs, kid), g in M.groupby(["rs_id", "konsep_id_v2"]):
-        edge(f"rs:{rs}", f"konsep:{kid}", "MENARIFKAN", n_baris=len(g), n_dokumen=int(g.dokumen_id.nunique()),
-             harga_min=int(g.harga.min()), harga_median=float(g.harga.median()), harga_maks=int(g.harga.max()))
+    for g in M.groupby(["rs_id", "konsep_id_v2"]).agg(n=("harga", "size"), d=("dokumen_id", "nunique"), lo=("harga", "min"),
+                                                      md=("harga", "median"), hi=("harga", "max")).reset_index().itertuples():
+        edge(f"rs:{g.rs_id}", f"konsep:{g.konsep_id_v2}", "MENARIFKAN", n_baris=int(g.n), n_dokumen=int(g.d),
+             harga_min=int(g.lo), harga_median=float(g.md), harga_maks=int(g.hi))
 
     NN = pd.DataFrame(nodes, columns=["id", "label", "nama", "props"])
     EE = pd.DataFrame(edges, columns=["sumber", "target", "relasi", "props"])

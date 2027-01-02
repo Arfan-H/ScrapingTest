@@ -23,7 +23,7 @@ Dibuat oleh `pilot/src/bangun_ocr_scan.py`; semua masukannya ada di repo, jadi b
 3. Judul bagian dan butir induk ikut menjadi nama bila nama barisnya tidak berarti sendiri ("Sedang", "a. < 5 cm", "Kepala").
 4. Tujuh dokumen dan beberapa halaman yang kabur ditulis ulang langsung dari gambar (`transkrip_ocr/`).
    Halaman transkrip menggantikan 187 baris mesin.
-5. 1.294 koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
+5. 1.317 koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
 
 ## Bukti tiap harga (kolom verifikasi_ocr, rinciannya di bukti_harga)
 | bukti terkuat | baris |

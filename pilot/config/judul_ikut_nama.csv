@@ -1,0 +1,209 @@
+awalan;kategori;judul;nama;kecuali
+108282;Magang / Pelatihan Manajemen Rumah Sakit;Magang/Pelatihan Manajemen Rumah Sakit;;
+108282;Magang / Pelatihan Penunjang Medik;Magang/Pelatihan Penunjang Medik;;
+108282;Magang / Pelatihan Untuk Medis & Keperawatan;Magang/Pelatihan Medis & Keperawatan;;
+108282;Ujian Praktik;Ujian Praktik;;
+108282;Studi banding/Bench Marking;Studi Banding/Bench Marking;;
+115856;UNIT LAYANAN : INSTALASI FARMASI;Instalasi Farmasi;^Visite$;
+115856;HISTOPATOLOGI;Histopatologi {nama};^Jaringan;
+115856;Crossmathing Methode Gel Test;Crossmathing Methode Gel Test;;
+115856;UNIT LAYANAN AKOMODASI;Akomodasi;;
+115856;Check Up Sedang;Check Up Sedang;;
+115856;General Check Up;General Check Up;;
+148304;Ditolong Spesialis Kandungan.*;{nama} (Ditolong Spesialis Kandungan);;
+148304;TARIF CYTO;{nama} (Cyto);;
+148304;Penggunaan Ruang Pertemuan;Penggunaan Ruang Pertemuan;;
+148304;Tarif Layanan Komplementer.*;Akupuntur;^Laser;
+150386;KAMAR BERSALIN;Kamar Bersalin;^AKOMODASI$;
+150386;KONSULTASI DAN PEMERIKSAAN - Level I a.*;Perinatal Level I a;;
+150386;Perinatal bayi sakit - Level I b;Perinatal bayi sakit Level I b;;
+150386;Perinatal bayi sakit - Level II;Perinatal bayi sakit Level II;;
+150386;Perinatal bayi sakit - Level III;Perinatal bayi sakit Level III;;
+150386;AKOMODASI;Akomodasi;;
+150386;ONE DAY SURGERY;One Day Surgery;;
+150386;ICU/ICCU/NICU/PICU/SCU;ICU/ICCU/NICU/PICU/SCU;;
+150386;PELAYANAN PEMULASARAAN JENAZAH;Pemulasaraan Jenazah;^Asuransi$;
+150386;Pemeriksaan Dalam Mayat.*;Pemeriksaan Dalam Mayat;;
+150386;Pelayanan Memandikan Jenazah - Non-Infeksi;Memandikan Jenazah Non-Infeksi;;
+150386;Jenazah Infeksi;Memandikan {nama};^Jenazah;-
+150386;Jenazah Infeksi;Memandikan Jenazah Infeksi;^Bayi;
+150386;PELAYANAN TRANSPORTASI PASIEN;Transportasi Pasien;;
+150386;PELAYANAN AMBULANS JENAZAH;Ambulans Jenazah;;
+154498;.*TUMBUH KEMBANG ANAK.*;Tumbuh Kembang Anak;;
+154498;KUNJUNGAN TIM HOME CARE;Kunjungan Tim Home Care;;
+154498;TARIP POLIKLINIK NYERI;Poliklinik Nyeri;;
+154498;TARIP AKOMODASI KAMAR;Akomodasi Kamar;;
+154498;TARIP VISITE DOKTER;Visite Dokter;;
+154498;TARIP KONSULTASI DOKTER;Konsultasi Dokter;;
+154498;TARIP RAWAT BERSAMA DOKTER;Rawat Bersama Dokter;;
+154498;.*RADIODIAGNOSTIK CT SCAN.*;CT Scan {nama};;
+154498;TARIF PEMAKAMAN JENAZAH MR/MS X;Pemakaman Jenazah Mr/Ms X;;
+154498;TARIP CSSD;CSSD;;
+154498;TARIP PAKET AMBULANCE 119;Paket Ambulance 119;;
+154498;TARIP SEWA GEDUNG.*;Sewa Gedung;;
+175217;PELAYANAN GIZI;Pelayanan Gizi;^(Snack|Susu|Bubur|pengaturan);
+175217;INSTALASI PELAYANAN OKSIGEN;Oksigen {nama};;
+175217;PELAYANAN LAUNDRY;Laundry;;
+175979;Tarif Pemeriksaan Poliklinik Pagi;Poliklinik Pagi;;
+175979;Tarif Pemeriksaan Poliklinik Sore;Poliklinik Sore;;
+175979;Tarif Pelayaanan Gawat Darurat;Gawat Darurat;;
+175979;Sewa VK \+ Instrumen Standar;Sewa VK;;
+175979;Assesment Penunjang Diagnosa - Anak;{nama} (Anak);;
+175979;Assesment Penunjang Diagnosa - Dewasa;{nama} (Dewasa);;
+175979;EXO/PENCABUTAN;Exo/Pencabutan;;
+175979;Acrylic;Acrylic;;
+175979;Porcelain/Ortholux;Porcelain/Ortholux;;
+175979;Crown & Bridge;Crown & Bridge;;
+175979;Reparasi;Reparasi;;
+175979;ENDODONTIK;Endodontik;^Rotation;
+175979;Lepasan;Ortodonti Lepasan;;
+175979;Fixed / cekat;Ortodonti Fixed/Cekat;;
+175979;BLEACHING;Bleaching;;
+175979;LAPARASKOPI;Laparaskopi;;
+175979;Sewa Alat & Lainnya;Sewa Alat;;(?i)sewa
+175979;Tarif Sewa Alat;Sewa Alat;;(?i)sewa
+175979;Rehabilitasi Medis - Dewasa;Rehabilitasi Medis Dewasa;;
+175979;Rehabilitasi Medis - Anak;Rehabilitasi Medis Anak;;
+175979;IGE RAST;IgE RAST;;
+175979;URINALISIS;Urinalisis;^(Glukosa|Urea N|Ureum|Kreatinin|Asam Urat|Pancreatic|Natrium|Kalium|Chlorida|Calcium|Fosfor|Magnesium|Osmolaritas|Protein Kuantitatif|Ratio);
+175979;NARKOBA;Narkoba;^(Protein Kuantitatif|Ratio|Aceton|Ureum|Barbiturat);
+175979;FAECES;Faeces;^(Pencernaan|Sterkobilin|CT|FT|pH)$;
+175979;MIKROBIOLOGI BIAKAN / KULTUR;Kultur {nama};^(Mikroorganisme|Fungi|Gal|Anaerob|BTA|Gonorrhoe|Salmonella|Vibrio|Diphteri);
+175979;SEDIAAN / PEWARNAAN;Pewarnaan {nama};;
+175979;LIQUOR CEREBRO SPINALIS / CAIRAN OTAK;Cairan Otak;;^(Nonne|Pandy)
+175979;TRANSUDAT - EKSUDAT;Transudat/Eksudat;;^Rivalta
+175979;ANALISA;Analisa {nama};;^Post
+175979;Tarif Pembuatan Surat Keterangan;Surat Keterangan {nama};;
+175979;Tarif Perawatan Jenazah;Perawatan Jenazah;;
+175979;TARIF PRAKTEK KERJA LAPANGAN/PRAKTEK KLINIK KEPERAWATAN-KEBIDANAN - Mahasiswa S2;Praktek Klinik Keperawatan-Kebidanan S2;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN/PRAKTEK KLINIK KEPERAWATAN-KEBIDANAN - Mahasiswa SI .*;Praktek Klinik Keperawatan-Kebidanan S1;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN/PRAKTEK KLINIK KEPERAWATAN-KEBIDANAN - Mahasiswa DIII.*;Praktek Klinik Keperawatan-Kebidanan DIII/DIV;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN PENUNJANG MEDIS - Mahasiswa S2;PKL Penunjang Medis S2;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN PENUNJANG MEDIS - Mahasiswa SI;PKL Penunjang Medis S1;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN PENUNJANG MEDIS - Mahasiswa DIII.*;PKL Penunjang Medis DIII/DIV;;-
+175979;TARIF PRAKTEK KERJA LAPANGAN NON MEDIS;PKL Non Medis;;
+175979;TARIF MAGANG/JOB TRAINING;Magang/Job Training;;
+175979;TARIF SEWA ALAT DAN AUDIOVISUAL;Sewa {nama};;
+191283;CT-SCAN;CT-Scan {nama};;
+191283;MRI;MRI {nama};;
+191283;PEMERIKSAAN KESEHATAN \(MEDICAL CHECK UP\) - DASAR.*;MCU Dasar;;
+191283;PEMERIKSAAN KESEHATAN \(MEDICAL CHECK UP\) - STANDARD.*;MCU Standard;;
+191283;PEMERIKSAAN KESEHATAN \(MEDICAL CHECK UP\) - LENGKAP.*;MCU Lengkap;;
+191283;PEMERIKSAAN KESEHATAN \(MEDICAL CHECK UP\) - EKSKUTIF.*;MCU Eksekutif;;
+191283;PEMERIKSAAN KESEHATAN \(MEDICAL CHECK UP\) - BEBAS NARKOBA.*;MCU Bebas Narkoba;;
+191283;PELAYANAN KONSULTASI GIZI;Konsultasi Gizi;^(RAWAT|INTENSIF|Jiwa);
+191283;AUTOCLAVE STEAM;Sterilisasi Autoclave Steam;;
+191283;AUTOCLAVE ULTRAVIOLET;Sterilisasi Autoclave Ultraviolet;;
+191283;PELAYANAN LAUNDRY;Laundry {nama};;
+208449;MEDICAL CHECK UP \(MCU\) - DASAR/MCU I .*;MCU I (Dasar);;
+208449;MEDICAL CHECK UP \(MCU\) - STANDAR/MCU II .*;MCU II (Standar);;
+208449;LENGKAP/MCU III .*;MCU III (Lengkap);;
+208449;Laboratorium;MCU III (Lengkap);;
+208449;MEDICAL CHECK UP \(MCU\) - EKSEKUTIF/MCU IV .*;MCU IV (Eksekutif);;
+208449;AUTOCLAVE STEAM;Sterilisasi Autoclave Steam;;
+208449;AUTOCLAVE ULTRAVIOLET;Sterilisasi Autoclave Ultraviolet;;
+229636;Urinalisa;Urinalisa;^(berat jenis|bilirubin|darah|glukosa|nitrit|ph|protein|reduksi|urobilinogen);
+229636;Rekonstruksi jenazah;Rekonstruksi Jenazah;^Kategori;
+229636;Pemeriksaan Kesehatan;Pemeriksaan Kesehatan;^Paket;
+229636;LAUNDRI;Laundri;;
+229636;CSSD;CSSD;;
+229636;KASSA;CSSD;;
+229636;LINEN;CSSD;;
+229636;Biaya Kaji Banding.*;Kaji Banding/Study Banding;;
+242238;PEMERIKSAAN URINE;Urine;^(Bilirubin|Albumin|Ph|Keton|Reduksi);
+242238;Biaya Embalase;Embalase {nama};;
+242238;PELATIHAN KARYAWAN;Pelatihan Karyawan;^(Rumah Sakit|RS);
+242238;STUDI BANDING;Studi Banding;^Biaya;
+246578;Paket A;Medical Check Up Paket A;;
+246578;Paket B;Medical Check Up Paket B;;
+246578;Paket C;Medical Check Up Paket C;;
+246578;Rawat Darurat;Rawat Darurat;;
+246578;Urine;Urine;^(Warna|Kejernihan|PH|Berat Jenis|Protein|Bilirubin|Urobilinogen|Darah|Keton|Nitrit|Glukosa|Sedimen|Reduksi|Beta HCG|Hemosiderin);
+246578;Drug Monitoring;Drug Monitoring;;
+246578;Liquor \(LCS\);Liquor (LCS);;^(None|Pandy|ANALISA)
+246578;Pemeriksaan Preparat;Pemeriksaan Preparat;;
+246578;Pelayanan X-Ray - Gigi;X-Ray Gigi;^(Depan|Tengah|Belakang);
+246578;Pelayanan X-Ray - Bone Survey;Bone Survey;;^USG
+246578;(Tindakan )?Terapi Wicara;Terapi Wicara;;(?i)th?erapi
+246578;Pelayanan Darah;Pelayanan Darah;;^COMB
+246578;Pelayanan Makanan Cair Pasien;Makanan Cair;;^Cairan
+246578;Pelayanan Sterilisasi Alat;Sterilisasi;;
+314868;Penyelengaraan Seminar/Uji Kompetensi Teknis;Seminar/Uji Kompetensi Teknis;^Kasus;
+327031;HISTOPATOLOGI \(per Organ\);Histopatologi {nama};^Jaringan;
+327031;PELAYANAN PEMERIKSAAN KESEHATAN/MEDICAL CHECK UP \(MCU\);MCU {nama};^PAKET;
+327031;Rawat Inap Jenazah;Rawat Inap Jenazah;;
+327031;Kantin/Cafetaria;Kantin/Cafetaria;^Sewa tempat;
+327031;Parkir;Parkir {nama};;
+330860;Surat Keterangan;Surat Keterangan {nama};^Calon;
+330860;Ekstraksi;Ekstraksi Gigi;;
+330860;Protesa;Protesa;;
+330860;Visum Et Repertum;Visum Et Repertum;;
+330860;TARIF LAYANAN FARMASI;Layanan Farmasi;^Visite;
+330860;CAIRAN TUBUH;Cairan Tubuh;;^(Rival|Nonne|Pandy|CAIRAN)
+330860;TES NARKOBA;Narkoba {nama};^(AMP|THC)$;
+330860;HISPATOLOGI;Histopatologi {nama};^Jaringan;
+330860;TARIF PELAYANAN GIZI;Pelayanan Gizi;^Pasien observasi;
+330860;PELAYANAN LAUNDRY;Laundry;;
+330860;TARIF PEMAKAIAN RUANG PERTEMUAN \(AULA\);Pemakaian Ruang Pertemuan (Aula);;
+334701;Pemeriksaan Histopatologi;Histopatologi {nama};^Jaringan;
+334701;TARIF TINDAKAN MEDIK KAMAR OPERASI \(OPERASI CITO\);{nama} (Cito);;
+334701;TARIF TINDAKAN MEDIK KAMAR OPERASI \(Untuk Dua.*;{nama} (Dua Tindakan Operasi Dalam Waktu Bersamaan);;
+334701;TARIF TINDAKAN MEDIK KAMAR OPERASI \(Untuk Tindakan.*;{nama} (Pasien Cito dan Kritis/Kegawatdaruratan);;
+334701;Lain-lain \(hanya 1 kali.*;Praktik Klinik;^BHP$;
+336053;Paket pelayanan kedaruratan;Paket Pelayanan Kedaruratan;;
+336263;Paket pelayanan kedaruratan;Paket Pelayanan Kedaruratan;;
+342284;Tarif pemeriksaan keperluan surat keterangan.*;Pemeriksaan Surat Keterangan;^(Anak sekolah|jasa raharja|umum);
+342284;GENERAL CHECKUP;General Checkup {nama};;
+342284;Pelaksanaan Ujian dan Praktek Lapangan per orang/bulan;Ujian dan Praktek Lapangan per orang/bulan;;
+342284;Orientasi, Magang dan penelitian kurang.*;Orientasi, Magang dan Penelitian kurang dari 1 bulan;;(?i)magang
+342284;Kunjungan Kerja;Kunjungan Kerja;^Konsultasi$;
+342820;KEBIDANAN DAN PENYAKIT KANDUNGAN - TINDAKAN MEDIK OPERATIF MINOR/KECIL;Tindakan Medik Operatif Minor/Kecil Kebidanan;^Pathologis;
+343742;Pengisian Oksigen;Pengisian Oksigen;;
+343742;Pemeriksaan Kesehatan Untuk Menerbitkan Surat Keterangan;Surat Keterangan {nama};;
+343742;Visum Et Repertum;Visum Et Repertum;;
+343742;Paket Pelayanan Ambulans P3K;Paket Pelayanan Ambulans P3K;;
+343742;CSSD;CSSD;;(?i)steril|washer|bowie
+34802;Sterilisasi;Sterilisasi {nama};;
+349726;Visum Et Repertum;Visum Et Repertum;;
+349726;Terapi Wicara;Terapi Wicara;^(Assessment|Semua Jenis Pemulihan|Fungsi);
+349726;Tes Kemampuan;Tes Kemampuan;;
+349726;Iventori Kepribadian;Iventori Kepribadian;^Grafis;
+349726;Terapi Psikososial \(Rawat Inap\);Terapi Psikososial;;^Terapi
+349726;Terapi Okupasi \(Rawat Inap\);Terapi Okupasi;;
+349726;Program Latihan \(Rawat Inap\);Program Latihan;^(Seni Lukis|Rekreasi|Day Care);
+356331;Registrasi Poliklinik.*;Registrasi;;
+356331;Pemeriksaan Dokter Spesialis;Pemeriksaan Dokter Spesialis;^(Klinik|Instalasi);
+356331;Pemeriksaan Dokter Umum/Gigi;Pemeriksaan Dokter Umum/Gigi;;
+356331;Konsultasi Psikologi;Konsultasi Psikologi;^Instalasi;
+356331;Kasus Ringan;{nama} (Kasus Ringan);;
+356331;Kasus Sedang;{nama} (Kasus Sedang);;
+356331;Kasus Sulit;{nama} (Kasus Sulit);;
+356331;Akomodasi;Akomodasi;;
+356331;Jasa Visite Dokter Spesialis Dan Sub Spesialis;Jasa Visite Dokter Spesialis Dan Sub Spesialis;^Ruang;
+356331;Parsial Care/Intermediate Care;Parsial Care/Intermediate Care;^Ruang;
+356331;Total Care/ Maksimal Care;Total Care/Maksimal Care;^Ruang;
+356331;Intensif Care;Intensif Care;;
+356331;Ortotik Prostetik Dewasa.*;Ortotik Prostetik Dewasa;;
+356331;Ortotik Prostetik Anak.*;Ortotik Prostetik Anak;;
+356331;Pelayanan Cuci Darah/ Hemodialisis;Hemodialisis;^(Pertama|Kedua);
+356331;Keperawatan;Keperawatan;^(Bimbingan|Ujian);
+356331;Tenaga Non Medis;Tenaga Non Medis;;
+356331;Tenaga Penelusuran Data.*;Penelusuran Data;;
+356331;Penggunaan Alat- Alat Icu;Penggunaan Alat ICU;;
+356331;Hiperbarik Chamber;Hiperbarik Chamber;;
+356331;Pelayanan Medical Check-Up;Medical Check-Up {nama};^Paket;
+356331;Surat Keterangan;Surat Keterangan {nama};^(Visum|Asuransi|Resume|Legalisasi);
+356331;Surat Keterangan;Surat {nama};^Keterangan;-
+53153;Pemakaian RS Untuk Praktek;Pemakaian RS Untuk Praktek;;
+317055;Poli Bedah;Poli Bedah;^Minor;
+148304;Rawat Jalan Sore;Rawat Jalan Sore;;
+342284;TARIF REHABILITASI MEDIK;Rehabilitasi Medik;^Pemeriksaan Khusus;
+342284;Tarif Pemeriksaan Rawat Jalan/Rawat Inap;Pemeriksaan;;
+356331;Pemeriksaan Forensik Dan Pemulasaran Jenazah;Pemeriksaan Forensik;^(Pemeriksaan (Luar|Dalam)|Rekonstruksi|Dokumentasi)$;
+336053;Tindakan Operatif Rawat Jalan;Tindakan Operatif Rawat Jalan;^Pelayanan;
+150386;REHABILITASI MEDIK - FISIOTERAPI;Fisioterapi;^Paket (mayor|Minor)$;
+342240;TARIF PELAYANAN UGD;UGD;;
+175979;Tarif Pemeriksaan;Pemeriksaan Gawat Darurat;;^Tim
+115856;Pemeriksaan Dengan Tindakan;Pemeriksaan Dengan Tindakan;^Pemeriksaan (Ringan|Sedang|Berat)$;
+327031;Instalasi Gawat Darurat;IGD;Lain$;
+327031;Pelayanan Medis Tindakan Operatif;Tindakan Operatif;^Tindakan (Kecil|Sedang|Besar|Khusus);

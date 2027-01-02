@@ -1,0 +1,40 @@
+awalan;buang;bila_diikuti
+246578;Urine;^(Faeces|Kimia|Diabetes|Fungsi|Analisa Lemak|Hematologi|Serologi)
+246578;Hormon;^(Cairan Tubuh|Hemostasis|Imunologi|Tumor Marker|Bakteriologi|Liquor|Pemeriksaan Preparat|Drug)
+246578;Tindakan Operatif Khusus;^Tindakan (Cathlab|Persalinan|Non-Operatif)
+246578;Tindakan Operatif;^Tindakan (Kebidanan|Non-Operatif)
+327031;HATI;^Test Koagulasi
+327031;HEMATOLOGI;.
+327031;IV.3. Pemeriksaan Radiologi;^Pelayanan
+327031;2 Laboratorium Patologi Klinik;^(IV|Pelayanan)
+327031;PELAYANAN GIGI DAN MULUT;.
+327031;PELAYANAN POLIKLINIK;^(Pelayanan (Rawat Inap|Konsultasi|Farmasi|Pemulasar|Persalinan|Medis Tindakan)|1 |2 |IV|Ambulance)
+343742;HEMATOLOGI;^(MIKRO|URINAL)
+343742;POLIKLINIK;^(SITOLOGI|HISPATOLOGI)
+343742;Assesment/Tindakan Dokter Spesialis KFR Rawat Jalan;^(Asuhan|Fisioterapi|Okupasi|Terapi|Psikologi)
+343742;Assesment/Tindakan Dokter Spesialis KFR RAWAT INAP;^(Fisio|Okupasi|Terapi|Psikologi)
+343742;Fisioterapi;^(Psikologi|Okupasi|Terapi Wicara)
+349726;Tindakan Medik Spesialistik/Subspesialistik Kesehatan Kerja (Okupasi);.
+349726;Foto Columna Vertebralis;.
+349726;Foto Toraks;^Foto
+349726;Unit Transfusi Darah/Bank Darah;^Pemeriksaan Mikro
+349726;Tarif Penggunaan Oksigen;^Tarif Biaya
+356331;Semua Poliklinik;^Pelayanan
+356331;Tindakan Persalinan;^Tindakan
+356331;Klinik Onkologi;^(Klinik|Hiperbarik|Pelayanan)
+175979;CT SCANNING;^MRI
+175979;Tarif PKL, Penelitian dan Pusdiklat;^TARIF AMBULANCE
+334701;Kimia;^(Imunologi|Urinalis)
+334701;Pemeriksaan Histopatologi;^Pemeriksaan (Sipa|Imuno)
+148304;Layanan Farmasi;Besaran tarif pendidikan
+342284;Bagian Dalam;^Bagian
+342284;GAWAT DARURAT;^Tarif Pemeriksaan
+115856;UNIT LAYANAN : BANK DARAH;^UNIT LAYANAN OK
+336053;Pelayanan Poliklinik di luar Jam Kerja;^Tindakan
+336053;Tindakan Medis Non Operatif Rawat Jalan;^Tindakan Operatif
+336053;Prosedur Diagnosa Ft;.
+336263;Prosedur Diagnosa Ft;.
+242238;TINDAKAN SPESIALIS BEDAH MULUT ( KECIL);^TINDAKAN SPESIALIS ORTHODONSI
+242238;TINDAKAN SPESIALIS BEDAH MULUT;^TINDAKAN SPESIALIS ORTHODONSI
+150386;TINDAKAN MEDIS SPESIALISTIK;^(TINDAKAN (HEMODIALISIS|AKUPUNKTUR|MEDIS LAINNYA)|PERAWATAN LUKA)
+150386;UROLOGI;^XVII
