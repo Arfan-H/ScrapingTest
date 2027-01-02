@@ -94,5 +94,4 @@ def terapkan(T):
     for k in ("nama_asli", "kategori_asli", "judul_induk"):
         T[k] = T[k].fillna("").astype(str)
     T = rantai(kategori_manual(T))
-    print("nama yang dilengkapi judulnya:", ikut_nama(T))
-    return T
+    return T, ikut_nama(T)

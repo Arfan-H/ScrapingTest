@@ -180,7 +180,7 @@ def main():
     GANDA = [(r["file"], int(r["hal_awal"]), int(r["hal_akhir"])) for r in konfig("halaman_ganda_ocr.csv")]
     ganda = pd.Series([any(f.startswith(a) and h0 <= h <= h1 for a, h0, h1 in GANDA) for f, h in zip(T.file, T.halaman)], index=T.index)
     n_ganda = int(ganda.sum())
-    T = judul_ocr.terapkan(ejaan(T[~ganda].reset_index(drop=True)))
+    T, n_judul = judul_ocr.terapkan(ejaan(T[~ganda].reset_index(drop=True)))
 
     D = pd.read_csv(os.path.join(OUT, "dokumen_tambahan.csv"))
     per = D.drop_duplicates("file").set_index("file")
@@ -253,7 +253,7 @@ def main():
     for c in per_f:
         D[c] = D.file.map(per_f[c]).fillna(0).astype(int)
     D.to_csv(os.path.join(OUT, "dokumen_tambahan.csv"), index=False)
-    open(os.path.join(OUT, "LAPORAN.md"), "w", encoding="utf-8").write(laporan(T, D, n_ganti, n_ganda))
+    open(os.path.join(OUT, "LAPORAN.md"), "w", encoding="utf-8").write(laporan(T, D, n_ganti, n_ganda, n_judul))
     print("halaman transkrip mengganti", n_ganti, "baris mesin; halaman ganda dibuang", n_ganda, "baris; hasil", len(T))
     print(T.kelompok.value_counts().to_dict(), T.verifikasi_ocr.value_counts().to_dict())
     return T
@@ -271,7 +271,7 @@ LABEL = {
     "satu_mesin": "belum punya bukti kedua"}
 
 
-def laporan(T, D, n_ganti, n_ganda):
+def laporan(T, D, n_ganti, n_ganda, n_judul):
     n = lambda x: f"{x:,}".replace(",", ".")  # noqa: E731
     sp, pd_ = T[T.kelompok == "siap_pakai"], T[T.kelompok != "siap_pakai"]
     ver = "\n".join(f"| {LABEL.get(k, k)} | {n(v)} |" for k, v in T.verifikasi_ocr.value_counts().items())
@@ -292,8 +292,8 @@ Dibuat oleh `pilot/src/bangun_ocr_scan.py`; semua masukannya ada di repo, jadi b
 ## Kenapa versi lama rusak
 - Parser beku bekerja per baris teks. Di scan yang miring atau rapat, dua baris tabel bercampur, jadi nama dan harga tertukar.
 - Tesseract salah membaca banyak nama dan angka di tabel bergaris; 301 halaman tabel belum pernah dibaca.
-- Dari 6.419 baris yang dulu berlabel siap pakai (di luar Tapin dan halaman ganda): 5.570 sama, 717 harganya benar tetapi
-  namanya kurang atau rusak, 123 ternyata komponen (misalnya jasa sarana) dan bukan tarifnya, 9 bukan tarif atau salah baca.
+- Dari 6.419 baris yang dulu berlabel siap pakai (di luar halaman ganda): 5.491 sama, 796 harganya benar tetapi namanya kurang
+  lengkap atau rusak, 123 ternyata komponen (misalnya jasa sarana) dan bukan tarifnya, 9 bukan tarif atau salah baca.
 
 ## Cara yang sekarang
 1. Halaman diluruskan, garis tabelnya dicari, lalu setiap sel dibaca dua mesin (PP-OCRv6 medium dan small). Bila bacaannya
@@ -301,6 +301,8 @@ Dibuat oleh `pilot/src/bangun_ocr_scan.py`; semua masukannya ada di repo, jadi b
 2. Baris disusun dari garis tabel, bukan dari baris teks. Arti tiap kolom (total, komponen, kelas, Executive, CITO) diambil
    dari kepala tabel dan, bila tidak terbaca, dari gambar (`kepala_manual_ocr.csv`).
 3. Judul bagian dan butir induk ikut menjadi nama bila nama barisnya tidak berarti sendiri ("Sedang", "a. < 5 cm", "Kepala").
+   Semua judul kelompok juga dibaca satu per satu: {n(n_judul)} baris yang hanya menyebut objek atau pesertanya dilengkapi judulnya
+   (`judul_ikut_nama.csv`), misalnya "IgE RAST - Susu", "Parkir Mobil", "Sterilisasi - Set Hernia".
 4. Tujuh dokumen dan beberapa halaman yang kabur ditulis ulang langsung dari gambar (`transkrip_ocr/`).
    Halaman transkrip menggantikan {n(n_ganti)} baris mesin.
 5. {n(len(konfig('koreksi_manual_ocr.csv', ',')))} koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
@@ -318,6 +320,12 @@ oleh Tesseract per sel dilihat satu per satu di gambar. Bacaan baru yang benar, 
   sama dengan gambar, kecuali 18 harga Bombana dan Banyumas yang memang sudah ditandai ragu.
 - Yang ditemukan hanya soal nama dan kategori (misalnya tujuan ambulans tanpa judul kendaraannya), dan sudah dibetulkan untuk
   semua dokumen.
+- Uji silang dengan dataset utama (PDF teks): 25.335 harga layanannya juga ada di sana. Median nisbahnya 1,0 dan separuhnya di antara
+  0,74 dan 1,45. Dari 13.632 harga yang pembandingnya sedikitnya 5 RS, 120 jauh di luar kisaran RS lain (38 di antaranya dari
+  peraturan tahun 2000-2006). 21 potongan yang paling janggal dilihat di gambar, dan semuanya memang tercetak begitu
+  (misalnya Palopo "Ganti Verband / Luka" 556.000).
+- Kata di nama yang beda satu huruf dari istilah umum (sekitar 80, misalnya "Befibrilator", "Tendor Transfer") juga dilihat di
+  gambar. Hampir semuanya memang salah ketik di PDF-nya dan dibiarkan; dua yang salah baca dibetulkan ("Warna", "harm").
 - Ini uji sampel oleh pembuat data, bukan pemeriksaan semua baris oleh orang kedua.
 
 ## Yang masih perlu diketahui
@@ -340,10 +348,12 @@ oleh Tesseract per sel dilihat satu per satu di gambar. Bacaan baru yang benar, 
   peraturannya (Pasal 24 dan 26), jadi tidak dijadikan baris.
 - Catatan kaki berisi tarif (misalnya tambahan perawat ambulans Gresik hal. 38) tidak dijadikan baris.
 - Nama ditulis seperti di PDF, termasuk salah ketiknya. Hanya spasi yang hilang dan salah baca mesin yang dirapikan
-  (`ejaan_ocr.csv`); bacaan aslinya di nama_ocr_awal.
+  (`ejaan_ocr.csv`), ditambah "02" untuk oksigen yang ditulis O2 dan huruf L di tempat I ("Lnstalasi"). Bacaan aslinya di
+  nama_ocr_awal.
 
 ## Kolom baru
-- `judul_induk`: semua judul di atas baris itu, dari yang paling luar.
+- `judul_induk`: judul-judul di atas baris itu, dari yang paling luar. Disusun mesin; yang ketahuan salah sudah dibuang
+  (`judul_induk_ocr.csv`), tetapi yang menjadi pegangan adalah `kategori_asli`.
 - `rincian_komponen`: komponen tarif (jasa sarana, jasa pelayanan, BHP, dr. Bedah, ...) dalam JSON.
 - `isi_kelompok`: tindakan yang tercakup satu harga, misalnya "Tindakan Kecil, terdiri dari ...".
 - `satuan`, `kode_pdf`, `nomor_pdf`, `bukti_harga`, `posisi_y` (tinggi baris di halaman, dalam pt).

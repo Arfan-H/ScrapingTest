@@ -5,9 +5,9 @@ Baris siap_pakai dataset tambahan OCR dimasukkan ke graf sebagai lapisan TAMBAHA
 
 - Baris masuk graf: 43,168 (siap_pakai) dari 43,465 baris OCR; 297 baris perlu_dicek TIDAK masuk.
 - Peraturan: 35; RS: 33 (23 RS baru di graf).
-- Node baru: Layanan 13,264, Konsep 9,862, Dokumen 35, RS 23, KabKota 11.
-- Relasi baru: MENETAPKAN_TARIF 43,168, MENARIFKAN 25,527, KATEGORI 23,126, ANGGOTA_KONSEP 13,242, DI_BAGIAN 11,555, BERLAKU_UNTUK 35, DI_WILAYAH 20, BAGIAN_DARI 11.
-- Layanan: 22,864 layanan_kunci; 19,911 baris jatuh ke layanan yang
+- Node baru: Layanan 13,263, Konsep 9,861, Dokumen 35, RS 23, KabKota 11.
+- Relasi baru: MENETAPKAN_TARIF 43,168, MENARIFKAN 25,527, KATEGORI 23,124, ANGGOTA_KONSEP 13,241, DI_BAGIAN 11,554, BERLAKU_UNTUK 35, DI_WILAYAH 20, BAGIAN_DARI 11.
+- Layanan: 22,863 layanan_kunci; 19,911 baris jatuh ke layanan yang
   sudah ada di graf v3 (nama sama dengan PDF teks).
 - Konsep: kunci sama 22,494 baris, konsep baru OCR 17,479 baris, pasangan ejaan v1.2 2,985 baris, tanpa konsep 210 baris.
   - "kunci sama": kunci konsep nama baku v1.2 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
