@@ -70,8 +70,15 @@ class Kosakata:
         return re.sub(r"\s+", " ", re.sub(r"(?<=[a-zA-Z0-9])\(", " (", s)).strip()
 
 
+TANGAN = os.path.join(HERE, "..", "config", "kamus_inacbg_tangan.csv")
+
+
 def muat_kamus():
-    return {r["kode"]: r["deskripsi"] for r in csv.DictReader(open(KAMUS, encoding="utf-8"))} if os.path.exists(KAMUS) else {}
+    """Deskripsi per kode; entri yang sudah diperiksa tangan (dicocokkan dengan gambar PDF) menggantikan hasil bacaan mesin."""
+    K = {r["kode"]: r["deskripsi"] for r in csv.DictReader(open(KAMUS, encoding="utf-8"))} if os.path.exists(KAMUS) else {}
+    if os.path.exists(TANGAN):
+        K.update({r["kode"]: r["deskripsi"] for r in csv.DictReader(open(TANGAN, encoding="utf-8"), delimiter=";")})
+    return K
 
 
 def buat_kamus(pkl):
@@ -115,6 +122,7 @@ def betulkan_kode(baris):
     out = []
     for k, _ in baris:
         t = re.sub(r"\s+", "", str(k or "")).upper().replace("–", "-").strip("{}[]|.,")
+        t = re.sub(r"^[I1L]([A-Z]-\d)", r"\1", t)        # garis tegak tabel yang terbaca huruf: "IJ-4-21"
         t = re.sub(r"^([A-Z])A-", r"\1-4-", t)
         t = re.sub(r"^3?1-(?=\d-\d\d)", "I-", t)
         m = re.fullmatch(r"([A-Z])-?(\d)-?(\d{2})-?(0|O|[I1L]{1,3})", t)
@@ -147,11 +155,11 @@ def nama_lengkap(nama, kode, kamus, kosa):
     spasi dikembalikan; tingkat keparahan dari kodenya."""
     from difflib import SequenceMatcher
     dasar, _, tk = kode.rpartition("-")
-    teks = re.sub(r"\(\s*[A-Z]{0,7}$", "", TK.sub("", nama).strip(" .:-(")).strip(" .:-(")
+    teks = re.sub(r"\(\s*[A-Z]{0,7}$", "", TK.sub("", re.sub(r"(?<=[A-Z]{3})(RINGAN|SEDANG|BERAT)\)?$", r"(\1)", nama)).strip(" .:-(")).strip(" .:-(")
     ting = f" ({TINGKAT[tk]})" if tk in TINGKAT else ""
     d = kamus.get(dasar)
     if d:
-        a, b = huruf(teks), huruf(d)
+        a, b = huruf(teks), huruf(d.replace("...", ""))
         if b.startswith(a) or SequenceMatcher(None, a, b[:len(a) + 2], autojunk=False).ratio() >= 0.82:
             return d + ting, "kode INA-CBG"
     return kosa.rapikan(teks) + ting, "sel"
@@ -164,6 +172,14 @@ def terapkan(T):
     T = T.copy()
     T["pola_kelas"] = ""
     for f in T.file[T.file.str.startswith(("108282", "154498"))].unique():
+        # kode yang tercetak tetapi tidak terbaca (baris terpotong garis): dikenali dari namanya yang persis satu di kamus
+        balik = collections.defaultdict(list)
+        for kd, ds in kamus.items():
+            balik[huruf(ds)].append(kd)
+        for j in T.index[(T.file == f) & (T.halaman <= 28) & (T.kode_pdf.fillna("") == "")] if f.startswith("108282") else []:
+            kd = balik.get(huruf(T.at[j, "nama_sel"]), [])
+            if len(kd) == 1:
+                T.at[j, "kode_pdf"] = kd[0] + "-0"
         ada = T[(T.file == f) & T.kode_pdf.fillna("").str.contains(r"-\d\d", regex=True)]
         U = ada.drop_duplicates(["halaman", "id_baris"])
         kode = betulkan_kode(list(zip(U.kode_pdf, U.nama_sel)))

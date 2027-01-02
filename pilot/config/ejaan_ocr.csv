@@ -1,27 +1,162 @@
-kata;ganti
-temporomandi;temporomandi
-temporomandibular;temporomandibular
-transpersonal;transpersonal
-refraksimeter;refraksimeter
-alkalinasi;alkalinasi
-transkateter;transkateter
-sonographie;sonographie
-imunopatologi;imunopatologi
-paraanal;paraanal
-ketahun;ketahun
-headgear;headgear
-facemask;facemask
-platform;platform
-kelainanan;kelainan
-konkanasi;konka nasi
-megacolon;megacolon
-peringuinal;peringuinal
-perenteral;parenteral
-infrared;infra red
-difusion;difusion
-nasifaring;nasofaring
-transabdomen;transabdomen
-instalasirawat;instalasi rawat
-medicalcheck;medical check
-konfertasijenazah;konservasi jenazah
-mulutdantenggorokan;mulut dan tenggorokan
+kata;ganti;awalan
+temporomandi;temporomandi;
+temporomandibular;temporomandibular;
+transpersonal;transpersonal;
+refraksimeter;refraksimeter;
+alkalinasi;alkalinasi;
+transkateter;transkateter;
+sonographie;sonographie;
+imunopatologi;imunopatologi;
+paraanal;paraanal;
+ketahun;ketahun;
+headgear;headgear;
+facemask;facemask;
+platform;platform;
+kelainanan;kelainan;
+konkanasi;konka nasi;
+megacolon;megacolon;
+perenteral;parenteral;
+difusion;difusion;
+nasifaring;nasofaring;
+transabdomen;transabdomen;
+instalasirawat;instalasi rawat;
+medicalcheck;medical check;
+konfertasijenazah;konservasi jenazah;
+mulutdantenggorokan;mulut dan tenggorokan;
+poliklinis;poliklinis;
+berbada;berbadan;
+infrared;infrared;
+miniscrew;miniscrew;
+miniplat;miniplat;
+timpanomastoidektomi;timpanomastoidektomi;
+photokoagulasi;photokoagulasi;
+pascasarjana;pascasarjana;
+aurikuler;aurikuler;
+cyrotherapi;cyrotherapi;
+elektrokardiographie;elektrokardiographie;
+peringuinal;per inguinal;
+lensmeter;lensmeter;
+cyclodiatermi;cyclodiatermi;
+uretrosistografi;uretrosistografi;
+imunohistokimia;imunohistokimia;
+labioschizis;labioschizis;
+Laringoskopiinderect;Laringoskopi inderect;242238
+maksilarisdua;maksilaris dua;242238
+SATunggal;SA Tunggal;242238
+OneVisit;One Visit;242238
+Kuritase;Kuretase;242238
+Bedang (712);Sedang (7 - 12);242238
+Aknlik;Akrilik;242238
+Akrlik;Akrilik;242238
+Ortodont per;Ortodonti per;242238
+Reparast;Reparasi;242238
+PasangI.U.D;Pasang I.U.D;242238
+SpMata;Sp Mata;242238
+SpTHT;Sp THT;242238
+SpJantung;Sp Jantung;242238
+SpGizi;Sp Gizi;242238
+Mengukuranthropometri;Mengukur anthropometri;242238
+denganGA;dengan GA;242238
+Animexper;Animex per;242238
+Bystostomi;Sistostomi;242238
+Nailingpada;Nailing pada;242238
+Bonegraftonly;Bonegraft only;242238
+menggunakanMTA;menggunakan MTA;242238
+CT Sean Atdomen;CT Scan Abdomen;242238
+CT Bean Thorax taopa;CT Scan Thorax tanpa;242238
+Mactangio;Msct angio;242238
+Mact ;Msct ;242238
+Mset ;Msct ;242238
+cascore;ca score;242238
+BJPlasma;BJ Plasma;242238
+1gG;IgG;242238
+IgMDengue;IgM Dengue;242238
+HBCElisa;HBC Elisa;242238
+PCRTCM;PCR TCM;242238
+Bereening;Screening;242238
+subu tinggi;suhu tinggi;242238
+Sterilisast;Sterilisasi;242238
+pengepiag;pengepakan;242238
+Didikselama;Didik selama;242238
+IrigasiSerum endenganpenyulitUnilat eral;Irigasi Serumen dengan penyulit Unilateral;330860
+Hem atomaAurikuladengank ompresi;Hematoma Aurikula dengan kompresi;330860
+El ektrofulgu rasi;Elektrofulgurasi;330860
+Naso gastriktube;Nasogastrik tube;330860
+Eksternallnfusion;Eksternal Infusion;330860
+R LD/Lord Otik;RLD/Lordotik;330860
+LumbosacralAP;Lumbosacral AP;330860
+tonomete;tonometer;330860
+heacti ng;heacting;330860
+heactin g;heacting;330860
+Histerosalfingogr afi;Histerosalfingografi;330860
+Antio ksidan;Antioksidan;330860
+Pengambil an;Pengambilan;330860
+Penambah an;Penambahan;330860
+Telelaringosk opi;Telelaringoskopi;330860
+Temporomandibu lar;Temporomandibular;330860
+permai nan;permainan;330860
+Thoracolumbosac ral;Thoracolumbosacral;330860
+KonselingVCT;Konseling VCT;334701
+PemasanganO2/ Liter;Pemasangan O2 / Liter;334701
+Kavumnasi;Kavum nasi;334701
+Audiometriimpedans;Audiometri impedans;334701
+Kreplindanpauly;Kreplin dan pauly;334701
+Ekstemasi;Eksternasi;343742
+PUNCTIOASITES;PUNCTIO ASITES;343742
+INJEKSIINTRA ARTIKULER;INJEKSI INTRA ARTIKULER;343742
+DERAJATI;DERAJAT I;343742
+intraiesi;intralesi;343742
+Psj.1chodj.1namic,Pfa;Psychodynamic, Pfa;356331
+Neuropsycholoau;Neuropsychology;356331
+Ne uropsycholo!Lv;Neuropsychology;356331
+Lnkomplit;Inkomplit;356331
+"(Peserta;:: 100 Orane:)";(Peserta 100 Orang);356331
+(Peserta 100 Orane:);(Peserta 100 Orang);356331
+J Aringan;Jaringan;356331
+J Inak;Jinak;356331
+J Alur;Jalur;356331
+J Alan;Jalan;356331
+J Amur;Jamur;356331
+J Ahitan;Jahitan;356331
+J Enazah;Jenazah;356331
+Penut upan;Penutupan;356331
+Torakolu mbal;Torakolumbal;356331
+EksteRp.asi;Eksterpasi;317055
+fistulaoro-antral;fistula oro-antral;317055
+humerusproksimal;humerus proksimal;317055
+clavicularligament;clavicular ligament;317055
+Cauterisa si;Cauterisasi;317055
+Sauceriza tion;Saucerization;317055
+CAnabinoid;Canabinoid;229636
+Radi us;Radius;229636
+Hysterosalpingog rafi;Hysterosalpingografi;229636
+Tamba1 Ughl;Tambal Light;229636
+Eksterpasl;Eksterpasi;229636
+CaDarah;Ca Darah;246578
+TesPerjurusan;Tes Perjurusan;246578
+Superficaldengan;Superfical dengan;246578
+lNeelsen;Neelsen;246578
+Faktorxa;Faktor Xa;246578
+SQtest;SQ test;208449
+GOl.;Gol.;208449
+perikon drium;perikondrium;349726
+Torakos + B8:B80kopi/Pleuroskopi;Torakoskopi/Pleuroskopi;349726
+Drainoge;Drainage;151662
+Atherama;Atheroma;151662
+Uretrocistograohy;Uretrocistography;151662
+Ani Dengue VgG/ig4;Anti Dengue IgG/IgM;151662
+Insisi Obses;Insisi Abses;151662
+Raptur Vagina;Ruptur Vagina;151662
+Verinium;Perinium;151662
+PAYU DARA;PAYUDARA;154498
+cardi oversi;cardioversi;148304
+Ne buliser;Nebuliser;148304
+Abnorm al;Abnormal;148304
+lepa s;lepas;148304
+Pengam bilan;Pengambilan;148304
+Perikardiosint esis;Perikardiosintesis;148304
+neonatus/p ediatric;neonatus/pediatric;148304
+neonatus/pe diatric;neonatus/pediatric;148304
+Caesari a;Caesaria;148304
+Tracheostom y;Tracheostomy;148304
+EKGanalisa;EKG analisa;148304

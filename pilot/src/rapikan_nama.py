@@ -37,7 +37,14 @@ def frekuensi_v2():
 
 
 def muat_ejaan(p=EJAAN):
-    return {r["kata"]: r["ganti"] for r in csv.DictReader(open(p, encoding="utf-8"), delimiter=";")} if os.path.exists(p) else {}
+    """-> ({kata: ganti} untuk semua dokumen, {awalan file: [(potongan teks, ganti)]} khusus satu dokumen, hasil mencocokkan gambar)."""
+    umum, khusus = {}, collections.defaultdict(list)
+    for r in csv.DictReader(open(p, encoding="utf-8"), delimiter=";") if os.path.exists(p) else []:
+        if r.get("awalan"):
+            khusus[r["awalan"]].append((r["kata"], r["ganti"]))
+        else:
+            umum[r["kata"]] = r["ganti"]
+    return umum, khusus
 
 
 class Ejaan:
@@ -49,7 +56,7 @@ class Ejaan:
         self.umum.update({w: max(30, self.umum.get(w, 0)) for w in MAJEMUK})
         self.kenal |= set(MAJEMUK)
         self.N = sum(self.umum.values())
-        self.tangan = muat_ejaan()
+        self.tangan, self.khusus = muat_ejaan()
 
     @functools.lru_cache(maxsize=None)
     def pisah(self, w):
@@ -79,7 +86,7 @@ class Ejaan:
         t = m if isinstance(m, str) else m.group(0)
         g = self.tangan.get(t.lower())
         if g is not None:
-            return gaya(t, g)
+            return gaya(t[:1] + t[1:].lower() if not t.isupper() else t, g)
         # batas huruf kecil -> huruf besar: "TindakanPenunjang"
         b = re.sub(r"(?<=[a-z]{3})(?=[A-Z][a-z]{2})", " ", t)
         if " " in b:
@@ -93,11 +100,14 @@ class Ejaan:
             return " ".join(out)
         return t
 
-    def nama(self, s):
+    def nama(self, s, file=""):
+        for a, b in self.khusus.get(file[:6], []) if file else []:
+            s = s.replace(a, b)
         s = re.sub(r"[A-Za-z]{4,}", self.kata, s)
-        s = re.sub(r"(?<![A-Za-z])([A-Za-z]{4,})(?=\d)", lambda m: m.group(1) + (" " if m.group(1).lower() in self.kenal else ""), s)     # "Jahitan11"
-        s = re.sub(r"(?<=[A-Za-z]{2})\((?=[A-Za-z0-9])", " (", s)
-        s = re.sub(r"(?<=[A-Za-z]{3}),(?=[A-Za-z]{3})", ", ", s)
+        # "Jahitan11"; rumus kimia dan nama virus ("AgNO3", "Baso4", "Covid19") dibiarkan
+        s = re.sub(r"(?<![A-Za-z])([A-Za-z]{4,})(?=\d)", lambda m: m.group(1) + (" " if m.group(1).lower() in self.kenal and not re.fullmatch(r"(?i)agno|baso|covid", m.group(1)) else ""), s)
+        s = re.sub(r"(?<=[A-Za-z]{2})\((?=[A-Za-z0-9])(?!OH\))", " (", s)
+        s = re.sub(r"(?<=[A-Za-z]),(?=[A-Za-z])", ", ", s)
         s = re.sub(r"\)(?=[A-Za-z]{2})", ") ", s)
         return re.sub(r"\s+", " ", s).strip()
 

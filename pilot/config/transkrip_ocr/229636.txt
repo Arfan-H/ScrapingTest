@@ -1,0 +1,86 @@
+# Perbup Lamandau No 10 Tahun 2022, halaman 17, 56, 57: satu sel tabel memuat beberapa layanan dengan harga di baris yang bergeser.
+hal 17
+kategori TARIF PELAYANAN MEDIS RAWAT VIP/ICU/PICU/NICU/IGD/KELAS I/HCU/OHDU/ONE DAY CARE (KONSULTASI MEDIS)
+judul
+kolom kelas VIP-ICU-NICU/PICU|kelas IGD-I-Isolasi-HCU-OHDU-One Day Care|kelas II|kelas III
+- Jasa Visite Dokter Umum | 70.000 | 50.000 | 30.000 | 25.000
+- Jasa Visite Dokter Spesialis | 90.000 | 70.000 | 60.000 | 50.000
+- Konsultasi Dokter Spesialis on site | 60.000 | 45.000 | 45.000 | 45.000
+- Konsultasi Dokter Spesialis on call | 35.000 | 25.000 | 25.000 | 25.000
+- Konsultasi Dokter Gigi/Dokter Umum | 35.000 | 25.000 | 25.000 | 25.000
+kategori TARIF PELAYANAN TINDAKAN (HCU/ICU/ICCU/NICU/PICU/OHDU)
+untuk HCU-ICU/ICCU-NICU/PICU-OHDU
+kolom jasa sarana|jasa pelayanan|jumlah
+- Tindakan Ringan | 70.000 | 40.000 | 110.000
+- Tindakan Sedang | 135.000 | 80.000 | 215.000
+- Tindakan Berat | 195.000 | 120.000 | 315.000
+- Tindakan Khusus | 320.000 | 200.000 | 520.000
+kategori TARIF PELAYANAN ASUHAN KEPERAWATAN DAN LAYANAN KEBIDANAN
+kolom jumlah
+judul Minimal Care
+- Ringan | 5.000
+- Sedang | 7.500
+- Berat | 15.000
+judul Parsial Care
+- Ringan | 10.000
+- Sedang | 15.000
+- Berat | 30.000
+judul Total Care
+- Ringan | 15.000
+- Sedang | 22.500
+- Berat | 45.000
+judul
+- Asuhan Keperawatan dan Layanan Kebidanan @HCU-Isolasi-One Day Care | 60.000
+- Asuhan Keperawatan dan Layanan Kebidanan @ICU/ICCU-NICU/PICU | 80.000
+hal 56
+kategori TARIF PELAYANAN BANK DARAH
+judul
+kolom jasa sarana|jasa pelayanan|jumlah
+- Whole blood | 330.000 | 50.000 | 380.000
+- Pack red cell | 330.000 | 50.000 | 380.000
+- RBC | 530.000 | 50.000 | 580.000
+- WBC | 530.000 | 50.000 | 580.000
+- PLT | 530.000 | 50.000 | 580.000
+kategori TARIF PELAYANAN FARMASI (OBAT ALAT KESEHATAN, SEDIAAN FARMASI)
+kolom jasa sarana|jasa pelayanan|jumlah
+- Skrinning/validasi resep, Rasionalisasi obat/pengobatan/DRPs, Penetapan dosis per resep, Manajemen farmasi klinik | - | 15.000 | 15.000
+- Obat Non Racikan dan ABHP per R/ | 200 | 1.000 | 1.200
+judul Obat Racikan
+- Racikan pulves Per Bungkus | 200 | 200 | 400
+- Racikan kapsul Per Kapsul | 100 | 200 | 300
+- Racikan sirup dan salep Per R/ | 500 | 1.000 | 1.500
+judul
+- Konseling obat | 5.000 | 10.000 | 15.000
+- Visite Apoteker | 5.000 | 20.000 | 25.000
+kategori TARIF PELAYANAN KONSULTASI GIZI DAN VISITE AHLI GIZI
+kolom jasa sarana|jasa pelayanan|jumlah
+- Konsultasi Gizi Rawat Inap @VIP-ICU-NICU/PICU | 5.000 | 20.000 | 25.000
+- Konsultasi Gizi Rawat Inap @IGD-I-Perinatologi-Isolasi-HCU-One Day Care | 5.000 | 20.000 | 25.000
+- Konsultasi Gizi Rawat Inap @II | 5.000 | 20.000 | 25.000
+- Konsultasi Gizi Rawat Inap @III | 5.000 | 20.000 | 25.000
+- Visite Gizi @VIP-ICU-NICU/PICU | 5.000 | 20.000 | 25.000
+- Visite Gizi @IGD-I-Perinatologi-Isolasi-HCU-One Day Care | 5.000 | 20.000 | 25.000
+- Visite Gizi @II | 5.000 | 20.000 | 25.000
+- Visite Gizi @III | 5.000 | 20.000 | 25.000
+hal 57
+kategori TARIF PELAYANAN REKAM MEDIK DAN ADMINISTRASI RAWAT INAP
+judul
+kolom jasa sarana|jasa pelayanan|jumlah
+- Rekam Medik khusus pasien baru | 15.000 | 5.000 | 20.000
+- Administrasi Rawat Inap/Rawat Intensif (Kelas 3, Kelas 2, Kelas 1, VIP, ICU, ICCU, NICU, PICU, Isolasi, ODC, OHDU, Perinatologi, Bersalin) | 18.000 | 7.000 | 25.000
+- Surat Pengisian Untuk Klaim Asuransi | 40.000 | 60.000 | 100.000
+- Surat Keterangan | 6.000 | 9.000 | 15.000
+kategori TARIF KONSULTASI KHUSUS DAN TINDAKAN KHUSUS
+judul
+kolom jasa sarana|jasa pelayanan|jumlah
+- Konsultasi Psikologi @III | 5.000 | 25.000 | 30.000
+- Konsultasi Psikologi @II | 5.000 | 30.000 | 35.000
+- Konsultasi Psikologi @Poliklinik | 5.000 | 30.000 | 35.000
+- Konsultasi Psikologi @Ruang Pemulihan-One Day Care | 5.000 | 50.000 | 55.000
+- Konsultasi Psikologi @IGD-I-HCU-Perinatologi-Isolasi | 8.000 | 50.000 | 58.000
+- Konsultasi Psikologi @VIP-ICU/ICCU-NICU/PICU-OHDU | 20.000 | 70.000 | 90.000
+kategori TARIF TRANSPORTASI MOBIL AMBULANCE
+judul Ambulance Tanpa Pendamping
+kolom jasa sarana|jasa pelayanan|jumlah
+- Dalam kota Nanga Bulik | 75.000 | 30.000 | 105.000
+- Luar kota Nanga Bulik Setiap Tambahan 1 km | 3.000 | 2.000 | 5.000

@@ -504,6 +504,30 @@ def nomor_gabungan(R):
     return R
 
 
+def nomor_di_strip(R):
+    """Sel nomor gabungan yang angkanya tercetak di tengah, sejajar salah satu butir "-" ("1" di samping "- Linen", padahal
+    menaungi "Sterilisasi ... CSSD" dan semua butirnya): nomor itu milik judulnya, bukan butir tersebut."""
+    R = list(R)
+    strip = lambda r: bool(re.match(r"\s*[-–•*]\s*[A-Za-z(<>]", str(r["teks"])))  # noqa: E731
+    for i, r in enumerate(R):
+        # "37 | Perawatan Luka Bakar" lalu "38 | a. < 30%": butir "a." tetap anak judul di atasnya walau sel nomornya terisi
+        if r["harga"] and re.fullmatch(r"\d{1,3}\W*", str(r["no"] or "")) and re.match(r"\s*a\s*[.)]\s*\S", str(r["teks"])) and i and not R[i - 1]["harga"] \
+                and R[i - 1].get("tg") == r.get("tg") and re.fullmatch(r"\d{1,3}\W*", str(R[i - 1]["no"] or "")):
+            R[i] = r = dict(r, no="")
+        if not r["harga"] or not r["no"] or not strip(r):
+            continue
+        tet = [R[j] for j in (i - 1, i + 1) if 0 <= j < len(R) and R[j].get("tg") == r.get("tg") and R[j]["harga"] and strip(R[j])]
+        if not any(not t["no"] for t in tet):
+            continue
+        j = i - 1
+        while j >= 0 and R[j].get("tg") == r.get("tg") and R[j]["harga"] and strip(R[j]) and not R[j]["no"]:
+            j -= 1
+        if j >= 0 and not R[j]["harga"] and not R[j]["no"] and R[j].get("tg") == r.get("tg") and not satu(R[j]["teks"]):
+            R[j] = dict(R[j], no=r["no"])
+        R[i] = dict(r, no="")
+    return R
+
+
 def nomor_rapat(R):
     """Nomor salah baca di tengah daftar ("61, 69, -, -, 65"): bila dua nomor yang mengapitnya persis sejauh jumlah baris di antaranya,
     nomor di antaranya mengikuti urutan."""
@@ -532,7 +556,7 @@ def nomor_rapat(R):
 
 
 def susun_induk(R):
-    R = nomor_rapat(nomor_gabungan(nomor_judul(bagi_nomor(R))))
+    R = nomor_rapat(nomor_di_strip(nomor_gabungan(nomor_judul(bagi_nomor(R)))))
     n = len(R)
     TK = [([], r["teks"]) if r.get("tanpa_no") else token(r["no"], r["teks"], judul=not r["harga"]) for r in R]
     for i in range(n - 1):

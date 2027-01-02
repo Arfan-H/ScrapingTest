@@ -75,3 +75,4 @@ file;hal_awal;hal_akhir;n_kolom;kiri;label;catatan;y_awal;y_akhir
 53153;19;21;3;;JASA SARANA|JASA PELAYANAN|JUMLAH;;;
 342284;12;12;3;;JASA SARANA|JASA PELAYANAN|TOTAL;Tarif Perawatan Bayi Baru Lahir;520;545
 148542;9;9;3;;=Akomodasi Rawat Inap|=Visite/Konsul VCT-CST Dokter Umum|=Visite/Konsul Dokter Spesialis;tabel Rawat Inap: baris = kelas;0;75
+148304;46;46;6;;_|_|TARIF|JASA SARANA|JASA MEDIS|JASA NON MEDIS;tabel 15 rehabilitasi medik, dibaca dari gambar;660;760
