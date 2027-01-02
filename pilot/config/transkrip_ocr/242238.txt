@@ -1,0 +1,96 @@
+# Perbup Gresik No 36 Tahun 2020, halaman 28-29: paket general check up (tabel tanpa garis, scan buram). Tiap paket punya baris jumlah total.
+hal 28
+kategori TARIF PELAYANAN GENERAL CHECK UP
+judul General Check Up Paket A
+kolom jumlah
+- Pendaftaran | 20.000
+- Pemeriksaan Fisik | 25.000
+- Pemeriksaan Mata | 50.000
+- Pemeriksaan Gigi | 9.000
+- Pemeriksaan THT | 50.000
+- Urine Lengkap | 21.500
+- Darah Lengkap | 55.000
+- Bilirubin Direk | 18.000
+- Bilirubin Total | 18.000
+- SGOT / SGPT | 36.000
+- Alk. Phospat | 27.000
+- BUN | 18.000
+- Serum Creatinin | 20.000
+- Urid Acid | 20.000
+- Cholesterol | 22.500
+- Trigliserida | 22.500
+- BSN / 2 Jam PP | 28.000
+- HDL Chol | 27.500
+- LDL Chol | 27.500
+- Gol. Darah | 12.000
+- HBs Ag Ellisa | 85.000
+- HBs Ab Ellisa | 90.000
+- Thorax Foto | 69.000
+- Pemeriksaan ECG | 35.000
+- Pemeriksaan USG | 210.000
+- 1 (satu) kali makan | 20.000
+- Jumlah Total | 1.036.500
+judul General Check Up Paket Tambahan
+- Pap Smear | 80.000
+- Echocardiografi | 390.000
+- Tread Mile | 300.000
+- Test Narkoba (4 Parameter) | 196.000
+- Test HIV | 106.000
+- Test Pendengaran | 60.000
+- USG Payudara | 168.000
+judul General Check Up Paket B
+- Pemeriksaan Fisik | 25.000
+- Pemeriksaan Mata | 18.000
+- Pemeriksaan Gigi | 9.000
+- Pemeriksaan THT | 18.000
+- Urine Lengkap | 25.400
+- Darah Lengkap | 55.000
+- Liver Fungsi Test | 18.000
+- SGOT / SGPT | 36.000
+- Alk. Phospat | 27.000
+- BUN | 18.000
+- Serum Creatinin | 20.000
+- Urid Acid | 20.000
+- Cholesterol | 22.500
+- Trigliserida | 22.500
+hal 29
+- BSN / 2 Jam PP | 28.000
+- HDL Chol | 27.500
+- LDL Chol | 27.500
+- Thorax Foto | 62.000
+- Pemeriksaan ECG | 35.000
+- 1 (satu) kali makan | 15.000
+- Jumlah Total | 529.400
+judul General Check Up Paket C
+- Pemeriksaan Fisik | 25.000
+- Urine Lengkap | 25.400
+- Darah Lengkap | 55.000
+- Liver Fungsi Test | 18.000
+- SGOT / SGPT | 36.000
+- Alk. Phospat | 27.000
+- BUN | 18.000
+- Serum Creatinin | 20.000
+- Urid Acid | 20.000
+- Cholesterol | 22.500
+- Trigliserida | 22.500
+- BSN / 2 Jam PP | 28.000
+- HDL Chol | 27.500
+- LDL Chol | 27.500
+- Thorax Foto | 62.000
+- Pemeriksaan ECG | 35.000
+- 1 (satu) kali makan | 15.000
+- Jumlah Total | 484.400
+judul General Check Up Paket D
+- Pemeriksaan Fisik | 25.000
+- Urine Lengkap | 25.400
+- Darah Lengkap | 55.000
+- SGOT / SGPT | 36.000
+- BUN | 18.000
+- Serum Creatinin | 20.000
+- Urid Acid | 20.000
+- Cholesterol | 22.500
+- BSN / 2 Jam PP | 28.000
+- Thorax Foto | 62.000
+- Pemeriksaan ECG | 35.000
+- 1 (satu) kali makan | 15.000
+- Jumlah Total | 361.900

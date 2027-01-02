@@ -152,7 +152,9 @@ def _urai(R, TK, butir):
                 continue
             pilih = None
             if lanjut:
-                pilih = max([x for x in lanjut if x[1][1] == beb] or lanjut, key=lambda x: x[0])[0]
+                X = [x for x in lanjut if x[1][1] == beb] or lanjut
+                X = [x for x in X if x[1][3] == judul] or X         # judul lebih dulu melanjutkan daftar yang butir terakhirnya juga judul
+                pilih = max(X, key=lambda x: x[0])[0]
             elif samaH and dari_no and not judul:
                 lo = samaH[-1][0]                   # butir berharga yang sama
                 continue
@@ -191,7 +193,7 @@ def _urai(R, TK, butir):
             if id_ is None:
                 D.append([])
                 id_ = len(D) - 1
-            akhir[pilih][jn] = (v, beb, id_)
+            akhir[pilih][jn] = (v, beb, id_, judul)
             D[id_].append([i, r["harga"]])
             milik[i] = id_
             lo, baru = pilih, True
@@ -218,14 +220,14 @@ def _urai(R, TK, butir):
                 lipat = TK[i - 1][1].strip()
         jalur = [(s["teks"], s["butir"], s["kls"], s["rank"] if s["rank"] is not None else 0) for s in S]
         # "- dr. Spesialis" di bawah "1. Test Alergi 125.000": induknya butir berharga itu
-        if r["harga"] and not baru and hb and hb["tg"] == tg and (r.get("pecah") or (tk and tk[-1][0] == "-")) and not any(s["i"] > hb["i"] for s in S):
+        if r["harga"] and not baru and hb and hb["tg"] == tg and ((r.get("pecah") and (not hb["pecah"] or (not tk and hb["sel"]))) or (tk and tk[-1][0] == "-")) and not any(s["i"] > hb["i"] for s in S):
             jalur.append((hb["teks"], True, False, 3))
         out.append(dict(jenis=tk[-1][0] if tk else "", nilai=tk[-1][1] if tk else 0, isi=sisa.strip(), jalur=jalur, lipat=lipat, induk=next((s["i"] for s in reversed(S) if not s["kls"]), None)))
         if r["harga"]:
             for s_ in S:
                 anak[s_["i"]] += not r.get("pecah")
-            if baru and not r.get("pecah") and not r["kelas"]:
-                hb = dict(i=i, teks=sisa.strip(" :;."), tg=tg)
+            if baru and not r["kelas"]:
+                hb = dict(i=i, teks=sisa.strip(" :;."), tg=tg, pecah=bool(r.get("pecah")), sel=bool(tk and tk[0][2]))
             elif baru or not (r.get("pecah") or (tk and tk[-1][0] == "-")):
                 hb = None
         elif len(re.sub(r"[^A-Za-z0-9]", "", sisa)) >= 2:

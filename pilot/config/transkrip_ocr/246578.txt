@@ -1,0 +1,21 @@
+# Perwali Palembang No 83 Tahun 2022, halaman 81: kolom tarif terpotong tepi kanan hasil pindai, angkanya masih utuh di gambar.
+hal 81
+kategori Penggunaan Sarana
+judul
+kolom jumlah
+- Sewa Kursi Roda (Restole) | 35.000
+judul Perpustakaan
+- Kartu Anggota Mahasiswa/Umum (1 Tahun) | 50.000
+- Kartu Anggota Koas per Tahun | 120.000
+- Denda Keterlambatan Pengembalian Buku per Hari | 5.000
+judul
+- Pengelolaan Limbah padat Medis Menggunakan Incenerator per Kg (Minimal 5 Kg) | 25.000
+- Retribusi Sampah untuk Pedagang di Lingkungan RSUD Gandus | 5.000
+judul Retribusi Sampah untuk Pedagang di Lingkungan RSUD Gandus
+- Kios Kecil (per Bulan) | 15.000
+- Rumah Makan/Kantin/Kios Besar (Perbulan) | 75.000
+judul
+- Laundry Perkilo (Minimal 5 Kg) | 7.000
+kategori Pelayanan Pihak Ketiga
+- Rohaniawan | 100.000
+- Alih Bahasa | 100.000

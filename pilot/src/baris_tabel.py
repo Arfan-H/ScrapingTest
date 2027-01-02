@@ -489,9 +489,15 @@ def baca_tabel(t):
                 yh = float(np.median([h[1]["yc"] for h in harga.values()]))
                 pas = [u for (a, b), u in unit if t["Y"][a] - 1 <= yh <= t["Y"][b] + 1]
                 u0 = pas[0] if pas else unit[0][1]
-                rinci = [" ".join(x for x, _ in u) for _, u in unit if u is not u0]
                 k0 = next(k for k, u in unit if u is u0)
-                baris.append({**dasar, "induk": induk, "nama": [x for x, _ in nama_utuh] + [x for x, _ in u0], "rinci": rinci,
+                # baris nama di atas nama terpilih = judulnya ("Persalinan Fisiologis" di atas "1 Ditolong bidan"); di bawahnya = rincian
+                atas = [(k, u) for k, u in unit if k[1] <= k0[0]]
+                rinci = [" ".join(x for x, _ in u) for k, u in unit if u is not u0 and k[1] > k0[0]]
+                for k, u in atas:
+                    tj = " ".join(x for x, _ in u).strip()
+                    if len(re.sub(r"[^A-Za-z]", "", tj)) >= 3:
+                        baris.append(dict(jenis="judul", y0=t["Y"][k[0]], y1=t["Y"][k[1]], no="", nama=[tj], ket=[], tanda=set(), kn=kotak_sel(per_baris[k])))
+                baris.append({**dasar, **(dict(y0=t["Y"][k0[0]]) if atas else {}), "induk": induk, "nama": [x for x, _ in nama_utuh] + [x for x, _ in u0], "rinci": rinci,
                               "tanda": {"sel_harga_gabungan"}, "kn": kotak_sel(utuh + per_baris[k0])})
         else:
             baris.append({**dasar, "induk": induk, "nama": [x for x, _ in nama_utuh], "kn": kotak_sel(utuh)})
