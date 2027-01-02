@@ -1,31 +1,36 @@
 # Knowledge graph v3 (semua peraturan + lapisan konsep nama baku)
 
 Dibuat oleh `pilot/src/bangun_graf_v3.py`: graf v2 (`pilot/out/graf_v2/`, tidak diubah) ditambah lapisan **Konsep**
-dari nama baku v1.2 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
+dari nama baku v1.3 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
 (menunggu `gold_pasangan_v1.xlsx` dan gold set kode).
 
 | | jumlah |
 |---|---|
-| node | 349,330 |
-| relasi | 2,007,084 |
-| komponen terhubung lemah | 1 (terbesar: 349,330 node) |
+| node | 349,485 |
+| relasi | 2,006,608 |
+| komponen terhubung lemah | 1 (terbesar: 349,485 node) |
 
-Node per label: {'Layanan': 199939, 'Konsep': 143841, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Paket': 48, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
+Node per label: {'Layanan': 199924, 'Konsep': 144011, 'Kode': 4372, 'Dokumen': 505, 'RS': 343, 'KabKota': 209, 'Paket': 48, 'Provinsi': 34, 'Bagian': 30, 'KategoriStd': 9}
 
-Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 404558, 'KATEGORI': 343780, 'MENARIFKAN': 239295, 'ANGGOTA_KONSEP': 200500, 'USULAN_KODE': 166052, 'DI_BAGIAN': 114665, 'TAUTAN_KODE': 54528, 'HARGA_PAKET': 2694, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'TERDIRI_DARI': 115, 'ADALAH_PAKET': 65, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
+Relasi per jenis: {'MENETAPKAN_TARIF': 479708, 'KANDIDAT_PADANAN': 403820, 'KATEGORI': 343935, 'MENARIFKAN': 239366, 'ANGGOTA_KONSEP': 200485, 'USULAN_KODE': 166035, 'DI_BAGIAN': 114661, 'TAUTAN_KODE': 54600, 'HARGA_PAKET': 2694, 'BERLAKU_UNTUK': 505, 'DI_WILAYAH': 331, 'BAGIAN_DARI': 209, 'TERDIRI_DARI': 115, 'ADALAH_PAKET': 65, 'DIUBAH_OLEH': 58, 'DICABUT_OLEH': 21}
 
 ## Lapisan konsep
-- Konsep: 143,841; konsep yang ditarifkan di >= 2 RS: 25,011; di >= 10 RS: 2,154.
-- Node Layanan yang terhubung ke konsep: 199,927 dari 199,939; baris tarif yang masuk konsep:
+- Konsep: 144,011; konsep yang ditarifkan di >= 2 RS: 24,972; di >= 10 RS: 2,153.
+- Node Layanan yang terhubung ke konsep: 199,912 dari 199,924; baris tarif yang masuk konsep:
   479,672 dari 479,708 relasi MENETAPKAN_TARIF.
-- `MENARIFKAN` (RS -> Konsep): 239,295 pasangan RS-konsep; harga min/median/maks hanya dari komponen total tanpa
+- `MENARIFKAN` (RS -> Konsep): 239,366 pasangan RS-konsep; harga min/median/maks hanya dari komponen total tanpa
   penanda varian (kelas dicampur -- untuk perbandingan per kelas pakai relasi MENETAPKAN_TARIF).
-- `TAUTAN_KODE`: {'related': 30276, 'broader': 17559, 'exact': 6693}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
+- `TAUTAN_KODE`: {'related': 30324, 'broader': 17582, 'exact': 6694}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode; konsep yang dipisah karena
+  batas ukurannya mewarisi tautan konsep asalnya (63 relasi, `diwarisi` = true).
+- Batas ukuran: 3,321 konsep namanya memuat batas (props `batas`, misalnya "<10"). 205 konsep yang dulu mencampur
+  batas dipisah menjadi 421 konsep, jadi "Angkat jahitan < 10" tidak lagi bersama "> 10".
+- Node Layanan yang tandanya (≤ ≥ ˂ ˃) hilang di parser: 398 baris dari 221 node dipindah ke node dengan tandanya
+  (195 node baru, 210 node lama yang kosong dibuang).
 
 | kode_sistem   |   broader |   exact |   related |
 |:--------------|----------:|--------:|----------:|
-| ICD-9-CM      |     17559 |    5732 |     23665 |
-| LOINC         |         0 |     961 |      6611 |
+| ICD-9-CM      |     17582 |    5733 |     23710 |
+| LOINC         |         0 |     961 |      6614 |
 
 ## Lapisan turunan yang diterapkan
 - Baris dengan kelas/kolom dari judul kolom PDF atau dari nama layanan: 12,097.

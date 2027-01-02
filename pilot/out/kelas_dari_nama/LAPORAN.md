@@ -6,7 +6,7 @@ namanya.
 - Baris: 4,738 di 341 dokumen. Dilewati karena nama memuat lebih dari satu kelas: 525.
 - Kelas yang dipindah: {'II': 712, 'III': 617, 'I': 616, 'VIP': 550, 'Utama': 255, 'Isolasi': 240, 'Teladan': 238, 'ICU': 235, 'HCU': 173, 'I-II': 172, 'Paviliun': 152, 'Non-VIP': 115}.
 - Asal nama layanan: {'judul tabel (nama hanya berisi kelas)': 2384, 'nama tanpa kelas': 2047, 'nama berisi kamar + kelas': 197, 'nama hanya berisi kelas; judul tabel tidak ada': 110}.
-- Pindah ke konsep layanan yang sesuai: 1,062 baris. Ini konsep nama baku v1.2 untuk nama layanan turunan;
+- Pindah ke konsep layanan yang sesuai: 1,062 baris. Ini konsep nama baku untuk nama layanan turunan;
   nama berisi kamar + kelas masuk ke konsep Akomodasi.
   - Judul tabel yang umum ("Tarif Tindakan Radiologi") tidak dipakai sebagai konsep.
   - Sisanya tetap di konsep lama, tetapi kelasnya diperbaiki.

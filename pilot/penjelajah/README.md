@@ -5,8 +5,10 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
 - daftar konsep nama baku, dengan antrean cek yang mengurutkan konsep paling mencurigakan di atas;
 - kartu konsep berisi nama anggota beserta asal penggabungannya;
 - **graf lingkungan** (node dan relasi): konsep di tengah, nama anggota (node Layanan) di cincin dalam, RS yang
-  menarifkan di cincin luar menurut nama yang dipakai, kode di kiri, konsep mirip yang tidak digabung di kanan. Node bisa
-  diklik untuk menyaring baris tarif atau membuka konsep lain;
+  menarifkan di cincin luar menurut nama yang dipakai, kode di kiri. Di kanan ada **Batas lain** (layanan yang sama dengan
+  batas ukuran lain) dan konsep mirip yang tidak digabung. Node bisa diklik untuk menyaring baris tarif atau membuka konsep lain;
+- **batas ukuran dipisah**: di halaman ringkasan ada tabel 66 pasangan "di bawah batas" dan "di atas batas" yang sampai nama baku
+  v1.2 tercampur dalam satu konsep, dengan jumlah RS dan median harganya. Di kartu konsep, pasangannya tertulis di bawah nama;
 - **sidik harga**, yaitu harga tiap RS per nama anggota pada satu sumbu logaritmik;
 - tabel RS dan harga, baris tarif dengan teks baris PDF dan tautan ke halaman PDF BPK, tautan kode ICD-9-CM/LOINC, dan pasangan mirip yang tidak digabung;
 - kolom **Rincian** di Baris tarif (jasa sarana, jasa pelayanan, BHP, ...). Diturunkan dari teks baris PDF
@@ -59,7 +61,8 @@ Tanda dihitung skrip, bukan orang, dan hanya menunjukkan tempat yang perlu dicek
 - kode ganda;
 - kode bukan edisi 2010;
 - gabung ejaan;
-- dilepas penjaga.
+- dilepas penjaga;
+- batas ukuran dipisah (informasi: 249 konsep yang dulu tercampur dengan batas lain).
 
 Tanda "tabrakan" (dua nama dari satu dokumen dalam satu konsep) tidak dipakai, karena model bintang sudah
 melarangnya, sehingga nilainya selalu nol.
@@ -73,7 +76,9 @@ melarangnya, sehingga nilainya selalu nol.
 
 ## Membuat ulang dan membuka secara lokal
 ```bash
-python -I pilot/src/bangun_graf_v3_ocr.py          # lapisan scan, bila datasetnya berubah
+python -I eksperimen/nama_baku/gabung_ejaan.py     # konsep nama baku, bila aturannya berubah (lalu dua baris berikut)
+python -I pilot/src/turunkan_kelas_dari_nama.py && python -I pilot/src/bangun_graf_v3.py
+python -I pilot/src/bangun_graf_v3_ocr.py          # lapisan scan, bila datasetnya atau graf v3 berubah
 python -I pilot/src/buat_data_penjelajah.py        # menulis pilot/penjelajah/data/ (sekitar 67 MB, tidak di-commit)
 cd pilot/penjelajah && python -m http.server 8000  # lalu buka http://localhost:8000/
 ```

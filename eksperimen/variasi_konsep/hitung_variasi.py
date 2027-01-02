@@ -23,8 +23,8 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-VERSI = "v1.2" if "v1.2" in sys.argv[1:] else "v1"      # pakai: python -I hitung_variasi.py [v1.2]
-OUT = os.path.join(HERE, "out" if VERSI == "v1" else "out_v12")
+VERSI = "v1.3" if "v1.3" in sys.argv[1:] else "v1"      # pakai: python -I hitung_variasi.py [v1.3]
+OUT = os.path.join(HERE, "out" if VERSI == "v1" else "out_v13")
 IHK = os.path.join(ROOT, "pilot", "ref", "ihk", "ihk_kesehatan_tahunan.csv")
 KELAS_STD = ["III", "II", "I", "VIP", "VVIP", "Utama", "Non-kelas"]
 GENERIK = re.compile(r"^(?:(?:tindakan|operasi|pemeriksaan|tarif|paket|kategori|golongan|tingkat)\s+)?"
@@ -39,7 +39,7 @@ def muat():
     kol = ["tarif_id", "rs_id", "dokumen_id", "konsep_id", "kelas", "komponen", "varian", "penanda_varian", "harga"]
     C = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out", "konsep.csv.gz"),
                     usecols=["konsep_id", "nama_baku", "nama_tampil", "generik", "n_kunci"])
-    if VERSI == "v1.2":   # konsep nama baku v1.2 (eksperimen/nama_baku/out_v2); id akar = id konsep v1
+    if VERSI == "v1.3":   # konsep nama baku v1.3 (eksperimen/nama_baku/out_v2); id akar = id konsep v1
         V = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2", "varian_v2.csv.gz"), low_memory=False,
                         usecols=kol + ["konsep_id_v2"]).drop(columns="konsep_id").rename(columns={"konsep_id_v2": "konsep_id"})
         C2 = pd.read_csv(os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2", "konsep_v2.csv.gz"),

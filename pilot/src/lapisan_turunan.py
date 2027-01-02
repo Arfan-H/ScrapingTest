@@ -53,8 +53,9 @@ def terapkan(V, konsep=True):
         V.loc[pindah, "konsep_id_v2"] = kd.konsep_turunan.to_numpy(object)[pindah]
         if "kunci" in V:
             sys.path.insert(0, os.path.join(ROOT, "eksperimen", "nama_baku"))
+            from batas_ukuran import tanda_baku
             from normalisasi import norm_name_v2
-            V.loc[pindah, "kunci"] = [norm_name_v2(n)[0] + TANDA_KUNCI for n in kd.nama_layanan_turunan.to_numpy(object)[pindah]]
+            V.loc[pindah, "kunci"] = [norm_name_v2(tanda_baku(n))[0] + TANDA_KUNCI for n in kd.nama_layanan_turunan.to_numpy(object)[pindah]]
     for i in np.flatnonzero(ada2):
         nm = kd.nama_layanan_turunan.iat[i]
         t = (f'Kelas {kd.kelas_turunan.iat[i]} diambil dari nama layanan "{kd.nama_asli.iat[i]}"; nama layanan: '

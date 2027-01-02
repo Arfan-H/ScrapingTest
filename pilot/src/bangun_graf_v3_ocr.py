@@ -14,9 +14,11 @@ Aturan yang sama dengan dataset utama, memakai fungsi yang sama:
 - bagian kanonik, satuan, jenis rawat, dan layanan_kunci: pilot/src/perkaya_dataset.py (layanan_kunci = nama pendek <= 2 kata
   digabung konteks bagian). Bedanya, bagian dicari di rantai judul baris itu sendiri (kategori_asli, lalu judul_induk dari yang
   terdalam), tidak diteruskan dari baris sebelumnya, dan satuan diambil dulu dari kolom satuan;
-- kunci konsep nama baku v1.2: eksperimen/nama_baku/bangun_nama_baku.py (normalisasi berkonteks SC/DC, lepas penanda varian,
+- kunci konsep nama baku: eksperimen/nama_baku/bangun_nama_baku.py (normalisasi berkonteks SC/DC, lepas penanda varian,
   awalan modalitas, nama generik digabung konteks), lalu konsep dari anggota_v2 (kunci -> konsep_id_v2). Kunci yang
   belum ada di nama baku menjadi konsep baru KOCR; nama sangat pendek ("T4", "CA 19-9") diberi kunci berkonteks bagian.
+- batas ukuran (batas_ukuran.py): ≤ ≥ di nama dijadikan < > sebelum dinormalkan, dan "< 5 cm" tidak pernah satu konsep atau satu node
+  Layanan dengan "> 5 cm" atau "5 cm".
 
 Node tambahan: Dokumen (peraturan OCR), RS baru, KabKota/Provinsi yang belum ada, Layanan baru. Semua diberi
 props sumber = "ocr_penuh".
@@ -48,6 +50,8 @@ sys.path.insert(0, os.path.join(ROOT, "eksperimen", "nama_baku"))
 import perkaya_dataset as PK  # noqa: E402
 import bangun_nama_baku as NB  # noqa: E402
 import gabung_ejaan as GE  # noqa: E402
+from batas_ukuran import kode_batas, tanda_baku  # noqa: E402
+from normalize import norm_name  # noqa: E402
 from normalisasi import norm_name_v2, std_category  # noqa: E402
 
 G3 = os.path.join(ROOT, "pilot", "out", "graf_v3")
@@ -106,6 +110,8 @@ def perkaya(T):
     T = T.copy()
     for c in ("nama_norm", "nama_asli", "kategori_asli", "judul_induk", "satuan"):
         T[c] = T[c].fillna("").astype(str)
+    hilang = T.nama_asli.map(lambda n: tanda_baku(n) != n and bool(kode_batas(n)))          # ≤ ≥ dibuang norm_name
+    T.loc[hilang, "nama_norm"] = [norm_name(tanda_baku(n)) for n in T.nama_asli[hilang]]
     T["judul_bersih"] = T["judul_bagian"] = T.kategori_asli.str.strip()
     lab = {k: bagian_baris(*k) for k in set(zip(T.kategori_asli, T.judul_induk))}
     lab_judul = pd.Series([lab[k] for k in zip(T.kategori_asli, T.judul_induk)], index=T.index)
@@ -125,13 +131,13 @@ def perkaya(T):
 
 
 def kunci_konsep(T):
-    """Kunci konsep nama baku v1.2 (aturan bangun_nama_baku.py langkah 1-2)."""
+    """Kunci konsep nama baku (aturan bangun_nama_baku.py langkah 1-2)."""
     T = T.copy()
     m = T.nama_norm.str.contains(r"\bsectio caesarea\b|\bdower kateter\b|(?:^|\s)(?:sc|dc)(?:\s|$)") | \
         T.nama_asli.fillna("").astype(str).str.lower().str.contains(r"(?:^|[^a-z])(?:sc|dc)(?:$|[^a-z])")
     T["nama_norm_v2"] = T.nama_norm
     if m.any():
-        T.loc[m, "nama_norm_v2"] = [norm_name_v2(n, j)[0] for n, j in zip(T.loc[m, "nama_asli"].fillna(""),
+        T.loc[m, "nama_norm_v2"] = [norm_name_v2(tanda_baku(n), j)[0] for n, j in zip(T.loc[m, "nama_asli"].fillna(""),
                                                                            T.loc[m, "judul_bersih"].fillna(""))]
     ch = T.nama_norm_v2 != T.nama_norm
     T["kategori_std_v2"] = T.kategori_std
@@ -190,7 +196,7 @@ ROMAWI = re.compile(r"i{2,3}|iv|vi{1,3}|ix")          # satu huruf ("i", "v") su
 
 def pembeda(k, kode=False):
     """Yang membedakan dua layanan tetapi luput dari perbandingan ejaan: angka ("1 posisi" dan "2 posisi"), angka Romawi
-    ("derajat ii" dan "derajat iii"), tanda < dan > ("< 5 cm" dan "> 5 cm"), dan banyaknya kata ingkar. kode=True: penomoran
+    ("derajat ii" dan "derajat iii"), batas ukuran ("< 5 cm" dan "> 5 cm"), dan banyaknya kata ingkar. kode=True: penomoran
     dan kode sisa parser di nama dataset utama dibuang dulu ("g-1-10-ii kraniotomi sedang")."""
     toks = str(k).split(" | ")[0].lower().split()
     if kode:
@@ -198,7 +204,7 @@ def pembeda(k, kode=False):
     s = " ".join(toks)
     ingkar = len(re.findall(r"tidak|tanpa|bukan", s.replace(" ", ""))) + len(re.findall(r"\bnon\b", s))     # "tan pa" = "tanpa"
     return (tuple(sorted(re.findall(r"\d+", s))), tuple(sorted(t for t in re.findall(r"[a-z]+", s) if ROMAWI.fullmatch(t))),
-            tuple(sorted(re.findall(r"[<>]", s))), ingkar)
+            kode_batas(s), ingkar)
 
 
 def sepadan(k_ocr, k_utama):
@@ -207,7 +213,7 @@ def sepadan(k_ocr, k_utama):
 
 
 def _kunci_blok(k):
-    """Kunci blok untuk mencari pasangan ejaan (aturan gabung_ejaan v1.2): bunyi kata inti urut, tanpa spasi, dan kerangka
+    """Kunci blok untuk mencari pasangan ejaan (aturan gabung_ejaan): bunyi kata inti urut, tanpa spasi, dan kerangka
     tanpa vokal (kata >= 6 huruf). Kandidat selalu diverifikasi gabung_ejaan.sama()."""
     ia = GE.inti(k)
     fa = GE.fon(ia)
@@ -218,18 +224,11 @@ def _blok_bersih(k):
     return _kunci_blok(bersih_pencocokan(k))
 
 
-def berlawanan(k, nama):
-    """Kunci bertanda < atau > yang tandanya lain dari nama konsepnya: konsep v1.2 kadang mencampur "< 10" dan "> 10"."""
-    t = pembeda(k)[2]
-    return bool(t) and isinstance(nama, str) and pembeda(nama)[2] != t
-
-
-def petakan_konsep(S, A, KON, NAMA, PASTI):
+def petakan_konsep(S, A, KON, PASTI):
     """Konsep untuk kunci OCR: 1) sama persis dengan kunci nama baku; 2) pasangan ejaan (gabung_ejaan.sama, hanya kunci
     non-generik, satu-satunya konsep kandidat, tidak bentrok di halaman yang sama); 3) selain itu konsep baru KOCR (kunci
     OCR yang sama atau sepasang ejaan digabung). -> (konsep_id, cara) per baris S, dan tabel konsep baru."""
     cara = pd.Series("", index=S.index, dtype=object)
-    KON = {k: c for k, c in KON.items() if not berlawanan(k, NAMA.get(c))}
     kon = S.kunci.map(KON)
     cara[kon.notna()] = "kunci sama"
     # indeks blok kunci nama baku (non-generik)
@@ -258,9 +257,8 @@ def petakan_konsep(S, A, KON, NAMA, PASTI):
             for kid, k2 in idx.get(b, {}).items():
                 if kid not in kand and sepadan(kb, k2):
                     kand[kid] = k2
-        kand = [c for c in kand if not berlawanan(kb, NAMA.get(c))]
         if len(kand) == 1:
-            cocok[k] = kand[0]
+            cocok[k] = next(iter(kand))
     kon2 = S.kunci.map(cocok)
     # bentrok: dua kunci OCR berbeda di halaman yang sama jatuh ke konsep yang sama tanpa harga yang sama
     tmp = S.assign(kid=kon.fillna(kon2))
@@ -271,7 +269,7 @@ def petakan_konsep(S, A, KON, NAMA, PASTI):
             if not set.intersection(*per.tolist()):
                 tolak |= {k for k in per.index if k in cocok}
     kon2[S.kunci.isin(tolak)] = np.nan
-    cara[kon.isna() & kon2.notna()] = "pasangan ejaan v1.2"
+    cara[kon.isna() & kon2.notna()] = "pasangan ejaan"
     kon = kon.fillna(kon2)
     # konsep baru untuk sisanya: kunci sama, lalu sepasang ejaan (union-find atas kunci non-generik)
     sisa = sorted(S.loc[kon.isna() & (S.kunci != ""), "kunci"].unique())
@@ -375,7 +373,7 @@ def main():
 
     T, pasti = pengecualian(kunci_konsep(perkaya(T)))
     S = T[T.kelompok == "siap_pakai"].copy()
-    S["konsep_id_v2"], S["cara_konsep"] = petakan_konsep(S, A, KON, dict(zip(KB.konsep_id_v2, KB.nama_tampil)), pasti)
+    S["konsep_id_v2"], S["cara_konsep"] = petakan_konsep(S, A, KON, pasti)
     T = T.merge(S[["tarif_id", "konsep_id_v2", "cara_konsep"]], on="tarif_id", how="left")
     latar = mp.Pool(1)                       # paket dihitung bersamaan dengan node dan relasi lain
     paket_latar = latar.apply_async(paket_scan, (S, KB))
@@ -430,7 +428,7 @@ def main():
                     node(bid, "Bagian", r0.bagian_kanonik)
                 edge(lid, bid, "DI_BAGIAN")
 
-    # konsep baru khusus OCR (kunci yang belum ada di nama baku v1.2)
+    # konsep baru khusus OCR (kunci yang belum ada di nama baku)
     for kid, g in S[S.cara_konsep == "konsep baru OCR"].groupby("konsep_id_v2"):
         tampil = g.nama_asli.astype(str).mode().iat[0]
         kat = g.kategori_std.mode().iat[0] if g.kategori_std.notna().any() else None
@@ -507,10 +505,10 @@ Baris siap_pakai dataset tambahan OCR dimasukkan ke graf sebagai lapisan TAMBAHA
 - Layanan: {S.layanan_kunci.nunique():,} layanan_kunci; {int(S.layanan_kunci.map(lambda k: f'lay:{k}' in id_v3).sum()):,} baris jatuh ke layanan yang
   sudah ada di graf v3 (nama sama dengan PDF teks).
 - Konsep: {', '.join(f'{k} {v:,} baris' for k, v in S.cara_konsep.replace('', 'tanpa konsep').value_counts().items())}.
-  - "kunci sama": kunci konsep nama baku v1.2 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
+  - "kunci sama": kunci konsep nama baku v1.3 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
     teks).
-  - "pasangan ejaan v1.2": beda ejaan/spasi/vokal menurut aturan gabung_ejaan.sama (dengan penjaga). Angka, angka Romawi,
-    tanda < dan >, serta kata "tidak/tanpa" harus sama ("1 posisi" tidak disatukan dengan "2 posisi"); hanya satu konsep
+  - "pasangan ejaan": beda ejaan/spasi/vokal menurut aturan gabung_ejaan.sama (dengan penjaga). Angka, angka Romawi,
+    batas ukuran (< dan >), serta kata "tidak/tanpa" harus sama ("1 posisi" tidak disatukan dengan "2 posisi"); hanya satu konsep
     kandidat, dan tidak bentrok di halaman yang sama. Pengecualian tangan: `pilot/config/pasangan_konsep_ocr.csv`.
   - "konsep baru OCR": kunci yang belum ada di nama baku; digabung antar-dokumen OCR bila kuncinya sama atau sepasang
     ejaan (KOCR*, otomatis, belum divalidasi).

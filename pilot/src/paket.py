@@ -9,7 +9,7 @@ Aturan:
   kurung ("Elektrolit (Na, K, Cl)").
   - Garis miring "/" BUKAN pemisah paket. 59% nama "A/B" berharga setara satu item, dan banyak yang sinonim
     ("AST/SGOT", "Urea/Ureum").
-- Tes tunggal: konsep nama baku v1.2 kategori Laboratorium di >= 5 RS yang namanya spesifik (bukan hanya "IgM",
+- Tes tunggal: konsep nama baku kategori Laboratorium di >= 5 RS yang namanya spesifik (bukan hanya "IgM",
   "direk", ...).
   - Bagian yang hanya penanda mewarisi kata kepala bagian pertama ("Bilirubin total, direk" -> "bilirubin direk").
 - Keputusan per kunci nama: kunci dianggap paket bila >= 60% baris bernama-berpemisah di kunci itu terurai ke susunan tes
@@ -35,7 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 NB = os.path.join(ROOT, "eksperimen", "nama_baku")
 sys.path.insert(0, NB)
-from gabung_ejaan import fon, inti, kata_fonetik  # noqa: E402
+from batas_ukuran import tanda_baku  # noqa: E402
+from gabung_ejaan import fon, inti, kata_fonetik, kunci_inti  # noqa: E402
 from normalisasi import norm_name_v2  # noqa: E402
 
 DAN = re.compile(r"\s*(?:,|\+|&|\bdan\b|\band\b)\s*", re.I)
@@ -81,7 +82,7 @@ class Peta:
         self.kmap = dict(zip(A.kunci, A.konsep_id_v2))
         self.imap = {}
         for k, c in self.kmap.items():
-            f = " ".join(fon(inti(k)))
+            f = kunci_inti(k)
             if f and (f not in self.imap or self.nrs.get(c, 0) > self.nrs.get(self.imap[f], 0)):
                 self.imap[f] = c
         self.sah = {r.konsep_id_v2 for r in C.itertuples()
@@ -94,10 +95,10 @@ class Peta:
         return not t or set(t) <= GENERIK
 
     def tes(self, teks):
-        k = norm_name_v2(teks)[0]
+        k = norm_name_v2(tanda_baku(teks))[0]
         c = self.kmap.get(k)
         if c not in self.sah:
-            c = self.imap.get(" ".join(fon(inti(k))))
+            c = self.imap.get(kunci_inti(k))
         return c if c in self.sah else None
 
     def urai(self, nama):

@@ -14,13 +14,17 @@ HARUS_TOLAK = [("kolesterol hdl", "kolesterol ldl"), ("gtt", "gamma gt"), ("ggt"
                ("elektrolit k", "elektrolit na k cl"), ("elektrolit na k cl ca mg", "elektrolit na k cl"),
                ("elektrolit na k cl", "elektrolit na k cl urine"), ("cranium ap lat", "cranium lat"),
                ("thorax ap lat", "thorax pa"), ("lat fisik general", "lat fisik general lateral"),
-               ("sectio caesaria mow", "sectio caesaria"), ("sectio caesarea histerektomi", "sectio caesarea")]
+               ("sectio caesaria mow", "sectio caesaria"), ("sectio caesarea histerektomi", "sectio caesarea"),
+               ("angkat jahitan > 10", "angkat jahitan < 10"), ("angkat jahitan kurang dari 5", "angkat jahitan lebih dari 5"),
+               ("amputasi jari >1", "amputasi 1 jari"), ("perawatan luka bakar >", "perawatan luka bakar"), ("angkat jahitan > 10 cm", "angkat jahitan > 10 jahitan"),
+               ("cantharidin < 5 lesi > 5 lesi", "cantharidin < 5 lesi")]
 HARUS_TERIMA = [("cholesterol hdl", "hdl cholesterol"), ("sinuskopi", "sinuscopy"), ("supositoria", "suppositoria"),
                 ("aptt masa thromboplastin parsial", "aptt masa tromboplastin parsial"), ("chlorida urine", "chlorida urin"),
                 ("elektrolit na k cl", "na k cl elektrolit"), ("elektrolit na k ci", "elektrolit na k cl"),
                 ("dengue ig g ig m", "ig m ig g dengue"), ("glukosa toleransi test", "tes toleransi glukosa"),
                 ("v.lumbosacral ap lateral", "v.lumbosacral ap lat"), ("vert. cervical ap lat", "vert. cervical ap lateral"),
-                ("sternum lat", "sternum lateral"), ("lat. aktivitas kehidupan sehari hari", "lat aktivitas kehidupan sehari hari")]
+                ("sternum lat", "sternum lateral"), ("angkat jahitan < 10 jahitan", "angkat jahitan <10"),
+                ("jahit luka kurang dari 5", "jahit luka < 5"), ("observasi max 6 jam", "observasi < 6 jam"), ("lat. aktivitas kehidupan sehari hari", "lat aktivitas kehidupan sehari hari")]
 VARIAN = [("sectio caesarea cito", ("sectio caesarea", "cito")), ("sectio caesarea elektif", ("sectio caesarea", "elektif")),
           ("konsultasi dokter spesialis luar jam", ("konsultasi dokter spesialis", "luar_jam")),
           ("cito", ("cito", "cito"))]

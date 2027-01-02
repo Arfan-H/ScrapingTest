@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "pilot", "src"))
 sys.path.insert(0, os.path.join(ROOT, "eksperimen", "acuan_normalisasi"))
 from normalisasi import norm_name_v2, std_category  # noqa: E402
+from batas_ukuran import kode_batas  # noqa: E402
 from kamus_alias import translate_v3  # noqa: E402
 from petakan_kode_bpk import embed_store  # noqa: E402
 import bangun_acuan as BA  # noqa: E402
@@ -93,6 +94,16 @@ def generik(nama):
     return bool(toks) and all(t in GENERIK_KATA or t.isdigit() for t in toks)
 
 
+def kunci_nama(nama_norm_v2, bagian, kategori):
+    """Kunci konsep untuk satu nama (aturan langkah 2): penanda varian dilepas, modalitas ditambahkan, nama generik berkonteks."""
+    k = lepas_varian(nama_norm_v2)[0]
+    if bagian in MODALITAS and not RX_MODAL.search(k):
+        k = MODALITAS[bagian] + " " + k
+    if len(re.sub(r"[^a-z]", "", k)) < 3:
+        return ""
+    return k + " | " + (bagian or kategori.lower()) if generik(k) else k
+
+
 ANALIT = set("""na k cl ca mg fe p zn cu igg igm iga ige urine serum plasma feses darah sputum csf hbsag hbeag ns1 t3 t4
 ft3 ft4 tsh ldl hdl vldl sgot sgpt""".split())
 
@@ -129,6 +140,9 @@ def tolak(a, b):
     for g in BERTENTANGAN_EXTRA:
         if (ta & g) != (tb & g) and ((ta - tb) & g or (tb - ta) & g):
             return "kata kontras: " + "/".join(sorted(((ta - tb) | (tb - ta)) & g))
+    ba, bb = kode_batas(a), kode_batas(b)
+    if ba != bb:
+        return f"batas ukuran berbeda: {ba or 'tanpa batas'} / {bb or 'tanpa batas'}"
     return ""
 
 

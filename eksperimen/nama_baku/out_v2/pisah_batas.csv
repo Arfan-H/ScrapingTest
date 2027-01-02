@@ -1,0 +1,434 @@
+konsep_v12,konsep_id_v2,batas,n_rs,n_baris,nama_tampil
+K000034,K000034,,99,224,Ekstraksi Kuku
+K000034,K073634,<?,1,1,Extraksi kuku <)
+K000191,K000191,,39,68,Amputasi Jari
+K000191,K038633,>?,1,2,Amputasi jari >
+K000553,K000553,,24,38,Perawatan Luka Bakar
+K000553,K015044,<?,1,1,Perawatan Luka Bakar <
+K000845,K000845,,14,29,Scoliosis Program
+K000845,K000845-T0,<?,1,1,SCOLIOSIS PROGRAM <
+K001046,K001046,,14,37,Enukleasi Kista
+K001046,K001046-T1,>1,1,4,Enukleasi kista > l cm
+K001323,K001323,<10,13,20,Perawatan Luka Bakar < 10%
+K001323,K001323-T2,,1,4,Perawatan LukaBakar 10
+K001674,K001674,>10,17,39,Angkat jahitan > 10 jahitan
+K001674,K004587,<10,4,7,Angkat Jahitan < 10 Jahitan
+K001674,K008373,>10cm,1,2,Angkat Jahitan >10 Cm
+K001674,K001674-T3,<10,1,1,SjAngkat Jahitan < 10 Jahitan
+K001674,K007173-T23,<10cm,1,1,Angkat Jahitan <10 cm
+K002000,K002000,,8,21,Perawatan Luka Besar
+K002000,K002000-T4,>?,1,2,Perawatan Luka Besar >
+K002006,K002006,,9,24,Amputasi Jari (Multiple)
+K002006,K002006-T5,>?,1,1,Amputasi Jari Multiple (>
+K002355,K002355,<5,14,96,Angkat Jahitan < 5
+K002355,K002355-T6,<5cm,2,5,Angkat Jahitan <5 cm
+K002355,K002426,>5,1,1,Angkat jahitan > 5
+K002512,K002512,>50,10,31,Perawatan Luka Bakar > 50 %
+K002512,K006808,<50,1,1,Perawatan Luka Bakar < 50 %
+K002911,K002911,>5,6,7,Eksisi Keloid > 5 cm
+K002911,K002911-T7,<5,1,1,Eksis Keloid < 5 cm
+K002924,K002924,<5,7,9,Insisi Abses < 5 Cm
+K002924,K010061,>5,2,14,Incisi Abses > 5 cm
+K002973,K002973,<5,11,13,Eksisi Keloid < 5 cm
+K002973,K002973-T8,,2,2,Eksisi Keloid . 5 cm
+K002973,K002911,>5,1,4,Eksisi Keloid > 5 cm
+K003020,K003020,>20,6,61,Angkat Jahitan > 20
+K003020,K038134,,1,2,·4 Angkat Jahitan 20
+K003836,K003836,>30,9,12,Perawatan Luka Bakar > 30 %
+K003836,K018849,<30,1,2,Perawatan Luka Bakar < 30 %
+K003836,K003836-T10,,1,1,Perawatan Luka bakar 30%
+K004128,K004128,>10,4,19,lepas jahitan > 10
+K004128,K004128-T12,>10cm,1,3,LEPAS JAHITAN (> 10 CM)
+K004128,K004128-T11,<10,1,2,Lepas Jahitan < 10
+K004128,K004128-T13,,1,1,(Lepas Jahitan s 10
+K004162,K004162,,8,27,Amputasi 1 Jari
+K004162,K028468,>1,1,2,Amputasi > 1 Jari
+K004587,K004587,<10,4,9,Angkat Jahitan < 10 Jahitan
+K004587,K004587-T14,,1,1,Angkat Jahitan <.10 Jahitan
+K005016,K005016,>10,5,8,Jahit luka >10
+K005016,K008714-T27,<10,1,1,Jahit luka < 10
+K005280,K005280,<5,4,5,Lepas jahitan <5
+K005280,K005280-T15,>5,2,5,Lepas Jahitan > 5
+K005280,K005280-T16,<5cm,1,3,LEPAS JAHITAN (< 5 CM)
+K005686,K005686,<20,8,14,Perawatan Luka Bakar < 20 %
+K005686,K003522,>20,3,3,PERAWATAN LUKA BAKAR > 20 %
+K005687,K005687,>10,7,12,Perawatan luka bakar > 10% atau setiap kali kelipatan 10%
+K005687,K005687-T17,,1,1,Perawatan luka bakar setiap kelipatan 10 %
+K005838,K005838-T18,<12,1,27,Oksigen Nasal ≤ 12 jam
+K005838,K005838,,1,4,Oksigen Nasal ^ 12 jam
+K005838,K005838-T19,>12,1,1,Oksigen Nasal ≥ 12 jam
+K006303,K006303,<6,4,6,Observasi < 6 jam
+K006303,K006303-T20,,3,11,Observasi 6 jam
+K006654,K006654,,3,8,PTCA + 1 STENT
+K006654,K025677,>1,1,6,PTCA + > 1 STENT
+K006699,K006699,<10,3,8,< 10 jahitan
+K006699,K008337,>10,1,1,*>10 jahitan
+K007451,K007451,,3,5,Odontectomy (1 gigi) Berat
+K007451,K007451-T24,>1,2,2,Odontectomy > 1 Gigi
+K008349,K008349,>10,4,5,Aff Hecting > 10
+K008349,K058949,<10,2,3,AFF Hecting < 10
+K008373,K008373,>10cm,4,5,Angkat Jahitan >10 Cm
+K008373,K007173-T23,<10cm,2,3,Angkat Jahitan <10 cm
+K008463,K008463,>10,5,10,Buka Jahitan > 10
+K008463,K008463-T25,<10cm,1,1,Buka Jahitan < 10 cm
+K008641,K008641,>5,4,4,Hecting > 5 (per jahitan)
+K008641,K008641-T26,,1,2,Hecting Af 5 Jahitan
+K008714,K008714,>10,4,6,Jahit Luka > 10 Jahitan
+K008714,K008714-T27,<10,2,2,Jahit luka < 10
+K009665,K009665,,2,20,Observasi 24 jam
+K009665,K009665-T28,>24,2,4,Observasi > 24 jam
+K009765,K009765,<9,2,17,Bullectomy/necrotomy <9%
+K009765,K154854,>9,1,2,B ulektomi/Nekrotomi > 9%
+K009863,K009863,,2,15,Strabismus 3 otot
+K009863,K009863-T29,>3,1,2,Strabismus 3 Otot/Lebih
+K009886,K009886,<3,2,14,Ekstirpasi Atheroma (<3 cm). LA
+K009886,K026561,>3,1,5,Ekstirpasi Atheroma (>3 cm). LA
+K009887,K009887,<3,2,14,Ekstirpasi Clavus (<3 cm). LA
+K009887,K026564,>3,1,5,Ekstirpasi Clavus (>3 cm). LA
+K010038,K010038,<5,2,14,Cantharidine < 5 lesi
+K010038,K010038-T30,<>5,2,3,Cantharidin < 5 lesi/>5 lesi
+K010038,K009882,>5,1,1,Cantharidine > 5 lesi
+K010038,K065668,<5;>?,1,1,Cantharidin < 5 lesi / >
+K010066,K010066,<5,5,16,Jahitan < 5
+K010066,K010066-T31,>5,2,3,> 5 jahitan
+K010182,K010182,,4,17,Narkoba (1 item)
+K010182,K010182-T32,<1,1,1,Narkoba <1 item)
+K010242,K010242,>10,2,10,Besar (> 10 cm)
+K010242,K039273,,1,2,Besar ( 10 cm)
+K010385,K010385,<50,2,10,Laser V Beam I (< 50)
+K010385,K010385-T33,,1,1,Laser V Beam I (-. 50)
+K010751,K010751,>3,4,10,Ekstirpasi Tumor Jinak Kulit > 3 cm (lipoma atheroma dll)
+K010751,K010751-T34,<3,1,2,"Ekstirpasi tumor Jinak kulit < 3 cm (lipoma, atheroma, dli)"
+K011071,K004128,>10,3,8,lepas jahitan > 10
+K011071,K004128-T11,<10,2,2,Lepas Jahitan < 10
+K011071,K011071-T35,,1,1,(Lepas Jahitan »- 10
+K011411,K011411,<5,5,15,Eksisi FAM < 5 cm
+K011411,K010290,>5,4,14,Eksisi FAM > 5 cm
+K011420,K011420,,4,11,Ekstirpasi kista ateroma/lipoma
+K011420,K011420-T37,<?,1,5,Ekstirpasi kista Ateroma/Lipoma <
+K011540,K005280,<5,2,6,Lepas jahitan <5
+K011540,K011540-T38,,1,1,Lepas jahitan 5
+K012231,K012231,>20,3,8,Perawatan luka bakar >20%/hari
+K012231,K031392,<20,1,1,Perawatan luka bakar <20%/hari
+K012398,K012398,,2,5,Tumpatan amalgam dari satu permukaan
+K012398,K012398-T39,>1,1,1,Tumpatan amalgam > satu permukaan
+K012458,K006706,,2,4,ANGKAT JAHITAN 5 - 10 JAHITAN
+K012458,K012458-T40,<5,1,2,Angkat Jahitan < 5-10 Jahitan
+K012706,K012706,>5,3,5,Ekstirpasi Tumor Jinak Lain > 5 Cm
+K012706,K012706-T41,,1,1,Ekstirpasi tumor jinak lain 5 cm J
+K012706,K012706-T42,<5,1,1,Ekstirpasi tumor jinak lain < 5 em
+K012706,K070923,,1,1,Eks-tirpasi tumor jinak lain 5 cm
+K013925,K013925,,2,3,Buka hecting (per hecting)
+K013925,K013925-T43,<?,1,2,Buka hecting <
+K014112,K014112,>20,2,3,Elektrokauter berat » 20 lesi
+K014112,K014112-T44,,1,1,Elektrokauter berat 20 lesi
+K014339,K014339,>2,3,4,Injeksi Neuro Vaskuler (Trigger Point) >2 titik
+K014339,K014339-T45,,1,1,(Injeksi Neuro Vaskuler (Trigger Point) »2 titik
+K014477,K014477-T46,>60,1,2,Konseling Psikiatri ≥60 menit
+K014477,K014477,,1,1,Konseling Psikiatri £60 menit
+K015139,K015139,<10,3,4,Rawat Luka < 10 Cm
+K015139,K015140,>10,1,2,Rawat Luka > 10 Cm
+K015317,K015317,,2,3,Streak retmos kope
+K015317,K015317-T47,<?,1,1,Streak retmos kope <
+K015653,K015653,<12,2,2,< 12 JAM
+K015653,K015653-T48,>12,1,1,> 12 jam
+K015685,K015685,<5,4,7,AFF HECTING ˂ 5
+K015685,K015685-T50,>5,1,3,AFF HECTING ≥ 5
+K015685,K015685-T49,>5cm,1,1,Aff Hecting > 5 cm
+K015852,K015852,,6,6,ANTIBODI)
+K015852,K057372,>5,1,1,≥ 5 Antibodi
+K016057,K016057,<3,2,2,Biopsi (jaringan < 3 cm )
+K016057,K016057-T51,>3,1,1,Biopsi Jaringan (> 3 cm)
+K016165,K016165,<3,2,2,Buka Jahitan Lesi < 3
+K016165,K016165-T52,>3,1,1,Buka jahitan lesi > 3
+K016240,K016240,<3,2,2,Chemosurgery Podophylin Lesi <3
+K016240,K144827,>3,1,1,Chemosurgery Podophylln Lesi >3
+K016241,K016241,<3,2,2,Chemosurgery TCCA Lesi <3
+K016241,K016241-T53,>3,1,1,Chemosurgerv TCCA Lesi > 3
+K017348,K017348,<10,2,2,Jahit Luka < 10 Jahitan
+K017348,K005016,>10,1,1,Jahit luka >10
+K017430,K017430,,1,1,Kecil (5cm)
+K017430,K017430-T55,<5,1,1,Kecil« 5cm)
+K018850,K018851,>40,2,13,Perawatan Luka Bakar (> 40%)
+K018850,K018850,<40,2,3,Perawatan Luka Bakar (< 40%)
+K018976,K018976,,4,4,Podopilin 25% 1-5 lesi
+K018976,K018976-T56,>5,1,1,Podopilin 25% (1-5 lesi) dan (>5 lesi) OK
+K019075,K019075,,2,2,Psikoterapi 30 menit
+K019075,K019075-T57,<30,1,2,Psikoterapi Dasar (< 30 menit)
+K019077,K019077,,2,2,Psikoterapi 60 menit
+K019077,K019077-T58,>60,1,1,Psikoterapi (min 60 menit)
+K022133,K022133,,2,27,VIP Kali Tindakan
+K022133,K102400,<?,1,1,Per Kali Tindakan <
+K022635,K022635-T123,<12,1,14,Oksigen Masker ≤ 12 jam
+K022635,K022635,,1,1,Oksigen masker s 12 jam
+K022788,K022788,,1,12,FROZEN SECTION DURANTE OPERASI 1 TEMPAT (CITO)
+K022788,K022789,>1,1,12,FROZEN SECTION DURANTE OPERASI > 1 TEMPAT (CITO)
+K023414,K023414,>3,1,9,Ekstirpasi Tumor Jinak Kulit >3 Cm
+K023414,K023413,<3,1,1,Ekstirpasi Tumor Jinak Kulit <3 Cm **
+K023830,K023830,,1,7,10Jahitan
+K023830,K023830-T60,>10,1,1,» 10Jahitan
+K024216,K024216,,1,8,Orif metacarpal multiple
+K024216,K024216-T61,>?,1,1,ORIF metacarpal >
+K024217,K024217,,1,8,Orif metacarpal simple
+K024217,K024217-T62,<?,1,1,ORIF metacarpal <
+K024218,K024218,,1,8,Orif Metatarsal multiple
+K024218,K024218-T63,>?,1,1,ORIF metatarsal >
+K024219,K024219,,1,8,Orif Metatarsal simple
+K024219,K024219-T64,<?,1,1,ORIF metatarsal <
+K024308,K024308,,2,12,Release Z Plasty
+K024308,K024308-T65,>?,1,2,Release Z plasty >
+K024308,K107679,<?,1,1,Release Z plasty <
+K024528,K024528,>15cm,1,6,(JahitLuka - JahitLuka» 15Cm
+K024528,K024528-T137,<15cm,1,1,(JahitLuka JahitLuka« 15Cm )
+K024999,K024999,>2,2,7,Ekstirpasi Kista Ateroma/Lipoma/Ganglion >2 cm
+K024999,K040953,<2,1,1,"Eksterpasi Kista Aterom, Lipoma, Ganglion < 2 cm"
+K025619,K025619,,1,6,Peracikan Racik « 30 Bungkus
+K025619,K102506,>30,1,1,Peracikan Racik>30 Bungkus
+K026173,K038551,,3,8,Alveolektomi 1 Regio
+K026173,K026173-T67,>1,1,1,Alveolectomy > 1 Regio
+K026195,K026195,>5,1,5,Angkat Jahitan > 5 Jahitan pada Daerah Mata
+K026195,K028530,<5,1,4,Angkat Jahitan < 5 Jahitan pada daerah mata
+K028361,K028361,>5,1,6,> 5 Lesi
+K028361,K010882,,1,1,Lesi
+K028468,K028468,>1,2,6,Amputasi > 1 Jari
+K028468,K004162,,1,1,Amputasi 1 Jari
+K029849,K029849,<6,1,4,Incisi Abses < 6 cm
+K029849,K029850,>6,1,2,Incisi Abses > 6 cm
+K029995,K029995,>50,1,5,Jahit luka >50
+K029995,K081461,,1,1,Jahit Luka :>• 50
+K031286,K031286,<10,1,4,Penanganan Luka Bakar < 10 %
+K031286,K031286-T70,>10,1,1,Penanganan Luka Bakar > 10%
+K032568,K032568,,1,4,Ventilator 6 jam
+K032568,K032568-T71,>6,1,1,Ventilator >6 jam
+K032698,K032698,,1,2,21 Km (Biaya tambahan per Km)
+K032698,K032698-T72,>21,1,1,≥ 21 Km (Biaya tambahan per Km)
+K032725,K032725,,1,3,4 Minggu
+K032725,K032725-T73,<4,1,2,s/d 4 minggu
+K033194,K033194,<5,4,10,Jahitan s/d 5 Jahitan
+K033194,K033194-T74,,1,1,5.TM Buka jahitan (per jahitan)
+K033194,K033196,>5,1,1,Buka Jahitan > 5
+K033195,K008463,>10,2,6,Buka Jahitan > 10
+K033195,K033195-T75,<10,2,2,Buka Jahitan < 10
+K033424,K033424,>10,1,3,Debridement luas > 10 cm
+K033424,K033424-T76,<10,1,1,Debridement luka < 10 cm
+K033701,K033701,>2,3,6,Ektirpasi Kista Ateroma/Lipoma/Ganglion>2 cm
+K033701,K033701-T77,<2,1,3,Ektirpasi kista ateroma/lipoma/ganglion < 2 cm
+K033981,K033981,,1,3,Ganti balut (gangren diabetika dan luka bakar
+K033981,K075490,>?,1,1,Ganti balut (gangren diabetika dan luka bakar >
+K034125,K034125,<10,2,3,Hecting «10 Jahitan Jahitan
+K034125,K034125-T139,>10,1,2,Hecting » 10 Jahitan Jahitan
+K034256,K034256,>15,1,3,Incisi Abses > 15 cm
+K034256,K042633,<15,1,2,Incisi Abses < 15 cm
+K034420,K034421,>5,1,6,Jahit > 5
+K034420,K034420,<5,1,3,Jahit <5
+K035348,K035348,<25,3,5,PERAWATAN LUKA BAKAR < 25%
+K035348,K094609,>25,1,2,P erawatan Luka Bakar > 25 %
+K035385,K035385,>8,2,4,OBSERVASI > 8 JAM
+K035385,K035385-T78,,1,2,Observasi 8 Jam
+K035385,K045606,<8,1,2,Observasi < 8 Jam
+K036164,K036164,,1,2,perawatan luka bakar sedang (~ 15%)
+K036164,K036164-T79,>15,1,1,perawatan luka bakar sedang (≥ 15%)
+K036519,K036519,<15,1,3,Psikoedukasi < 15 menit
+K036519,K036519-T80,,1,1,Psikoedukasi (per 15 menit)
+K036520,K036520,>30,1,3,Psikoedukasi > 30 menit
+K036520,K036520-T81,<30,1,2,Psikoedukasi Dasar (< 30 menit)
+K037880,K037880,,2,3,Heating
+K037880,K037880-T82,>10cm,1,1,Heating > 10 cm
+K038043,K038043,,1,2,Heating
+K038043,K038043-T83,>20,1,1,Heating > 20
+K038141,K038141,,1,1,₋ 40 orang/hari
+K038141,K038141-T84,>40,1,1,≥ 40 orang/hari
+K038248,K038248,<5,1,2,< 5 JAHITAN 10%
+K038248,K038248-T85,,1,1,Jahitan) 5-10 jahitan
+K038431,K042209,>5,3,4,Hecting >5 jahitan
+K038431,K038431,<5,2,3,Aff Heacting < 5 jahitan
+K039455,K039455,,1,2,Biopsi Saluran Cerna
+K039455,K039455-T87,>?,1,1,Biopsi Saluran Cerna >
+K040415,K040415,,2,3,Debridemen Pada Luka Bakar
+K040415,K040415-T88,<?,1,1,Debridement Pada Luka Bakar <
+K040965,K040965,<1,1,2,Eksterpasi Tumor Kulit <1 Cm Rawat Jalan LA
+K040965,K040966,>1,1,2,Eksterpasi Tumor Kulit >1 Cm Rawat Jalan LA
+K041008,K041008,>5,1,2,Ekstirpasi Lipoma > 5 cm
+K041008,K071703,<5,1,1,Ekstirpasi Lipoma <5 cm
+K041164,K041164,,1,2,Elektro terapi 2 alat (kombinasi dari
+K041164,K131140,>2,1,1,Elektra terapi >2 alat (kambinasi dari
+K041741,K041741,<100,2,2,Free skin graft (≤ 100 cm2)
+K041741,K075082,>100,1,1,Free skin graft (> 100 cm2)
+K041823,K041823,>?,1,2,Ganti Balut (khusus gangrene diabetika & luka bakar luas >
+K041823,K029660,,1,1,Ganti Balut (khusus ganggren diabetika)
+K042205,K042205,,1,2,Hecting 11-15
+K042205,K077191,<11,1,1,Hecting < 11 – 15
+K043779,K043779,>60,1,2,Konseling Seksual ≥60 menit
+K043779,K168562,,1,1,Sexsual Counselling ^60 menit
+K043872,K043872,,1,2,Konsultasi gizi lebih dan satu jenis diit
+K043872,K043872-T90,>1,1,1,Konsultasi gizi lebih dari satu jenis diit
+K044471,K044471,,1,2,lesi ~ 10
+K044471,K058251,>10,1,1,>10 lesi
+K045577,K045577,,1,2,Obat Racik « 30 Bks (per R/)
+K045577,K045577-T91,<30,1,1,Obat Racik ≤ 30
+K046187,K046187,<1,1,2,Operasi Tumor Lid Margin < 1/3 Palpebra Lokal
+K046187,K093957,,1,1,"Operasi tumor lid margin"" 1/3 palpebra lokal"
+K046187,K093957-T125,>1,1,1,Operasi Tumor Lid Margin > 1/3 Palpebra
+K046187,K093960,>1,1,1,Operasi Tumor Lid Margin > 1/3 Palpebra Lokal
+K046659,K046659,<6,2,3,Pasien Observasi < 6 jam
+K046659,K092273,>6,1,1,Observasi Pasien >6 Jam
+K046927,K046927,>12,1,1,Pemakaman Jenazah (Usia ≥ 12 Tahun )
+K046927,K046927-T141,<12,1,1,Pemakaman Jenazah (Usia ≤ 12 Tahun )
+K047800,K047800,>12,1,1,Perawatan Jenazah (Usia ≥ 12 Tahun )
+K047800,K047800-T140,<12,1,1,Perawatan Jenazah (Usia ≤ 12 Tahun )
+K049801,K049801,<50,2,3,Sewa Aula Kapasitas <50 orang
+K049801,K049801-T93,>50,1,1,Sewa aula kapasitas >50 orang
+K050035,K050035,,1,1,SEWA MOBIL BARANG ( ~5 KM
+K050035,K050035-T94,<5,1,1,SEWA MOBIL BARANG (≤5 KM
+K050257,K050257,>1,1,2,Surat Keterangan Sehat Lebih dari 1
+K050257,K050257-T95,,1,2,Surat Keterangan Sehat iebih dari 1
+K050434,K050434,,1,2,Tarif Dasar Per 10 Km
+K050434,K050434-T96,<10,1,1,tarif dasar < 10 KM
+K050679,K050679,>10,1,2,Tes IQ Anak Kolektif di Luar RSUD (min. 10 Anak)
+K050679,K050679-T97,,1,1,Tes 10 Anak Kolektif di Luar RSUD (min
+K051246,K051246,>4,1,2,Trepanasi cedera kepala (> 4 jam)
+K051246,K119072,<4,1,1,Trepanasi cedera kepala (< 4 jam)
+K051793,K051793,<5,1,1,VC ˂ 5 cm + batas sayatan
+K051793,K051793-T142,>5,1,1,VC ˃ 5 cm + batas sayatan
+K054267,K054267,<8,1,1,< 8 jam
+K054267,K058016,,1,1,8 jam
+K055120,K003513,,1,1,jahitan )
+K055120,K055120-T98,>15,1,1,> 15 Jahitan
+K055934,K055934,,1,1,(2 s/d 12 jam)/jam
+K055934,K109553,<12,1,1,s.d 12 jam
+K057380,K057380,,1,1,EKSISI TUMOR JINAK WAJAH ' 0.5 SE III
+K057380,K071351,>0,1,1,"EKSISI TUMOR JINAK WAJAH > 0,5 SE III"
+K058213,K058213,<2,1,1,< 2 cm (ringan)
+K058213,K108927,>2,1,1,Ringan (> 2 cm)
+K058312,K058312,<10,1,1,A ngkat Jahitan Steril ≤ 10 (kasus sulit)
+K058312,K058313,>10,1,1,A ngkat Jahitan Steril > 10 (kasus sulit)
+K058959,K058960,>10cm,2,2,Aff Hecting Besar (>10 cm)
+K058959,K058959,,1,1,Aff Hecting Besar(»10 cm)
+K058965,K058965,<5,1,1,Aff Hecting Kecil ( < 5 jahitan )
+K058965,K117146,>5,1,1,Tindakan Kecil - Hecting af > 5 jahitan
+K059708,K059708,,1,1,Ambulance 119/emergency per km (10 km)
+K059708,K059708-T100,>10,1,1,Ambulance 119 / Emergency per KM (minimal 10 km)
+K059716,K059716,,1,1,Ambulance dalam Kota (10 Km)
+K059716,K059766,<10,1,1,Ambulans Dalam Kota (< 10 Km)
+K059871,K059871,<2,1,1,Amputasi jari < 2 jari
+K059871,K059871-T101,>2,1,1,Amputasi Jari >2 jari / IGD
+K062915,K062915,<3,1,2,Bedah Kimia Podofilin Lesi < 3
+K062915,K062917,>3,1,1,Bedah Kimia Podofilin Lesi >3
+K066607,K066607,<50,1,1,Combostio Grade III < 50%
+K066607,K066607-T102,>50,1,1,Combostio Grade III > 50%
+K070278,K070278,<5,1,1,Dokter Spesialis - Perawatan Luka Bakar < 5%
+K070278,K070278-T103,,1,1,Luka Bakar Ringan 5% Dokter Spesialis
+K071020,K071020,<3,1,1,Eksisi FAM ≤ 3cm
+K071020,K071025,>3,1,1,Eksisi FAM >3cm
+K071062,K071062,<3,1,1,EKSISI HAEMANGIOMA < 3 CM BE I
+K071062,K071072,,1,1,EKSISI HAEMANGIOMA.3 CM BE I
+K071208,K071208,<5,1,1,Eksisi Luas Tumor < 5 cm Pertindakan
+K071208,K071209,>5,1,1,Eksisi Luas Tumor > 5 cm Pertindakan
+K071570,K052500,<2,2,2,Ekstirpasi kista ateroma/lipoma ganglion <2cm
+K071570,K071570-T104,>2,1,2,Ekstirpasi Kista Ateroma/Lipoma/ Ganglion > 2cm
+K072065,K072065,,1,1,Ekstraksi Komedo Grade 2
+K072065,K072065-T105,<2,1,1,Komedo ekstraksi < 2
+K072069,K016754,<3,4,4,Extraksi Komedo Lesi < 3
+K072069,K072069-T106,>3,1,1,Komedo ekstraksi > 3
+K072906,K072906,<3,1,1,Enukleasi Lesi < 3
+K072906,K072907,>3,1,1,Enukleasi Lesi > 3
+K073261,K073261,<2,1,1,EXCISI KELOID < 2 CM
+K073261,K073263,>2,1,1,EXCISI KELOID > 2 CM
+K073278,K073278,<1,1,1,EXCISI NEVUS < 1 CM
+K073278,K073279,>1,1,1,EXCISI NEVUS > 1 CM
+K075642,K075642,<10,1,1,Ganti Verban < 10 cm
+K075642,K075642-T107,,1,1,Ganti verban luka per 10 cm
+K077186,K077186,,1,2,Hecting ^ 21
+K077186,K077201,>21,1,1,Hecting >21
+K077188,K014264,>5,4,8,Hecting >5
+K077188,K077188,,2,2,hecting s 5
+K077188,K077203-T109,<5,1,1,Tindakan Hecting <=5 OK
+K077192,K077192,<5,1,1,Hecting < 5 – 10
+K077192,K077192-T108,,1,1,Hecting luka 5 – 10
+K077232,K077232,,1,1,Hecting Kecil (-5 cm)
+K077232,K077232-T111,<5cm,1,1,Hecting Kecil (<5 cm)
+K077253,K077253,,1,1,Hecting Luar 5 hecting
+K077253,K077253-T112,>5,1,1,Hecting Luka Luar > 5
+K079221,K079221,>3,1,1,Immunohistokimia (paket) > 3 antibodi
+K079221,K079221-T113,,1,1,Paket B (pemeriksaan imunohistokimia 3 antibodi )
+K080365,K080365,<10,2,2,Insisi Abses < 10 cm
+K080365,K080365-T114,>10,1,1,Insisi Abses (> 10 cm)
+K081499,K081499,<5,1,1,Jahit Luka Kecil <5 Jahitan
+K081499,K081499-T115,<5cm,1,1,Jahitan luka kecil < 5 cm
+K085407,K085407,<18,1,1,Konsultasi Kedokteran FisikDan Rehabilitasi Komprehensif Pasien Baru < 18Tahun
+K085407,K124717,>18,1,1,Konsultasi Kedokteran fisikdanRehabilitasiKomprehensif Pasien Baru > 18Tahun
+K085509,K085509,<30,1,1,Konsultasi Psikolog (Maks 30 Menit)
+K085509,K085509-T116,,1,1,Konsultasi Psikolog Per 30 Menit
+K087496,K087496,>10,1,1,Legalisir Surat Keterangan diatas 10 lembar
+K087496,K087496-T117,<10,1,1,Legalisir Surat Keterangan Dokter s/d 10 Lembar
+K090262,K090262,,1,1,Menjahit Luka Besar ( 15)
+K090262,K090262-T118,>15,1,1,Menjahit Luka Besar (> 15)
+K091589,K091589,,1,1,NECROTOMI 15%
+K091589,K091589-T119,<15,1,1,Necrotomy < 15%
+K091589,K091609,>15,1,1,Necrotomy >15%
+K092168,K092168,<30,1,1,Obat racik < 30 bungkus
+K092168,K092168-T120,>30,1,1,Obat Racik > 30 bungkus s/d
+K092317,K092317,<2,1,1,Observasi tanpa pasien monitor < 2
+K092317,K092318,>2,1,1,Observasi tanpa pasien monitor > 2
+K092390,K092390,,1,1,ODONTECTOMI 4 ELEMEN BE III
+K092390,K092391,>4,1,1,ODONTECTOMI > 4 ELEMEN BE III
+K092656,K092656,,1,1,Oksigen 1 L/ Jam
+K092656,K092656-T121,<1,1,1,Oksigen < 1 jam
+K092661,K092661,,1,1,OKSIGEN - / 2 HARI
+K092661,K092661-T122,<2,1,1,Oksigen - /sd 2 hari
+K093264,K093264,,1,1,"Operasi Eksisi tumor ,;; 1 cm konjunctiva lokal"
+K093264,K093264-T124,<1,1,1,Operasi Eksisi Tumor < 1 cm Konjunctiva Lokal
+K093772,K093772,,1,1,Operasi Repair Tendon 1 Jani
+K093772,K093773,>1,1,1,Operasi Repair Tendon > 1 Jani
+K094186,K094186,<?,1,1,ORIF phalanx manus <
+K094186,K094187,>?,1,1,ORIF phalanx manus >
+K094188,K094188,<?,1,1,ORIF phalanx pedis <
+K094188,K094189,>?,1,1,ORIF phalanx pedis >
+K096404,K096404,,1,1,Pasang Tampon Lesi 1
+K096404,K096405,>1,1,1,Pasang Tampon Lesi > 1
+K100861,K100861,<20,1,1,Penanganan Luka Bakar <20%
+K100861,K138622,>20,1,1,Pena nganan Luka Bakar > 20%
+K102630,K102630,<10,3,5,Perawatan combustio < 10%
+K102630,K102630-T126,>10,1,1,Perawatan Combustio > 10%
+K102796,K102796,<6,1,1,Perawatan Iuka bakar < 6% - 10% Per Kali Tindakan
+K102796,K102796-T127,,1,1,Perawatan Luka Bakar 6% - 10% Per Kali Tindakan
+K103056,K103056,>10,2,2,Perawatan Luka Besar (»10 cm)
+K103056,K103056-T128,,1,1,Perawatan Luka Besar(10)
+K103100,K103100,>5,2,2,Perawatan luka dengan jahitan >5
+K103100,K103100-T129,<5,1,1,Perawatan Luka Dengan Jahitan hingga 5 jahitan
+K103108,K103108,>10,1,1,Perawatan Luka diatas 10
+K103108,K163003,,1,1,Perawatan Lukadiatas 10'
+K108549,K009987,>1,1,1,Resusitasi Jantung Paru > 1 jam (tim dokter dan perawat)
+K108549,K010097,<1,1,1,Resusitasi Jantung Paru < 1 jam (tim dokter dan perawat)
+K110414,K110414,,1,1,Sederhana 2 E
+K110414,K110414-T130,<2,1,1,Sederhana≤ 2 Jam
+K115653,K115653,,1,1,Terapi Wicara 1 Jam
+K115653,K115653-T131,<1,1,1,TERAPI WICARA < dari 1 jam
+K123062,K123062,,1,1,WT-Combutio ~ 30%
+K123062,K123062-T132,<30,1,1,WT-Combutio < 30%
+K124791,K124791,<1,1,1,Operasi Ekstirpasi Tumor < lcm Palpebra Superior/Inferior Lokal
+K124791,K124792,>1,1,1,Operasi Ekstirpasi Tumor > lcm Palpebra Superior/Inferior Lokal
+K125754,K125754,<?,1,1,Exteasi tumor jinak kulit/jaringan lunak lainnya <
+K125754,K125755,>?,1,1,Exteasi tumor jinak kulit/jaringan lunak lainnya >
+K126605,K126605,<5,1,5,Eksisi keloid <5cm/ nevus dengan LA (Local Anaesthesia)
+K126605,K126606,>5,1,5,Eksisi keloid >5cm/ nevus dengan LA (Local Anaesthesia)
+K132100,K132100,,1,1,Organ (Sofa Score 6- 15 Pelod score
+K132100,K132100-T133,<15;<6,1,1,Organ (Sofa Score <6/Pelod Score < Pelod Score < 15) (perhari)
+K133707,K133707,<5,1,3,LASER NOYAG UNTUK LESI ˂ 5 cm
+K133707,K133707-T138,>5,1,3,LASER NOYAG UNTUK LESI ≥ 5 cm
+K137887,K137887,<30,1,1,Obat kapsul (racik) ≤ 30 capsul
+K137887,K137888,>30,1,1,Obat kapsul (racik) > 30 capsul
+K140190,K140190,<30,1,1,Wound totlet combustio < 30 % tindakan
+K140190,K165858,>30,1,1,Woundtotletcombustio>30% tindakan
+K145413,K145413,<3,2,2,• Eksterpasi ringan (benjolan <3 cm)
+K145413,K145413-T134,,1,1,• Eksterpasi ringan (benjolan S 3 cm)
+K153893,K153893,,1,4,Ekstirpasi rnucocele
+K153893,K153893-T135,<1,1,4,Ekstirpasi rnucocele < l cm
+K161629,K161629,>5,1,1,Muccocelle diameter > 5 mm
+K161629,K161630,,1,1,Muccocelle diameter > 5 mm -
+K162197,K162197,<1,1,1,Operasi Tumorlid marain< 1/3palpebra
+K162197,K162198,>1,1,1,Operasi Tumorlid marain>1/3palpebra
+K164926,K164926,,1,1,Tes Scimer
+K164926,K164926-T136,<?,1,1,Tes Scimer <
+K167175,K167175,<4,1,1,Aneurysma Coilling < 4 coil
+K167175,K167176,>4,1,1,Aneurysma Coilling > 4 Coil

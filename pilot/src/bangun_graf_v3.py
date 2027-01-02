@@ -1,17 +1,21 @@
-"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.2 (hasil awal).
+"""Knowledge graph v3 = graf v2 + lapisan KONSEP nama baku v1.3 (hasil awal).
 
 Masukan (hanya dibaca): pilot/out/graf_v2/{nodes,edges}.csv.gz, pilot/out/dataset_v2/tarif_v2.csv.gz,
 eksperimen/nama_baku/out_v2/{konsep_v2,varian_v2,anggota_v2}.csv.gz, eksperimen/nama_baku/out/tautan_kode.csv.gz.
 Keluaran: pilot/out/graf_v3/ (graf v2 tidak diubah).
 
 Tambahan terhadap v2:
-- node `Konsep` (konsep nama baku v1.2): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris.
+- node `Konsep` (konsep nama baku v1.3): nama = nama_tampil; props nama_baku, kategori, n_rs, n_kunci, n_baris, dan batas bila
+  namanya memuat batas ukuran ("<10"). "Angkat jahitan < 10" dan "> 10" adalah dua konsep.
 - `ANGGOTA_KONSEP`  Layanan -> Konsep : baris tarif layanan itu yang masuk konsep (n_baris, penanda varian).
 - `MENARIFKAN`      RS -> Konsep      : ringkasan per RS (n_baris, n_dokumen, harga min/median/maks untuk
                                         komponen total tanpa penanda varian); jalan pintas untuk membandingkan RS.
 - `TAUTAN_KODE`     Konsep -> Kode    : tautan bertipe (atribut tipe = exact / broader / related) dari eksperimen nama baku; untuk konsep
-                                        hasil gabungan, gabungan tautan konsep v1 penyusunnya (tipe terkuat dipertahankan).
+                                        hasil gabungan, gabungan tautan konsep v1 penyusunnya (tipe terkuat dipertahankan). Konsep
+                                        yang dipisah karena batas ukurannya mewarisi tautan konsep asalnya (diwarisi = true).
 - `KATEGORI`        Konsep -> KategoriStd.
+- node `Layanan` yang tandanya hilang di parser dipisah: "Perawatan Jenazah (Usia ≤ 12 Tahun)" dan "(Usia ≥ 12 Tahun)" dulu satu
+  node "perawatan jenazah usia 12 tahun"; kini "... usia < 12 tahun" dan "... usia > 12 tahun" (pulihkan_layanan).
 - Lapisan turunan (pilot/src/lapisan_turunan.py) diterapkan pada salinan baris sebelum relasi dibuat:
   - label kolom: "kolom k/n (judul tak terbaca)" diganti label dari judul kolom PDF;
   - kelas dari nama: kelas kamar yang nyasar ke nama layanan dipindah ke kolom kelas, dan barisnya masuk ke konsep
@@ -25,26 +29,29 @@ Konsep nama baku, tautan kode, USULAN_KODE, dan KANDIDAT_PADANAN adalah keluaran
 Pemakaian: python -I pilot/src/bangun_graf_v3.py
 """
 import json
+import multiprocessing as mp
 import os
 import sys
 
-import networkx as nx
 import numpy as np
 import pandas as pd
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
-from bangun_graf_v2 import muat_graf  # noqa: E402
 import lapisan_turunan  # noqa: E402
 import paket as paket_mod  # noqa: E402
+from batas_ukuran import kode_batas, tanda_baku  # noqa: E402  (eksperimen/nama_baku, lewat paket)
+from normalize import norm_name  # noqa: E402
 
 G2 = os.path.join(ROOT, "pilot", "out", "graf_v2")
 DS2 = os.path.join(ROOT, "pilot", "out", "dataset_v2")
 NB = os.path.join(ROOT, "eksperimen", "nama_baku")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3")
 RANK = {"exact": 3, "broader": 2, "related": 1}
-VERSI = "nama baku v1.2 (awal, belum divalidasi)"
+VERSI = "nama baku v1.3 (awal, belum divalidasi)"
 
 
 def js(d):
@@ -52,16 +59,82 @@ def js(d):
                       default=lambda o: o.item() if hasattr(o, "item") else str(o))
 
 
+def tautan_konsep(A, TK):
+    """Tautan kode per konsep nama baku, lewat baris pusat konsep v1. Konsep yang dipisah karena batas ukurannya (id <konsep>-T<n>)
+    mewarisi tautan konsep asalnya bila tidak punya sendiri: yang beda ukurannya, bukan tindakannya. -> TK + konsep_v2, diwarisi, rank"""
+    pusat = A[A.skor_tempel.isna() & (A.konsep_id == A.konsep_id_v1)].drop_duplicates("konsep_id_v1")
+    X = TK.assign(konsep_v2=TK.konsep_id.map(dict(zip(pusat.konsep_id_v1, pusat.konsep_id_v2))), diwarisi=False).dropna(subset=["konsep_v2"])
+    P = A[A.konsep_id.str.fullmatch(r"K\d+-T\d+") & ~A.konsep_id_v2.isin(X.konsep_v2)][["konsep_id_v1", "konsep_id_v2"]].drop_duplicates()
+    W = TK.merge(P, left_on="konsep_id", right_on="konsep_id_v1").rename(columns={"konsep_id_v2": "konsep_v2"}).assign(diwarisi=True)
+    X = pd.concat([X, W[X.columns]], ignore_index=True)
+    X["rank"] = X.relasi.map(RANK)
+    return X.sort_values(["rank", "skor"], ascending=False).drop_duplicates(["konsep_v2", "kode_sistem", "kode"])
+
+
+def pulihkan_layanan(N, E, T):
+    """Parser membuang ≤ ≥ ˂ ˃ dari nama_norm, jadi "jahit luka ≤ 5 cm" dan "≥ 5 cm" menjadi satu node Layanan. Relasi tarif baris itu
+    dipindah ke node dengan tandanya ("jahit luka < 5 cm"); kategori, bagian, dan usulan kodenya disalin dari node lama. Node lama
+    yang tidak punya tarif lagi dibuang bersama relasinya. T.layanan_kunci ikut diganti. -> (N, E, T, ringkasan)"""
+    T = T.copy()
+    u = [n for n in T.nama_asli.dropna().unique() if tanda_baku(n) != n and kode_batas(n)]
+    m = T.nama_asli.isin(u)
+    lama = T.layanan_kunci[m]
+    assert all(k.startswith(n) for k, n in zip(lama, T.nama_norm[m]))
+    baru = pd.Series([norm_name(tanda_baku(a)) + k[len(n):] for a, n, k in zip(T.nama_asli[m], T.nama_norm[m], lama)], index=lama.index)
+    T.loc[m, "layanan_kunci"] = baru
+    asal = dict(zip(baru, lama))
+    ke = dict(zip(T.tarif_id[m], "lay:" + baru))
+    i = E.index[(E.relasi == "MENETAPKAN_TARIF") & E.target.isin(set("lay:" + lama))]
+    E = E.copy()
+    E.loc[i, "target"] = [ke.get(json.loads(p)["tarif_id"], t) for p, t in zip(E.props[i], E.target[i])]
+    hit = T[T.layanan_kunci.isin(set(baru) | set(lama))].groupby("layanan_kunci").agg(n_rs=("rs_id", "nunique"), n_baris=("tarif_id", "size"))
+    prop = N[N.id.isin(set("lay:" + hit.index) | set("lay:" + lama))].set_index("id")
+    nama = T[m].groupby("layanan_kunci").nama_asli.agg(lambda s: s.mode().iat[0])
+    node = []
+    for k in sorted(set(baru) - {x[4:] for x in prop.index}):
+        p = json.loads(prop.at["lay:" + asal[k], "props"])
+        node.append((f"lay:{k}", "Layanan", nama[k], js({**p, "nama_norm": k.split(" | ")[0]})))
+    buang = set("lay:" + lama) - set("lay:" + hit.index)
+    sal = E[E.sumber.isin(set("lay:" + lama)) & E.relasi.isin(["KATEGORI", "DI_BAGIAN", "USULAN_KODE"])]
+    per = {k: g for k, g in sal.groupby("sumber")}
+    tambah = [per["lay:" + asal[n[0][4:]]].assign(sumber=n[0]) for n in node if "lay:" + asal[n[0][4:]] in per]
+    E = pd.concat([E[~E.sumber.isin(buang) & ~E.target.isin(buang)]] + tambah, ignore_index=True)
+    N = pd.concat([N[~N.id.isin(buang)], pd.DataFrame(node, columns=N.columns)], ignore_index=True)
+    j = N.index[N.id.isin(set("lay:" + hit.index))]
+    N.loc[j, "props"] = [js({**json.loads(p), "n_rs": int(hit.at[x[4:], "n_rs"]), "n_baris": int(hit.at[x[4:], "n_baris"])})
+                         for x, p in zip(N.id[j], N.props[j])]
+    return N, E, T, dict(baris=int(m.sum()), lama=len(set(lama)), baru=len(node), dibuang=len(buang))
+
+
+def hitung_paket(C):
+    """Paket lab (paket.py) dari baris PDF teks; dijalankan di proses lain bersamaan dengan node dan relasi konsep."""
+    V = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kunci", "nama_asli", "kelas", "komponen",
+                             "varian", "penanda_varian", "harga"])
+    A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"])
+    T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman", "judul_bagian"], low_memory=False)
+    V = lapisan_turunan.terapkan(V).drop(columns=["catatan_turunan", "pindah_konsep"])
+    return paket_mod.bangun(V, A, C, T)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     N2 = pd.read_csv(os.path.join(G2, "nodes.csv.gz"), keep_default_na=False)
     E2 = pd.read_csv(os.path.join(G2, "edges.csv.gz"), keep_default_na=False)
-    T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "layanan_kunci"], low_memory=False)
+    T = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "rs_id", "layanan_kunci", "nama_asli", "nama_norm"],
+                    low_memory=False)
+    n_tarif = int((E2.relasi == "MENETAPKAN_TARIF").sum())
+    N2, E2, T, tanda = pulihkan_layanan(N2, E2, T)
+    assert int((E2.relasi == "MENETAPKAN_TARIF").sum()) == n_tarif
     V = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
                     usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kelas", "komponen", "varian", "penanda_varian", "harga"])
     V = lapisan_turunan.terapkan(V)
     C = pd.read_csv(os.path.join(NB, "out_v2", "konsep_v2.csv.gz"))
-    A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["konsep_id", "konsep_id_v1", "konsep_id_v2", "skor_tempel"])
+    pool = mp.Pool(1)
+    paket = pool.apply_async(hitung_paket, (C,))
+    A = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["konsep_id", "konsep_id_v1", "konsep_id_v2", "skor_tempel", "batas"])
+    batas = A.dropna(subset=["batas"]).drop_duplicates("konsep_id_v2").set_index("konsep_id_v2").batas
+    pecah = pd.read_csv(os.path.join(NB, "out_v2", "pisah_batas.csv"))
     TK = pd.read_csv(os.path.join(NB, "out", "tautan_kode.csv.gz"))
     ids = set(N2.id)
     nodes, edges = [], []
@@ -70,7 +143,8 @@ def main():
     for r in C.itertuples():
         nodes.append((f"konsep:{r.konsep_id_v2}", "Konsep", r.nama_tampil,
                       js(dict(nama_baku=r.nama_baku, kategori=r.kategori, n_rs=int(r.n_rs), n_kunci=int(r.n_kunci),
-                              n_baris=int(r.n_baris), n_konsep_v1=int(r.n_konsep_v1), versi=VERSI))))
+                              n_baris=int(r.n_baris), n_konsep_v1=int(r.n_konsep_v1), versi=VERSI,
+                              **({"batas": batas[r.konsep_id_v2]} if r.konsep_id_v2 in batas.index else {})))))
         if f"kat:{r.kategori}" in ids:
             edges.append((f"konsep:{r.konsep_id_v2}", f"kat:{r.kategori}", "KATEGORI", "{}"))
 
@@ -98,12 +172,8 @@ def main():
             p.update(harga_min=int(r.min), harga_median=float(r.median), harga_maks=int(r.max))
         edges.append((f"rs:{r.rs_id}", f"konsep:{r.konsep_id_v2}", "MENARIFKAN", js(p)))
 
-    # Konsep -> Kode (tautan bertipe; v1 -> v1.1 lewat baris pusat konsep v1)
-    pusat = A[A.skor_tempel.isna() & (A.konsep_id == A.konsep_id_v1)].drop_duplicates("konsep_id_v1")
-    peta = dict(zip(pusat.konsep_id_v1, pusat.konsep_id_v2))
-    TK["konsep_v2"] = TK.konsep_id.map(peta)
-    TK = TK.dropna(subset=["konsep_v2"]).assign(rank=TK.relasi.map(RANK))
-    TK = TK.sort_values(["rank", "skor"], ascending=False).drop_duplicates(["konsep_v2", "kode_sistem", "kode"])
+    # Konsep -> Kode (tautan bertipe)
+    TK = tautan_konsep(A, TK)
     kode_ada = set(N2[N2.label == "Kode"].id)
     for r in TK.drop_duplicates(["kode_sistem", "kode"]).itertuples():
         cid = f"kode:{r.kode_sistem}:{r.kode}"
@@ -112,16 +182,11 @@ def main():
     for r in TK.itertuples():
         edges.append((f"konsep:{r.konsep_v2}", f"kode:{r.kode_sistem}:{r.kode}", "TAUTAN_KODE",
                       js(dict(tipe=r.relasi, skor=float(r.skor), modifier=r.modifier if isinstance(r.modifier, str) else None,
-                              status="usulan otomatis, belum divalidasi"))))
+                              status="usulan otomatis, belum divalidasi", **({"diwarisi": True} if r.diwarisi else {})))))
 
     # Paket (lapisan graf saja)
-    PV = pd.read_csv(os.path.join(NB, "out_v2", "varian_v2.csv.gz"), low_memory=False,
-                     usecols=["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kunci", "nama_asli", "kelas", "komponen",
-                              "varian", "penanda_varian", "harga"])
-    PA = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"])
-    PT = pd.read_csv(os.path.join(DS2, "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman", "judul_bagian"], low_memory=False)
-    PV = lapisan_turunan.terapkan(PV).drop(columns=["catatan_turunan", "pindah_konsep"])
-    PK, PP, PJ, PKon, pring = paket_mod.bangun(PV, PA, C, PT)
+    PK, PP, PJ, PKon, pring = paket.get()
+    pool.close()
     for r in PK.itertuples():
         nodes.append((f"paket:{r.paket_id}", "Paket", r.nama,
                       js(dict(isi=r.isi, n_rs_paket_pdf=r.n_rs_pdf, n_rs_jumlah_item=r.n_rs_jumlah, n_baris_pdf=r.n_baris_pdf,
@@ -167,8 +232,10 @@ def main():
     N.to_csv(os.path.join(OUT, "nodes.csv.gz"), index=False)
     E.to_csv(os.path.join(OUT, "edges.csv.gz"), index=False)
 
-    G = muat_graf(OUT, with_props=False)
-    wcc = list(nx.weakly_connected_components(G))
+    nomor = pd.Series(np.arange(len(N)), index=N.id)
+    a, b = nomor[E.sumber].to_numpy(), nomor[E.target].to_numpy()
+    _, komp = connected_components(coo_matrix((np.ones(len(a), np.int8), (a, b)), shape=(len(N), len(N))), directed=False)
+    wcc = np.bincount(komp)
     lay = N[N.label == "Layanan"].id
     lay_k = set(agg.layanan_kunci.map(lambda x: f"lay:{x}"))
     tarif_tot = int((E2.relasi == "MENETAPKAN_TARIF").sum())
@@ -180,14 +247,14 @@ def main():
     md = f"""# Knowledge graph v3 (semua peraturan + lapisan konsep nama baku)
 
 Dibuat oleh `pilot/src/bangun_graf_v3.py`: graf v2 (`pilot/out/graf_v2/`, tidak diubah) ditambah lapisan **Konsep**
-dari nama baku v1.2 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
+dari nama baku v1.3 (`eksperimen/nama_baku/out_v2/`). **Label: AWAL** -- konsep dan tautan kode belum divalidasi
 (menunggu `gold_pasangan_v1.xlsx` dan gold set kode).
 
 | | jumlah |
 |---|---|
 | node | {len(N):,} |
 | relasi | {len(E):,} |
-| komponen terhubung lemah | {len(wcc):,} (terbesar: {max(len(c) for c in wcc):,} node) |
+| komponen terhubung lemah | {len(wcc):,} (terbesar: {wcc.max():,} node) |
 
 Node per label: {N.label.value_counts().to_dict()}
 
@@ -199,7 +266,12 @@ Relasi per jenis: {E.relasi.value_counts().to_dict()}
   {int(agg.n_baris.sum()):,} dari {tarif_tot:,} relasi MENETAPKAN_TARIF.
 - `MENARIFKAN` (RS -> Konsep): {len(R):,} pasangan RS-konsep; harga min/median/maks hanya dari komponen total tanpa
   penanda varian (kelas dicampur -- untuk perbandingan per kelas pakai relasi MENETAPKAN_TARIF).
-- `TAUTAN_KODE`: {tk}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode.
+- `TAUTAN_KODE`: {tk}. Konsep yang dilepas penjaga (id berakhiran -L<n>) belum punya tautan kode; konsep yang dipisah karena
+  batas ukurannya mewarisi tautan konsep asalnya ({int(TK.diwarisi.sum()):,} relasi, `diwarisi` = true).
+- Batas ukuran: {len(batas):,} konsep namanya memuat batas (props `batas`, misalnya "<10"). {pecah.konsep_v12.nunique():,} konsep yang dulu mencampur
+  batas dipisah menjadi {pecah.konsep_id_v2.nunique():,} konsep, jadi "Angkat jahitan < 10" tidak lagi bersama "> 10".
+- Node Layanan yang tandanya (≤ ≥ ˂ ˃) hilang di parser: {tanda["baris"]:,} baris dari {tanda["lama"]:,} node dipindah ke node dengan tandanya
+  ({tanda["baru"]:,} node baru, {tanda["dibuang"]:,} node lama yang kosong dibuang).
 
 {tks.to_markdown()}
 

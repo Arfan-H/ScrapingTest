@@ -13,6 +13,15 @@
   const rpPendek = (n) => (n >= 1e6 ? 'Rp' + NB + pendek(n / 1e6, 1) + NB + 'jt' : n >= 1e3 ? 'Rp' + NB + pendek(n / 1e3, 1) + NB + 'rb' : rp(n));
   const dec = (x, d) => Number(x).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
   const median = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  /* nama dipotong di ujung, kecuali batas ukurannya: "Ekstirpasi tumor... > 5 cm" */
+  const RX_BATAS = /(?:[<>\u2264\u2265]|(?:kurang|lebih) dari)\s*\d[\d.,]*\s*(?:cm\b|jahitan|lesi|%|jam)?/i;
+  const potong = (s, n) => {
+    if (s.length <= n) return s;
+    const m = s.match(RX_BATAS);
+    if (!m || m.index + m[0].trim().length < n) return s.slice(0, n - 1) + '\u2026';
+    const penuh = m[0].trim(), ekor = penuh.length > n - 8 ? penuh.match(/^\D*\d[\d.,]*/)[0] : penuh;      /* sempit: tanpa satuannya */
+    return s.slice(0, n - ekor.length - 2).trimEnd() + '\u2026 ' + ekor;
+  };
   const httpsOnly = (u) => (typeof u === 'string' && u.startsWith('https://') ? u : '');
   const narrow = matchMedia('(max-width: 60rem)');
 
@@ -25,8 +34,9 @@
     { bit: 16, nama: 'harga sangat lebar', bobot: 2, arti: 'Rasio p90/p10 harga antar-RS di kelas dominan lebih dari 10.', cek: 'Lihat sidik harga: nama yang titiknya mengelompok jauh dari nama lain mungkin layanan berbeda.' },
     { bit: 32, nama: 'kode ganda', bobot: 2, arti: 'Lebih dari satu kode berstatus exact.', cek: 'Tautan kode tidak konsisten. Lihat tab Kode.' },
     { bit: 64, nama: 'kode bukan edisi 2010', bobot: 1, arti: 'Tautan ICD-9-CM (exact atau broader) ke kode yang belum ada di edisi 2010.', cek: 'Cari padanan kode edisi 2010 di tab Kode.' },
-    { bit: 128, nama: 'gabung ejaan', bobot: 1, arti: 'Konsep ini hasil penggabungan v1.2: ejaan lain, awalan kategori atau kepanjangan singkatan dibuang, atau daftar ganda di satu dokumen.', cek: 'Pastikan anggota bertanda gabung ejaan memang layanan yang sama.' },
+    { bit: 128, nama: 'gabung ejaan', bobot: 1, arti: 'Konsep ini hasil penggabungan nama: ejaan lain, awalan kategori atau kepanjangan singkatan dibuang, atau daftar ganda di satu dokumen.', cek: 'Pastikan anggota bertanda gabung ejaan memang layanan yang sama.' },
     { bit: 256, nama: 'dilepas penjaga', bobot: 0, arti: 'Konsep ini dilepas dari konsep v1 oleh penjaga terbaru (lat menjadi lateral, atau tindakan tambahan seperti MOW).', cek: 'Informasi saja.' },
+    { bit: 512, nama: 'batas ukuran dipisah', bobot: 0, arti: 'Dulu satu konsep dengan layanan yang batas ukurannya lain, misalnya < 10 dengan > 10, atau > 1 jari dengan 1 jari.', cek: 'Pasangannya tertulis di bawah nama konsep dan di graf (Batas lain).' },
   ];
   const WARN = 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128;
   const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan', 'ejaan di buku scan': 'ejaan dari buku scan' };
@@ -125,7 +135,7 @@
       anggota: d[0].map((a) => ({ kunci: t(a[0]), contoh: t(a[1]), nrs: a[2], nb: a[3], asal: t(a[4]), skor: a[5], mirip: a[6], pembeda: t(a[7]), penanda: t(a[8]) })),
       baris: d[1].map((b) => ({ rs: b[0], dok: b[1], mem: b[2], kel: b[3], komp: b[4], harga: b[5], hal: b[6], mentah: t(b[7]), judul: t(b[8]), fb: b[9] || 0, vari: t(b[10]), rinci: t(b[11]), bukti: b[12] || 0, sat: t(b[13]) })),
       kode: d[2].map((k) => ({ sistem: k[0], kode: k[1], nama: t(k[2]), tipe: k[3], skor: k[4], mod: t(k[5]), non2010: k[6] })),
-      mirip: d[3].map((m) => ({ id: m[0], sini: t(m[1]), sana: t(m[2]), skor: m[3], alasan: t(m[4]) })),
+      mirip: d[3].map((m) => ({ id: m[0], sini: t(m[1]), sana: t(m[2]), skor: m[3], alasan: t(m[4]), batas: m.length > 5 ? t(m[5]) : '' })),
     };
   }
 
@@ -216,9 +226,24 @@
     $('cakupan').insertAdjacentHTML('beforeend', '<p>Dari PDF scan, yang tampil hanya baris yang angkanya yakin: ' + nf(sc.baris) + ' baris dari ' + nf(sc.rs) + ' RS' + (dua ? ' (' + nf(dua) + ' di antaranya juga punya PDF teks)' : '') + ', masing-masing dengan bukti kedua yang tertulis di tab Baris tarif. ' + nf(sc.perlu_dicek) + ' baris yang masih perlu dicek tidak dimuat.</p>'
       + '<p>Isi penjelajah: ' + nf(c.baris) + ' baris tarif dari ' + nf(c.dokumen) + ' dokumen. ' + nf(c.kunci_gold_dikeluarkan) + ' nama yang muncul di lembar gold pasangan disembunyikan' + (sc.nama_gold ? ', termasuk ' + nf(sc.nama_gold) + ' baris scan' : '') + '. Data dibuat ' + esc(m.dibuat) + ' dari ' + esc(m.versi_konsep) + '.</p>');
     renderDaftarScan();
+    renderPecah(false);
     $('tbl-tanda').tBodies[0].innerHTML = TANDA.map((t, i) => '<tr><td data-l="Tanda"><span class="chip chip--cool">' + esc(t.nama) + '</span></td><td data-l="Artinya">' + esc(t.arti) + '</td><td data-l="Konsep di 2+ RS" class="num mono">' + nf(m.jumlah_tanda_2rs[i]) + '</td><td data-l="Aksi"><button class="btn btn--mini" type="button" data-tanda="' + t.bit + '">Saring daftar</button></td></tr>').join('');
     renderSkema();
     renderReviewSum();
+  }
+
+  /* pasangan "< N" dan "> N" yang dulu satu konsep: nama, RS, dan median di kelas yang sama */
+  function renderPecah(semua) {
+    const P = S.meta.batas.pasangan, AWAL = 12;
+    const sisi = ([id, nama, n, med], k, judul) => td(judul, '<a href="#' + esc(id) + '">' + esc(nama) + '</a> <span class="mono muted">' + nf(n) + NB + 'RS</span>', 'wrap')
+      + td('Median', med == null ? '<span class="muted">kelasnya beda</span>' : '<span class="mono">' + esc(rp(med)) + '</span>' + (S.meta.kelas[k] === 'Non-kelas' ? '' : '<br><span class="muted">kelas' + NB + esc(S.meta.kelas[k]) + '</span>'), 'num');
+    $('tbl-pecah').tBodies[0].innerHTML = (semua ? P : P.slice(0, AWAL)).map(([a, b, k]) => '<tr>' + sisi(a, k, 'Di bawah batas') + sisi(b, k, 'Di atas batas') + '</tr>').join('');
+    const [naik, setara, turun] = S.meta.batas.serumah;
+    $('pecah-ket').textContent = 'Dulu tanda < dan > diabaikan saat nama dibandingkan, jadi dua ukuran bisa masuk satu konsep. Sekarang batas yang berbeda selalu menjadi konsep sendiri: ' + nf(P.length) + ' pasangan di penjelajah. Di RS dan kelas yang sama, ukuran di atas batas lebih mahal pada '
+      + nf(naik) + ' dari ' + nf(naik + setara + turun) + ' perbandingan, sama pada ' + nf(setara) + ', dan lebih murah pada ' + nf(turun) + '. Median di tabel adalah median antar-RS, dan RS di kedua sisi bisa berbeda. Klik nama untuk membuka grafnya.';
+    $('btn-pecah').hidden = P.length <= AWAL;
+    $('btn-pecah').textContent = semua ? 'Tampilkan ' + AWAL + ' teratas saja' : 'Tampilkan semua ' + nf(P.length) + ' pasangan';
+    $('btn-pecah').onclick = () => renderPecah(!semua);
   }
 
   function renderDaftarScan() {
@@ -370,10 +395,15 @@
     $('graf-cap').textContent = 'Tidak ada graf: konsep ini tidak ada di cakupan penjelajah atau sudah digabung ke konsep lain. Cari namanya di daftar.';
   }
 
+  const nrsOf = (id) => (S.byId.has(id) ? S.byId.get(id).nrs : 1);      /* konsep 1 RS baru dimuat bila diminta */
+
   function renderKonsep() {
     const r = S.cur, D = S.D;
     const kat = S.meta.kategori[r.kat] || 'tanpa kategori';
     $('konsep-lead').textContent = (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? 'Nama baku: ' + r.baku + '. ' : '') + 'Kategori ' + kat + '. Id konsep ' + r.id + '.';
+    const lain = D.mirip.filter((m) => m.batas);
+    $('batas-lain').hidden = !lain.length;
+    $('batas-lain').innerHTML = lain.length ? 'Batas ukuran lain layanan ini: ' + lain.map((m) => '<a href="#' + esc(m.id) + '">' + esc(m.batas.replace(/ /g, NB)) + '</a>' + NB + '(' + nf(nrsOf(m.id)) + NB + 'RS)').join(', ') + '.' : '';
     const kelasDom = pilihKelasAwal();
     const saring = S.tahun || S.sumber;
     const rasio = saring ? rasioKelas(kelasDom) : r.rasio;
@@ -600,7 +630,6 @@
     const X = (v) => x0 + (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * (x1 - x0);
     const nama = (mem) => (mem >= 0 && S.D.anggota[mem] ? S.D.anggota[mem].kunci : 'tanpa nama');
     const maxC = tumpuk ? Math.max(12, Math.floor((W - 48) / 7)) : Math.max(8, Math.floor((labelW - 52) / 7));
-    const potong = (s) => (s.length > maxC ? s.slice(0, maxC - 1) + '\u2026' : s);
     let g = '';
     rows.forEach((row, i) => { if (i % 2 === 0) g += '<rect class="c-band" x="0" y="' + (top + i * rowH) + '" width="' + W + '" height="' + rowH + '"/>'; });
     let lastX = -1e9;
@@ -618,7 +647,7 @@
       const cy = tumpuk ? top + i * rowH + 36 : top + i * rowH + rowH / 2;
       const ly = tumpuk ? top + i * rowH + 15 : cy + 4;
       const nm = nama(row.mem);
-      g += '<text class="c-row" x="' + (tumpuk ? 4 : 0) + '" y="' + ly + '"><title>' + esc(nm) + '</title>' + esc(potong(nm)) + '</text>';
+      g += '<text class="c-row" x="' + (tumpuk ? 4 : 0) + '" y="' + ly + '"><title>' + esc(nm) + '</title>' + esc(potong(nm, maxC)) + '</text>';
       g += '<text class="c-row-n" x="' + (tumpuk ? W - 8 : labelW) + '" y="' + ly + '" text-anchor="end">' + nf(row.ps.length) + '</text>';
       for (const p of row.ps) {
         const j = ((p.rs * 2654435761) % 13) - 6;
@@ -692,8 +721,11 @@
     const rsPos = new Map();
     per.forEach((p, k) => p.forEach((x, j) => rsPos.set(x.rs, pos(sektor[k].mulai + (sektor[k].lebar * (j + 0.5)) / p.length, R2 - (p.length > 40 ? (j % 2) * 9 : 0)))));
     const f = (v) => v.toFixed(1);
-    const potong = (s, n) => (s.length > n ? s.slice(0, n - 1) + '\u2026' : s);
     let e = '', nd = '', tx = '';
+    /* kotak label yang sudah ditulis, supaya nama RS (graf kecil) tidak menimpanya */
+    const kotak = [];
+    const catat = (x, y, lebarTeks, ujung) => { const x1 = ujung === 'end' ? x - lebarTeks : ujung === 'middle' ? x - lebarTeks / 2 : x; kotak.push([x1, y - 11, x1 + lebarTeks, y + 5]); };
+    const bebas = (x1, y, lebarTeks) => !kotak.some((k) => x1 < k[2] + 4 && x1 + lebarTeks > k[0] - 4 && y - 10 < k[3] && y + 4 > k[1]);
     for (const x of rsList) {
       const [rx, ry] = rsPos.get(x.rs);
       for (const k of x.mems) e += '<line class="g-e" data-m="' + k + '" data-r="' + x.rs + '" x1="' + f(rx) + '" y1="' + f(ry) + '" x2="' + f(mPos[k][0]) + '" y2="' + f(mPos[k][1]) + '"/>';
@@ -701,7 +733,8 @@
     mPos.forEach(([mx, my], k) => { e += '<line class="g-e g-e--inti" data-m="' + k + '" x1="' + f(cx) + '" y1="' + f(cy) + '" x2="' + f(mx) + '" y2="' + f(my) + '"/>'; });
     // kode (kiri) dan konsep mirip (kanan)
     const kode = lebar ? D.kode.slice(0, 6) : [];
-    const mirip = lebar ? D.mirip.slice(0, 6) : [];
+    const batas = lebar ? D.mirip.filter((m) => m.batas) : [];
+    const mirip = lebar ? D.mirip.filter((m) => !m.batas).slice(0, 6 - batas.length) : [];
     const pinfo = lebar ? paketOf(r.id) : null;
     const pk = !pinfo ? [] : pinfo.sbg.length
       ? S.paket.p[pinfo.sbg[0]].isi.map(([k, n]) => ({ ke: S.byId.has(k) ? k : '', n, p: pinfo.sbg[0] }))
@@ -710,21 +743,18 @@
     const kolom = (n, x) => Array.from({ length: n }, (_, j) => [x, cy + (j - (n - 1) / 2) * Math.min(56, (H - 80) / Math.max(1, n))]);
     const celah = kode.length && pk.length ? 1 : 0;
     const kiri = kolom(kode.length + celah + pk.length, 18);
-    const kPos = kiri.slice(0, kode.length), pPos = kiri.slice(kode.length + celah), qPos = kolom(mirip.length, W - 18);
+    const kPos = kiri.slice(0, kode.length), pPos = kiri.slice(kode.length + celah), kanan0 = kolom(batas.length + (batas.length && mirip.length ? 1 : 0) + mirip.length, W - 18);
+    const bPos = kanan0.slice(0, batas.length), qPos = kanan0.slice(kanan0.length - mirip.length);
     const lengkung = (x1, y1, x2, y2) => 'M' + f(x1) + ' ' + f(y1) + ' Q' + f((x1 + x2) / 2) + ' ' + f(y1) + ' ' + f(x2) + ' ' + f(y2);
     kPos.forEach(([x, y]) => { e += '<path class="g-e g-e--kode" d="' + lengkung(x, y, cx, cy) + '"/>'; });
     pPos.forEach(([x, y]) => { e += '<path class="g-e g-e--paket" d="' + lengkung(x, y, cx, cy) + '"/>'; });
+    bPos.forEach(([x, y]) => { e += '<path class="g-e g-e--batas" d="' + lengkung(x, y, cx, cy) + '"/>'; });
     qPos.forEach(([x, y]) => { e += '<path class="g-e g-e--mirip" d="' + lengkung(x, y, cx, cy) + '"/>'; });
     // node RS
     for (const x of rsList) {
       const [rx, ry] = rsPos.get(x.rs);
       const nama = S.rs[x.rs] ? S.rs[x.rs][1] : 'RS';
       nd += '<circle class="g-node g-rs' + (rsBad.has(x.rs) ? ' g-rs--bad' : '') + (hanyaScan(x.rs) ? ' g-rs--scan' : '') + '" data-r="' + x.rs + '" cx="' + f(rx) + '" cy="' + f(ry) + '" r="4.5"><title>' + esc(nama + (rsBad.has(x.rs) ? ', ada baris bertanda' : '') + labelScan(...rsN.get(x.rs))) + '</title></circle>';
-    }
-    if (rsList.length <= 14) for (const x of rsList) {
-      const [rx, ry] = rsPos.get(x.rs);
-      const ang = Math.atan2(ry - cy, rx - cx), kanan = Math.cos(ang) >= 0;
-      tx += '<text class="g-t g-t--n" x="' + f(rx + (kanan ? 8 : -8)) + '" y="' + f(ry + 4) + '" text-anchor="' + (kanan ? 'start' : 'end') + '">' + esc(potong(S.rs[x.rs] ? S.rs[x.rs][1] : 'RS', 26)) + '</text>';
     }
     // node anggota
     mPos.forEach(([mx, my], k) => {
@@ -738,28 +768,42 @@
       if (nM > 5) {          /* label diputar searah jari-jari supaya nama yang berdekatan tidak bertumpuk */
         const lx = mx + (rad + 5) * Math.cos(ang), ly = my + (rad + 5) * Math.sin(ang);
         const deg = (ang * 180) / Math.PI + (kanan ? 0 : 180);
+        for (let d = 0; d <= Math.min(nm.length, lebar ? 28 : 18) * 6.6; d += 8) kotak.push([lx + d * Math.cos(ang) - 6, ly + d * Math.sin(ang) - 6, lx + d * Math.cos(ang) + 6, ly + d * Math.sin(ang) + 6]);
         tx += '<text class="g-t" x="' + f(lx) + '" y="' + f(ly) + '" dy="4" text-anchor="' + (kanan ? 'start' : 'end') + '" transform="rotate(' + f(deg) + ' ' + f(lx) + ' ' + f(ly) + ')">' + esc(potong(nm, lebar ? 28 : 18)) + '</text>';
       } else {
         const lx = mx + (kanan ? rad + 5 : -rad - 5), ly = my + (Math.sin(ang) > 0.5 ? rad + 12 : Math.sin(ang) < -0.5 ? -rad - 4 : 4);
+        catat(lx, ly, Math.min(nm.length, lebar ? 28 : 18) * 6.6, kanan ? 'start' : 'end');
         tx += '<text class="g-t" x="' + f(lx) + '" y="' + f(ly) + '" text-anchor="' + (kanan ? 'start' : 'end') + '">' + esc(potong(nm, lebar ? 28 : 18)) + '</text>';
       }
     });
     // pusat
     nd += '<circle class="g-pusat" cx="' + f(cx) + '" cy="' + f(cy) + '" r="20"><title>' + esc(r.tampil + ': konsep ' + r.id) + '</title></circle>';
+    catat(cx, cy + 38, Math.min(r.tampil.length, 30) * 7.4, 'middle');
     tx += '<text class="g-t g-t--pusat" x="' + f(cx) + '" y="' + f(cy + 38) + '" text-anchor="middle">' + esc(potong(r.tampil, 30)) + '</text>';
     // kode dan konsep mirip
     if (kode.length) tx += '<text class="g-t g-t--judul" x="10" y="' + f(kPos[0][1] - 26) + '">Kode</text>';
     kode.forEach((k, j) => {
       const [x, y] = kPos[j];
       nd += '<rect class="g-node g-kode" data-kode="1" x="' + f(x - 7) + '" y="' + f(y - 7) + '" width="14" height="14" rx="3" tabindex="0" role="button" aria-label="' + esc(k.sistem + ' ' + k.kode + ', ' + k.tipe + '. Buka tab Kode') + '"><title>' + esc(k.sistem + ' ' + k.kode + ' (' + k.tipe + '): ' + k.nama) + '</title></rect>';
-      tx += '<text class="g-t" x="' + f(x + 12) + '" y="' + f(y + 4) + '">' + esc(k.kode + ' ' + k.tipe) + '</text>';
+      catat(x + 12, y + 4, (k.kode + ' ' + k.tipe).length * 6.6);
+      tx += '<text class="g-t g-t--sisi" x="' + f(x + 12) + '" y="' + f(y + 4) + '">' + esc(k.kode + ' ' + k.tipe) + '</text>';
     });
     if (pk.length) tx += '<text class="g-t g-t--judul" x="10" y="' + f(pPos[0][1] - 22) + '">' + pkJudul + '</text>';
     pk.forEach((q, j) => {
       const [x, y] = pPos[j];
       const aksi = q.ke ? ' data-ke="' + esc(q.ke) + '" aria-label="' + esc('Buka konsep ' + q.n) + '"' : ' data-paket="' + esc(q.p) + '" aria-label="' + esc('Harga gabungan paket ' + q.n + '. Buka tab Paket') + '"';
       nd += '<path class="g-node g-paket"' + aksi + ' d="M' + f(x) + ' ' + f(y - 8) + ' L' + f(x + 8) + ' ' + f(y) + ' L' + f(x) + ' ' + f(y + 8) + ' L' + f(x - 8) + ' ' + f(y) + ' Z" tabindex="0" role="button"><title>' + esc(q.n) + '</title></path>';
-      tx += '<text class="g-t" x="' + f(x + 13) + '" y="' + f(y + 4) + '">' + esc(potong(q.n, 26)) + '</text>';
+      catat(x + 13, y + 4, Math.min(q.n.length, 26) * 6.6);
+      tx += '<text class="g-t g-t--sisi" x="' + f(x + 13) + '" y="' + f(y + 4) + '">' + esc(potong(q.n, 26)) + '</text>';
+    });
+    if (batas.length) tx += '<text class="g-t g-t--judul" x="' + f(W - 10) + '" y="' + f(bPos[0][1] - 22) + '" text-anchor="end">Batas lain</text>';
+    batas.forEach((m, j) => {
+      const [x, y] = bPos[j];
+      const nm = m.sana + ', ' + nf(nrsOf(m.id)) + ' RS';
+      nd += '<circle class="g-node g-batas" data-ke="' + esc(m.id) + '" cx="' + f(x) + '" cy="' + f(y) + '" r="8" tabindex="0" role="button" aria-label="' + esc('Buka konsep ' + nm) + '"><title>' + esc(nm + '. ' + m.alasan) + '</title></circle>';
+      const lbl = m.batas + ' (' + nf(nrsOf(m.id)) + ' RS)';
+      catat(x - 13, y + 4, lbl.length * 6.8, 'end');
+      tx += '<text class="g-t g-t--sisi g-t--batas" x="' + f(x - 13) + '" y="' + f(y + 4) + '" text-anchor="end">' + esc(lbl) + '</text>';
     });
     if (mirip.length) tx += '<text class="g-t g-t--judul" x="' + f(W - 10) + '" y="' + f(qPos[0][1] - 26) + '" text-anchor="end">Mirip, terpisah</text>';
     mirip.forEach((m, j) => {
@@ -767,13 +811,22 @@
       const o = S.byId.get(m.id);
       const nm = o ? o.tampil : m.sana;
       nd += '<circle class="g-node g-mirip" data-ke="' + esc(m.id) + '" cx="' + f(x) + '" cy="' + f(y) + '" r="7" tabindex="0" role="button" aria-label="' + esc('Buka konsep ' + nm) + '"><title>' + esc(nm + ': ' + m.alasan) + '</title></circle>';
-      tx += '<text class="g-t" x="' + f(x - 12) + '" y="' + f(y + 4) + '" text-anchor="end">' + esc(potong(nm, 24)) + '</text>';
+      catat(x - 12, y + 4, Math.min(nm.length, 24) * 6.8, 'end');
+      tx += '<text class="g-t g-t--sisi" x="' + f(x - 12) + '" y="' + f(y + 4) + '" text-anchor="end">' + esc(potong(nm, 24)) + '</text>';
     });
+    if (rsList.length <= 14) for (const x of rsList) {
+      const [rx, ry] = rsPos.get(x.rs);
+      const kanan = rx >= cx, nama = S.rs[x.rs] ? S.rs[x.rs][1] : 'RS';
+      const n = [26, 19, 13].find((k) => { const w = Math.min(nama.length, k) * 7; return bebas(kanan ? rx + 8 : rx - 8 - w, ry + 4, w) && (kanan ? rx + 8 + w <= W : rx - 8 - w >= 0); });
+      if (!n) continue;                    /* tidak muat: namanya tetap muncul saat node ditunjuk */
+      catat(rx + (kanan ? 8 : -8), ry + 4, Math.min(nama.length, n) * 7, kanan ? 'start' : 'end');
+      tx += '<text class="g-t g-t--n" x="' + f(rx + (kanan ? 8 : -8)) + '" y="' + f(ry + 4) + '" text-anchor="' + (kanan ? 'start' : 'end') + '">' + esc(potong(nama, n)) + '</text>';
+    }
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = '<g>' + e + '</g><g>' + nd + '</g><g>' + tx + '</g>';
     svg.setAttribute('aria-label', 'Graf lingkungan ' + r.tampil + ': ' + D.anggota.length + ' nama anggota, ' + rsList.length + ' RS, ' + D.kode.length + ' kode, ' + D.mirip.length + ' konsep mirip' + (pk.length ? ', ' + pk.length + ' simpul paket' : '') + '.');
     const nBad = rsList.filter((x) => rsBad.has(x.rs)).length;
-    $('graf-cap').textContent = nf(urut.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + nf(D.mirip.length) + ' konsep mirip' : '') + '.'
+    $('graf-cap').textContent = nf(urut.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + (batas.length ? nf(batas.length) + ' batas ukuran lain, ' : '') + nf(D.mirip.length - D.mirip.filter((m) => m.batas).length) + ' konsep mirip' : '') + '.'
       + (lain.length ? ' ' + nf(lain.length) + ' nama dengan RS paling sedikit digabung dalam satu node.' : '')
       + (rsList.some((x) => hanyaScan(x.rs)) ? ' Titik berongga: ' + nf(rsList.filter((x) => hanyaScan(x.rs)).length) + ' RS dari PDF scan.' : '')
       + (nBad ? ' Titik merah: ' + nf(nBad) + ' RS dengan baris bertanda.' : '')
@@ -1029,13 +1082,13 @@
   function renderKode() {
     const D = S.D;
     if (!D.kode.length) {
-      $('p-kode').innerHTML = '<div class="empty"><p>Konsep ini belum punya tautan kode ICD-9-CM atau LOINC.</p><p class="sub">' + (S.cur.id.includes('-L') ? 'Konsep hasil pelepasan penjaga belum diberi tautan kode.' : S.cur.id.startsWith('KOCR') ? 'Konsep ini baru muncul dari buku tarif scan dan belum diberi tautan kode.' : 'Tidak ada kode yang cukup mirip saat tautan dibuat.') + '</p></div>';
+      $('p-kode').innerHTML = '<div class="empty"><p>Konsep ini belum punya tautan kode ICD-9-CM atau LOINC.</p><p class="sub">' + (S.cur.id.includes('-L') || S.cur.id.includes('-T') ? 'Konsep hasil pelepasan penjaga belum diberi tautan kode.' : S.cur.id.startsWith('KOCR') ? 'Konsep ini baru muncul dari buku tarif scan dan belum diberi tautan kode.' : 'Tidak ada kode yang cukup mirip saat tautan dibuat.') + '</p></div>';
       return;
     }
     const rows = D.kode.map((k) => '<tr>' + td('Sistem', esc(k.sistem)) + td('Kode', '<span class="mono">' + esc(k.kode) + '</span>') + td('Nama kode', esc(k.nama), 'wrap')
       + td('Tipe', '<span class="chip chip--cool">' + esc(k.tipe) + '</span>') + td('Skor', '<span class="mono">' + dec(k.skor, 3) + '</span>', 'num')
       + td('Modifier', esc(k.mod.replace(/;/g, ', ')), 'muted') + td('Catatan', k.non2010 ? '<span class="chip chip--bad">belum ada di edisi 2010</span>' : '') + '</tr>').join('');
-    $('p-kode').innerHTML = '<p class="sub">Tautan bertipe dari eksperimen nama baku, belum divalidasi PMIK atau analis lab. exact: kode yang sama; broader: kode lebih umum; related: terkait saja. Ditampilkan semua exact dan lima teratas lainnya.</p>'
+    $('p-kode').innerHTML = '<p class="sub">' + (S.cur.id.includes('-T') ? 'Kode konsep ini diwarisi dari konsep asalnya sebelum batas ukurannya dipisah. ' : '') + 'Tautan bertipe dari eksperimen nama baku, belum divalidasi PMIK atau analis lab. exact: kode yang sama; broader: kode lebih umum; related: terkait saja. Ditampilkan semua exact dan lima teratas lainnya.</p>'
       + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">Sistem</th><th scope="col">Kode</th><th scope="col">Nama kode</th><th scope="col">Tipe</th><th scope="col" class="num">Skor</th><th scope="col">Modifier</th><th scope="col">Catatan</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
@@ -1050,9 +1103,9 @@
       const nama = o ? o.tampil : m.sana;
       return '<tr>' + td('Konsep lain', '<a href="#' + esc(m.id) + '">' + esc(nama) + '</a>' + (o ? ' <span class="mono muted">' + nf(o.nrs) + NB + 'RS</span>' : ''), 'wrap')
         + td('Nama di konsep ini', esc(m.sini), 'wrap') + td('Nama di konsep lain', esc(m.sana), 'wrap')
-        + td('Skor', '<span class="mono">' + dec(m.skor, 3) + '</span>', 'num') + td('Alasan tidak digabung', esc(m.alasan), 'wrap muted') + '</tr>';
+        + td('Skor', m.skor == null ? '' : '<span class="mono">' + dec(m.skor, 3) + '</span>', 'num') + td('Alasan tidak digabung', esc(m.alasan), 'wrap muted') + '</tr>';
     }).join('');
-    $('p-mirip').innerHTML = '<p class="sub">Pasangan yang hampir digabung. Bila namanya sebenarnya layanan yang sama, beri catatan di penilaian konsep: graf melewatkan sambungan.</p>'
+    $('p-mirip').innerHTML = '<p class="sub">Pasangan yang hampir digabung. Bila namanya sebenarnya layanan yang sama, beri catatan di penilaian konsep: graf melewatkan sambungan.' + (D.mirip.some((m) => m.batas) ? ' Yang alasannya batas ukuran lain memang harus terpisah.' : '') + '</p>'
       + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">Konsep lain</th><th scope="col">Nama di konsep ini</th><th scope="col">Nama di konsep lain</th><th scope="col" class="num">Skor</th><th scope="col">Alasan tidak digabung</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 

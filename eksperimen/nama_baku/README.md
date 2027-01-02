@@ -110,3 +110,25 @@ Hasil: 143.841 konsep; cakupan antar-RS 55,5% (v1: 49,9%), median per RS 58,9%. 
 
 Catatan: "tabrakan" (dua nama berbeda dalam satu konsep di satu dokumen) naik ke 1,5%, karena daftar ganda di tabel lain
 kini sengaja digabung. `sampel_tinjau_gabung_ejaan.csv` dibuat ulang: 60 pasangan, 12 per aturan.
+
+## v1.3: batas ukuran dipisah (`batas_ukuran.py`, `gabung_ejaan.py` -> `out_v2/`, 2027-01-02)
+Sampai v1.2, "Angkat jahitan < 10" dan "Angkat jahitan > 10" bisa berada dalam satu konsep, padahal layanan dan tarifnya
+berbeda. Penyebabnya dua: tanda < dan > dibuang saat nama dibandingkan, dan ≤ ≥ sudah hilang sejak nama dinormalkan.
+
+- **Batas dibaca dari nama asli** (`batas_ukuran.py`; uji: `uji_batas.py`, 83 kasus): <, >, ≤, ≥, "kurang dari", "lebih dari",
+  "di atas", "di bawah", "maksimal", "minimal", "s/d 5", "atau lebih", dan bacaan OCR « ».
+  - Rentang ("> 5 - 10") bukan batas. Tanda tanpa angka di tengah kata ("An<>kat") dianggap derau.
+  - "<" dan "≤" dianggap searah, karena RS menulis tingkat yang sama dengan dua cara.
+  - Untuk layanan jahitan, "> 10 cm" bukan "> 10 jahitan".
+- **Tanda yang hilang dipulihkan**: 398 baris diberi kunci baru dengan < atau >.
+- **Konsep dengan batas berbeda tidak pernah digabung.** Nama tanpa tanda juga berdiri sendiri: "Amputasi 1 jari" bukan
+  "Amputasi > 1 jari", dan tanda yang hilang di PDF tidak ditebak.
+- Pecahan dengan RS terbanyak memakai id lama; yang lain mendapat id `<konsep>-T<n>`. Daftarnya `out_v2/pisah_batas.csv`, dan
+  kolom `batas` ada di `anggota_v2.csv.gz`.
+
+Hasil: 205 konsep (1.977 baris) dipisah menjadi 421; 97 di antaranya berisi batas yang berlawanan. Konsep menjadi 144.011, dan
+cakupan antar-RS tetap 55,5%. Skrip menghitung ulang v1.2 sebagai pembanding dan berhenti bila ada konsep berbatas seragam
+yang ikut pecah, atau bila masih ada konsep yang mencampur batas.
+
+Pemeriksaan harga: di dokumen, RS, dan kelas yang sama (158 perbandingan), ukuran di atas batas lebih mahal pada 143, sama pada
+13, dan lebih murah pada 2. Keduanya memang tercetak begitu di PDF.

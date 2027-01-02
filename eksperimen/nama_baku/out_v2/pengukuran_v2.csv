@@ -1,4 +1,4 @@
 acuan,baris_lingkup,baris_tertaut,id_unik,cakupan_baris,median_per_rs,tabrakan_2nama,tabrakan_3nama,tabrakan_dgn_harga,pct_beda_harga
-nama baku v1,479733,479672,161016,49.9,52.7,0.2,0.0,579,88.8
-v1 + lepas anggota yang ditolak penjaga terbaru,479733,479672,161150,49.9,52.6,0.2,0.0,579,88.8
-nama baku v1.2 (lepas + gabung),479733,479672,143841,55.5,58.9,1.8,0.2,4607,77.3
+nama baku v1,479733,479672,161016,49.9,52.7,0.2,0.0,592,89.0
+nama baku v1.2 (lepas + gabung),479733,479672,143841,55.5,58.9,1.8,0.2,4616,77.3
+nama baku v1.3 (+ batas ukuran dipisah),479733,479672,144011,55.5,58.9,1.8,0.2,4574,77.2

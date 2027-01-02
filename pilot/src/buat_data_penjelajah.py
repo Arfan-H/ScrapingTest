@@ -9,7 +9,7 @@ Buku tarif scan (lapisan OCR graf v3) berada di luar pembagian gold/pool, jadi s
 siap_pakai: harganya sudah punya bukti kedua. Baris perlu_dicek (digit pudar) tidak dimuat. Tiap dokumen diberi tanda sumber
 dan tiap baris scan diberi kode bukti harganya.
 
-Masukan (hanya dibaca): eksperimen/nama_baku/out_v2/{varian_v2,anggota_v2,konsep_v2}.csv.gz,
+Masukan (hanya dibaca): eksperimen/nama_baku/out_v2/{varian_v2,anggota_v2,konsep_v2}.csv.gz dan pisah_batas.csv,
 eksperimen/nama_baku/out/{tautan_kode,di_bawah_ambang,ditolak_penjaga}.csv.gz, gold_pasangan_v1.xlsx (kolom nama saja),
 pilot/out/dataset_v2/tarif_v2.csv.gz, pilot/out/dataset/{rumah_sakit,dokumen}.csv, pilot/ref/icd9cm_2010/,
 pilot/out/graf_v3/RINGKASAN_graf_v3.md (angka ringkasan graf); untuk scan: pilot/out/dataset_tambahan_ocr/ dan pilot/out/graf_v3_ocr/.
@@ -30,7 +30,9 @@ from sklearn.preprocessing import normalize as l2
 
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "eksperimen", "nama_baku"))
-from gabung_ejaan import inti  # noqa: E402  nama inti v1.2 (tanpa pengisi, awalan kategori, kepanjangan singkatan)
+from gabung_ejaan import inti  # noqa: E402  nama inti (tanpa pengisi, awalan kategori, kepanjangan singkatan)
+from batas_ukuran import teks_batas  # noqa: E402
+from bangun_graf_v3 import VERSI, tautan_konsep  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -43,7 +45,8 @@ KATA_PEMBEDA = {"bahan", "alat", "sewa", "jasa", "bhp", "obat", "reagen", "reage
                 "ekspertise", "expertise", "interpretasi", "konsul", "konsultasi", "visite", "administrasi", "adm",
                 "karcis", "film", "cetak", "cd", "pemakaian"}
 # bit tanda per konsep (urutan dan arti sama dengan TANDA di app.js)
-T_PENCILAN, T_TIDAK_COCOK, T_PEMBEDA, T_JAUH, T_LEBAR, T_KODE, T_NON2010, T_GABUNG, T_LEPAS = (1 << i for i in range(9))
+N_TANDA = 10
+T_PENCILAN, T_TIDAK_COCOK, T_PEMBEDA, T_JAUH, T_LEBAR, T_KODE, T_NON2010, T_GABUNG, T_LEPAS, T_BATAS = (1 << i for i in range(N_TANDA))
 # bit tanda per baris
 B_PENCILAN, B_TIDAK_COCOK, B_QC, B_DILIHAT = 1, 2, 4, 8      # B_DILIHAT: pencilan scan yang sudah dicocokkan dengan gambar
 SCAN = os.path.join(ROOT, "pilot", "out", "dataset_tambahan_ocr")
@@ -112,6 +115,36 @@ def muat_scan(nama_gold, keluar):
     X["dilihat"] = pd.MultiIndex.from_frame(X[["tarif_id", "harga"]]).isin(pd.MultiIndex.from_frame(PD[["tarif_id", "harga"]]))
     n["baris"] = len(X)
     return X.drop(columns=["kelompok", "verifikasi_ocr", "rincian_komponen", "isi_kelompok"]), n
+
+
+def batas_dipisah(V, rsmed, nama, nrs):
+    """Konsep yang sampai v1.2 satu dengan layanan berbatas ukuran lain (out_v2/pisah_batas.csv), sebatas yang tampil di penjelajah.
+    -> (mitra: konsep -> [(konsep lain, batasnya, alasan)], pasangan "< N" dan "> N" untuk tabel ringkasan, dan banyaknya
+    perbandingan di dokumen, RS, dan kelas yang sama: ukuran di atas batas lebih mahal, sama, lebih murah)"""
+    P = pd.read_csv(os.path.join(NB, "out_v2", "pisah_batas.csv"), keep_default_na=False)
+    P = P[P.konsep_id_v2.isin(set(V.konsep_id_v2))]
+    mitra, pasang = {}, set()
+    for _, g in P.groupby("konsep_v12"):
+        isi = list(zip(g.konsep_id_v2, g.batas))
+        for a, ba in isi:
+            for b, bb in isi:
+                if ba != bb:
+                    mitra.setdefault(a, {})[b] = (bb, f"batas ukuran lain ({teks_batas(ba)}; yang ini {teks_batas(bb)}); dulu satu konsep")
+                if re.fullmatch(r"<\d+(?:cm)?", ba) and bb == ">" + ba[1:]:
+                    pasang.add((a, b))
+    med = rsmed.groupby(["konsep_id_v2", "kelas"]).harga.agg(["median", "size"])
+    tabel, serumah = [], [0, 0, 0]
+    H = V[V.dasar & V.konsep_id_v2.isin({k for p in pasang for k in p})].groupby(["konsep_id_v2", "dokumen_id", "rs_id", "kelas"]).harga.median()
+    for a, b in pasang:
+        x = [med.loc[k] if k in med.index.get_level_values(0) else med.iloc[:0].droplevel(0) for k in (a, b)]
+        j = x[0].join(x[1], lsuffix="_a", rsuffix="_b", how="inner")
+        kls = j.assign(k=j[["size_a", "size_b"]].min(axis=1)).sort_values(["k", "size_a"], ascending=False).index[0] if len(j) else None
+        if all(k in H.index.get_level_values(0) for k in (a, b)):
+            d = (H.loc[b] - H.loc[a]).dropna()
+            serumah = [serumah[0] + int((d > 0).sum()), serumah[1] + int((d == 0).sum()), serumah[2] + int((d < 0).sum())]
+        tabel.append([[k, nama[k], int(nrs[k]), None if kls is None else float(j.at[kls, f"median_{s}"])] for k, s in ((a, "a"), (b, "b"))] + [kls])
+    tabel.sort(key=lambda t: (-min(t[0][2], t[1][2]), -(t[0][2] + t[1][2]), t[0][1]))
+    return {a: sorted(((b, bb, al) for b, (bb, al) in m.items()), key=lambda x: -nrs[x[0]]) for a, m in mitra.items()}, tabel, serumah
 
 
 def main():
@@ -221,13 +254,10 @@ def main():
     st["penanda"] = pen[pen.p != ""].groupby(KK).p.agg(lambda s: ";".join(sorted(set(s))))
     A = A.join(st, on=KK)
 
-    # ---- tautan kode (v1 -> v1.2 lewat baris pusat konsep v1) ----
+    # ---- tautan kode ----
     TK = pd.read_csv(os.path.join(NB, "out", "tautan_kode.csv.gz"), dtype={"kode": str})
     allA = pd.read_csv(os.path.join(NB, "out_v2", "anggota_v2.csv.gz"), usecols=["konsep_id", "konsep_id_v1", "konsep_id_v2", "skor_tempel"])
-    pz = allA[allA.skor_tempel.isna() & (allA.konsep_id == allA.konsep_id_v1)].drop_duplicates("konsep_id_v1")
-    TK["k2"] = TK.konsep_id.map(dict(zip(pz.konsep_id_v1, pz.konsep_id_v2)))
-    TK = TK.dropna(subset=["k2"]).assign(r=TK.relasi.map({"exact": 3, "broader": 2, "related": 1}))
-    TK = TK.sort_values(["r", "skor"], ascending=False).drop_duplicates(["k2", "kode_sistem", "kode"])
+    TK = tautan_konsep(allA, TK).rename(columns={"konsep_v2": "k2"})
     TK["non2010"] = (TK.kode_sistem == "ICD-9-CM") & ~TK.kode.isin(icd2010)
     TK = TK[TK.k2.isin(set(V.konsep_id_v2))]
 
@@ -263,6 +293,7 @@ def main():
     hs = Cd.index[Cd.semua_scan]
     Cd.loc[hs, "nama_tampil"], Cd.loc[hs, "nama_baku"] = sering("nama_asli").reindex(hs), sering("kunci").reindex(hs).str.split(" | ", regex=False).str[0]
     idx = Cd.index
+    mitra_batas, tabel_batas, serumah = batas_dipisah(V, rsmed, Cd.nama_tampil.astype(str), Cd.n_rs)
     ne = TK[TK.relasi == "exact"].groupby("k2").size()
     kinc = set(ne[ne >= 2].index)
     kn = set(TK.k2[(TK.relasi != "related") & TK.non2010])
@@ -270,7 +301,7 @@ def main():
           | np.where(Cd.pembeda.fillna(False).to_numpy(bool), T_PEMBEDA, 0) | np.where(Cd.jauh.fillna(False).to_numpy(bool), T_JAUH, 0)
           | np.where((Cd.rasio > 10).to_numpy(), T_LEBAR, 0) | np.array([T_KODE if k in kinc else 0 for k in idx])
           | np.array([T_NON2010 if k in kn else 0 for k in idx]) | np.where((Cd.n_konsep_v1 >= 2).to_numpy(), T_GABUNG, 0)
-          | np.array([T_LEPAS if "-L" in k else 0 for k in idx]))
+          | np.array([T_LEPAS if "-L" in k else 0 for k in idx]) | np.array([T_BATAS if k in mitra_batas else 0 for k in idx]))
     Cd["tanda"] = fl.astype(int)
     Cd = Cd.sort_values(["n_rs", "n_baris"], ascending=False)
 
@@ -361,8 +392,11 @@ def main():
                 b.pop()
         kode = [[sis, str(kd), s_(nm), rel, round(float(sk), 3), s_(mod if isinstance(mod, str) else None), bool(n10)]
                 for sis, kd, nm, rel, sk, mod, n10 in kode_per.get(k, [])]
-        mirip = [[b, s_(ku), s_(pu), round(float(sk), 3), s_(al)]
-                 for (b, ku, pu, sk, al) in sorted(mirip_per.get(k, []), key=lambda x: -x[3]) if b in nrs_of][:6]
+        lain = mitra_batas.get(k, [])[:6]          # layanan yang sama dengan batas ukuran lain, lalu konsep mirip lainnya
+        mirip = [[b, s_(baku_of[k]), s_(baku_of[b]), None, s_(al), s_(teks_batas(bb))] for b, bb, al in lain]
+        sudah = {b for b, *_ in lain}
+        mirip += [[b, s_(ku), s_(pu), round(float(sk), 3), s_(al)]
+                  for (b, ku, pu, sk, al) in sorted(mirip_per.get(k, []), key=lambda x: -x[3]) if b in nrs_of and b not in sudah][:6 - len(mirip)]
         sh["k"][k] = [anggota, baris, kode, mirip]
     ukuran = sum(tulis(f"detail/{n:03d}.json", {"s": sh["s"], "k": sh["k"]}) for n, sh in shards.items())
 
@@ -415,7 +449,7 @@ def main():
     teks = open(os.path.join(ROOT, "pilot", "out", "graf_v3", "RINGKASAN_graf_v3.md"), encoding="utf-8").read()
     to_d = lambda s: {a: int(b) for a, b in re.findall(r"'([A-Za-z_]+)': (\d+)", s)}  # noqa: E731
     tambah = lambda d, s: {k: d.get(k, 0) + int(s.get(k, 0)) for k in sorted(set(d) | set(s.index), key=lambda k: -(d.get(k, 0) + int(s.get(k, 0))))}  # noqa: E731
-    meta = dict(dibuat=datetime.date.today().isoformat(), versi_konsep="nama baku v1.2 (awal, belum divalidasi)",
+    meta = dict(dibuat=datetime.date.today().isoformat(), versi_konsep=VERSI,
                 graf=dict(node=int(re.search(r"\| node \| ([\d,]+) \|", teks).group(1).replace(",", "")) + len(NS),
                           relasi=int(re.search(r"\| relasi \| ([\d,]+) \|", teks).group(1).replace(",", "")) + len(ES),
                           node_per_label=tambah(to_d(re.search(r"Node per label: (\{.*\})", teks).group(1)), NS.label.value_counts()),
@@ -426,8 +460,9 @@ def main():
                                        daftar=[[dok_i[d], int(n)] for d, n in X.groupby("dokumen_id").size().items()],
                                        rs_baru=len(set(X.rs_id) - set(V.rs_id[~V.scan])), konsep_juga_teks=int(((Cd.n_rs_scan > 0) & ~Cd.semua_scan).sum())),
                              kunci_gold_dikeluarkan=len(keluar)),
-                jumlah_tanda=[int(((Cd.tanda & (1 << i)) > 0).sum()) for i in range(9)],
-                jumlah_tanda_2rs=[int(((Cd.tanda[Cd.n_rs >= 2] & (1 << i)) > 0).sum()) for i in range(9)],
+                jumlah_tanda=[int(((Cd.tanda & (1 << i)) > 0).sum()) for i in range(N_TANDA)],
+                jumlah_tanda_2rs=[int(((Cd.tanda[Cd.n_rs >= 2] & (1 << i)) > 0).sum()) for i in range(N_TANDA)],
+                batas=dict(konsep=len(mitra_batas), serumah=serumah, pasangan=[[a, b, -1 if kl is None else kelas_i[kl]] for a, b, kl in tabel_batas]),
                 kategori=kat_list, kelas=kelas_list, komponen=komp_list, n_shard=N_SHARD, paket=ringkas_pk)
     u = {"meta.json": tulis("meta.json", meta), "konsep.json": tulis("konsep.json", multi, True),
          "konsep_1rs.json": tulis("konsep_1rs.json", tunggal, True), "kunci.json": tulis("kunci.json", kunci_tab, True),

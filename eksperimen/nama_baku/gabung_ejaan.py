@@ -1,4 +1,5 @@
-"""Nama baku v1.2: gabungkan konsep yang terpecah karena varian ejaan, awalan kategori, singkatan, dan daftar ganda (awal).
+"""Nama baku v1.3: gabungkan konsep yang terpecah karena varian ejaan, awalan kategori, singkatan, dan daftar ganda, lalu
+pisahkan konsep yang mencampur batas ukuran ("< 10" dan "> 10") (awal).
 
 Masukan (hanya dibaca): eksperimen/nama_baku/out/{anggota,konsep,varian}.csv.gz (versi v1; tidak ditimpa karena
 gold_pasangan_v1 disusun dari versi itu). Keluaran: eksperimen/nama_baku/out_v2/.
@@ -29,8 +30,18 @@ digabung lintas bagian.
 Langkah 0 (sebelum penggabungan): anggota konsep v1 yang DITOLAK penjaga terbaru terhadap pusat konsepnya dilepas
 menjadi konsep sendiri (id <konsep v1>-L<n>). Ini terjadi setelah penjaga diperbarui (mis. 'lat' -> 'lateral', sehingga
 'femur ap' tidak lagi bersatu dengan 'femur ap lat'). Daftarnya: out_v2/lepas_penjaga.csv.
+
+Batas ukuran (v1.3, batas_ukuran.py). Sampai v1.2 tanda < dan > dibuang saat nama dibandingkan, dan ≤ ≥ sudah hilang sejak nama
+dinormalkan, jadi "Angkat jahitan < 10" bisa satu konsep dengan "> 10".
+- pulihkan_tanda: baris yang tandanya hilang diberi kunci baru yang memuat < atau > ("lepas jahitan < 10").
+- pisahkan_batas: konsep v1 dipecah menurut batasnya. Pecahan dengan RS terbanyak memakai id lama; yang lain <konsep>-T<n>.
+  Nama tanpa tanda juga berdiri sendiri: "Amputasi 1 jari" bukan "Amputasi > 1 jari", dan tanda yang hilang tidak ditebak.
+- gabungkan: penggabungan ejaan hanya di antara konsep dengan batas yang sama.
+Pembagian v1.2 dihitung ulang di skrip ini sebagai pembanding: konsep yang batasnya tidak bercampur harus tetap sama persis
+(diperiksa dengan assert). Konsep yang pecah: out_v2/pisah_batas.csv.
 Pemakaian: python -I eksperimen/nama_baku/gabung_ejaan.py
 """
+import multiprocessing as mp
 import os
 import re
 import sys
@@ -42,7 +53,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "eksperimen", "acuan_normalisasi"))
-from bangun_nama_baku import tolak  # noqa: E402
+from bangun_nama_baku import bersih, kunci_nama, tolak  # noqa: E402
+from batas_ukuran import kode_batas, tanda_baku  # noqa: E402
+from normalisasi import norm_name_v2  # noqa: E402
 import bangun_acuan as BA  # noqa: E402
 
 IN = os.path.join(HERE, "out")
@@ -251,59 +264,142 @@ def cocok(ta, tb):
 
 
 def sama(a, b):
-    """Untuk uji unit: dua nama dianggap layanan yang sama oleh aturan v1.2 (tanpa cek dokumen)."""
+    """Dua nama dianggap layanan yang sama oleh aturan ejaan dan batas ukuran (tanpa cek dokumen)."""
+    if kode_batas(a) != kode_batas(b):
+        return False
     ia, ib = inti(a), inti(b)
     fa, fb = fon(ia), fon(ib)
     ok = cocok(fa, fb) or rapat_sama(ia, ib)
     return ok and not alasan_penjaga(ia, ib)
 
 
-def lepas_ditolak(A, C, V):
-    """Langkah 0: lepas anggota yang ditolak penjaga terbaru terhadap pusat konsepnya."""
+def kunci_inti(k):
+    """Bunyi kata inti + batas ukuran: kunci untuk mencari konsep dengan nama yang hanya beda ejaan."""
+    b = kode_batas(k)
+    return " ".join(fon(inti(k))) + (" #" + b if b else "")
+
+
+def lepas_ditolak(A):
+    """Langkah 0: lepas anggota yang ditolak penjaga terhadap pusat konsepnya (selain karena batas ukuran: pisahkan_batas)."""
     A = A.copy()
     A["konsep_id_v1"] = A.konsep_id
     pus = A[A.skor_tempel.isna()].set_index("konsep_id").kunci
     mem = A.skor_tempel.notna().to_numpy()
     why = np.array([""] * len(A), dtype=object)
     why[mem] = [tolak(k.split(" | ")[0], pus[c].split(" | ")[0]) for k, c in zip(A.kunci[mem], A.konsep_id[mem])]
-    lepas = why != ""
+    lepas = np.array([bool(w) and not w.startswith("batas ukuran") for w in why])
     A.loc[lepas, "konsep_id"] = A.konsep_id[lepas] + "-L" + pd.Series(np.arange(lepas.sum()), index=A.index[lepas]).astype(str)
     A.loc[lepas, "skor_tempel"] = np.nan
-    A.loc[lepas, "nama_konsep"] = A.kunci[lepas]
     L0 = A.loc[lepas, ["kunci", "konsep_id_v1", "konsep_id", "n_rs", "n_baris"]].assign(
         pusat_v1=A.konsep_id_v1[lepas].map(pus).to_numpy(), alasan=why[lepas])
-    V = V.copy()
-    V["konsep_id_v1"] = V.konsep_id
-    V["konsep_id"] = V.kunci.map(A.set_index("kunci").konsep_id).fillna(V.konsep_id)
+    return A, L0
+
+
+def pulihkan_tanda(A, V):
+    """Baris yang tandanya hilang saat normalisasi (≤ ≥ ˂ ˃ « ») diberi kunci baru dengan < atau >. Kunci baru ikut konsep kunci
+    lamanya dulu; pisahkan_batas yang memisahkannya. Kunci lama yang tidak punya baris lagi dibuang."""
+    A, V = A.copy(), V.copy()
+    u = [n for n in V.nama_asli.dropna().unique() if re.search("[≤≥˂˃«»‹›]", n)]
+    m = V.nama_asli.isin({n for n in u if tanda_baku(n) != n and kode_batas(n)}) & V.kunci.notna()
+    T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "judul_bersih", "bagian_kanonik"]).fillna("").set_index("tarif_id").loc[V.tarif_id[m]]
+    V.loc[m, "nama_norm_v2"] = [norm_name_v2(tanda_baku(n), j)[0] for n, j in zip(V.nama_asli[m], T.judul_bersih)]
+    baru = [kunci_nama(n, b, k) for n, b, k in zip(V.nama_norm_v2[m], T.bagian_kanonik, V.kategori_std_v2[m])]
+    P = pd.DataFrame(dict(lama=V.kunci[m].to_numpy(), baru=baru)).value_counts().reset_index(name="n")
+    V.loc[m, "kunci"] = baru
+    ada = V.kunci.value_counts()
+    pos = dict(zip(A.kunci, A.index))
+    tambah = []
+    for r in P.drop_duplicates("baru").itertuples():          # asal kunci baru: kunci lama dengan baris terbanyak
+        if r.baru in pos:
+            continue
+        x = A.loc[pos[r.lama]].copy()
+        x["kunci"], x["nama_konsep"] = r.baru, r.baru.split(" | ")[0]
+        x["skor_tempel"] = 1.0 if np.isnan(x.skor_tempel) else x.skor_tempel
+        tambah.append(x)
+    A = pd.concat([A, pd.DataFrame(tambah)], ignore_index=True)
+    A = A[A.kunci.isin(ada.index)].reset_index(drop=True)
+    kena = A.kunci.isin(set(P.lama) | set(P.baru))
+    hit = V[V.kunci.isin(set(A.kunci[kena]))].groupby("kunci").agg(n_rs=("rs_id", "nunique"), n_baris=("tarif_id", "size"))
+    A.loc[kena, ["n_rs", "n_baris"]] = hit.reindex(A.kunci[kena]).to_numpy()
+    for kid in set(A.konsep_id) - set(A.konsep_id[A.skor_tempel.isna()]):             # pusatnya hilang: anggota terbaik menggantikan
+        A.loc[_terbaik(A[A.konsep_id == kid]), "skor_tempel"] = np.nan
+    return A, V, int(m.sum())
+
+
+def _terbaik(g):
+    """Indeks anggota dengan RS terbanyak, kata paling bersih, lalu nama terpendek (aturan nama baku v1)."""
+    nama = g.kunci.str.split(" | ", regex=False).str[0]
+    return pd.DataFrame(dict(r=-g.n_rs, b=-nama.map(bersih), p=nama.str.len())).sort_values(["r", "b", "p"], kind="stable").index[0]
+
+
+def batas_kunci(V):
+    """Batas ukuran per kunci, dibaca dari nama asli (rentang "> 5 - 10" kehilangan garisnya di kunci)."""
+    u = V.loc[V.kunci.notna(), ["kunci", "nama_asli"]].drop_duplicates()
+    u["b"] = u.nama_asli.map(kode_batas)
+    ganda = u.groupby("kunci").b.nunique()
+    assert (ganda == 1).all(), f"kunci dengan lebih dari satu batas: {list(ganda.index[ganda > 1][:5])}"
+    return dict(zip(u.kunci, u.b))
+
+
+def pisahkan_batas(A, V):
+    """Konsep dipecah menurut batas ukuran anggotanya. Pecahan dengan RS terbanyak memakai id lama; yang lain <konsep>-T<n>
+    dengan pusat sendiri."""
+    A = A.copy()
+    A["batas"] = A.kunci.map(batas_kunci(V))
+    campur = A.groupby("konsep_id").batas.transform("nunique") > 1
+    rs = V[V.kunci.isin(set(A.kunci[campur]))].groupby("kunci").rs_id.agg(set)
+    n = 0
+    for kid, g in A[campur].groupby("konsep_id", sort=False):
+        pusat = g.index[g.skor_tempel.isna()][0]
+        bagian = [list(h.index) for _, h in g.groupby("batas", sort=False)]
+        urut = sorted(bagian, key=lambda ix: (-len(set().union(*[rs[k] for k in A.kunci[ix]])), pusat not in ix, ix[0]))
+        antre = [(ix, j == 0) for j, ix in enumerate(urut)]                  # (anggota, memakai id lama)
+        while antre:
+            ix, id_lama = antre.pop(0)
+            p = pusat if pusat in ix else _terbaik(A.loc[ix])
+            keluar = [i for i in ix if p not in (pusat, i) and tolak(A.kunci[i].split(" | ")[0], A.kunci[p].split(" | ")[0])]
+            A.loc[p, "skor_tempel"] = np.nan
+            if not id_lama:
+                A.loc[[i for i in ix if i not in keluar], "konsep_id"] = f"{kid}-T{n}"
+                n += 1
+            if keluar:                                                       # tidak cocok dengan pusat barunya: berdiri sendiri
+                antre.append((keluar, False))
+    return A, set(A.konsep_id_v1[campur])
+
+
+def tabel_konsep(A, C, V, berubah=()):
+    """Ringkasan per konsep. Nama konsep v1 dipakai apa adanya, kecuali untuk konsep yang anggotanya berubah: namanya dipilih lagi
+    dari anggota yang tersisa (aturan v1) supaya tandanya sesuai isinya."""
     st = A.groupby("konsep_id").agg(n_kunci=("kunci", "size"), n_baris=("n_baris", "sum"),
                                     alias=("kunci", lambda x: " ;; ".join(sorted(x)))).reset_index()
-    baru = A[lepas].assign(nama_baku=A.kunci[lepas].str.split(" | ", regex=False).str[0], generik=False)
-    baru["nama_tampil"] = baru.nama_baku
-    info = pd.concat([C[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik"]],
-                      baru[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik"]]])
-    C = st.merge(info, on="konsep_id", how="left")
+    info = C[["konsep_id", "nama_baku", "nama_tampil", "kategori", "generik"]].set_index("konsep_id")
+    lama = st.konsep_id.isin(info.index) & ~st.konsep_id.isin(A.konsep_id[A.konsep_id_v1.isin(berubah)])
+    G = A[A.konsep_id.isin(set(st.konsep_id[~lama]))]
+    ix = [_terbaik(h) for _, h in G.groupby("konsep_id")]
+    B = A.loc[ix, ["konsep_id", "kunci", "kategori", "konsep_id_v1"]].set_index("konsep_id")
+    B["nama_baku"] = B.kunci.str.split(" | ", regex=False).str[0]
+    asli = V[V.kunci.isin(set(B.kunci[B.konsep_id_v1.isin(berubah)]))].groupby("kunci").nama_asli.agg(lambda x: x.mode().iat[0])
+    B["nama_tampil"] = B.kunci.map(asli).fillna(B.nama_baku)          # anggota yang dilepas penjaga (-L) tetap memakai kuncinya
+    B["generik"] = B.kunci.str.contains(" | ", regex=False)
+    info = pd.concat([info[info.index.isin(st.konsep_id[lama])], B[["nama_baku", "nama_tampil", "kategori", "generik"]]])
+    C = st.merge(info, left_on="konsep_id", right_index=True, how="left")
     C["n_rs"] = C.konsep_id.map(V.dropna(subset=["konsep_id"]).groupby("konsep_id").rs_id.nunique()).fillna(0).astype(int)
-    return A, C, V, L0
+    return C
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    A = pd.read_csv(os.path.join(IN, "anggota.csv.gz"))
-    C = pd.read_csv(os.path.join(IN, "konsep.csv.gz"))
-    V = pd.read_csv(os.path.join(IN, "varian.csv.gz"), low_memory=False)
-    A, C, V, L0 = lepas_ditolak(A, C, V)
-    L0.to_csv(os.path.join(OUT, "lepas_penjaga.csv"), index=False)
-    # harga per (konsep, dokumen): untuk membedakan daftar ganda (harga sama) dari layanan lain di dokumen yang sama
-    hal = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman"],
-                      low_memory=False).set_index("tarif_id").halaman
+def gabungkan(A, C, V, hal):
+    """Penggabungan konsep yang namanya hanya beda ejaan, di antara konsep dengan batas ukuran yang sama. -> (peta id, C, log)"""
+    # harga dan halaman per (konsep, dokumen): untuk membedakan daftar ganda (harga sama) dari layanan lain di dokumen yang sama
     trip = {}
-    for k, d, kl, km, h, pg in zip(V.konsep_id, V.dokumen_id, V.kelas.fillna(""), V.komponen.fillna(""), V.harga, V.tarif_id.map(hal)):
+    for k, d, h, pg in zip(V.konsep_id, V.dokumen_id, V.harga, V.tarif_id.map(hal)):
         if isinstance(k, str):
             e = trip.setdefault(k, {}).setdefault(d, [set(), set()])
             e[0].add(h)
             e[1].add(pg)
-    pusat = A[A.skor_tempel.isna()].set_index("konsep_id").kunci            # kunci pusat per konsep
-    C["pusat_kunci"] = C.konsep_id.map(pusat)
+    pusat = A[A.skor_tempel.isna()].set_index("konsep_id")                  # kunci pusat per konsep
+    C["pusat_kunci"] = C.konsep_id.map(pusat.kunci)
+    C["batas"] = C.konsep_id.map(pusat.batas)
     C = C.dropna(subset=["pusat_kunci"]).sort_values(["n_rs", "n_baris"], ascending=False).reset_index(drop=True)
     C["generik_kunci"] = C.pusat_kunci.str.contains(" | ", regex=False)
     C["inti"] = C.pusat_kunci.map(inti)
@@ -347,7 +443,7 @@ def main():
     log = []
     for kol in ["ttd", "rapat"]:
         sub = C[~C.generik_kunci & (C.rapat.str.len() >= 3)]
-        for key, g in sub.groupby(kol, sort=False):
+        for (key, _), g in sub.groupby([kol, "batas"], sort=False):
             if len(g) < 2:
                 continue
             ids = list(g.konsep_id)          # sudah urut RS terbanyak
@@ -378,6 +474,39 @@ def main():
                 if cocok_ke is None:
                     wakil.append(b)
     peta = {k: akar(k) for k in induk}
+    return peta, C, log
+
+
+_DATA = {}
+
+
+def _tugas(nama):
+    return gabungkan(*_DATA[nama])
+
+
+def _ukur(kol, nama):
+    return BA.ukur(_DATA["V"], kol, nama=nama)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    A0 = pd.read_csv(os.path.join(IN, "anggota.csv.gz"))
+    C0 = pd.read_csv(os.path.join(IN, "konsep.csv.gz"))
+    V0 = pd.read_csv(os.path.join(IN, "varian.csv.gz"), low_memory=False)
+    V0["konsep_id_v1"] = V0.konsep_id
+    hal = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), usecols=["tarif_id", "halaman"],
+                      low_memory=False).set_index("tarif_id").halaman
+    pasang = lambda A, V: V.assign(konsep_id=V.kunci.map(A.set_index("kunci").konsep_id).fillna(V.konsep_id))  # noqa: E731
+    A0, L0 = lepas_ditolak(A0)
+    L0.to_csv(os.path.join(OUT, "lepas_penjaga.csv"), index=False)
+    V0 = pasang(A0, V0)
+    A, V, n_tanda = pulihkan_tanda(A0, V0)
+    A, berubah = pisahkan_batas(A, V)
+    V = pasang(A, V)
+    # v1.2 (tanpa batas ukuran) dihitung lagi sebagai pembanding
+    _DATA.update(lama=(A0.assign(batas=""), tabel_konsep(A0, C0, V0), V0, hal), baru=(A, tabel_konsep(A, C0, V, berubah), V, hal))
+    with mp.Pool(2) as pool:
+        (peta0, _, _), (peta, C, log) = pool.map(_tugas, ["lama", "baru"], chunksize=1)
     L = pd.DataFrame(log)
     L.to_csv(os.path.join(OUT, "penggabungan_ejaan.csv.gz"), index=False)
 
@@ -393,13 +522,35 @@ def main():
     C2["nama_tampil_asli"] = C2.nama_tampil
     C2["nama_tampil"] = C2.nama_tampil.map(bersihkan_tampil)
     C2["nama_baku"] = C2.nama_baku.map(bersihkan_tampil)
+    assert set(V.konsep_id_v2.dropna()) == set(C2.konsep_id_v2) and not A[A.skor_tempel.isna()].konsep_id.duplicated().any()
     C2.sort_values("n_baris", ascending=False).to_csv(os.path.join(OUT, "konsep_v2.csv.gz"), index=False)
 
-    # ukuran: v1 vs v2
+    # konsep v1.2 yang pecah karena batas ukuran; yang batasnya seragam tidak boleh pecah
+    B = pd.DataFrame(dict(konsep_v12=V0.konsep_id.map(peta0).fillna(V0.konsep_id), konsep_id_v2=V.konsep_id_v2, kunci=V.kunci, rs_id=V.rs_id))
+    B = B.dropna(subset=["kunci"]).assign(batas=lambda x: x.kunci.map(dict(zip(A.kunci, A.batas))))
+    pecah = B.groupby("konsep_v12").konsep_id_v2.nunique()
+    pecah = B[B.konsep_v12.isin(pecah.index[pecah > 1])]
+    P = pecah.groupby(["konsep_v12", "konsep_id_v2", "batas"]).agg(n_rs=("rs_id", "nunique"), n_baris=("rs_id", "size")).reset_index()
+    P["nama_tampil"] = P.konsep_id_v2.map(C2.set_index("konsep_id_v2").nama_tampil)
+    P = P.sort_values(["konsep_v12", "n_rs", "n_baris"], ascending=[True, False, False], kind="stable")
+    P.to_csv(os.path.join(OUT, "pisah_batas.csv"), index=False)
+    assert (P.groupby("konsep_v12").batas.nunique() > 1).all(), "konsep yang batasnya seragam ikut pecah"
+    cek = B.groupby("konsep_id_v2").batas.nunique()
+    assert (cek == 1).all(), f"masih ada konsep yang mencampur batas: {list(cek.index[cek > 1][:5])}"
+    pindah = B[~B.konsep_v12.isin(set(P.konsep_v12)) & (B.konsep_v12 != B.konsep_id_v2)]
+    arah = lambda t: {x.lstrip("<>"): x[:len(x) - len(x.lstrip("<>"))] for x in t.split(";") if x}  # noqa: E731
+    lawan = P.groupby("konsep_v12").batas.agg(lambda bs: any(a.get(n, t) != t for a in map(arah, bs) for b in map(arah, bs) for n, t in b.items()))
+    ringkas = dict(pecah=P.konsep_v12.nunique(), lawan=int(lawan.sum()), jadi=P.konsep_id_v2.nunique(), baris=len(pecah),
+                   pindah_konsep=pindah.konsep_v12.nunique(), pindah_baris=len(pindah), tanda=n_tanda)
+    print(ringkas, flush=True)
+
+    # ukuran: v1, v1.2, v1.3
     V["nama_norm"] = V.nama_norm_v2
-    rows = [BA.ukur(V, "konsep_id_v1", nama="nama baku v1"), BA.ukur(V, "konsep_id", nama="v1 + lepas anggota yang ditolak penjaga terbaru"),
-            BA.ukur(V, "konsep_id_v2", nama="nama baku v1.2 (lepas + gabung)")]
-    R = pd.DataFrame(rows)
+    V["konsep_v12"] = V0.konsep_id.map(peta0).fillna(V0.konsep_id)
+    _DATA["V"] = V
+    with mp.Pool(3) as pool:
+        R = pd.DataFrame(pool.starmap(_ukur, [("konsep_id_v1", "nama baku v1"), ("konsep_v12", "nama baku v1.2 (lepas + gabung)"),
+                                              ("konsep_id_v2", "nama baku v1.3 (+ batas ukuran dipisah)")]))
     R.to_csv(os.path.join(OUT, "pengukuran_v2.csv"), index=False)
 
     # sampel tinjau: pasangan yang digabung, hanya nama dari dokumen pengembangan
@@ -411,12 +562,22 @@ def main():
     G = L[L.digabung & L.nama_a.isin(boleh) & L.nama_b.isin(boleh)]
     parts = [x.sample(min(12, len(x)), random_state=7) for _, x in G.groupby("aturan")]
     S = (pd.concat(parts) if parts else G)[["nama_a", "nama_b", "aturan"]].sample(frac=1, random_state=7).head(60)
-    S.assign(sama_layanan="", catatan="").to_csv(os.path.join(OUT, "sampel_tinjau_gabung_ejaan.csv"), index=False)
+    ps, id_v2 = os.path.join(OUT, "sampel_tinjau_gabung_ejaan.csv"), dict(zip(A.kunci, A.konsep_id_v2))
+    lama = pd.read_csv(ps) if os.path.exists(ps) else None
+    if lama is not None and all(id_v2.get(a) is not None and id_v2.get(a) == id_v2.get(b) for a, b in zip(lama.nama_a, lama.nama_b)):
+        S = lama                                     # lembar yang mungkin sedang dinilai tidak diacak ulang
+    else:
+        S.assign(sama_layanan="", catatan="").to_csv(ps, index=False)
     tol = L[~L.digabung].alasan_tolak.str.split(":").str[0].value_counts().to_dict() if len(L) else {}
     per_aturan = L[L.digabung].aturan.value_counts().to_dict()
     contoh = "\n\n".join("**" + a + "**\n\n" + G[G.aturan == a].head(8)[["nama_a", "nama_b"]].to_markdown(index=False)
                           for a in sorted(G.aturan.unique()))
-    md = f"""# Nama baku v1.2: lepas anggota yang ditolak penjaga + gabung konsep yang terpecah (HASIL AWAL)
+    nd = set(C2.konsep_id_v2[C2.nama_tampil_asli.isin(set(V[V.dokumen_id.isin(dev)].nama_asli))])     # contoh hanya dari dokumen pengembangan
+    Pd = P[P.konsep_id_v2.isin(nd) & P.konsep_v12.isin(lawan.index[lawan])].sort_values("n_rs", ascending=False)
+    Pd = Pd[Pd.groupby("konsep_v12").konsep_id_v2.transform("nunique") > 1]
+    tabel_pecah = "\n".join(f"- {' | '.join(f'{r.nama_tampil} ({r.n_rs} RS)' for r in P[P.konsep_v12.eq(k) & P.konsep_id_v2.isin(nd)].itertuples())}"
+                            for k in Pd.konsep_v12.drop_duplicates().head(15))
+    md = f"""# Nama baku v1.3: lepas anggota yang ditolak penjaga, pisahkan batas ukuran, gabung konsep yang terpecah (HASIL AWAL)
 
 Versi v1 (`out/`) tidak diubah; `gold_pasangan_v1.xlsx` tetap merujuk v1. Ketepatan penggabungan belum diukur:
 `sampel_tinjau_gabung_ejaan.csv` ({len(S)} pasangan dari dokumen pengembangan) perlu dinilai manusia.
@@ -425,7 +586,17 @@ Versi v1 (`out/`) tidak diubah; `gold_pasangan_v1.xlsx` tetap merujuk v1. Ketepa
 - Penggabungan per aturan (satu pasangan dihitung pada aturan pertama yang berlaku): {per_aturan}.
 - Langkah 0: {len(L0):,} anggota ({int(L0.n_baris.sum()):,} baris, {L0.konsep_id_v1.nunique():,} konsep v1) dilepas karena ditolak
   penjaga terbaru terhadap pusatnya: {L0.alasan.str.split(':').str[0].value_counts().to_dict()}. Daftar: `lepas_penjaga.csv`.
-- Konsep: v1 {A.konsep_id_v1.nunique():,} -> setelah lepas {C.konsep_id.nunique():,} -> v1.2 {C2.konsep_id_v2.nunique():,}; konsep terbesar v1.2: {int(C2.n_konsep_v1.max())} konsep v1.
+- Konsep: v1 {A.konsep_id_v1.nunique():,} -> v1.2 {len(set(peta0.values())):,} -> v1.3 {C2.konsep_id_v2.nunique():,}; konsep terbesar: {int(C2.n_konsep_v1.max())} konsep v1.
+
+## Batas ukuran (baru di v1.3)
+"Angkat jahitan < 10" dan "Angkat jahitan > 10" adalah dua layanan. Sampai v1.2 tandanya dibuang saat nama dibandingkan.
+- {n_tanda:,} baris yang tandanya sudah hilang di kuncinya (≤ ≥ ˂ ˃, atau « » hasil OCR) diberi kunci baru dengan < atau >.
+- {ringkas["pecah"]:,} konsep v1.2 ({ringkas["baris"]:,} baris) dipecah. {ringkas["lawan"]:,} di antaranya berisi batas yang berlawanan; sisanya mencampur
+  nama bertanda dengan nama tanpa tanda ("Amputasi > 1 jari" dan "Amputasi 1 jari") atau "> 10 cm" dengan "> 10 jahitan".
+- Konsep lain tidak pecah. {ringkas["pindah_konsep"]:,} konsep ({ringkas["pindah_baris"]:,} baris) berganti id karena kini bersatu dengan pecahan yang batasnya sama.
+- Daftar lengkap: `pisah_batas.csv`. Contoh (dokumen pengembangan):
+
+{tabel_pecah}
 
 ## Ukuran (semua baris)
 {R.to_markdown(index=False)}

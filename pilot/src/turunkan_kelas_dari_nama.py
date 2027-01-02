@@ -20,7 +20,7 @@ Aturan:
 - Nama yang sisanya hanya kamar ("Ruang Isolasi", "Kamar VIP") menjadi layanan "Akomodasi (kamar rawat inap)", masuk
   ke konsep Akomodasi. Dengan begitu tarif kamar bisa dibandingkan per kelas antar-RS.
 - Nama yang masih memuat kelas lain ("Kelas Utama I, II, III") dilewati karena ragu.
-- konsep_turunan = konsep nama baku v1.2 untuk nama layanan turunan, lewat kunci persis lalu inti fonetik.
+- konsep_turunan = konsep nama baku untuk nama layanan turunan, lewat kunci persis lalu inti fonetik + batas ukuran.
   - Untuk judul tabel: hanya kunci persis, dan hanya judul spesifik (mis. "SGPT"), bukan judul umum seperti "Tarif
     Tindakan Radiologi".
   - Konsep yang namanya sendiri hanya kelas tidak dipakai.
@@ -43,7 +43,8 @@ ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "eksperimen", "nama_baku"))
 import to_standard as P  # noqa: E402  parser beku: hanya pengenal kelasnya yang dipakai
-from gabung_ejaan import fon, inti  # noqa: E402
+from batas_ukuran import tanda_baku  # noqa: E402
+from gabung_ejaan import kunci_inti  # noqa: E402
 from normalisasi import norm_name_v2  # noqa: E402
 
 OUT = os.path.join(ROOT, "pilot", "out", "kelas_dari_nama")
@@ -96,15 +97,15 @@ class Peta:
         self.kmap = dict(zip(A.kunci, A.konsep_id_v2))
         self.imap = {}
         for k, c in self.kmap.items():
-            f = " ".join(fon(inti(k)))
+            f = kunci_inti(k)
             if f and (f not in self.imap or self.nrs.get(c, 0) > self.nrs.get(self.imap[f], 0)):
                 self.imap[f] = c
 
     def konsep(self, nama, persis=False):
         if not nama:
             return None
-        k = norm_name_v2(nama)[0]
-        c = self.kmap.get(k) or (None if persis else self.imap.get(" ".join(fon(inti(k)))))
+        k = norm_name_v2(tanda_baku(nama))[0]
+        c = self.kmap.get(k) or (None if persis else self.imap.get(kunci_inti(k)))
         return c if c and c not in self.kelas_saja else None
 
 
@@ -166,7 +167,7 @@ namanya.
 - Baris: {len(K):,} di {K.dokumen_id.nunique()} dokumen. Dilewati karena nama memuat lebih dari satu kelas: {n_ganda:,}.
 - Kelas yang dipindah: {K.kelas_turunan.value_counts().head(12).to_dict()}.
 - Asal nama layanan: {K.sumber_nama.value_counts().to_dict()}.
-- Pindah ke konsep layanan yang sesuai: {int(pindah.sum()):,} baris. Ini konsep nama baku v1.2 untuk nama layanan turunan;
+- Pindah ke konsep layanan yang sesuai: {int(pindah.sum()):,} baris. Ini konsep nama baku untuk nama layanan turunan;
   nama berisi kamar + kelas masuk ke konsep Akomodasi.
   - Judul tabel yang umum ("Tarif Tindakan Radiologi") tidak dipakai sebagai konsep.
   - Sisanya tetap di konsep lama, tetapi kelasnya diperbaiki.
