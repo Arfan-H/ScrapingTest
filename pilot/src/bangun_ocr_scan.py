@@ -77,6 +77,8 @@ def baris_transkrip(tr, berkas):
         f = next(x for x in berkas if x.startswith(a))
         for r in R:
             nama = f"{r['judul']} - {r['nama']}" if r["judul"] else r["nama"]
+            if r["judul"] and re.fullmatch(r"(?i)(?:jumlah|total)(?:\s+(?:total|tarif))?", r["nama"].strip()):
+                nama = r["judul"]                                       # baris jumlah paket bernama paketnya
             kom = {k: x["v"] for k, x in r["komponen"].items()}
             mentah = " | ".join([r["nama"]] + [f"{v:,}".replace(",", ".") for v in kom.values()] + ([f"{r['total']['v']:,}".replace(",", ".")] if r["total"] else []))
             nilai = [("total", r["total"], kom)] if r["total"] else [(k, x, {}) for k, x in r["komponen"].items()]

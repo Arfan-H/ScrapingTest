@@ -22,6 +22,7 @@ file,halaman,y,nama,kelas,harga,buang
 115856,83,206.0,UNIT LAYANAN: ICU/ICCU,,,judul
 115856,83,214.0,Pemberian Obat Injeksi Perhari,,,
 115856,84,231.5,Biaya Pengawetan Jenazah (Embalmino),,,
+148304,30,74.0,,,,1
 148304,30,76.0,EKG,,74000;40700;20646;12654,
 148304,31,524.5,,,,1
 148304,38,409.2,,,,1
@@ -453,8 +454,8 @@ file,halaman,y,nama,kelas,harga,buang
 151662,28,273.3,Konsultasi Pasien Rawat Inap,Paviliun,,
 151662,29,188.1,Cranium AP,,,
 151662,29,204.8,Cranium AP/Lateral,,,
-151662,29,368.3,Cervical,,50000;10000;40000;100000,
-151662,29,668.1,Antebrachii AP/Lateral,,75000;20000;50000;145000,
+151662,29,368.3,,,,1
+151662,29,668.1,,,,1
 151662,30,570.2,Uretrocistography Bipolar,,,
 151662,31,174.8,Mammae,,,
 151662,32,194.4,Darah Lengkap Otomatis,,,
@@ -774,6 +775,10 @@ file,halaman,y,nama,kelas,harga,buang
 175979,61,671.0,"CV Thoracolumbal AP dan lateral, OBL Ka dan Ki",,,
 175979,61,683.0,"CV Thoracolumbal AP dan lateral, OBL Ka atau Ki",,,
 175979,65,336.0,,,,1
+175979,65,429.0,Oksigen 1 - 3 liter / menit per jam,,,
+175979,65,440.5,Oksigen 4 - 6 liter / menit per jam,,,
+175979,65,452.0,Oksigen isi 6 m3 (Besar) per tabung,,,
+175979,65,463.5,Oksigen isi 6 m3 (Besar) 1/2 tabung,,,
 175979,65,521.0,N2O (per kg),,,
 175979,67,348.0,10.2. Antar Kecamatan,,,
 175979,77,509.0,Yogyakarta,,250000;3650000,
@@ -996,6 +1001,7 @@ file,halaman,y,nama,kelas,harga,buang
 242238,32,509.6,Msct kepala axial/ coronal dg kontras,,,
 242238,32,520.8,Msct kepala axial dan coronal tanpa kontras,,,
 242238,32,531.8,Msct kepala axial dan coronal dg kontras,,,
+242238,32,543.0,Msct laryng/ leher/ thyroid tanpa kontras,,,
 242238,32,553.5,Msct laryng/ leher/ thyroid dg kontras,,,
 242238,32,564.2,Msct maxilla/ mandibula tanpa kontras,,,
 242238,32,575.2,Msct maxilla/ mandibula dg kontras,,,
@@ -1035,6 +1041,7 @@ file,halaman,y,nama,kelas,harga,buang
 317055,21,645.8,=Coustik hidung,,,
 317055,21,660.4,=Coustik tenggorokan,,,
 317055,25,190.0,Instalasi Bedah Central (Ok),D.,,judul
+317055,25,342.1,Operasi Khusus,,,
 317055,41,470.2,254. Debridement + gip Emergency,,,
 317055,42,160.0,,,,1
 317055,52,175.0,Rawat Inap,D.,,judul
@@ -1076,6 +1083,9 @@ file,halaman,y,nama,kelas,harga,buang
 330860,84,575.6,=Pencucian mesin washer CSSD - Instrumen logam,,,
 330860,84,595.1,=Pencucian mesin washer CSSD - Pembedahan,,,
 330860,84,613.4,=Pencucian mesin washer CSSD - Implan,,,
+334701,13,270.0,,,,1
+334701,24,642.0,,,,1
+334701,24,652.0,,,,1
 334701,26,678.0,Biaya Gizi / Hari,III,,
 334701,26,688.0,"Tarif Perawatan / Hari Tanpa Tindakan, Total Termasuk Gizi",III,,
 334701,27,132.0,Biaya Gizi / Hari,II,,
@@ -1134,7 +1144,17 @@ file,halaman,y,nama,kelas,harga,buang
 342284,21,197.0,,,,1
 342284,21,211.0,,,,1
 342284,21,213.0,Tarif Tindakan Medik Operasi Terencana Rawat Inap Yang Tidak Menggunakan Anastesiolog,d.,,judul
+342284,23,485.8,Vertebra Cervical Oblique,,,
+342284,23,787.2,Sacrococygeal AP,,,
+342284,23,802.4,Sacrococygeal Lateral,,,
+342284,24,367.9,A. Manus AP,,,
+342284,24,735.8,A. Pedis AP,,,
 342284,25,194.0,Tambahan Pemeriksaan Menggunakan Alat CR per Lembar Film,,,
+342284,25,356.1,USG Obstetrik,,,
+342284,25,383.4,USG Ttansvaginal,,,
+342284,25,397.2,USG Mamma,,,
+342284,25,472.4,USG Doppler /Pembuluh Darah,,,
+342284,27,551.7,Mengantar/menjemput pasien dalam kota,,,
 342284,27,680.0,Terapi oksigen (liter/menit),,225;;225,
 343742,13,226.0,BIDANG PELAYANAN,a),,judul
 343742,13,240.0,INSTALASI GAWAT DARURAT,I,,judul
@@ -1168,6 +1188,8 @@ file,halaman,y,nama,kelas,harga,buang
 343742,56,402.5,Antar jemput luar kota (lebih 15 km) - JASA PERAWAT/ORANG P,,,
 343742,56,429.9,Antar jemput luar kota (lebih 15 km) - JASA SARANA P,,,
 343742,60,725.7,Widal,,,
+343742,62,60.0,Tarif Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan,5.,,judul
+343742,63,60.0,Tarif Layanan Ambulans pada UPT Puskesmas Fasilitas Kesehatan Tingkat Lanjutan,5.,,judul
 343742,63,600.1,4) RS AR Bunda Lubuklinggau,,,
 343742,63,630.0,s. Puskesmas Bermani Ulu,,,judul
 343742,63,708.4,t. Puskesmas Kampung Melayu,,,
@@ -1195,6 +1217,8 @@ file,halaman,y,nama,kelas,harga,buang
 349726,21,508.0,Tindakan Medik Kebidanan dan Penyakit Kandungan,X,,
 349726,23,54.0,Khusus,,,
 349726,23,283.0,Ruang Anak,1,,
+349726,24,286.0,Ekstrasi Corpus alienum tenggorokan tanpa penyulit,,,
+349726,24,328.0,irigasi/spooling telinga,,,
 349726,27,204.0,Tindakan Penyakit Dalam,XIV,,
 349726,27,644.4,Nebulizer / Pemakaian,,,
 349726,28,370.0,Prosedur Pemasangan/Penyisipan Tube pada Dada,7,,
@@ -1265,3 +1289,7 @@ file,halaman,y,nama,kelas,harga,buang
 356331,78,429.0,Arteriografi Dengan Tindakan Intervensi,,,
 356331,84,302.0,Bronkoskopi Untuk Pemasangan Stent Tracheo Bronchial,,,
 356331,98,338.0,Ptca + Stent 1 Stent Biasa + Ballon,,,
+53153,21,170.0,Penggunaan Sarana Untuk Pendidikan,,,bab
+53153,21,177.8,Penelitian Instansi Swasta (1 Priode),,,
+53153,21,245.2,Magang Per Orang/Hari (Negeri),,,
+53153,21,318.7,Magang Per Orang/Hari (Swasta),,,
