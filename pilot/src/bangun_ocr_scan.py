@@ -47,8 +47,8 @@ KOLOM = ["tarif_id", "dokumen_id", "rs_id", "tahun", "status_bpk", "file", "hala
          "kelompok", "alasan_dicek", "harga_ocr_awal", "nama_ocr_awal", "catatan_baca_ulang", "dokumen_sudah_ada", "posisi_y", "baris_mentah"]
 
 
-def konfig(nama):
-    return list(csv.DictReader(open(os.path.join(CFG, nama), encoding="utf-8"), delimiter=";"))
+def konfig(nama, pemisah=";"):
+    return list(csv.DictReader(open(os.path.join(CFG, nama), encoding="utf-8"), delimiter=pemisah))
 
 
 def transkrip():
@@ -227,7 +227,7 @@ def main():
         elif v == "satu_mesin":
             f.append("harga_satu_bacaan")
             a.append("harga belum punya bukti kedua")
-        if len(re.sub(r"[^A-Za-z]", "", n)) < 2:
+        if not re.search(r"[A-Za-z]", n):                       # "K", "T3", "C4" nama yang sah
             f.append("nama_kosong")
             a.append("nama layanan tidak tercetak atau tidak terbaca")
         if kom != "total":
@@ -252,9 +252,109 @@ def main():
     for c in per_f:
         D[c] = D.file.map(per_f[c]).fillna(0).astype(int)
     D.to_csv(os.path.join(OUT, "dokumen_tambahan.csv"), index=False)
+    open(os.path.join(OUT, "LAPORAN.md"), "w", encoding="utf-8").write(laporan(T, D, n_ganti, n_ganda))
     print("halaman transkrip mengganti", n_ganti, "baris mesin; halaman ganda dibuang", n_ganda, "baris; hasil", len(T))
     print(T.kelompok.value_counts().to_dict(), T.verifikasi_ocr.value_counts().to_dict())
     return T
+
+
+LABEL = {
+    "mesin_lain_sepakat": "dibaca sama oleh mesin OCR lain (Tesseract/RapidOCR) di letak yang sama",
+    "jumlah_cocok": "jumlah komponennya tepat sama dengan total yang tercetak",
+    "dibaca_manual": "dibaca langsung dari gambar",
+    "pola_kelas_cocok": "INA-CBG: nisbah antar-kelasnya tetap",
+    "jumlah_pdf_tidak_konsisten": "komponen dan total di PDF memang tidak berjumlah; angkanya sudah dicocokkan dengan gambar",
+    "ragu": "sebagian digit pudar, belum pasti",
+    "diperbaiki_jumlah_cocok": "salah baca yang dibetulkan dari jumlah komponennya",
+    "peraturan_lain_cocok": "nisbahnya tetap terhadap tarif INA-CBG peraturan lain",
+    "satu_mesin": "belum punya bukti kedua"}
+
+
+def laporan(T, D, n_ganti, n_ganda):
+    n = lambda x: f"{x:,}".replace(",", ".")  # noqa: E731
+    sp, pd_ = T[T.kelompok == "siap_pakai"], T[T.kelompok != "siap_pakai"]
+    ver = "\n".join(f"| {LABEL.get(k, k)} | {n(v)} |" for k, v in T.verifikasi_ocr.value_counts().items())
+    als = "\n".join(f"  - {k}: {n(v)}" for k, v in pd_.alasan_dicek.value_counts().items())
+    dok = T.groupby("dokumen_id").agg(b=("tarif_id", "size"), s=("kelompok", lambda x: int((x == "siap_pakai").sum())), h=("halaman", "nunique")).reset_index()
+    nm = D.drop_duplicates("dokumen_id").set_index("dokumen_id").nama_rs
+    tab = "\n".join(f"| {r.dokumen_id} | {nm.get(r.dokumen_id, '')} | {r.h} | {n(r.b)} | {n(r.s)} |" for r in dok.itertuples())
+    return f"""# Dataset tambahan dari 41 buku tarif scan (dibaca ulang per sel tabel)
+
+Versi ini menggantikan hasil OCR yang lama (11.947 baris). Parser beku, dataset v2, dan dataset utama tidak diubah.
+Dibuat oleh `pilot/src/bangun_ocr_scan.py`; semua masukannya ada di repo, jadi bisa dibangun ulang tanpa OCR lagi.
+
+## Ringkasan
+- {T.file.nunique()} file PDF, {T.dokumen_id.nunique()} peraturan, {T.rs_id.nunique()} RS, {n(T.drop_duplicates(['file', 'halaman']).shape[0])} halaman bertarif.
+- **{n(len(T))} baris tarif.** {n(len(sp))} siap pakai, {n(len(pd_))} perlu dicek:
+{als}
+
+## Kenapa versi lama rusak
+- Parser beku bekerja per baris teks. Di scan yang miring atau rapat, dua baris tabel bercampur, jadi nama dan harga tertukar.
+- Tesseract salah membaca banyak nama dan angka di tabel bergaris; 301 halaman tabel belum pernah dibaca.
+- Dari 6.419 baris yang dulu berlabel siap pakai (di luar Tapin dan halaman ganda): 5.570 sama, 717 harganya benar tetapi
+  namanya kurang atau rusak, 123 ternyata komponen (misalnya jasa sarana) dan bukan tarifnya, 9 bukan tarif atau salah baca.
+
+## Cara yang sekarang
+1. Halaman diluruskan, garis tabelnya dicari, lalu setiap sel dibaca dua mesin (PP-OCRv6 medium dan small). Bila bacaannya
+   berbeda, PP-OCRv5 latin jadi penengah. Sel harga yang meragukan dibaca lagi khusus sebagai angka (`baca_angka.py`).
+2. Baris disusun dari garis tabel, bukan dari baris teks. Arti tiap kolom (total, komponen, kelas, Executive, CITO) diambil
+   dari kepala tabel dan, bila tidak terbaca, dari gambar (`kepala_manual_ocr.csv`).
+3. Judul bagian dan butir induk ikut menjadi nama bila nama barisnya tidak berarti sendiri ("Sedang", "a. < 5 cm", "Kepala").
+4. Tujuh dokumen dan beberapa halaman yang kabur ditulis ulang langsung dari gambar (`transkrip_ocr/`).
+   Halaman transkrip menggantikan {n(n_ganti)} baris mesin.
+5. {n(len(konfig('koreksi_manual_ocr.csv', ',')))} koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
+
+## Bukti tiap harga (kolom verifikasi_ocr, rinciannya di bukti_harga)
+| bukti terkuat | baris |
+|---|---|
+{ver}
+
+Selisih antar-mesin tidak dipilih dengan suara terbanyak: 362 harga yang dibaca lain oleh mesin lama dan 221 yang dibaca lain
+oleh Tesseract per sel dilihat satu per satu di gambar. Bacaan baru yang benar, kecuali satu (Palembang hal. 26, sudah dibetulkan).
+
+## Uji ke gambar (2 Januari 2027)
+- 55 halaman acak dari hasil akhir: satu per dokumen (35), lalu 20 lagi. Isinya 1.610 baris dan 2.452 harga. Semua harganya
+  sama dengan gambar, kecuali 18 harga Bombana dan Banyumas yang memang sudah ditandai ragu.
+- Yang ditemukan hanya soal nama dan kategori (misalnya tujuan ambulans tanpa judul kendaraannya), dan sudah dibetulkan untuk
+  semua dokumen.
+- Ini uji sampel oleh pembuat data, bukan pemeriksaan semua baris oleh orang kedua.
+
+## Yang masih perlu diketahui
+- **{n(int((T.verifikasi_ocr == 'ragu').sum()))} harga masih ragu** karena digitnya pudar (Bombana, Banyumas, dan beberapa lainnya). Semuanya masuk perlu dicek.
+- Harga yang janggal tetapi memang tercetak begitu dibiarkan, misalnya Jombang hal. 63 (355.555), Lamandau "Pelvis" (total 100.000
+  padahal komponennya 170.000), dan total check up Palopo.
+- Salah ketik yang maksudnya jelas dibaca sesuai maksudnya: Palembang hal. 26 "3.9375.00" menjadi 3.937.500, Maros hal. 66 "80.00"
+  menjadi 80.000, Lamandau hal. 16 "20 0.000" menjadi 200.000. Sen dibuang (8.126.315,79 menjadi 8.126.315).
+- Purworejo 2015: bagian bawah hal. 27, 30, 34, dan 42 terpotong di PDF, jadi beberapa baris tidak bisa diambil.
+- Dua harga tidak punya nama di PDF dan tidak dimasukkan: Sibolga hal. 22 (110.000) dan Pinrang 2020 hal. 24 (20.000).
+- Gianyar: satu halaman hilang di antara hal. 65 dan 66; butir 39-46 memakai judul umum "Layanan Patologi Klinik".
+- Palembang: hal. PDF 25/26 dan 43/44 tertukar urutannya. Nomor halaman di data tetap nomor halaman PDF.
+- Lampiran yang tercetak dua kali hanya dipakai sekali ({n(n_ganda)} baris salinan dibuang): Palopo hal. 54-85, Rejang Lebong 2019
+  hal. 40, Mojokerto hal. 39.
+- Judul yang tidak tercetak tetapi ditambahkan supaya barisnya jelas: Sumba Tengah hal. 11 "Tindakan Operatif", Lamandau hal. 39
+  "Persalinan".
+- Nama INA-CBG Kutai Kartanegara yang terpotong dilengkapi dari peraturan lain (Lahat 41/2017, Kampar 42/2017, Jombang 40/2019,
+  Singkawang 2/2016). Nama yang tidak ada padanannya dibiarkan seperti tercetak.
+- Magelang 2000 menulis tarifnya di pasal-pasal, sebagian besar hanya untuk kelas III A. Kelas lain dihitung dengan rumus di
+  peraturannya (Pasal 24 dan 26), jadi tidak dijadikan baris.
+- Catatan kaki berisi tarif (misalnya tambahan perawat ambulans Gresik hal. 38) tidak dijadikan baris.
+- Nama ditulis seperti di PDF, termasuk salah ketiknya. Hanya spasi yang hilang dan salah baca mesin yang dirapikan
+  (`ejaan_ocr.csv`); bacaan aslinya di nama_ocr_awal.
+
+## Kolom baru
+- `judul_induk`: semua judul di atas baris itu, dari yang paling luar.
+- `rincian_komponen`: komponen tarif (jasa sarana, jasa pelayanan, BHP, dr. Bedah, ...) dalam JSON.
+- `isi_kelompok`: tindakan yang tercakup satu harga, misalnya "Tindakan Kecil, terdiri dari ...".
+- `satuan`, `kode_pdf`, `nomor_pdf`, `bukti_harga`, `posisi_y` (tinggi baris di halaman, dalam pt).
+- `flag_qc`: `nama_sama_harga_beda` dan `duplikat` artinya memang tercetak begitu di PDF; `komponen_tanpa_total` artinya PDF tidak
+  mencantumkan jumlahnya.
+- `tarif_id` memakai huruf S. Nomor lama berhuruf O tidak dipakai lagi.
+
+## Per dokumen
+| dokumen | RS | halaman | baris | siap pakai |
+|---|---|---|---|---|
+{tab}
+"""
 
 
 def SO_kosakata():

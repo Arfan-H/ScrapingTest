@@ -109,6 +109,8 @@ class Ejaan:
         s = re.sub(r"(?<=[A-Za-z]{2})\((?=[A-Za-z0-9])(?!OH\))", " (", s)
         s = re.sub(r"(?<=[A-Za-z]),(?=[A-Za-z])", ", ", s)
         s = re.sub(r"\)(?=[A-Za-z]{2})", ") ", s)
+        s = re.sub(r"(?i)\bsp\s*02(?![\d.,])", "SpO2", s)
+        s = re.sub(r"(?<![\d.,])02(?![\d.,])", "O2", s)                   # oksigen yang diketik dengan nol: "Pemasangan 02"
         return re.sub(r"\s+", " ", s).strip()
 
 

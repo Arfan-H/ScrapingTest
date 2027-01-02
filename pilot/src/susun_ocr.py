@@ -1053,6 +1053,9 @@ def tujuan_ambulans(R):
             continue
         bag = [re.sub(r"(?i)^tari[fp]\s+(?:pelayanan\s+|penggunaan\s+)?", "", U[k])] + [u for u in U[k + 1:] if u and u not in r["nama_asli"]]
         r["nama_asli"] = " - ".join(bag + [r["nama_asli"]])
+    for r in R:                                         # "TARIP MOBIL AMBULANCE PASIEN - DALAM KOTA" seragam dengan "MOBIL AMBULANCE PASIEN - DIWEK"
+        if KENDARAAN.search(r["nama_asli"]) and " - " in r["nama_asli"]:
+            r["nama_asli"] = re.sub(r"(?i)^tari[fp]\s+(?:pelayanan\s+|penggunaan\s+)?(?=[^-]*(?:ambul|mobil|kereta))", "", r["nama_asli"])
     return R
 
 
