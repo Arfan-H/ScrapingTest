@@ -1,0 +1,11 @@
+kunci;dokumen_id;bagian;konsep_id;alasan
+aso;;laboratorium;K000015;ASO di tabel laboratorium adalah anti streptolisin O (ASTO), bukan Amplatzer Septal Occluder
+k urine;;laboratorium;K001115;K adalah kalium
+p. amylase;;laboratorium;K015755;P adalah pancreatic
+tarif poli;;;;nama terlalu umum, bukan poli eksekutif
+pasang pd catheter;;;;kateter dialisis peritoneal, bukan kateter urine
+psa;PERBUP-NABIRE-24-2025;operasi;;operasi bedah anak, bukan prostate specific antigen
+psa;PERWALI-PALEMBANG-83-2022;operasi;;tindakan operatif, bukan prostate specific antigen
+femur;PERWALI-PALEMBANG-83-2022;operasi;;operasi ortopedi, bukan foto femur
+operasi oesofagus;PERDA-DEPOK-3-2020;operasi;;operasi, bukan foto oesophagus
+prostat;PERBUP-NABIRE-24-2025;operasi;;operasi urologi, bukan pemeriksaan

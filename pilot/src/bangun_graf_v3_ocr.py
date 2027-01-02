@@ -16,7 +16,7 @@ Aturan yang sama dengan dataset utama, memakai fungsi yang sama:
   terdalam), tidak diteruskan dari baris sebelumnya, dan satuan diambil dulu dari kolom satuan;
 - kunci konsep nama baku v1.2: eksperimen/nama_baku/bangun_nama_baku.py (normalisasi berkonteks SC/DC, lepas penanda varian,
   awalan modalitas, nama generik digabung konteks), lalu konsep dari anggota_v2 (kunci -> konsep_id_v2). Kunci yang
-  belum ada di nama baku tidak diberi konsep (layanan tetap masuk graf lewat MENETAPKAN_TARIF).
+  belum ada di nama baku menjadi konsep baru KOCR; nama sangat pendek ("T4", "CA 19-9") diberi kunci berkonteks bagian.
 
 Node tambahan: Dokumen (peraturan OCR), RS baru, KabKota/Provinsi yang belum ada, Layanan baru. Semua diberi
 props sumber = "ocr_penuh".
@@ -27,9 +27,11 @@ Relasi tambahan (props sumber = "ocr_penuh"):
 - KATEGORI / DI_BAGIAN untuk Layanan baru
 - ANGGOTA_KONSEP Layanan -> Konsep (pasangan yang belum ada di graf v3)
 - MENARIFKAN RS -> Konsep dari baris OCR (komponen total, tanpa penanda varian); terpisah dari MENARIFKAN graf v3
-  (dokumen berbeda), dibedakan dengan sumber = "ocr_penuh".
+  (dokumen berbeda), dibedakan dengan sumber = "ocr_penuh"
+- HARGA_PAKET / ADALAH_PAKET / TERDIRI_DARI dengan aturan paket.py (asal harganya di props sumber_harga).
 Pemakaian: python -I pilot/src/bangun_graf_v3_ocr.py
 """
+import csv
 import json
 import multiprocessing as mp
 import os
@@ -54,6 +56,11 @@ NBO = os.path.join(ROOT, "eksperimen", "nama_baku", "out_v2")
 OUT = os.path.join(ROOT, "pilot", "out", "graf_v3_ocr")
 SUMBER = "ocr_penuh"
 PEMISAH_JUDUL = " > "
+
+
+KATEGORI_BAGIAN = {"laboratorium": "Laboratorium", "patologi anatomi": "Laboratorium", "radiologi": "Radiologi", "usg": "Radiologi", "ct scan": "Radiologi",
+                   "mri": "Radiologi", "gigi": "Gigi", "rehabilitasi medik": "Rehab Medik", "kebidanan": "Kebidanan", "mata": "Mata/THT/Kulit",
+                   "tht": "Mata/THT/Kulit", "kulit kelamin": "Mata/THT/Kulit"}
 
 
 def teks(v):
@@ -141,35 +148,62 @@ def kunci_konsep(T):
     ctx = np.where(bag != "", bag, T.kategori_std_v2.astype(str).str.lower())
     ok = T.nama_konsep.str.replace(r"[^a-z]", "", regex=True).str.len() >= 3
     T["kunci"] = np.where(gen, T.nama_konsep + " | " + ctx, T.nama_konsep)
-    T.loc[~ok, "kunci"] = ""
+    # nama < 3 huruf ("T4", "CA 19-9", "CD 4"): tidak ada di dataset utama karena parser PDF teks membuangnya; di buku scan dibaca
+    # utuh, jadi diberi kunci rapat berkonteks ("t4 | laboratorium")
+    rapat = T.nama_asli.fillna("").astype(str).str.lower().str.replace(r"[^a-z0-9]", "", regex=True)
+    T.loc[~ok, "kunci"] = np.where(rapat.str.contains("[a-z]"), rapat + " | " + pd.Series(ctx, index=T.index), "")[~ok]
     return T
 
 
-KOS = {w.strip() for w in open(os.path.join(ROOT, "pilot", "config", "kosakata_tarif.txt"), encoding="utf-8")
-       if w.strip() and not w.startswith("#")}
+def pengecualian(T):
+    """Keputusan tangan (pilot/config/pasangan_konsep_ocr.csv): nama yang artinya lain dari konsep bernama sama. konsep_id terisi:
+    dipasang langsung. Kosong: kuncinya diberi konteks bagian ("psa | operasi") sehingga tidak jatuh ke konsep itu.
+    -> (T, {kunci: konsep_id})."""
+    pasti = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, "pilot", "config", "pasangan_konsep_ocr.csv"), encoding="utf-8"), delimiter=";"):
+        m = ((T.kunci == r["kunci"]) & ((T.dokumen_id == r["dokumen_id"]) | (not r["dokumen_id"]))
+             & ((T.bagian_kanonik == r["bagian"]) | (not r["bagian"])))
+        assert m.any(), r
+        if r["konsep_id"]:
+            pasti[r["kunci"]] = r["konsep_id"]
+        else:
+            ctx = np.where(T.bagian_kanonik != "", T.bagian_kanonik, T.kategori_std.astype(str).str.lower())
+            T.loc[m, "kunci"] = r["kunci"] + " | " + pd.Series(ctx, index=T.index)[m]
+    return T, pasti
 
 
 def bersih_pencocokan(k):
-    """Kunci OCR untuk PENCOCOKAN saja (nama tersimpan tidak diubah): buang "rp", "page/hal", angka lepas, huruf berulang
-    ("eee", "oo"), dan satu huruf penanda daftar di awal nama. Singkatan dua huruf (ag, ab, na) tetap. Konteks generik
-    (" | bagian") tetap."""
+    """Kunci OCR untuk PENCOCOKAN saja (nama tersimpan tidak diubah): buang "rp", "page/hal", dan satu huruf penanda daftar
+    (a-i) di awal nama >= 3 kata. "a ptt", "k urine", dan "t tube" bukan penanda daftar. Konteks generik (" | bagian") tetap."""
     nama, _, ctx = str(k).partition(" | ")
-    toks = nama.split()
-    out = []
-    for i, t in enumerate(toks):
-        w = t.strip(".,:;()[]-/")
-        if not w:
-            continue
-        if w in ("rp", "page", "hal") or re.fullmatch(r"[\d.,:]+", w) or re.fullmatch(r"(.)\1+", w):
-            continue
-        # satu huruf penanda daftar di awal ("a pendaftaran", "g aff tampon"); singkatan 2 huruf (ag, ab, na, cl) tetap
-        if i == 0 and len(w) == 1 and len(toks) > 1:
-            continue
-        out.append(t)
-    b = " ".join(out).strip()
+    toks = [t for t in nama.split() if t.strip(".,:;()[]-/") not in ("", "rp", "page", "hal") or t in "<>"]
+    if len(toks) >= 3 and re.fullmatch(r"[a-i]", toks[0]) and len(toks[1]) >= 4:
+        toks = toks[1:]
+    b = " ".join(toks)
     if len(re.sub(r"[^a-z]", "", b)) < 3:
         return k
     return b + (" | " + ctx if ctx else "")
+
+
+ROMAWI = re.compile(r"i{2,3}|iv|vi{1,3}|ix")          # satu huruf ("i", "v") sudah dibandingkan sebagai kata
+
+
+def pembeda(k, kode=False):
+    """Yang membedakan dua layanan tetapi luput dari perbandingan ejaan: angka ("1 posisi" dan "2 posisi"), angka Romawi
+    ("derajat ii" dan "derajat iii"), tanda < dan > ("< 5 cm" dan "> 5 cm"), dan banyaknya kata ingkar. kode=True: penomoran
+    dan kode sisa parser di nama dataset utama dibuang dulu ("g-1-10-ii kraniotomi sedang")."""
+    toks = str(k).split(" | ")[0].lower().split()
+    if kode:
+        toks = [toks[i] for i in GE.buang_kode(toks)]
+    s = " ".join(toks)
+    ingkar = len(re.findall(r"tidak|tanpa|bukan", s.replace(" ", ""))) + len(re.findall(r"\bnon\b", s))     # "tan pa" = "tanpa"
+    return (tuple(sorted(re.findall(r"\d+", s))), tuple(sorted(t for t in re.findall(r"[a-z]+", s) if ROMAWI.fullmatch(t))),
+            tuple(sorted(re.findall(r"[<>]", s))), ingkar)
+
+
+def sepadan(k_ocr, k_utama):
+    """Pasangan ejaan (gabung_ejaan.sama) yang pembedanya juga sama. Nama utama boleh punya penomoran sisa parser."""
+    return GE.sama(k_ocr, k_utama) and pembeda(k_ocr) in (pembeda(k_utama), pembeda(k_utama, kode=True))
 
 
 def _kunci_blok(k):
@@ -184,11 +218,18 @@ def _blok_bersih(k):
     return _kunci_blok(bersih_pencocokan(k))
 
 
-def petakan_konsep(S, A, KON):
+def berlawanan(k, nama):
+    """Kunci bertanda < atau > yang tandanya lain dari nama konsepnya: konsep v1.2 kadang mencampur "< 10" dan "> 10"."""
+    t = pembeda(k)[2]
+    return bool(t) and isinstance(nama, str) and pembeda(nama)[2] != t
+
+
+def petakan_konsep(S, A, KON, NAMA, PASTI):
     """Konsep untuk kunci OCR: 1) sama persis dengan kunci nama baku; 2) pasangan ejaan (gabung_ejaan.sama, hanya kunci
     non-generik, satu-satunya konsep kandidat, tidak bentrok di halaman yang sama); 3) selain itu konsep baru KOCR (kunci
     OCR yang sama atau sepasang ejaan digabung). -> (konsep_id, cara) per baris S, dan tabel konsep baru."""
     cara = pd.Series("", index=S.index, dtype=object)
+    KON = {k: c for k, c in KON.items() if not berlawanan(k, NAMA.get(c))}
     kon = S.kunci.map(KON)
     cara[kon.notna()] = "kunci sama"
     # indeks blok kunci nama baku (non-generik)
@@ -204,6 +245,9 @@ def petakan_konsep(S, A, KON):
     cocok = {}
     for k in S.loc[kon.isna() & (S.kunci != ""), "kunci"].unique():
         kb = bersih_pencocokan(k)
+        if k in PASTI:
+            cocok[k] = PASTI[k]
+            continue
         if kb in KON:                       # sama persis setelah sisa OCR dibuang
             cocok[k] = KON[kb]
             continue
@@ -212,10 +256,11 @@ def petakan_konsep(S, A, KON):
         kand = {}
         for b in BLOK[k]:
             for kid, k2 in idx.get(b, {}).items():
-                if kid not in kand and GE.sama(kb, k2):
+                if kid not in kand and sepadan(kb, k2):
                     kand[kid] = k2
+        kand = [c for c in kand if not berlawanan(kb, NAMA.get(c))]
         if len(kand) == 1:
-            cocok[k] = next(iter(kand))
+            cocok[k] = kand[0]
     kon2 = S.kunci.map(cocok)
     # bentrok: dua kunci OCR berbeda di halaman yang sama jatuh ke konsep yang sama tanpa harga yang sama
     tmp = S.assign(kid=kon.fillna(kon2))
@@ -247,8 +292,8 @@ def petakan_konsep(S, A, KON):
             blok.setdefault(b, []).append(k)
     for ks in blok.values():
         for a, b in zip(ks, ks[1:]):
-            if akar(a) != akar(b) and (bersih_pencocokan(a) == bersih_pencocokan(b)
-                                       or GE.sama(bersih_pencocokan(a), bersih_pencocokan(b))):
+            ka, kb = bersih_pencocokan(a), bersih_pencocokan(b)
+            if akar(a) != akar(b) and pembeda(ka) == pembeda(kb) and (ka == kb or GE.sama(ka, kb)):
                 induk[akar(b)] = akar(a)
     grup = sorted({akar(k) for k in sisa})
     nomor = {g: f"KOCR{i + 1:05d}" for i, g in enumerate(grup)}
@@ -256,6 +301,63 @@ def petakan_konsep(S, A, KON):
     cara[kon.isna() & baru.notna()] = "konsep baru OCR"
     kon = kon.fillna(baru)
     return kon, cara
+
+
+def paket_scan(S, C):
+    """Harga paket lab ("SGOT, SGPT") untuk RS scan, dengan aturan paket.py yang sama dengan graf v3.
+
+    Paket yang sudah ada di graf v3 hanya ditambahi harga dari dokumen scan. Susunan baru yang pertama kali muncul di buku scan
+    menjadi node Paket baru (PS01, ...), lengkap dengan harga RS PDF teks yang menarifkan tes-tesnya terpisah, supaya bisa
+    dibandingkan. -> (node, relasi) siap tulis."""
+    import lapisan_turunan
+    import paket as PM
+    kol = ["tarif_id", "dokumen_id", "rs_id", "konsep_id_v2", "kunci", "nama_asli", "kelas", "komponen", "varian", "penanda_varian", "harga"]
+    V = pd.read_csv(os.path.join(NBO, "varian_v2.csv.gz"), low_memory=False, usecols=kol)
+    V = lapisan_turunan.terapkan(V)[kol]
+    T = pd.read_csv(os.path.join(ROOT, "pilot", "out", "dataset_v2", "tarif_v2.csv.gz"), low_memory=False,
+                    usecols=["tarif_id", "halaman", "judul_bagian"])
+    O = S[S.konsep_id_v2.notna()].copy()
+    O["penanda_varian"] = O.penanda_varian.replace("", np.nan)
+    A = pd.read_csv(os.path.join(NBO, "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"])
+    PK_, PP, PJ, PKon, _ = PM.bangun(pd.concat([V, O[kol]], ignore_index=True), A, C,
+                                     pd.concat([T, O[["tarif_id", "halaman", "judul_bagian"]]], ignore_index=True))
+    N3 = pd.read_csv(os.path.join(G3, "nodes.csv.gz"), keep_default_na=False)
+    lama = {frozenset(json.loads(x)["isi"]): i for i, x in zip(N3.id[N3.label == "Paket"], N3.props[N3.label == "Paket"])}
+    scan = set(O.dokumen_id)
+    pakai = set(PP.paket_id[PP.dokumen_id.isin(scan)]) | set(PJ.paket_id[PJ.dokumen_id.isin(scan)])
+    pid, node, rel = {}, [], []
+    for r in PK_.itertuples():
+        i = lama.get(frozenset(r.isi))
+        if i is None and r.paket_id in pakai and (PP.dokumen_id[PP.paket_id == r.paket_id].isin(scan)).any():
+            i = f"paket:PS{len(node) + 1:02d}"
+            node.append((i, "Paket", r.nama, dict(isi=r.isi, n_rs_paket_pdf=int(r.n_rs_pdf), n_rs_jumlah_item=int(r.n_rs_jumlah),
+                                                  aturan=PM.ATURAN, status="otomatis, belum divalidasi")))
+            rel += [(i, f"konsep:{c}", "TERDIRI_DARI", dict(urutan=j)) for j, c in enumerate(r.isi, start=1)]
+        pid[r.paket_id] = i
+    baru = {n[0] for n in node}
+    E3 = pd.read_csv(os.path.join(G3, "edges.csv.gz"), keep_default_na=False, usecols=["sumber", "target", "relasi"])
+    ada = set(zip(E3.sumber[E3.relasi == "ADALAH_PAKET"], E3.target[E3.relasi == "ADALAH_PAKET"]))
+    for r in PKon.itertuples():
+        p = pid[r.paket_id]
+        if p and (f"konsep:{r.konsep_id_v2}", p) not in ada and (p in baru or (O.konsep_id_v2 == r.konsep_id_v2).any()):
+            rel.append((f"konsep:{r.konsep_id_v2}", p, "ADALAH_PAKET", dict(n_baris=int(r.n_baris), porsi_baris_konsep=float(r.porsi))))
+    masuk = lambda r: pid[r.paket_id] and (r.dokumen_id in scan or pid[r.paket_id] in baru)  # noqa: E731
+    pdf = (PP.groupby(["paket_id", "rs_id", "dokumen_id", "kelas", "harga"], dropna=False)
+           .agg(tarif_id=("tarif_id", list), halaman=("halaman", lambda s: sorted({int(x) for x in s.dropna()})),
+                nama_asli=("nama_asli", "first"), per_item=("per_item", "any")).reset_index())
+    n_tes = dict(zip(PK_.paket_id, PK_.isi.map(len)))
+    for r in pdf.itertuples():
+        if masuk(r):
+            rel.append((f"rs:{r.rs_id}", pid[r.paket_id], "HARGA_PAKET", dict(
+                sumber_harga="paket di PDF", dokumen_id=r.dokumen_id, kelas=r.kelas, harga=int(r.harga), nama_asli=r.nama_asli,
+                halaman=r.halaman, tarif_id=r.tarif_id, dugaan_per_item=bool(r.per_item),
+                harga_bila_per_item=int(r.harga) * n_tes[r.paket_id] if r.per_item else None)))
+    for r in PJ.itertuples():
+        if masuk(r):
+            rel.append((f"rs:{r.rs_id}", pid[r.paket_id], "HARGA_PAKET", dict(
+                sumber_harga="jumlah item terpisah", dokumen_id=r.dokumen_id, kelas=r.kelas, judul_tabel=teks(r.judul), harga=int(r.harga),
+                rincian=r.rincian, catatan="dijumlahkan dari item terpisah: " + r.catatan, rs_juga_punya_harga_paket=bool(r.juga_ada_pdf))))
+    return node, rel
 
 
 def main():
@@ -269,12 +371,14 @@ def main():
     R = pd.read_csv(os.path.join(TAM, "rumah_sakit_tambahan.csv"))
     A = pd.read_csv(os.path.join(NBO, "anggota_v2.csv.gz"), usecols=["kunci", "konsep_id_v2"]).drop_duplicates("kunci")
     KON = dict(zip(A.kunci, A.konsep_id_v2))
+    KB = pd.read_csv(os.path.join(NBO, "konsep_v2.csv.gz"), usecols=["konsep_id_v2", "nama_tampil", "nama_baku", "kategori", "n_rs"])
 
-    T = kunci_konsep(perkaya(T))
+    T, pasti = pengecualian(kunci_konsep(perkaya(T)))
     S = T[T.kelompok == "siap_pakai"].copy()
-    S["konsep_id_v2"], S["cara_konsep"] = petakan_konsep(S, A, KON)
+    S["konsep_id_v2"], S["cara_konsep"] = petakan_konsep(S, A, KON, dict(zip(KB.konsep_id_v2, KB.nama_tampil)), pasti)
     T = T.merge(S[["tarif_id", "konsep_id_v2", "cara_konsep"]], on="tarif_id", how="left")
-    KB = pd.read_csv(os.path.join(NBO, "konsep_v2.csv.gz"), usecols=["konsep_id_v2"])
+    latar = mp.Pool(1)                       # paket dihitung bersamaan dengan node dan relasi lain
+    paket_latar = latar.apply_async(paket_scan, (S, KB))
 
     nodes, edges = [], []
 
@@ -330,6 +434,8 @@ def main():
     for kid, g in S[S.cara_konsep == "konsep baru OCR"].groupby("konsep_id_v2"):
         tampil = g.nama_asli.astype(str).mode().iat[0]
         kat = g.kategori_std.mode().iat[0] if g.kategori_std.notna().any() else None
+        if kat in (None, "Tindakan Lain"):                  # nama saja tidak cukup ("FT4"): pakai bagian tabelnya
+            kat = KATEGORI_BAGIAN.get(g.bagian_kanonik.mode().iat[0], kat)
         node(f"konsep:{kid}", "Konsep", tampil, nama_baku=g.kunci.mode().iat[0].split(" | ")[0], kategori=kat,
              n_rs=int(g.rs_id.nunique()), n_kunci=int(g.kunci.nunique()), n_baris=len(g),
              versi="konsep baru dari OCR (otomatis, belum divalidasi)")
@@ -358,6 +464,14 @@ def main():
                                                       md=("harga", "median"), hi=("harga", "max")).reset_index().itertuples():
         edge(f"rs:{g.rs_id}", f"konsep:{g.konsep_id_v2}", "MENARIFKAN", n_baris=int(g.n), n_dokumen=int(g.d),
              harga_min=int(g.lo), harga_median=float(g.md), harga_maks=int(g.hi))
+
+    # paket lab: harga gabungan
+    pk_node, pk_rel = paket_latar.get()
+    latar.close()
+    for i, lab, nama, p in pk_node:
+        node(i, lab, nama, **p)
+    for a, b, rel, p in pk_rel:
+        edge(a, b, rel, **p)
 
     NN = pd.DataFrame(nodes, columns=["id", "label", "nama", "props"])
     EE = pd.DataFrame(edges, columns=["sumber", "target", "relasi", "props"])
@@ -395,11 +509,13 @@ Baris siap_pakai dataset tambahan OCR dimasukkan ke graf sebagai lapisan TAMBAHA
 - Konsep: {', '.join(f'{k} {v:,} baris' for k, v in S.cara_konsep.replace('', 'tanpa konsep').value_counts().items())}.
   - "kunci sama": kunci konsep nama baku v1.2 yang sama persis dengan dataset utama (bisa dibandingkan dengan RS di PDF
     teks).
-  - "pasangan ejaan v1.2": sama persis setelah sisa OCR dibuang dari kunci (rp, angka lepas, huruf berulang, satu huruf
-    penanda daftar di awal), atau beda ejaan/spasi/vokal menurut aturan gabung_ejaan.sama (dengan penjaga); satu-satunya
-    konsep kandidat, dan tidak bentrok di halaman yang sama.
+  - "pasangan ejaan v1.2": beda ejaan/spasi/vokal menurut aturan gabung_ejaan.sama (dengan penjaga). Angka, angka Romawi,
+    tanda < dan >, serta kata "tidak/tanpa" harus sama ("1 posisi" tidak disatukan dengan "2 posisi"); hanya satu konsep
+    kandidat, dan tidak bentrok di halaman yang sama. Pengecualian tangan: `pilot/config/pasangan_konsep_ocr.csv`.
   - "konsep baru OCR": kunci yang belum ada di nama baku; digabung antar-dokumen OCR bila kuncinya sama atau sepasang
     ejaan (KOCR*, otomatis, belum divalidasi).
+- Paket lab (aturan `pilot/src/paket.py`): {sum(r[2] == "HARGA_PAKET" for r in pk_rel):,} harga gabungan, {len({r[0] for r in pk_rel if r[2] == "HARGA_PAKET" and r[3]["dokumen_id"] in set(S.dokumen_id)})} RS scan;
+  {len(pk_node)} susunan paket baru dari buku scan ({"; ".join(n[2] for n in pk_node)}).
 - Konsep yang kini punya harga dari RS OCR DAN RS PDF teks: {len(dua):,}. Terbanyak: {", ".join(f"{nm3.get(k, k)} ({int(r.ocr)} RS OCR + {int(r.teks)} RS PDF teks)" for k, r in dua.head(6).iterrows())}.
 - MENARIFKAN dari OCR dipisah dari MENARIFKAN graf v3 (peraturan berbeda); bedakan dengan props sumber.
 - Catatan: props ringkasan node lama (n_rs, n_baris pada Konsep/Layanan graf v3) tidak dihitung ulang.

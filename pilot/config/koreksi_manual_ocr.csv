@@ -758,6 +758,8 @@ file,halaman,y,nama,kelas,harga,buang
 151662,58,195.5,Paket Gizi,III,40000;5000;5000;50000,
 151662,58,439.4,,,,1
 151662,58,492.3,,,,1
+154498,25,531.2,VVIP B,,,
+154498,26,215.4,VVIP SUITE ROOM,,,
 154498,29,544.0,PEMAKAIAN O2 CENTRAL PER LITER,,6;;6;6;;6;6;;6,
 154498,37,234.0,MINIMUM CARE PER HARI VVIP,VVIP,,
 154498,59,290.0,PEMAKAIAN O2 CENTRAL PER LITER,,6;;6,
@@ -1036,6 +1038,8 @@ file,halaman,y,nama,kelas,harga,buang
 246578,47,123.3,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Mikro - Plexus Brakhialis/Lumbalis Sacralis,,,
 246578,47,140.9,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Mikro - N. Cranialis/Spinalis Perifer,,,
 246578,47,158.0,=Neuroplasti/Anastomosis/Eksplorasi - Bedah Konvensional,,,
+246578,49,493.4,Pci/Stenting Kelas II Berat,,,
+246578,49,528.5,CATH/TEA/DSA Diagnosa Kelas I Ringan,,,
 246578,52,56.4,Tindakan Non-Operatif Ruang ICU/HCU,d.,,bab
 246578,53,468.0,e. Tindakan Non Operatif Ruang NICU/PICU,,,
 246578,79,439.0,Ambulans/Jenazah – Jemput Antar Dalam Kota 0-10 km,,,

@@ -21,11 +21,11 @@ Dibuat oleh `pilot/src/bangun_ocr_scan.py`; semua masukannya ada di repo, jadi b
 2. Baris disusun dari garis tabel, bukan dari baris teks. Arti tiap kolom (total, komponen, kelas, Executive, CITO) diambil
    dari kepala tabel dan, bila tidak terbaca, dari gambar (`kepala_manual_ocr.csv`).
 3. Judul bagian dan butir induk ikut menjadi nama bila nama barisnya tidak berarti sendiri ("Sedang", "a. < 5 cm", "Kepala").
-   Semua judul kelompok juga dibaca satu per satu: 2.285 baris yang hanya menyebut objek atau pesertanya dilengkapi judulnya
+   Semua judul kelompok juga dibaca satu per satu: 2.284 baris yang hanya menyebut objek atau pesertanya dilengkapi judulnya
    (`judul_ikut_nama.csv`), misalnya "IgE RAST - Susu", "Parkir Mobil", "Sterilisasi - Set Hernia".
 4. Tujuh dokumen dan beberapa halaman yang kabur ditulis ulang langsung dari gambar (`transkrip_ocr/`).
    Halaman transkrip menggantikan 187 baris mesin.
-5. 1.317 koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
+5. 1.321 koreksi dari gambar dicatat satu per satu di `koreksi_manual_ocr.csv`.
 
 ## Bukti tiap harga (kolom verifikasi_ocr, rinciannya di bukti_harga)
 | bukti terkuat | baris |

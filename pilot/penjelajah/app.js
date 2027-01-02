@@ -1,5 +1,5 @@
 /* Penjelajah graf tarif v3: daftar konsep, kartu konsep, sidik harga, penilaian.
-   Data: data/*.json dari pilot/src/buat_data_penjelajah.py (hanya dokumen pengembangan). */
+   Data: data/*.json dari pilot/src/buat_data_penjelajah.py (dokumen pengembangan, ditambah buku tarif scan yang sudah yakin). */
 {
   'use strict';
 
@@ -29,13 +29,16 @@
     { bit: 256, nama: 'dilepas penjaga', bobot: 0, arti: 'Konsep ini dilepas dari konsep v1 oleh penjaga terbaru (lat menjadi lateral, atau tindakan tambahan seperti MOW).', cek: 'Informasi saja.' },
   ];
   const WARN = 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128;
-  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan' };
+  const ASAL = { 'pusat': 'pusat', 'ditempel': 'ditempel', 'gabung ejaan': 'gabung ejaan', 'dilepas penjaga': 'dilepas penjaga', 'pusat konsep v1': 'pusat konsep v1 yang digabung', 'kelas dari nama': 'dipindah: kelas di nama layanan', 'ejaan di buku scan': 'ejaan dari buku scan' };
+  /* bukti harga baris scan: urutan sama dengan BUKTI di pilot/src/buat_data_penjelajah.py (kode 1 dan seterusnya) */
+  const BUKTI = ['', 'dibaca sama oleh mesin lain', 'komponennya berjumlah sama dengan total', 'dibaca langsung dari gambar', 'nisbah antar-kelasnya tetap (INA-CBG)',
+    'di PDF komponen dan totalnya tidak berjumlah; angkanya dicocokkan dengan gambar', 'dibetulkan dari jumlah komponennya'];
   const NILAI = ['benar', 'salah gabung', 'ragu'];
   const LS_KEY = 'penjelajah-graf-v3/tinjauan';
 
   const S = {
     meta: null, multi: [], tunggal: null, rs: [], dok: [], byId: new Map(), extra: new Map(), anggotaPersis: new Map(), shards: new Map(),
-    view: { mode: 'antrean', q: '', kat: '', tanda: 0, belum: false, satu: false, shown: 100 },
+    view: { mode: 'antrean', q: '', kat: '', tanda: 0, belum: false, satu: false, scan: false, shown: 100 }, sumber: '',
     order: [], cur: null, D: null, tab: 'anggota', kelas: -1, sidik: null,
     b: { rs: '', mem: '', tanda: false, page: 0 },
     marks: new Map(), store: 'menunggu', db: null, pending: new Map(), memuatTunggal: null,
@@ -66,8 +69,8 @@
 
   function rekam(r, satu) {
     const o = satu
-      ? { id: r[0], tampil: r[1], baku: null, kat: r[2], nrs: 1, nk: r[3], nb: r[4], tanda: r[5], rasio: null, shard: r[6], satu: true }
-      : { id: r[0], tampil: r[1], baku: r[2], kat: r[3], nrs: r[4], nk: r[5], nb: r[6], tanda: r[7], rasio: r[8], shard: r[9], satu: false };
+      ? { id: r[0], tampil: r[1], baku: null, kat: r[2], nrs: 1, nk: r[3], nb: r[4], tanda: r[5], rasio: null, shard: r[6], scan: r[7] || 0, satu: true }
+      : { id: r[0], tampil: r[1], baku: r[2], kat: r[3], nrs: r[4], nk: r[5], nb: r[6], tanda: r[7], rasio: r[8], shard: r[9], scan: r[10] || 0, satu: false };
     o.skor = skorOf(o);
     o.cari = (o.tampil + ' ' + (o.baku || '') + ' ' + (S.extra.get(o.id) || '')).toLowerCase();
     S.byId.set(o.id, o);
@@ -120,7 +123,7 @@
     const t = (i) => (i >= 0 ? s[i] : '');
     return {
       anggota: d[0].map((a) => ({ kunci: t(a[0]), contoh: t(a[1]), nrs: a[2], nb: a[3], asal: t(a[4]), skor: a[5], mirip: a[6], pembeda: t(a[7]), penanda: t(a[8]) })),
-      baris: d[1].map((b) => ({ rs: b[0], dok: b[1], mem: b[2], kel: b[3], komp: b[4], vari: t(b[5]), sat: t(b[6]), harga: b[7], hal: b[8], mentah: t(b[9]), judul: t(b[10]), fb: b[11], rinci: t(b[12] ?? -1) })),
+      baris: d[1].map((b) => ({ rs: b[0], dok: b[1], mem: b[2], kel: b[3], komp: b[4], harga: b[5], hal: b[6], mentah: t(b[7]), judul: t(b[8]), fb: b[9] || 0, vari: t(b[10]), rinci: t(b[11]), bukti: b[12] || 0, sat: t(b[13]) })),
       kode: d[2].map((k) => ({ sistem: k[0], kode: k[1], nama: t(k[2]), tipe: k[3], skor: k[4], mod: t(k[5]), non2010: k[6] })),
       mirip: d[3].map((m) => ({ id: m[0], sini: t(m[1]), sana: t(m[2]), skor: m[3], alasan: t(m[4]) })),
     };
@@ -138,7 +141,7 @@
     const toks = v.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const src = v.satu && S.tunggal ? S.multi.concat(S.tunggal) : S.multi;
     const kat = v.kat === '' ? -2 : +v.kat;
-    let out = src.filter((r) => (kat === -2 || r.kat === kat) && (!v.tanda || (r.tanda & v.tanda)) && (!v.belum || !S.marks.has('k-' + r.id)) && toks.every((t) => r.cari.includes(t)));
+    let out = src.filter((r) => (kat === -2 || r.kat === kat) && (!v.tanda || (r.tanda & v.tanda)) && (!v.belum || !S.marks.has('k-' + r.id)) && (!v.scan || r.scan) && toks.every((t) => r.cari.includes(t)));
     if (toks.length) {
       const q = toks.join(' ');
       const rank = (r) => (r.tampil.toLowerCase() === q || (r.baku || '').toLowerCase() === q || S.anggotaPersis.get(r.id)?.has(q) ? 0 : 1);
@@ -182,7 +185,7 @@
       return;
     }
     const cur = S.cur && S.cur.id;
-    list.innerHTML = items.map((r) => '<li><a class="item" href="#' + esc(r.id) + '" aria-current="' + (r.id === cur) + '"><span class="item__name">' + esc(r.tampil) + '</span>' + (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? '<span class="item__baku">' + esc(r.baku) + '</span>' : '') + '<span class="item__meta"><span>' + esc(S.meta.kategori[r.kat] || 'tanpa kategori') + '</span><span class="mono">' + nf(r.nrs) + NB + 'RS</span>' + chipsTanda(r.tanda, 2) + chipNilai(r.id) + '</span></a></li>').join('');
+    list.innerHTML = items.map((r) => '<li><a class="item" href="#' + esc(r.id) + '" aria-current="' + (r.id === cur) + '"><span class="item__name">' + esc(r.tampil) + '</span>' + (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? '<span class="item__baku">' + esc(r.baku) + '</span>' : '') + '<span class="item__meta"><span>' + esc(S.meta.kategori[r.kat] || 'tanpa kategori') + '</span><span class="mono">' + nf(r.nrs) + NB + 'RS' + (r.scan ? ', ' + nf(r.scan) + NB + 'scan' : '') + '</span>' + chipsTanda(r.tanda, 2) + chipNilai(r.id) + '</span></a></li>').join('');
     const asal = v.q.trim() ? 'cocok dengan pencarian' : v.mode === 'antrean' ? 'bertanda, paling mencurigakan di atas' : v.mode === 'ditinjau' ? 'sudah Anda nilai, terbaru di atas' : 'urut jumlah RS';
     st.textContent = nf(S.order.length) + ' konsep ' + asal + (v.satu ? '' : ' (konsep di 2 RS atau lebih)') + '.';
     const more = $('list-more');
@@ -203,14 +206,30 @@
     const m = S.meta;
     const g = m.graf;
     const c = m.cakupan;
-    $('stats-graf').innerHTML = stat('Node di graf penuh', nf(g.node), 'semua 505 peraturan')
+    const sc = c.scan;
+    const dua = sc.rs - sc.rs_baru;
+    $('stats-graf').innerHTML = stat('Node di graf penuh', nf(g.node), nf(c.dokumen_semua) + ' peraturan PDF teks dan ' + nf(sc.dokumen) + ' PDF scan')
       + stat('Relasi di graf penuh', nf(g.relasi))
-      + stat('RS dalam penjelajah', nf(c.rs), 'dari ' + nf(c.rs_semua) + ' RS, ' + nf(c.dokumen) + ' dari ' + nf(c.dokumen_semua) + ' dokumen')
-      + stat('Konsep dalam penjelajah', nf(c.konsep), nf(c.konsep_2rs) + ' di antaranya ada di 2 RS atau lebih');
-    $('cakupan').insertAdjacentHTML('beforeend', '<p>Isi penjelajah: ' + nf(c.baris) + ' baris tarif dari ' + nf(c.dokumen) + ' dokumen pengembangan. ' + nf(c.kunci_gold_dikeluarkan) + ' nama yang muncul di lembar gold pasangan disembunyikan. Data dibuat ' + esc(m.dibuat) + ' dari ' + esc(m.versi_konsep) + '.</p>');
+      + stat('RS dalam penjelajah', nf(c.rs), nf(c.rs - sc.rs_baru) + ' dari PDF teks, ' + nf(sc.rs) + ' dari PDF scan')
+      + stat('Konsep dalam penjelajah', nf(c.konsep), nf(c.konsep_2rs) + ' di antaranya ada di 2 RS atau lebih')
+      + stat('Konsep di PDF scan', nf(sc.konsep), nf(sc.konsep_juga_teks) + ' di antaranya juga ada di PDF teks');
+    $('cakupan').insertAdjacentHTML('beforeend', '<p>Dari PDF scan, yang tampil hanya baris yang angkanya yakin: ' + nf(sc.baris) + ' baris dari ' + nf(sc.rs) + ' RS' + (dua ? ' (' + nf(dua) + ' di antaranya juga punya PDF teks)' : '') + ', masing-masing dengan bukti kedua yang tertulis di tab Baris tarif. ' + nf(sc.perlu_dicek) + ' baris yang masih perlu dicek tidak dimuat.</p>'
+      + '<p>Isi penjelajah: ' + nf(c.baris) + ' baris tarif dari ' + nf(c.dokumen) + ' dokumen. ' + nf(c.kunci_gold_dikeluarkan) + ' nama yang muncul di lembar gold pasangan disembunyikan' + (sc.nama_gold ? ', termasuk ' + nf(sc.nama_gold) + ' baris scan' : '') + '. Data dibuat ' + esc(m.dibuat) + ' dari ' + esc(m.versi_konsep) + '.</p>');
+    renderDaftarScan();
     $('tbl-tanda').tBodies[0].innerHTML = TANDA.map((t, i) => '<tr><td data-l="Tanda"><span class="chip chip--cool">' + esc(t.nama) + '</span></td><td data-l="Artinya">' + esc(t.arti) + '</td><td data-l="Konsep di 2+ RS" class="num mono">' + nf(m.jumlah_tanda_2rs[i]) + '</td><td data-l="Aksi"><button class="btn btn--mini" type="button" data-tanda="' + t.bit + '">Saring daftar</button></td></tr>').join('');
     renderSkema();
     renderReviewSum();
+  }
+
+  function renderDaftarScan() {
+    const baris = S.meta.cakupan.scan.daftar.map(([d, n]) => ({ dk: S.dok[d], rs: S.rs[S.dok[d][5]] || ['', '', '', ''], n })).sort((a, b) => a.rs[1].localeCompare(b.rs[1]) || a.dk[2].localeCompare(b.dk[2]));
+    $('daftar-scan-judul').textContent = nf(baris.length) + ' buku tarif scan yang dimuat';
+    $('daftar-scan').tBodies[0].innerHTML = baris.map(({ dk, rs, n }) => {
+      const url = httpsOnly(dk[3]) || httpsOnly(dk[4]);
+      const k = dk[0].split('-'), nama = k[0][0] + k[0].slice(1).toLowerCase() + NB + k.slice(-2).join('/');      /* PERBUP-MAROS-70-2021 -> Perbup 70/2021 */
+      return '<tr>' + td('RS', esc(rs[1]), 'wrap') + td('Wilayah', esc([rs[2], rs[3]].filter(Boolean).join(', ')), 'muted wrap') + td('Tahun', esc(dk[2]), 'mono') + td('Baris tampil', nf(n), 'num mono')
+        + td('PDF', url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(dk[1]) + '">' + esc(nama) + '</a>' : esc(nama)) + '</tr>';
+    }).join('');
   }
 
   function renderSkema() {
@@ -356,15 +375,18 @@
     const kat = S.meta.kategori[r.kat] || 'tanpa kategori';
     $('konsep-lead').textContent = (r.baku && r.baku.toLowerCase() !== r.tampil.toLowerCase() ? 'Nama baku: ' + r.baku + '. ' : '') + 'Kategori ' + kat + '. Id konsep ' + r.id + '.';
     const kelasDom = pilihKelasAwal();
-    const rasio = S.tahun ? rasioKelas(kelasDom) : r.rasio;
-    $('stats-konsep').innerHTML = stat('RS', nf(S.tahun ? new Set(D.baris.map((b) => b.rs)).size : r.nrs), S.tahun ? 'tahun terpilih' : '')
-      + stat('Nama anggota', nf(S.tahun ? D.anggota.filter((a) => a.nb > 0).length : D.anggota.length)) + stat('Baris tarif', nf(D.baris.length))
+    const saring = S.tahun || S.sumber;
+    const rasio = saring ? rasioKelas(kelasDom) : r.rasio;
+    const rsScan = new Set(D.baris.filter((b) => b.bukti).map((b) => b.rs)).size;
+    $('stats-konsep').innerHTML = stat('RS', nf(saring ? new Set(D.baris.map((b) => b.rs)).size : r.nrs), [saring ? 'sesuai saringan' : '', rsScan && S.sumber !== 'scan' ? nf(rsScan) + ' dari PDF scan' : ''].filter(Boolean).join(', '))
+      + stat('Nama anggota', nf(saring ? D.anggota.filter((a) => a.nb > 0).length : D.anggota.length)) + stat('Baris tarif', nf(D.baris.length))
       + stat('Rasio harga p90/p10', rasio == null ? 'kurang data' : dec(rasio, 2), rasio == null ? 'butuh 3 RS di satu kelas' : 'kelas ' + (S.meta.kelas[kelasDom] || ''));
     const on = TANDA.filter((t) => r.tanda & t.bit);
     $('flags-konsep').innerHTML = '<h2>Tanda otomatis</h2>' + (on.length
       ? '<ul class="flag-list">' + on.map((t) => '<li><span><span class="chip chip--cool">' + esc(t.nama) + '</span></span><p>' + esc(t.arti) + ' ' + esc(t.cek) + '</p></li>').join('') + '</ul>'
       : '<p class="flags__none">Tidak ada tanda otomatis. Tetap periksa nama anggota dan sidik harga.</p>');
     S.kelas = kelasDom;
+    isiSumber();
     gambarGraf();
     renderKelasPick();
     renderSidik();
@@ -522,10 +544,11 @@
     for (const b of rowsDasar()) {
       if (b.kel !== S.kelas) continue;
       const k = b.mem + '|' + b.rs;
-      if (!per.has(k)) per.set(k, { mem: b.mem, rs: b.rs, h: [], bad: false });
+      if (!per.has(k)) per.set(k, { mem: b.mem, rs: b.rs, h: [], bad: false, scan: 0 });
       const p = per.get(k);
       p.h.push(b.harga);
       if (b.fb & 1) p.bad = true;
+      if (b.bukti) p.scan++;
     }
     const pts = [...per.values()].map((p) => ({ ...p, v: median(p.h) }));
     const byMem = new Map();
@@ -600,7 +623,7 @@
       for (const p of row.ps) {
         const j = ((p.rs * 2654435761) % 13) - 6;
         const rsn = S.rs[p.rs] ? S.rs[p.rs][1] : 'RS';
-        g += '<circle class="c-dot' + (p.bad ? ' c-dot--bad' : '') + '" cx="' + X(p.v).toFixed(1) + '" cy="' + (cy + j * 0.9).toFixed(1) + '" r="4.5" data-rs="' + p.rs + '" data-mem="' + row.mem + '"><title>' + esc(rsn + ': ' + rp(p.v) + (p.bad ? ', pencilan' : '')) + '</title></circle>';
+        g += '<circle class="c-dot' + (p.bad ? ' c-dot--bad' : '') + (p.scan === p.h.length ? ' c-dot--scan' : '') + '" cx="' + X(p.v).toFixed(1) + '" cy="' + (cy + j * 0.9).toFixed(1) + '" r="4.5" data-rs="' + p.rs + '" data-mem="' + row.mem + '"><title>' + esc(rsn + ': ' + rp(p.v) + (p.bad ? ', pencilan' : '') + labelScan(p.scan, p.h.length)) + '</title></circle>';
       }
       const mx = X(row.med).toFixed(1);
       g += '<line class="c-med" x1="' + mx + '" y1="' + (cy - 11) + '" x2="' + mx + '" y2="' + (cy + 11) + '"/>';
@@ -611,7 +634,7 @@
     const sisa = sd.rows.length - rows.length;
     const nBad = sd.pts.filter((p) => p.bad).length;
     svg.setAttribute('aria-label', 'Sidik harga ' + r.tampil + ', kelas ' + kel + ': ' + sd.nRs + ' RS, median ' + (sd.allMed ? rp(sd.allMed) : 'tidak ada') + '.');
-    $('sidik-cap').textContent = 'Kelas ' + kel + ': ' + nf(sd.nRs) + ' RS punya harga. Garis tegak di tiap baris adalah median nama itu; angka di samping nama adalah jumlah RS.' + (nBad ? ' Titik merah: ' + nf(nBad) + ' harga pencilan.' : '') + (sisa > 0 ? ' ' + nf(sisa) + ' nama lain ada di tab Anggota.' : '') + ' Klik titik untuk melihat barisnya.';
+    $('sidik-cap').textContent = 'Kelas ' + kel + ': ' + nf(sd.nRs) + ' RS punya harga. Garis tegak di tiap baris adalah median nama itu; angka di samping nama adalah jumlah RS.' + (sd.pts.some((p) => p.scan === p.h.length) ? ' Titik berongga: harga dari PDF scan.' : '') + (nBad ? ' Titik merah: ' + nf(nBad) + ' harga pencilan.' : '') + (sisa > 0 ? ' ' + nf(sisa) + ' nama lain ada di tab Anggota.' : '') + ' Klik titik untuk melihat barisnya.';
   }
 
   /* ---------- graf lingkungan ---------- */
@@ -628,7 +651,7 @@
     const R1 = R * 0.44, R2 = R * 0.96;
     if (!D.baris.length) {
       svg.innerHTML = '';
-      $('graf-cap').textContent = 'Tidak ada baris tarif konsep ini di tahun yang dipilih. Ubah pilihan tahun di atas.';
+      $('graf-cap').textContent = 'Tidak ada baris tarif konsep ini dengan saringan yang dipilih. Ubah pilihan ' + [S.sumber ? 'sumber' : '', S.tahun ? 'tahun' : ''].filter(Boolean).join(' atau ') + ' di atas.';
       return;
     }
     const urut = D.anggota.map((a, i) => ({ i, a })).filter((x) => x.a.nb > 0).sort((x, y) => y.a.nrs - x.a.nrs || y.a.nb - x.a.nb);
@@ -637,7 +660,7 @@
     const kOf = new Map(tampak.map((x, k) => [x.i, k]));
     const kLain = lain.length ? tampak.length : -1;
     const nM = tampak.length + (lain.length ? 1 : 0);
-    const rsMem = new Map(), rsBad = new Set();
+    const rsMem = new Map(), rsBad = new Set(), rsN = new Map();
     for (const b of D.baris) {
       const k = kOf.has(b.mem) ? kOf.get(b.mem) : kLain;
       if (k < 0) continue;
@@ -645,7 +668,11 @@
       const m = rsMem.get(b.rs);
       m.set(k, (m.get(k) || 0) + 1);
       if (b.fb & 3) rsBad.add(b.rs);
+      const n = rsN.get(b.rs) || [0, 0];
+      n[0] += b.bukti ? 1 : 0; n[1]++;
+      rsN.set(b.rs, n);
     }
+    const hanyaScan = (rs) => rsN.get(rs)[0] === rsN.get(rs)[1];
     const rsList = [...rsMem.entries()].map(([rs, m]) => {
       let prim = 0, n = -1;
       for (const [k, c] of m) if (c > n) { n = c; prim = k; }
@@ -692,7 +719,7 @@
     for (const x of rsList) {
       const [rx, ry] = rsPos.get(x.rs);
       const nama = S.rs[x.rs] ? S.rs[x.rs][1] : 'RS';
-      nd += '<circle class="g-node g-rs' + (rsBad.has(x.rs) ? ' g-rs--bad' : '') + '" data-r="' + x.rs + '" cx="' + f(rx) + '" cy="' + f(ry) + '" r="4.5"><title>' + esc(nama + (rsBad.has(x.rs) ? ', ada baris bertanda' : '')) + '</title></circle>';
+      nd += '<circle class="g-node g-rs' + (rsBad.has(x.rs) ? ' g-rs--bad' : '') + (hanyaScan(x.rs) ? ' g-rs--scan' : '') + '" data-r="' + x.rs + '" cx="' + f(rx) + '" cy="' + f(ry) + '" r="4.5"><title>' + esc(nama + (rsBad.has(x.rs) ? ', ada baris bertanda' : '') + labelScan(...rsN.get(x.rs))) + '</title></circle>';
     }
     if (rsList.length <= 14) for (const x of rsList) {
       const [rx, ry] = rsPos.get(x.rs);
@@ -746,8 +773,9 @@
     svg.innerHTML = '<g>' + e + '</g><g>' + nd + '</g><g>' + tx + '</g>';
     svg.setAttribute('aria-label', 'Graf lingkungan ' + r.tampil + ': ' + D.anggota.length + ' nama anggota, ' + rsList.length + ' RS, ' + D.kode.length + ' kode, ' + D.mirip.length + ' konsep mirip' + (pk.length ? ', ' + pk.length + ' simpul paket' : '') + '.');
     const nBad = rsList.filter((x) => rsBad.has(x.rs)).length;
-    $('graf-cap').textContent = nf(D.anggota.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + nf(D.mirip.length) + ' konsep mirip' : '') + '.'
+    $('graf-cap').textContent = nf(urut.length) + ' nama anggota, ' + nf(rsList.length) + ' RS' + (lebar ? ', ' + nf(D.kode.length) + ' kode, ' + nf(D.mirip.length) + ' konsep mirip' : '') + '.'
       + (lain.length ? ' ' + nf(lain.length) + ' nama dengan RS paling sedikit digabung dalam satu node.' : '')
+      + (rsList.some((x) => hanyaScan(x.rs)) ? ' Titik berongga: ' + nf(rsList.filter((x) => hanyaScan(x.rs)).length) + ' RS dari PDF scan.' : '')
       + (nBad ? ' Titik merah: ' + nf(nBad) + ' RS dengan baris bertanda.' : '')
       + (lebar ? '' : ' Kode dan konsep mirip ada di tab di bawah.') + ' Arahkan penunjuk ke node untuk namanya.';
   }
@@ -786,10 +814,13 @@
   /* ---------- filter tahun dokumen ---------- */
   const tahunDok = (d) => (S.dok[d] && S.dok[d][2]) || '';
   const lolosTahun = (d) => !S.tahun || S.tahun.has(tahunDok(d));
+  const sumberDok = (d) => (S.dok[d] && S.dok[d][6] ? 'scan' : 'teks');
+  const lolosSumber = (d) => !S.sumber || sumberDok(d) === S.sumber;
+  const labelScan = (n, semua) => (!n ? '' : n === semua ? ', dari PDF scan' : ', dari PDF teks dan scan');
 
   function saringD(D0) {
-    if (!S.tahun) return D0;
-    const baris = D0.baris.filter((b) => lolosTahun(b.dok));
+    if (!S.tahun && !S.sumber) return D0;
+    const baris = D0.baris.filter((b) => lolosTahun(b.dok) && lolosSumber(b.dok));
     const rs = new Map(), nb = new Map();
     for (const b of baris) {
       if (!rs.has(b.mem)) rs.set(b.mem, new Set());
@@ -811,12 +842,23 @@
   function tulisTombolTahun() {
     const t = S.tahun;
     $('btn-tahun-teks').textContent = !t ? 'Semua tahun' : !t.size ? 'Tidak ada tahun' : t.size <= 3 ? [...t].sort().map((x) => x || 'tanpa tahun').join(', ') : nf(t.size) + ' dari ' + nf(S.tahunList.length) + ' tahun';
-    $('saring-cap').textContent = !t ? '' : 'Graf, sidik harga, RS dan harga, baris tarif, dan paket hanya memakai dokumen tahun terpilih. Daftar konsep di kiri tetap menghitung semua tahun.';
+    const apa = [S.sumber === 'scan' ? 'PDF scan' : S.sumber === 'teks' ? 'PDF teks' : '', t ? 'tahun terpilih' : ''].filter(Boolean).join(', ');
+    $('saring-cap').textContent = !apa ? '' : 'Graf, sidik harga, RS dan harga, baris tarif, dan paket hanya memakai dokumen ' + apa + '. Daftar konsep di kiri tetap menghitung semuanya.';
+  }
+
+  /* jumlah RS per sumber untuk konsep yang dibuka, menurut tahun terpilih */
+  function isiSumber() {
+    const n = { teks: new Set(), scan: new Set() };
+    if (S.D0) for (const b of S.D0.baris) if (lolosTahun(b.dok)) n[sumberDok(b.dok)].add(b.rs);
+    for (const k of ['teks', 'scan']) {
+      $('n-' + k).textContent = nf(n[k].size);
+      $('sumber-' + k).disabled = !n[k].size && S.sumber !== k;
+    }
   }
 
   function isiDaftarTahun() {
     const per = new Map();
-    if (S.D0) for (const b of S.D0.baris) { const t = tahunDok(b.dok); if (!per.has(t)) per.set(t, new Set()); per.get(t).add(b.rs); }
+    if (S.D0) for (const b of S.D0.baris) { if (!lolosSumber(b.dok)) continue; const t = tahunDok(b.dok); if (!per.has(t)) per.set(t, new Set()); per.get(t).add(b.rs); }
     $('daftar-tahun').innerHTML = (S.tahunList || []).map((t) => '<label class="check dd__opsi"><input type="checkbox" value="' + esc(t) + '"' + (!S.tahun || S.tahun.has(t) ? ' checked' : '') + '><span>' + esc(t || 'tanpa tahun') + '</span>'
       + (S.D0 ? '<span class="dd__n mono">' + nf(per.has(t) ? per.get(t).size : 0) + NB + 'RS</span>' : '') + '</label>').join('');
   }
@@ -866,7 +908,7 @@
 
   function tabelPaket(pid) {
     const P0 = S.paket.p[pid];
-    const P = { ...P0, b: P0.b.filter((b) => lolosTahun(b[1])) };
+    const P = { ...P0, b: P0.b.filter((b) => lolosTahun(b[1]) && lolosSumber(b[1])) };
     const isi = P.isi.map(([k, n]) => (S.byId.has(k) && (!S.cur || S.cur.id !== k) ? '<a href="#' + esc(k) + '">' + esc(n) + '</a>' : esc(n))).join(' + ');
     const nk = P.b.filter((b) => b[2] === 'Non-kelas');
     const rsPdf = new Set(P.b.filter((b) => b[4] === 0).map((b) => b[0])), rsJml = new Set(P.b.filter((b) => b[4] === 1).map((b) => b[0]));
@@ -881,7 +923,7 @@
       const sumber = b[4] === 0
         ? '<span class="chip chip--cool">harga paket di PDF</span>' + (b[6] ? ' <span class="chip chip--bad">mirip harga satu item</span>' : '')
         : '<span class="chip">jumlah item terpisah</span>' + (b[6] ? ' <span class="chip">RS ini juga punya harga paket</span>' : '');
-      return '<tr>' + td('RS', esc(rs ? rs[1] : 'RS')) + td('Dokumen', '<span class="mono">' + esc(dk ? dk[0] : '') + '</span>', 'muted')
+      return '<tr>' + td('RS', esc(rs ? rs[1] : 'RS')) + td('Dokumen', '<span class="mono">' + esc(dk ? dk[0] : '') + '</span>' + (dk && dk[6] ? ' <span class="chip">scan</span>' : ''), 'muted')
         + td('Kelas', esc(b[2])) + td('Harga gabungan', '<span class="mono">' + esc(rp(b[3])) + '</span>', 'num')
         + td('Sumber', sumber) + td('Rincian', rin, 'wrap') + '</tr>';
     }).join('');
@@ -919,12 +961,13 @@
     const dasar = new Set(rowsDasar());
     const per = new Map();
     for (const b of S.D.baris) {
-      if (!per.has(b.rs)) per.set(b.rs, { rs: b.rs, n: 0, h: [], bad: false, th: new Set() });
+      if (!per.has(b.rs)) per.set(b.rs, { rs: b.rs, n: 0, h: [], bad: false, th: new Set(), scan: 0 });
       const p = per.get(b.rs);
       p.n++;
       p.th.add(tahunDok(b.dok));
       if (dasar.has(b) && b.kel === S.kelas) p.h.push(b.harga);
       if (b.fb & 3) p.bad = true;
+      if (b.bukti) p.scan++;
     }
     return [...per.values()].map((p) => ({ ...p, med: p.h.length ? median(p.h) : null, min: p.h.length ? Math.min(...p.h) : null, max: p.h.length ? Math.max(...p.h) : null }))
       .sort((a, b) => (a.med == null) - (b.med == null) || (a.med ?? 0) - (b.med ?? 0));
@@ -938,11 +981,12 @@
       const rentang = p.med == null || p.min === p.max ? '' : '<span class="mono muted">' + esc(rp(p.min)) + ' sampai ' + esc(rp(p.max)) + '</span>';
       return '<tr' + (p.bad ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Kab/kota', esc(rs[2]), 'muted') + td('Provinsi', esc(rs[3]), 'muted')
         + td('Tahun', esc([...p.th].sort().map((x) => x || 'tanpa tahun').join(', ')), 'mono muted')
+        + td('Sumber', (p.scan < p.n ? '<span class="muted">PDF teks</span>' : '') + (p.scan && p.scan < p.n ? ' ' : '') + (p.scan ? '<span class="chip">scan</span>' : ''))
         + td('Baris', nf(p.n), 'num mono') + td('Median kelas ' + kel, harga, 'num') + td('Rentang', rentang)
         + td('Aksi', '<button class="btn btn--mini" type="button" data-lihat-rs="' + p.rs + '">Lihat baris</button>') + '</tr>';
     }).join('');
     $('p-rs').innerHTML = '<p class="sub">Harga total tanpa varian di kelas ' + esc(kel) + ', urut termurah. Baris merah bata memuat harga bertanda. Ganti kelas lewat tombol di atas sidik harga.</p>'
-      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Kab/kota</th><th scope="col">Provinsi</th><th scope="col">Tahun</th><th scope="col" class="num">Baris</th><th scope="col" class="num">Median kelas ' + esc(kel) + '</th><th scope="col">Rentang</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Kab/kota</th><th scope="col">Provinsi</th><th scope="col">Tahun</th><th scope="col">Sumber</th><th scope="col" class="num">Baris</th><th scope="col" class="num">Median kelas ' + esc(kel) + '</th><th scope="col">Rentang</th><th scope="col"><span class="visually-hidden">Aksi</span></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function isiBarisFilter() {
@@ -963,27 +1007,29 @@
       $('baris-isi').innerHTML = '<div class="empty"><p>Tidak ada baris dengan saringan ini.</p><div><button class="btn" type="button" data-aksi="reset-baris">Hapus saringan baris</button></div></div>';
       return;
     }
+    const totalI = S.meta.komponen.indexOf('total');
+    const adaKomp = all.some((b) => b.komp !== totalI), adaVar = all.some((b) => b.vari), adaTanda = all.some((b) => b.fb);
     const rows = part.map((b) => {
       const rs = S.rs[b.rs] || ['', 'RS', '', ''];
       const dk = S.dok[b.dok] || ['', '', '', '', '', -1];
       const url = httpsOnly(dk[3]) || httpsOnly(dk[4]);
       const hal = b.hal >= 0 ? (url ? '<a href="' + esc(url + (httpsOnly(dk[3]) ? '#page=' + b.hal : '')) + '" target="_blank" rel="noopener">hlm. ' + b.hal + '</a>' : 'hlm. ' + b.hal) : '';
-      const tanda = (b.fb & 1 ? '<span class="chip chip--bad">pencilan</span>' : '') + (b.fb & 2 ? '<span class="chip chip--bad">tak cocok teks</span>' : '') + (b.fb & 4 ? '<span class="chip chip--cool">qc</span>' : '');
+      const tanda = (b.fb & 1 ? '<span class="chip chip--bad">pencilan</span>' : '') + (b.fb & 8 ? '<span class="chip" title="Angkanya sudah dicocokkan dengan gambar halaman PDF">sesuai gambar</span>' : '') + (b.fb & 2 ? '<span class="chip chip--bad">tak cocok teks</span>' : '') + (b.fb & 4 ? '<span class="chip chip--cool">qc</span>' : '');
       const nm = b.mem >= 0 && S.D.anggota[b.mem] ? S.D.anggota[b.mem].kunci : '';
-      return '<tr' + (b.fb & 3 ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Dokumen', '<span class="mono">' + esc(dk[0]) + '</span>', 'wrap') + td('Halaman', hal)
-        + td('Nama', esc(nm), 'wrap') + td('Kelas', esc(S.meta.kelas[b.kel] || '')) + td('Komponen', esc(S.meta.komponen[b.komp] || '')) + td('Varian', esc(b.vari), 'muted')
-        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Rincian dan catatan', b.rinci ? esc(b.rinci) : '', 'muted wrap') + td('Teks baris PDF', b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>')
-        + td('Tanda', '<span class="chips">' + tanda + '</span>') + '</tr>';
+      return '<tr' + (b.fb & 3 ? ' class="is-flag"' : '') + '>' + td('RS', esc(rs[1]), 'wrap') + td('Dokumen', '<span class="mono">' + esc(dk[0]) + '</span><span class="asal">' + hal + (b.bukti ? '<span class="chip">scan</span>' : '') + '</span>', 'wrap')
+        + td('Nama', esc(nm), 'wrap') + td('Kelas', esc(S.meta.kelas[b.kel] || '')) + (adaKomp ? td('Komponen', esc(S.meta.komponen[b.komp] || '')) : '') + (adaVar ? td('Varian', esc(b.vari), 'muted') : '')
+        + td('Harga', '<span class="mono">' + esc(rp(b.harga)) + '</span>', 'num') + td('Rincian', [b.rinci, b.sat ? 'satuan: ' + b.sat : ''].filter(Boolean).map(esc).join('<br>'), 'muted wrap') + td('Teks baris PDF', (b.mentah ? '<span class="mono mentah">' + esc(b.mentah) + '</span>' : '<span class="muted">tidak disertakan</span>') + (b.bukti ? '<span class="bukti">' + esc(BUKTI[b.bukti]) + '</span>' : ''))
+        + (adaTanda ? td('Tanda', tanda ? '<span class="chips">' + tanda + '</span>' : '') : '') + '</tr>';
     }).join('');
     const pager = pages > 1 ? '<div class="pager"><button class="btn btn--mini" type="button" data-hal="-1"' + (f.page === 0 ? ' disabled' : '') + '>Halaman sebelumnya</button><span class="mono">' + (f.page + 1) + ' / ' + pages + '</span><button class="btn btn--mini" type="button" data-hal="1"' + (f.page >= pages - 1 ? ' disabled' : '') + '>Halaman berikutnya</button></div>' : '';
-    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Harga adalah total. Rincian komponen (jasa sarana, jasa pelayanan, dan seterusnya) diturunkan dari teks baris PDF bila jumlahnya persis sama dengan total; namanya dari judul kolom tabel, atau "komponen 1, 2" bila judul tak terbaca. Kelas atau kolom yang tadinya berlabel "kolom k/n (judul tak terbaca)" diganti bila judul kolomnya terbaca di PDF; asal labelnya ditulis di kolom catatan.</p>'
-      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen</th><th scope="col">Halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th><th scope="col">Komponen</th><th scope="col">Varian</th><th scope="col" class="num">Harga</th><th scope="col">Rincian dan catatan</th><th scope="col">Teks baris PDF</th><th scope="col">Tanda</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
+    $('baris-isi').innerHTML = '<p class="sub">' + nf(all.length) + ' baris. Harga adalah total. Rincian komponen (jasa sarana, jasa pelayanan, dan seterusnya) diturunkan dari teks baris PDF bila jumlahnya persis sama dengan total; namanya dari judul kolom tabel, atau "komponen 1, 2" bila judul tak terbaca. Kelas atau kolom yang tadinya berlabel "kolom k/n (judul tak terbaca)" diganti bila judul kolomnya terbaca di PDF; asal labelnya ditulis di kolom Rincian.' + (all.some((b) => b.bukti) ? ' Baris bertanda scan dibaca dari gambar; teks barisnya adalah hasil baca mesin, dengan bukti angkanya di bawahnya.' : '') + '</p>'
+      + '<div class="scroll"><table class="tbl stack"><thead><tr><th scope="col">RS</th><th scope="col">Dokumen dan halaman</th><th scope="col">Nama</th><th scope="col">Kelas</th>' + (adaKomp ? '<th scope="col">Komponen</th>' : '') + (adaVar ? '<th scope="col">Varian</th>' : '') + '<th scope="col" class="num">Harga</th><th scope="col">Rincian</th><th scope="col">Teks baris PDF</th>' + (adaTanda ? '<th scope="col">Tanda</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + pager;
   }
 
   function renderKode() {
     const D = S.D;
     if (!D.kode.length) {
-      $('p-kode').innerHTML = '<div class="empty"><p>Konsep ini belum punya tautan kode ICD-9-CM atau LOINC.</p><p class="sub">' + (S.cur.id.includes('-L') ? 'Konsep hasil pelepasan penjaga belum diberi tautan kode.' : 'Tidak ada kode yang cukup mirip saat tautan dibuat.') + '</p></div>';
+      $('p-kode').innerHTML = '<div class="empty"><p>Konsep ini belum punya tautan kode ICD-9-CM atau LOINC.</p><p class="sub">' + (S.cur.id.includes('-L') ? 'Konsep hasil pelepasan penjaga belum diberi tautan kode.' : S.cur.id.startsWith('KOCR') ? 'Konsep ini baru muncul dari buku tarif scan dan belum diberi tautan kode.' : 'Tidak ada kode yang cukup mirip saat tautan dibuat.') + '</p></div>';
       return;
     }
     const rows = D.kode.map((k) => '<tr>' + td('Sistem', esc(k.sistem)) + td('Kode', '<span class="mono">' + esc(k.kode) + '</span>') + td('Nama kode', esc(k.nama), 'wrap')
@@ -1045,12 +1091,13 @@
     if (S.view.satu) { try { await muatTunggal(); } catch (err) { return; } }
     renderList();
   });
+  $('f-scan').addEventListener('change', (e) => { S.view.scan = e.target.checked; S.view.shown = 100; renderList(); });
   $('list-more').addEventListener('click', () => { S.view.shown += 100; renderList(); });
   $('list').addEventListener('click', async (e) => {
     const b = e.target.closest('button[data-aksi]');
     if (!b) return;
     if (b.dataset.aksi === 'satu') { $('f-satu').checked = true; S.view.satu = true; try { await muatTunggal(); } catch (err) { return; } renderList(); }
-    if (b.dataset.aksi === 'reset') { S.view.kat = ''; S.view.tanda = 0; S.view.belum = false; $('f-kat').value = ''; $('f-tanda').value = ''; $('f-belum').checked = false; renderList(); }
+    if (b.dataset.aksi === 'reset') { S.view.kat = ''; S.view.tanda = 0; S.view.belum = false; S.view.scan = false; $('f-kat').value = ''; $('f-tanda').value = ''; $('f-belum').checked = false; $('f-scan').checked = false; renderList(); }
   });
 
   $('tbl-tanda').addEventListener('click', (e) => {
@@ -1134,6 +1181,11 @@
     const b = e.target.closest('button[data-mem]');
     if (b) simpanAnggota(+b.dataset.mem, b.dataset.nilai);
     if (e.target.closest('button[data-aksi="ulang-konsep"]') && S.cur) bukaKonsep(S.cur.id);
+  });
+  $('sumber').addEventListener('change', (e) => {
+    S.sumber = e.target.value;
+    if (!$('panel-tahun').hidden) isiDaftarTahun();
+    terapkanTahun();
   });
   $('btn-tahun').addEventListener('click', () => bukaTahun());
   document.addEventListener('click', (e) => { if (!$('dd-tahun').contains(e.target)) bukaTahun(false); });

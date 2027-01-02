@@ -106,6 +106,10 @@ class Ejaan:
         s = re.sub(r"[A-Za-z]{4,}", self.kata, s)
         # "Jahitan11"; rumus kimia dan nama virus ("AgNO3", "Baso4", "Covid19") dibiarkan
         s = re.sub(r"(?<![A-Za-z])([A-Za-z]{4,})(?=\d)", lambda m: m.group(1) + (" " if m.group(1).lower() in self.kenal and not re.fullmatch(r"(?i)agno|baso|covid", m.group(1)) else ""), s)
+        # "6Parameter", "D3dari", "KelasI"; dan l kecil di tempat I: "lnsisi", "lnfus"
+        s = re.sub(r"(?<=\d)(?=([A-Za-z]{4,}))", lambda m: " " if m.group(1).lower() in self.kenal else "", s)
+        s = re.sub(r"(?<=\bD[1-4])(?=DAN\b)|(?<=\b[Kk]elas)(?=I{1,3}\b)", " ", s)
+        s = re.sub(r"\bln(?=[a-z]{2})", "In", s)
         s = re.sub(r"(?<=[A-Za-z]{2})\((?=[A-Za-z0-9])(?!OH\))", " (", s)
         s = re.sub(r"(?<=[A-Za-z]),(?=[A-Za-z])", ", ", s)
         s = re.sub(r"\)(?=[A-Za-z]{2})", ") ", s)

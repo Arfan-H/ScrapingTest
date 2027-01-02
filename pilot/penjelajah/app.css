@@ -81,6 +81,7 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .seg--verdict input:checked + label { background: var(--color-accent-soft); border-color: var(--color-accent); }
 .seg input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; z-index: 2; }
 .seg input:disabled + label { opacity: 0.55; cursor: not-allowed; }
+.seg__n { margin-left: var(--space-xs); font-weight: 400; color: var(--color-muted); }
 
 /* chips carry state only */
 .chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; font-size: var(--text-sm); line-height: 1.2; color: var(--color-ink); white-space: nowrap; }
@@ -136,12 +137,18 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .stats > div { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .stats dt { font-size: var(--text-sm); color: var(--color-muted); }
 .stats dd { margin: var(--space-2xs) 0 0; font-family: var(--font-outlier); font-size: var(--text-2xl); font-variant-numeric: tabular-nums slashed-zero; letter-spacing: -0.02em; line-height: 1.1; }
-.stats dd small { display: block; margin-top: var(--space-2xs); font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); letter-spacing: 0; }
+.stats dd small { display: block; margin-top: var(--space-2xs); line-height: 1.4; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-muted); letter-spacing: 0; }
 .stats--small dd { font-size: var(--text-xl); }
 
+.cakupan { display: grid; gap: var(--space-sm); }
 .cakupan p { max-width: 70ch; color: var(--color-ink-2); }
 .review-sum { display: grid; gap: var(--space-md); }
 .csv-out { min-height: 8rem; font-family: var(--font-outlier); font-size: var(--text-sm); }
+
+.lipat { border-block: var(--rule-hair) solid var(--color-rule); }
+.lipat summary { min-height: 40px; display: list-item; align-content: center; font-weight: 500; cursor: pointer; }
+.lipat summary:hover { color: var(--color-accent); }
+.lipat[open] summary { border-bottom: var(--rule-hair) solid var(--color-rule); }
 
 /* the schema, a diagram of the real graph */
 .diagram-wrap { padding-bottom: var(--space-xs); }
@@ -170,6 +177,9 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .tbl a { text-decoration-color: var(--color-rule-2); }
 .tbl a:hover { color: var(--color-accent); }
 .mentah { color: var(--color-ink-2); overflow-wrap: anywhere; }
+.bukti { display: block; color: var(--color-muted); }
+.asal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-xs); margin-top: var(--space-2xs); }
+.asal:empty { display: none; }
 
 /* panels cut from one surface */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-hair); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
@@ -193,6 +203,8 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .c-dot { fill: var(--color-cool); fill-opacity: 0.85; cursor: pointer; }
 .c-dot:hover { fill-opacity: 1; stroke: var(--color-ink); stroke-width: 1.5; }
 .c-dot--bad { fill: var(--color-bad); fill-opacity: 1; }
+.c-dot--scan, .c-dot--scan:hover { fill: var(--color-paper-3); fill-opacity: 1; stroke: var(--color-cool); stroke-width: 2; }
+.c-dot--scan.c-dot--bad { stroke: var(--color-bad); }
 .c-med { stroke: var(--color-ink); stroke-width: 2; }
 .c-all { stroke: var(--color-rule-2); stroke-width: 1; }
 .c-all-label { fill: var(--color-muted); font-family: var(--font-body); font-size: 12px; }
@@ -212,6 +224,8 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .g-anggota { fill: var(--color-paper-2); stroke: var(--color-ink-2); stroke-width: 1.5; cursor: pointer; }
 .g-rs { fill: var(--color-muted); cursor: pointer; }
 .g-rs--bad { fill: var(--color-bad); }
+.g-rs--scan { fill: var(--color-paper-3); stroke: var(--color-ink-2); stroke-width: 1.75; }
+.g-rs--scan.g-rs--bad { stroke: var(--color-bad); }
 .g-kode { fill: var(--color-cool-soft); stroke: var(--color-cool); stroke-width: 1; cursor: pointer; }
 .g-mirip { fill: var(--color-paper-2); stroke: var(--color-muted); stroke-width: 1.5; cursor: pointer; }
 .g-paket { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 1.5; cursor: pointer; }
@@ -261,7 +275,8 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 .foot { border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
 .foot__in { max-width: var(--container); margin-inline: auto; padding: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
 
-@media (hover: none) { .c-dot:hover { stroke: none; } }
+@media (hover: none) { .c-dot:not(.c-dot--scan):hover { stroke: none; } }
+@media (min-width: 40.01rem) { .tbl .wrap { min-width: 7.5rem; } }
 
 /* under 60rem the list and the record take turns */
 @media (max-width: 60rem) {
@@ -278,6 +293,8 @@ textarea.input { width: 100%; min-height: 4.5rem; resize: vertical; line-height:
 }
 @media (max-width: 40rem) {
   .input { font-size: var(--text-md); }
+  .seg__rs { display: none; }
+  #sumber label { padding-inline: var(--space-sm); }
   .filters { grid-template-columns: minmax(0, 1fr); }
   .stack thead { display: none; }
   .stack tr { display: grid; padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }

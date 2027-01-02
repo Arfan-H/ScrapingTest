@@ -9,7 +9,7 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
   diklik untuk menyaring baris tarif atau membuka konsep lain;
 - **sidik harga**, yaitu harga tiap RS per nama anggota pada satu sumbu logaritmik;
 - tabel RS dan harga, baris tarif dengan teks baris PDF dan tautan ke halaman PDF BPK, tautan kode ICD-9-CM/LOINC, dan pasangan mirip yang tidak digabung;
-- kolom **Rincian komponen** di Baris tarif (jasa sarana, jasa pelayanan, BHP, ...). Diturunkan dari teks baris PDF
+- kolom **Rincian** di Baris tarif (jasa sarana, jasa pelayanan, BHP, ...). Diturunkan dari teks baris PDF
   bila jumlahnya persis sama dengan harga total (`pilot/out/komponen_turunan/`);
 - tab **Paket**, dari lapisan paket graf v3. Muncul pada konsep paket ("SGOT, SGPT") dan pada tes penyusunnya. Isinya
   harga gabungan per RS: harga paket di PDF apa adanya, atau jumlah harga item terpisah lengkap dengan rinciannya.
@@ -19,17 +19,35 @@ Tampilan untuk memeriksa apakah knowledge graph v3 sudah benar. Isinya:
   untuk konsep yang dibuka). Berlaku untuk angka ringkasan, graf lingkungan, sidik harga, RS dan harga (dengan kolom
   Tahun), baris tarif, dan paket. Pilihan tahun tetap saat pindah konsep. Daftar konsep di kiri tetap menghitung semua
   tahun;
+- **filter sumber**: Semua sumber, PDF teks, atau PDF scan, dengan jumlah RS tiap sumber untuk konsep yang dibuka;
 - label kelas/kolom turunan: baris yang di dataset berlabel "kolom k/n (judul tak terbaca)" memakai label dari
-  `pilot/out/label_kolom_turunan/` bila judul kolomnya terbaca di PDF. Asal labelnya ditulis di kolom "Rincian dan
-  catatan".
+  `pilot/out/label_kolom_turunan/` bila judul kolomnya terbaca di PDF. Asal labelnya ditulis di kolom Rincian;
 - penilaian **benar / salah gabung / ragu** per konsep dan per anggota.
 
+## RS dan harga dari PDF scan
+Buku tarif yang berupa scan (dataset tambahan OCR, `pilot/out/dataset_tambahan_ocr/`) ikut tampil lewat lapisan
+`pilot/out/graf_v3_ocr/`.
+
+- **Hanya baris yang yakin.** Yang dimuat hanya kelompok `siap_pakai`, yaitu baris yang angkanya punya bukti kedua (dibaca
+  sama oleh mesin lain, komponennya berjumlah sama dengan total, atau dibaca langsung dari gambar). 297 baris `perlu_dicek`
+  tidak dimuat. Skrip berhenti bila ada baris tanpa bukti yang dikenal.
+- Isinya 42.940 baris dari 35 peraturan dan 33 RS; 29 RS di antaranya belum ada di penjelajah sebelumnya. Daftarnya ada di
+  halaman ringkasan ("35 buku tarif scan yang dimuat").
+- 228 baris scan tidak tampil karena namanya ada di lembar gold pasangan.
+- Tandanya: titik berongga di graf lingkungan dan sidik harga, label "scan" di tabel, dan bukti angkanya di bawah teks baris.
+  Kotak centang "Ada harga dari PDF scan" menyaring daftar konsep.
+- Harga scan yang jauh dari RS lain (pencilan) sudah dicocokkan satu per satu dengan gambar dan diberi label "sesuai
+  gambar". Daftarnya `pilot/config/pencilan_scan_dicek.csv`. Pencilan baru yang belum ada di daftar itu dicetak saat data dibuat.
+- Nama scan yang belum ada di nama baku menjadi konsep baru (id `KOCR...`), otomatis dan belum divalidasi. Nama sangat pendek
+  (T4, FT4, CA 125, CD4) hanya punya harga dari scan, karena parser PDF teks membuang nama yang hurufnya kurang dari tiga.
+
 ## Cakupan (sengaja dibatasi)
-- Hanya **dokumen pengembangan** (`pilot/eval/gold/dokumen_dikecualikan.csv`): 185 dokumen, 149 RS, 321.953 baris.
-  Dokumen gold set ekstraksi v3 dan pool cadangan tidak ditampilkan, supaya evaluasi berikutnya tetap bersih.
+- Dari PDF teks hanya **dokumen pengembangan** (`pilot/eval/gold/dokumen_dikecualikan.csv`): 185 dokumen, 149 RS, 321.953
+  baris. Dokumen gold set ekstraksi v3 dan pool cadangan tidak ditampilkan, supaya evaluasi berikutnya tetap bersih. Buku
+  scan berada di luar pembagian itu.
 - 408 nama yang muncul di `eksperimen/nama_baku/out/gold_pasangan_v1.xlsx` disembunyikan, supaya penilaian pasangan
   tetap buta.
-- Teks baris PDF disertakan untuk konsep di 2 RS atau lebih dan untuk baris bertanda.
+- Teks baris PDF disertakan untuk konsep di 2 RS atau lebih, untuk baris bertanda, dan untuk semua baris scan.
 
 ## Tanda galat otomatis
 Tanda dihitung skrip, bukan orang, dan hanya menunjukkan tempat yang perlu dicek:
@@ -55,10 +73,12 @@ melarangnya, sehingga nilainya selalu nol.
 
 ## Membuat ulang dan membuka secara lokal
 ```bash
-python -I pilot/src/buat_data_penjelajah.py        # menulis pilot/penjelajah/data/ (sekitar 55 MB, tidak di-commit)
+python -I pilot/src/bangun_graf_v3_ocr.py          # lapisan scan, bila datasetnya berubah
+python -I pilot/src/buat_data_penjelajah.py        # menulis pilot/penjelajah/data/ (sekitar 67 MB, tidak di-commit)
 cd pilot/penjelajah && python -m http.server 8000  # lalu buka http://localhost:8000/
 ```
-Data dibaca dengan `fetch`, jadi halaman harus dibuka lewat server, bukan langsung sebagai berkas.
+Data dibaca dengan `fetch`, jadi halaman harus dibuka lewat server, bukan langsung sebagai berkas. Untuk menulis ke folder
+lain atau membuktikan bahwa data PDF teks tidak berubah: `--keluar FOLDER` dan `--tanpa-scan`.
 
 Tampilan dibuat dengan Hallmark (tema Console, layar aplikasi). Pemeriksaan sloplint `--scope app --render`:
 0 FAIL, 0 WARN, 1 temuan dismissed dengan alasan tercatat di `app.css`.
